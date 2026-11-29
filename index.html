@@ -71,6 +71,13 @@
         --p-fs-h2: clamp(1.55rem, 3.6vw, 2.15rem);
         --p-fs-h3: 1.35rem;
         --p-fs-statement: clamp(1.85rem, 4.6vw, 3.05rem);
+        --p-fs-wordmark: clamp(4.25rem, 16.5vw, 11.5rem);
+        --p-fs-secnum: clamp(2.6rem, 5.5vw, 4.1rem);
+        --p-fs-hero-lead: clamp(1.3rem, 2.8vw, 1.7rem);
+        --p-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        --p-ease-bounce: cubic-bezier(0.34, 1.35, 0.64, 1);
+        --p-motion-chev: 350ms;
+        --p-motion-pop: 600ms;
         --p-lh-body: 1.75;
         --p-lh-display: 1.35;
         /* Space scale */
@@ -238,7 +245,6 @@
         --c-chip-hot-bg: var(--s-brand-tint);
         --c-chip-hot-text: var(--s-brand-strong);
         --c-nav-bg: var(--s-bg);
-        --c-hero-title-size: clamp(calc(var(--p-fs-body) * 2), 7.5vw, calc(var(--p-fs-body) * 3));
         --c-input-focus-ring: var(--s-focus);
       }
 
@@ -367,26 +373,54 @@
         scroll-margin-top: var(--p-nav-h);
       }
       section > .wrap { flex: 1; display: flex; flex-direction: column; }
-      .sec-head { display: flex; align-items: baseline; gap: var(--p-space-4); margin-bottom: var(--p-space-2); flex-wrap: wrap; }
-      .sec-num { font-family: var(--p-font-mono); color: var(--s-accent-text); font-weight: 600; font-size: 1rem; }
+      .sec-head { display: flex; align-items: flex-end; gap: var(--p-space-5); margin-bottom: var(--p-space-2); flex-wrap: wrap; border-bottom: var(--p-border-1) solid var(--s-line); padding-bottom: var(--p-space-4); }
+      .sec-num { font-family: var(--p-font-display); color: var(--s-accent-text); font-weight: 900; font-size: var(--p-fs-secnum); line-height: .95; }
       .sec-head h2 { font-size: var(--p-fs-h2); font-weight: 800; }
       .sec-lead { color: var(--s-text-2); max-width: 46em; margin: var(--p-space-2) 0 var(--p-space-7); font-size: var(--p-fs-lead); }
 
-      /* ---------- Hero (organism): split layout, fills screen one ----------
-         RTL first column (right) is the statement; second column
-         (left) is live product UI built in HTML, not a picture.   */
+      /* ---------- Hero (organism): editorial wordmark, screen one ----------
+         Godly F_M reference: a giant bold name spans the width
+         under the slim nav; below it, tracked labels on one side
+         and the intro on the other. The live product UI lives in
+         the case study section, not here.                        */
       .hero {
         min-height: calc(100vh - var(--p-nav-h));
         min-height: calc(100svh - var(--p-nav-h));
         display: flex; align-items: center;
         padding: var(--p-space-8) 0 var(--p-space-10);
       }
-      .hero-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: var(--p-space-10); align-items: center; }
-      @media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); gap: var(--p-space-7); } }
       /* The hero enters once, on load. Nothing else animates in. */
-      .hero-statement { animation: heroIn .7s ease both; }
-      .hero-visual { animation: heroIn .7s ease .12s both; }
+      .wordmark { animation: heroIn .7s ease both; }
+      .hero-split { animation: heroIn .7s ease .1s both; }
+      .hero-stats { animation: heroIn .7s ease .18s both; }
       @keyframes heroIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+      .wordmark { font-size: var(--p-fs-wordmark); font-weight: 900; line-height: 1.1; margin: 0; text-align: center; overflow-wrap: break-word; }
+      .wordmark .gold { color: var(--s-accent-text); }
+      .hero-split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: var(--p-space-10); margin-top: var(--p-space-8); align-items: start; }
+      @media (max-width: 900px) { .hero-split { grid-template-columns: minmax(0, 1fr); gap: var(--p-space-7); } }
+      .hero-labels { display: grid; gap: var(--p-space-5); align-content: start; }
+      .role-labels { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--p-space-1); }
+      .role-labels li {
+        font-family: var(--p-font-mono); direction: ltr;
+        font-size: var(--p-fs-sm); font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+        color: var(--s-text-2); display: flex; align-items: center; gap: var(--p-space-3); min-height: var(--p-target-min);
+      }
+      .role-labels li::before { content: ""; flex: none; width: var(--p-space-6); height: var(--p-border-3); background: var(--s-accent-bright); border-radius: var(--p-radius-pill); }
+      .profile-links { display: flex; flex-wrap: wrap; gap: var(--p-space-2) var(--p-space-5); border-top: var(--p-border-1) solid var(--s-line); padding-top: var(--p-space-4); }
+      .profile-links a {
+        color: var(--s-text); font-weight: 700; display: inline-flex; align-items: center; min-height: var(--p-target-comfort);
+        text-decoration: underline; text-decoration-color: var(--s-accent-bright); text-decoration-thickness: var(--p-border-3); text-underline-offset: var(--p-space-2);
+      }
+      .profile-links a:hover { color: var(--s-brand); }
+      .hero-lead { font-family: var(--p-font-display); font-weight: 800; font-size: var(--p-fs-hero-lead); line-height: 1.6; margin: 0; max-width: 24em; }
+      .hero-lead .hl { color: var(--s-brand); }
+      .hero-lead .hl-gold { color: var(--s-accent-text); }
+      .hero-avail { margin-top: var(--p-space-5); }
+      /* Count-up digits (Transitions.dev number-pop-in): every digit
+         sits in its own clipped cell; only changed digits move. */
+      .count { display: inline-flex; direction: ltr; }
+      .dcell { position: relative; display: inline-block; overflow: hidden; min-width: .6em; text-align: center; }
+      .din { display: inline-block; will-change: transform, filter; }
       .hero-tag {
         display: inline-flex; align-items: center; gap: var(--p-space-2);
         background: var(--s-brand-tint); color: var(--s-brand-strong);
@@ -394,21 +428,20 @@
         font-weight: 700; font-size: var(--p-fs-sm); padding: var(--p-space-2) var(--p-space-4); border-radius: var(--p-radius-pill);
       }
       .hero-tag .dot { width: var(--p-space-2); height: var(--p-space-2); border-radius: var(--p-radius-pill); background: var(--s-brand-bright); box-shadow: 0 0 0 var(--p-space-1) color-mix(in srgb, var(--s-brand-bright) 25%, transparent); flex: none; }
-      /* Hero title = 3 x body size (token ratio, see --c-hero-title-size) */
-      .hero h1 { font-size: var(--c-hero-title-size); font-weight: 900; margin: var(--p-space-5) 0 var(--p-space-2); max-width: 21em; overflow-wrap: break-word; }
-      .hero h1 .hl { color: var(--s-brand); }
-      .hero h1 .hl-gold { color: var(--s-accent-text); }
       .hero-sub { font-size: clamp(1.05rem, 2.4vw, 1.28rem); color: var(--s-text-2); max-width: 44em; margin: var(--p-space-3) 0 0; }
       .hero-cta { display: flex; flex-wrap: wrap; gap: var(--p-space-3); margin-top: var(--p-space-7); }
-      .hero-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--p-space-3); margin-top: var(--p-space-8); }
+      .hero-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--p-space-3); margin-top: var(--p-space-8); }
+      @media (max-width: 900px) { .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       @media (max-width: 340px) { .hero-stats { grid-template-columns: minmax(0, 1fr); } }
       /* One card style for the whole page */
       .stat { background: var(--c-card-bg); border: var(--p-border-1) solid var(--c-card-line); border-radius: var(--c-card-radius); padding: var(--p-space-4); min-width: 0; }
       .stat .num { font-family: var(--p-font-mono); font-size: 1.9rem; font-weight: 600; color: var(--s-brand); line-height: 1.1; direction: ltr; text-align: end; overflow-wrap: anywhere; }
       .stat .lbl { color: var(--s-text-2); font-size: .93rem; font-weight: 600; margin-top: var(--p-space-1); }
 
-      /* ---------- Hero visual: live product UI (dark lit panels) ---------- */
-      .hero-visual { display: grid; gap: var(--p-space-4); min-width: 0; }
+      /* ---------- Case study visual: live product UI (dark lit panels) ----------
+         Moved here from the old hero: still live HTML, not a picture. */
+      .case-visual { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--p-space-4); margin-top: var(--p-space-5); min-width: 0; }
+      @media (max-width: 900px) { .case-visual { grid-template-columns: minmax(0, 1fr); } }
       .vcard {
         background: var(--s-panel-bg); color: var(--s-panel-text);
         border: var(--p-border-1) solid var(--s-panel-line); border-radius: var(--c-card-radius);
@@ -484,8 +517,16 @@
       .fact .lbl { color: var(--s-text-2); font-weight: 600; }
 
       /* ---------- Services: asymmetric split, one card style ---------- */
-      .svc-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--p-space-5); flex: 1; align-content: stretch; }
-      @media (max-width: 820px) { .svc-grid { grid-template-columns: minmax(0, 1fr); } }
+      .svc-layout { display: grid; grid-template-columns: 232px minmax(0, 1fr); gap: var(--p-space-8); flex: 1; align-content: start; }
+      @media (max-width: 900px) { .svc-layout { grid-template-columns: minmax(0, 1fr); gap: var(--p-space-5); } }
+      .svc-rail { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; }
+      .svc-rail li { display: flex; align-items: baseline; gap: var(--p-space-3); padding: var(--p-space-4) 0; border-top: var(--p-border-1) solid var(--s-line); font-family: var(--p-font-display); font-weight: 800; font-size: 1.02rem; }
+      .svc-rail li:last-child { border-bottom: var(--p-border-1) solid var(--s-line); }
+      .svc-rail .rn { font-family: var(--p-font-mono); color: var(--s-accent-text); font-weight: 600; font-size: .95rem; }
+      @media (max-width: 900px) { .svc-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--p-space-5); } .svc-rail li:last-child { border-bottom: none; } }
+      @media (max-width: 480px) { .svc-rail { grid-template-columns: minmax(0, 1fr); } .svc-rail li:last-child { border-bottom: var(--p-border-1) solid var(--s-line); } }
+      .svc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--p-space-5); align-content: stretch; }
+      @media (max-width: 640px) { .svc-grid { grid-template-columns: minmax(0, 1fr); } }
       .svc { background: var(--c-card-bg); border: var(--p-border-1) solid var(--c-card-line); border-radius: var(--c-card-radius); padding: var(--p-space-7); min-width: 0; }
       .svc.featured { border-color: color-mix(in srgb, var(--s-brand) 45%, var(--s-line)); box-shadow: var(--s-shadow); }
       .svc .ic {
@@ -580,8 +621,28 @@
       }
 
       /* ---------- Statement: the type-led moment ---------- */
-      .statement-sec { background: var(--s-panel-bg); color: var(--s-panel-text); justify-content: center; }
-      .statement-sec > .wrap { flex: none; }
+      /* Soft blurred gradient backdrop (the Backgrounds Supply
+         "Soft Blurred Gradient" look recreated in pure CSS from
+         brand tokens: deep green, pale sage and warm gold, low
+         contrast), only behind this statement, under a tinted
+         panel that keeps the text at full contrast. */
+      .statement-sec { background: var(--s-panel-bg); color: var(--s-panel-text); justify-content: center; position: relative; overflow: hidden; }
+      .statement-sec::before {
+        content: ""; position: absolute; inset: calc(var(--p-space-12) * -1);
+        background:
+          radial-gradient(55% 75% at 18% 25%, color-mix(in srgb, var(--s-brand-bright) 50%, transparent), transparent 70%),
+          radial-gradient(45% 65% at 82% 18%, color-mix(in srgb, var(--s-accent-bright) 45%, transparent), transparent 70%),
+          radial-gradient(65% 85% at 55% 95%, color-mix(in srgb, var(--p-green-300) 40%, transparent), transparent 72%),
+          radial-gradient(40% 55% at 50% 50%, color-mix(in srgb, var(--p-green-800) 65%, transparent), transparent 75%);
+        filter: blur(var(--p-space-10));
+      }
+      .statement-sec > .wrap { flex: none; position: relative; }
+      .statement-panel {
+        background: color-mix(in srgb, var(--s-panel-bg) 86%, transparent);
+        border: var(--p-border-1) solid var(--s-panel-line);
+        border-radius: var(--c-card-radius);
+        padding: clamp(var(--p-space-7), 5vw, var(--p-space-12));
+      }
       .statement-text {
         font-family: var(--p-font-display); font-weight: 900; line-height: 1.5;
         font-size: var(--p-fs-statement); margin: 0; max-width: 22em;
@@ -620,20 +681,27 @@
       .proj h3 { font-size: 1.15rem; font-weight: 800; }
       .proj .en-name { font-family: var(--p-font-mono); font-size: var(--p-fs-xs); color: var(--s-accent-text); direction: ltr; text-align: end; overflow-wrap: anywhere; }
       .proj p { color: var(--s-text-2); margin: 0; font-size: .97rem; flex: 1; }
-      .proj-link {
-        position: relative;
-        display: inline-flex; align-items: center; gap: var(--p-space-2); margin-top: var(--p-space-2);
+      /* Learn-more pill link (Transitions.dev learn-more-hover):
+         pure CSS, no JavaScript. The chevron points left in RTL,
+         slides 2px left on hover, and its two arms rotate apart
+         plus/minus 8 degrees around the tip so it opens slightly. */
+      .lm {
+        display: inline-flex; align-items: center; gap: var(--p-space-2); margin-top: var(--p-space-3);
         font-weight: 700; font-size: .93rem; text-decoration: none; color: var(--s-brand);
-        min-height: var(--p-target-min); align-self: flex-start;
+        border: var(--p-border-1) solid var(--s-line); background: var(--s-surface);
+        border-radius: var(--p-radius-pill); padding: var(--p-space-2) var(--p-space-4);
+        min-height: var(--p-target-comfort); align-self: flex-start;
+        transition: border-color var(--p-motion-chev) var(--p-ease-out), color var(--p-motion-chev) var(--p-ease-out), background var(--p-motion-chev) var(--p-ease-out);
       }
-      .proj-link::after {
-        content: ""; position: absolute; bottom: 0; inset-inline-start: 0; width: 100%;
-        height: var(--p-border-3); background: var(--s-accent-bright); border-radius: var(--p-radius-pill);
-        transform: scaleX(0); transform-origin: right; transition: transform var(--p-motion-fast) ease;
-      }
-      .proj-link:hover { color: var(--s-brand-strong); }
-      .proj-link:hover::after { transform: scaleX(1); }
-      .proj-link:active { color: var(--s-brand-strong); }
+      .lm:hover { color: var(--s-brand-strong); border-color: var(--s-brand); }
+      .lm:active { color: var(--s-brand-strong); background: var(--s-brand-tint); }
+      .lm .chev { flex: none; transition: transform var(--p-motion-chev) var(--p-ease-out); }
+      .lm:hover .chev { transform: translateX(calc(var(--p-space-1) * -0.5)); }
+      .lm .arm { transform-box: fill-box; transition: transform var(--p-motion-chev) var(--p-ease-out); }
+      .lm .arm-up { transform-origin: 0% 100%; }
+      .lm .arm-lo { transform-origin: 0% 0%; }
+      .lm:hover .arm-up { transform: rotate(-8deg); }
+      .lm:hover .arm-lo { transform: rotate(8deg); }
 
       /* ---------- Testimonials: one card style ---------- */
       .testi-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--p-space-4); flex: 1; align-content: stretch; }
@@ -712,6 +780,7 @@
       .cta-panel .chip-link:hover { border-color: var(--s-accent-bright); color: var(--s-accent-bright); }
       .cta-actions { display: flex; flex-wrap: wrap; gap: var(--p-space-3); justify-content: center; align-items: center; }
       .copy-btn {
+        position: relative;
         border: var(--p-border-1) solid color-mix(in srgb, var(--s-cta-text) 35%, transparent); background: transparent; color: var(--s-cta-text); cursor: pointer;
         border-radius: var(--c-btn-radius); padding: var(--c-btn-pad-y) var(--p-space-5); font: inherit; font-weight: 700;
         display: inline-flex; align-items: center; gap: var(--p-space-2); min-height: var(--p-target-comfort);
@@ -720,6 +789,36 @@
       .copy-btn:hover { border-color: var(--s-accent-bright); transform: translateY(-1px); }
       .copy-btn:active { background: color-mix(in srgb, var(--s-cta-text) 12%, transparent); transform: translateY(1px); }
       .copy-btn:disabled { color: var(--s-disabled-text); border-color: var(--s-disabled-line); cursor: not-allowed; }
+      /* Success check (Transitions.dev success-check): after copying,
+         a green disc pops in rotating from 80deg to 0 while bobbing
+         up 40px and its blur clears from 10px to 0, then the white
+         check draws itself with stroke-dashoffset after an 80ms
+         delay, then a brief soft fade-out. Phases run 500ms. */
+      .check-pop {
+        position: absolute; top: 50%; left: 50%;
+        width: calc(var(--p-space-12) + var(--p-space-1)); height: calc(var(--p-space-12) + var(--p-space-1));
+        margin-top: calc((var(--p-space-12) + var(--p-space-1)) / -2);
+        margin-left: calc((var(--p-space-12) + var(--p-space-1)) / -2);
+        opacity: 0; pointer-events: none;
+      }
+      .check-pop svg { width: 100%; height: 100%; display: block; overflow: visible; }
+      .check-pop .disc { fill: var(--s-brand-bright); }
+      .check-pop .pop-in { transform-box: fill-box; transform-origin: center; }
+      .check-pop .tick {
+        stroke: var(--p-neutral-0); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round;
+        stroke-dasharray: 30; stroke-dashoffset: 30;
+      }
+      .check-pop.show { opacity: 1; }
+      .check-pop.show .pop-in { animation: checkPop var(--p-motion-pop) var(--p-ease-bounce) both; }
+      .check-pop.show .tick { animation: tickDraw 500ms var(--p-ease-out) 80ms both; }
+      .check-pop.show svg { animation: checkFade 500ms ease 1250ms both; }
+      @keyframes checkPop {
+        0% { transform: rotate(80deg) translateY(0); filter: blur(10px); }
+        55% { transform: rotate(0deg) translateY(-40px); filter: blur(0); }
+        100% { transform: rotate(0deg) translateY(-34px); filter: blur(0); }
+      }
+      @keyframes tickDraw { to { stroke-dashoffset: 0; } }
+      @keyframes checkFade { to { opacity: 0; } }
       .cta-mail { font-family: var(--p-font-mono); direction: ltr; font-size: .95rem; overflow-wrap: anywhere; }
       footer { padding: var(--p-space-8) 0 var(--p-space-10); border-top: var(--p-border-1) solid var(--s-line); color: var(--s-text-3); font-size: .93rem; }
       .foot-in { display: flex; flex-wrap: wrap; gap: var(--p-space-2) calc(var(--p-space-6) + var(--p-space-1)); align-items: center; justify-content: space-between; }
@@ -737,7 +836,8 @@
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
-        .hero-statement, .hero-visual { animation: none; }
+        .wordmark, .hero-split, .hero-stats { animation: none; }
+        .check-pop { display: none; }
         .btn.is-loading::after, .copy-btn.is-loading::after { animation: none; border-top-color: color-mix(in srgb, currentColor 30%, transparent); }
       }
     </style>
@@ -762,69 +862,44 @@
     </nav>
 
     <main id="top">
-      <!-- ================= HERO: split layout ================= -->
+      <!-- ================= HERO: editorial wordmark =================
+           Animos note: no video or auto-playing motion is added to
+           this page. If a portfolio showcase video is ever wanted,
+           it would be built in Animos from this live page. -->
       <header class="hero">
         <div class="wrap">
-          <div class="hero-grid">
-            <div class="hero-statement">
-              <span class="hero-tag"><span class="dot"></span> متاح لمشاريع جديدة: أتمتة وبيانات</span>
-              <h1>أبني أنظمة <span class="hl">أتمتة</span> ترد على عملائك وتشتغل مكانك، و<span class="hl-gold">داشبوردات</span> تحوّل بياناتك لقرارات</h1>
+          <h1 class="wordmark">عمر <span class="gold">بدر</span></h1>
+          <div class="hero-split">
+            <div class="hero-labels">
+              <ul class="role-labels" aria-label="الأدوار المهنية">
+                <li>Data Analyst</li>
+                <li>Machine Learning Engineer</li>
+                <li>Power BI Developer</li>
+                <li>AI Automation Specialist</li>
+                <li>n8n Expert</li>
+              </ul>
+              <div class="profile-links">
+                <a href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/Omar-b381" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://omarbuilds.tech" target="_blank" rel="noopener">omarbuilds.tech</a>
+              </div>
+            </div>
+            <div class="hero-intro">
+              <p class="hero-lead">أبني أنظمة <span class="hl">أتمتة</span> ترد على عملائك وتشتغل مكانك، و<span class="hl-gold">داشبوردات</span> تحوّل بياناتك لقرارات</p>
               <p class="hero-sub">أنا عمر أحمد أحمد بدر، محلل بيانات ومهندس تعلم آلة ومطوّر Power BI ومتخصص أتمتة بالذكاء الاصطناعي وخبير n8n، بخبرة 4+ سنوات. بصمّم شات بوتات لماسنجر وإنستجرام وأنظمة نشر ومتابعة تلقائية بـ n8n، وببني تقارير ونماذج تعلم آلة تخدم البيزنس فعليًا، من المحلة الكبرى / القاهرة، مصر، وعن بُعد لأي مكان.</p>
+              <div class="hero-avail"><span class="hero-tag"><span class="dot"></span> متاح لمشاريع جديدة: أتمتة وبيانات</span></div>
               <div class="hero-cta">
                 <a class="btn btn-solid" href="#contact">احجز مكالمة تعارف: ٢٠ دقيقة</a>
                 <a class="btn btn-ghost" href="#case">شوف دراسة الحالة ↓</a>
               </div>
-              <div class="hero-stats">
-                <div class="stat"><div class="num">60</div><div class="lbl">عقدة في وكيل ذكاء اصطناعي واحد شغّال فعليًا</div></div>
-                <div class="stat"><div class="num">5</div><div class="lbl">ريلز تعليمية عن الشات بوت، منشورة ومجدولة</div></div>
-                <div class="stat"><div class="num">98%</div><div class="lbl">دقة نموذج تصنيف سرطان الثدي</div></div>
-                <div class="stat"><div class="num">6</div><div class="lbl">منصات عمل حر ببروفايلات نشطة وموثّقة</div></div>
-              </div>
             </div>
-            <div class="hero-visual">
-              <div class="vcard">
-                <div class="vcard-head">
-                  <span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="vcard-title">وكيل n8n <span class="en">Data Analyzer AR</span></span>
-                </div>
-                <div class="ndiagram" role="img" aria-label="مخطط وكيل n8n: رسائل ماسنجر وإنستجرام تدخل إلى وكيل من ٦٠ عقدة، وتتفرع منه إلى تصنيف النية بـ Gemini وقاعدة معرفة Supabase وحارس الأسعار">
-                  <svg class="nd-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-                    <line x1="72" y1="13" x2="65" y2="38" vector-effect="non-scaling-stroke" />
-                    <line x1="72" y1="13" x2="65" y2="38" class="flow" vector-effect="non-scaling-stroke" />
-                    <line x1="72" y1="87" x2="65" y2="62" vector-effect="non-scaling-stroke" />
-                    <line x1="72" y1="87" x2="65" y2="62" class="flow" vector-effect="non-scaling-stroke" />
-                    <line x1="35" y1="38" x2="29" y2="13" vector-effect="non-scaling-stroke" />
-                    <line x1="35" y1="38" x2="29" y2="13" class="flow" vector-effect="non-scaling-stroke" />
-                    <line x1="35" y1="50" x2="29" y2="50" vector-effect="non-scaling-stroke" />
-                    <line x1="35" y1="50" x2="29" y2="50" class="flow" vector-effect="non-scaling-stroke" />
-                    <line x1="35" y1="62" x2="29" y2="87" vector-effect="non-scaling-stroke" />
-                    <line x1="35" y1="62" x2="29" y2="87" class="flow" vector-effect="non-scaling-stroke" />
-                  </svg>
-                  <div class="nnode in-msg"><b>ماسنجر</b><span>رسائل واردة</span></div>
-                  <div class="nnode in-ig"><b>إنستجرام</b><span>رسائل واردة</span></div>
-                  <div class="nnode hub"><b>وكيل n8n</b><span>60 عقدة</span></div>
-                  <div class="nnode out-gem"><b>تصنيف النية</b><span class="en">Google Gemini</span></div>
-                  <div class="nnode out-sup"><b>قاعدة المعرفة</b><span class="en">Supabase · 9 جداول</span></div>
-                  <div class="nnode out-grd"><b>حارس الأسعار</b><span class="en">Code Guardrail</span></div>
-                </div>
-              </div>
-              <div class="vcard">
-                <div class="vcard-head">
-                  <span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span>
-                  <span class="vcard-title">داشبورد <span class="en">Power BI</span></span>
-                </div>
-                <div class="bi-kpis">
-                  <div class="bi-kpi"><div class="n">98%</div><div class="l">دقة نموذج تصنيف سرطان الثدي</div></div>
-                  <div class="bi-kpi"><div class="n">11</div><div class="l">شريحة عملاء في نموذج RFM</div></div>
-                  <div class="bi-kpi"><div class="n">3,444</div><div class="l">كتابًا في تحليل مكتبة هنداوي</div></div>
-                </div>
-                <ul class="bi-list">
-                  <li><span>تحليل مبيعات Adidas</span><span class="en">Adidas Sales Analysis</span><span class="st">Power BI</span></li>
-                  <li><span>تقسيم العملاء RFM</span><span class="en">RFM Segmentation</span><span class="st">DAX</span></li>
-                  <li><span>تحليل مكتبة هنداوي</span><span class="en">Hindawi Books Analysis</span><span class="st">Python</span></li>
-                </ul>
-              </div>
-            </div>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><div class="num count" data-target="4" data-suffix="+">4+</div><div class="lbl">سنوات خبرة في البيانات والأتمتة</div></div>
+            <div class="stat"><div class="num count" data-target="60">60</div><div class="lbl">عقدة في وكيل ذكاء اصطناعي واحد شغّال فعليًا</div></div>
+            <div class="stat"><div class="num count" data-target="98" data-suffix="%">98%</div><div class="lbl">دقة نموذج تصنيف سرطان الثدي</div></div>
+            <div class="stat"><div class="num count" data-target="12">12</div><div class="lbl">مشروعًا في تحليل البيانات والتعلم الآلي</div></div>
+            <div class="stat"><div class="num count" data-target="6">6</div><div class="lbl">منصات عمل حر ببروفايلات نشطة وموثّقة</div></div>
           </div>
         </div>
       </header>
@@ -859,7 +934,12 @@
         <div class="wrap">
           <div class="sec-head"><span class="sec-num">02</span><h2>الخدمات</h2></div>
           <p class="sec-lead">شغلتين بعملهم كويس وبعمق: أتمتة بتوفّر وقت فريقك كل يوم، وبيانات بتتحول لقرارات واضحة. الاتنين بيكملوا بعض: النظام اللي بيجمع البيانات هو نفسه اللي بيحللها.</p>
-          <div class="svc-grid">
+          <div class="svc-layout">
+            <ol class="svc-rail" aria-label="قائمة الخدمات">
+              <li><span class="rn">01</span> أتمتة بالذكاء الاصطناعي</li>
+              <li><span class="rn">02</span> تحليل بيانات وتعلم آلة</li>
+            </ol>
+            <div class="svc-grid">
             <article class="svc featured">
               <div class="ic" aria-hidden="true">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="3"/><path d="M8 21h8M12 17v4"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
@@ -873,6 +953,7 @@
                 <li>خطوط محتوى بالذكاء الاصطناعي (RSS + نماذج توليد) للنشر الدوري</li>
               </ul>
               <div class="tools"><b>الأدوات:</b> <span class="en">n8n · Supabase · PostgreSQL · Facebook Graph API · Google Gemini · Cloudflare Workers AI · Docker · AWS</span></div>
+              <a class="lm" href="#case">شوف دراسة الحالة <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arm arm-up" d="M15.5 5.5 8.5 12"/><path class="arm arm-lo" d="M8.5 12 15.5 18.5"/></svg></a>
             </article>
             <article class="svc">
               <div class="ic" aria-hidden="true">
@@ -887,7 +968,9 @@
                 <li>أتمتة تقارير دورية بدل النسخ واللصق اليدوي كل أسبوع</li>
               </ul>
               <div class="tools"><b>الأدوات:</b> <span class="en">Power BI · Python · SQL · Pandas · Scikit-learn · Excel / Google Sheets</span></div>
+              <a class="lm" href="#projects">شوف المشاريع <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arm arm-up" d="M15.5 5.5 8.5 12"/><path class="arm arm-lo" d="M8.5 12 15.5 18.5"/></svg></a>
             </article>
+            </div>
           </div>
         </div>
       </section>
@@ -960,6 +1043,51 @@
             <p class="note">التحقق من الـ Webhook اجتاز الاختبار بنجاح، وفرع الرد على التعليقات <b>مغلق افتراضيًا</b> لحين اكتمال مراحل الاختبار التالية: الانضباط ده جزء من الشغل، مش تفصيلة. النظام قابل للتوسع لعدة عملاء (Multi-tenant) بقاعدة معرفة منفصلة لكل عميل.</p>
           </div>
 
+          <div class="case-visual">
+            <div class="vcard">
+              <div class="vcard-head">
+                <span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="vcard-title">وكيل n8n <span class="en">Data Analyzer AR</span></span>
+              </div>
+              <div class="ndiagram" role="img" aria-label="مخطط وكيل n8n: رسائل ماسنجر وإنستجرام تدخل إلى وكيل من ٦٠ عقدة، وتتفرع منه إلى تصنيف النية بـ Gemini وقاعدة معرفة Supabase وحارس الأسعار">
+                <svg class="nd-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                  <line x1="72" y1="13" x2="65" y2="38" vector-effect="non-scaling-stroke" />
+                  <line x1="72" y1="13" x2="65" y2="38" class="flow" vector-effect="non-scaling-stroke" />
+                  <line x1="72" y1="87" x2="65" y2="62" vector-effect="non-scaling-stroke" />
+                  <line x1="72" y1="87" x2="65" y2="62" class="flow" vector-effect="non-scaling-stroke" />
+                  <line x1="35" y1="38" x2="29" y2="13" vector-effect="non-scaling-stroke" />
+                  <line x1="35" y1="38" x2="29" y2="13" class="flow" vector-effect="non-scaling-stroke" />
+                  <line x1="35" y1="50" x2="29" y2="50" vector-effect="non-scaling-stroke" />
+                  <line x1="35" y1="50" x2="29" y2="50" class="flow" vector-effect="non-scaling-stroke" />
+                  <line x1="35" y1="62" x2="29" y2="87" vector-effect="non-scaling-stroke" />
+                  <line x1="35" y1="62" x2="29" y2="87" class="flow" vector-effect="non-scaling-stroke" />
+                </svg>
+                <div class="nnode in-msg"><b>ماسنجر</b><span>رسائل واردة</span></div>
+                <div class="nnode in-ig"><b>إنستجرام</b><span>رسائل واردة</span></div>
+                <div class="nnode hub"><b>وكيل n8n</b><span>60 عقدة</span></div>
+                <div class="nnode out-gem"><b>تصنيف النية</b><span class="en">Google Gemini</span></div>
+                <div class="nnode out-sup"><b>قاعدة المعرفة</b><span class="en">Supabase · 9 جداول</span></div>
+                <div class="nnode out-grd"><b>حارس الأسعار</b><span class="en">Code Guardrail</span></div>
+              </div>
+            </div>
+            <div class="vcard">
+              <div class="vcard-head">
+                <span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="vcard-title">داشبورد <span class="en">Power BI</span></span>
+              </div>
+              <div class="bi-kpis">
+                <div class="bi-kpi"><div class="n">98%</div><div class="l">دقة نموذج تصنيف سرطان الثدي</div></div>
+                <div class="bi-kpi"><div class="n">11</div><div class="l">شريحة عملاء في نموذج RFM</div></div>
+                <div class="bi-kpi"><div class="n">3,444</div><div class="l">كتابًا في تحليل مكتبة هنداوي</div></div>
+              </div>
+              <ul class="bi-list">
+                <li><span>تحليل مبيعات Adidas</span><span class="en">Adidas Sales Analysis</span><span class="st">Power BI</span></li>
+                <li><span>تقسيم العملاء RFM</span><span class="en">RFM Segmentation</span><span class="st">DAX</span></li>
+                <li><span>تحليل مكتبة هنداوي</span><span class="en">Hindawi Books Analysis</span><span class="st">Python</span></li>
+              </ul>
+            </div>
+          </div>
+
           <div class="pipe">
             <h3>نظام النشر التلقائي: من الجدول للصفحة من غير ما تلمس حاجة</h3>
             <p>ورك فلو n8n مستضاف ذاتيًا على AWS EC2 بـ Docker، بيفحص جدول النشر كل ٥ دقائق وينفّذ الدورة كاملة: معاينة وموافقة، نشر، ثم تأكيد.</p>
@@ -994,8 +1122,10 @@
       <!-- ================= STATEMENT: type-led moment ================= -->
       <section class="statement-sec" aria-label="وعد الأتمتة أولًا">
         <div class="wrap">
-          <p class="statement-text">أنظمة بتستقبل العملاء وترد عليهم وتتابع النشر والمحتوى، <span class="gold">من غير تدخل يدوي.</span></p>
-          <p class="statement-sub">مبنية على بنية تحتية تملكها أنت، مش اشتراكات شهرية عند غيرك.</p>
+          <div class="statement-panel">
+            <p class="statement-text">أنظمة بتستقبل العملاء وترد عليهم وتتابع النشر والمحتوى، <span class="gold">من غير تدخل يدوي.</span></p>
+            <p class="statement-sub">مبنية على بنية تحتية تملكها أنت، مش اشتراكات شهرية عند غيرك.</p>
+          </div>
         </div>
       </section>
 
@@ -1099,7 +1229,7 @@
               <div class="en-name">Dubizzle Data Scraping Tool</div>
               <p>أداة بـ Python و Selenium لجمع بيانات إعلانات السيارات من دوبيزل تلقائيًا وتنظيمها في جداول جاهزة للتحليل والمقارنة.</p>
               <div class="tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">Web Scraping</span></div>
-              <a class="proj-link" href="https://github.com/Omar-b381/dubizzle-scraper" target="_blank" rel="noopener">الكود على GitHub ↗</a>
+              <a class="lm" href="https://github.com/Omar-b381/dubizzle-scraper" target="_blank" rel="noopener">الكود على GitHub <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arm arm-up" d="M15.5 5.5 8.5 12"/><path class="arm arm-lo" d="M8.5 12 15.5 18.5"/></svg></a>
             </article>
             <article class="proj">
               <div class="metric">PY</div>
@@ -1107,7 +1237,7 @@
               <div class="en-name">Amazon Data Scraping Tool</div>
               <p>أداة بـ Python و BeautifulSoup لاستخراج عنوان المنتج وسعره وتقييمه من أمازون وتنظيم النتائج لاستخدامها في التحليل والمقارنة.</p>
               <div class="tags"><span class="tag">Python</span><span class="tag">BeautifulSoup</span><span class="tag">Web Scraping</span></div>
-              <a class="proj-link" href="https://github.com/Omar-b381/Extract_data_from_amazon" target="_blank" rel="noopener">الكود على GitHub ↗</a>
+              <a class="lm" href="https://github.com/Omar-b381/Extract_data_from_amazon" target="_blank" rel="noopener">الكود على GitHub <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arm arm-up" d="M15.5 5.5 8.5 12"/><path class="arm arm-lo" d="M8.5 12 15.5 18.5"/></svg></a>
             </article>
             <article class="proj">
               <div class="metric">11</div>
@@ -1288,7 +1418,7 @@
             <p>مكالمة تعارف واحدة، ٢٠ دقيقة، نحدد فيها إيه اللي ينفع يتأتمت وإيه اللي لأ، وازاي بياناتك الحالية ممكن تتحول لداشبورد يخدم القرار. من غير التزام ومن غير كلام مبيعات.</p>
             <div class="cta-actions">
               <a class="btn btn-gold" href="mailto:omar.work381@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D8%AA%D8%B9%D8%A7%D8%B1%D9%81%3A%20%D8%A3%D8%AA%D9%85%D8%AA%D8%A9%20%D9%88%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA">احجز مكالمتك بالبريد</a>
-              <button class="copy-btn" id="copyMail" type="button">نسخ البريد: <span class="cta-mail">omar.work381@gmail.com</span></button>
+              <button class="copy-btn" id="copyMail" type="button"><span class="copy-label">نسخ البريد: <span class="cta-mail">omar.work381@gmail.com</span></span><span class="check-pop" aria-hidden="true"><svg viewBox="0 0 48 48"><g class="pop-in"><circle class="disc" cx="24" cy="24" r="22"/><path class="tick" d="M15 24.5 21.5 31 33 18" fill="none"/></g></svg></span></button>
             </div>
             <div class="cta-actions" style="margin-top:20px">
               <a class="chip-link" href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -1335,9 +1465,17 @@
           function done() {
             copyBtn.classList.remove('is-loading');
             copyBtn.removeAttribute('aria-busy');
-            var old = copyBtn.innerHTML;
-            copyBtn.innerHTML = '✓ اتنسخ: ' + '<span class="cta-mail">' + email + '</span>';
-            setTimeout(function () { copyBtn.innerHTML = old; }, 2200);
+            var label = copyBtn.querySelector('.copy-label');
+            var pop = copyBtn.querySelector('.check-pop');
+            var old = label.innerHTML;
+            label.innerHTML = 'اتنسخ: ' + '<span class="cta-mail">' + email + '</span>';
+            if (pop) {
+              pop.classList.remove('show');
+              void pop.offsetWidth;
+              pop.classList.add('show');
+              setTimeout(function () { pop.classList.remove('show'); }, 1900);
+            }
+            setTimeout(function () { label.innerHTML = old; }, 2200);
           }
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(email).then(done, done);
@@ -1348,6 +1486,101 @@
             document.body.removeChild(ta); done();
           }
         });
+
+        // Count-up stats with number-pop-in digits (Transitions.dev):
+        // counters run from 0 when the stats scroll into view, and
+        // only the digits that change animate. Under reduced motion,
+        // or without WAAPI / IntersectionObserver, the final values
+        // stay exactly as written in the HTML.
+        var counters = document.querySelectorAll('.count');
+        var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var canAnimate = !reduceMotion && 'IntersectionObserver' in window &&
+          typeof Element !== 'undefined' && !!Element.prototype.animate;
+        if (counters.length && canAnimate) {
+          function makeCell(ch) {
+            var cell = document.createElement('span');
+            cell.className = 'dcell';
+            var d = document.createElement('span');
+            d.className = 'din';
+            d.textContent = ch;
+            cell.appendChild(d);
+            return cell;
+          }
+          function buildCells(el) {
+            var suffix = el.getAttribute('data-suffix') || '';
+            el.setAttribute('data-cur', '0');
+            el.innerHTML = '';
+            el.appendChild(makeCell('0'));
+            if (suffix) {
+              var s = document.createElement('span');
+              s.className = 'dsuffix';
+              s.textContent = suffix;
+              el.appendChild(s);
+            }
+          }
+          function setValue(el, str) {
+            var cur = el.getAttribute('data-cur') || '';
+            if (cur === str) return;
+            el.setAttribute('data-cur', str);
+            var cells = el.querySelectorAll('.dcell');
+            if (cells.length !== str.length) {
+              var suffixEl = el.querySelector('.dsuffix');
+              el.innerHTML = '';
+              for (var i = 0; i < str.length; i++) el.appendChild(makeCell(str[i]));
+              if (suffixEl) el.appendChild(suffixEl);
+              return;
+            }
+            for (var j = 0; j < str.length; j++) {
+              (function (cell, ch, idx) {
+                var old = cell.querySelector('.din');
+                if (!old || old.textContent === ch) return;
+                var stagger = idx >= str.length - 2 ? (str.length - 1 - idx) * 40 : 0;
+                old.animate([
+                  { transform: 'translateY(0)', opacity: 1 },
+                  { transform: 'translateY(-110%)', opacity: 0 }
+                ], { duration: 155, easing: 'ease-in', fill: 'forwards' });
+                var nw = document.createElement('span');
+                nw.className = 'din';
+                nw.textContent = ch;
+                nw.style.position = 'absolute';
+                nw.style.inset = '0';
+                cell.appendChild(nw);
+                var anim = nw.animate([
+                  { transform: 'translateY(70%) scale(.7)', filter: 'blur(4px)', opacity: 0 },
+                  { transform: 'translateY(-6%) scale(1.03)', filter: 'blur(0px)', opacity: 1, offset: .72 },
+                  { transform: 'translateY(0) scale(1)', filter: 'blur(0px)', opacity: 1 }
+                ], { duration: 600, delay: 50 + stagger, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+                anim.onfinish = function () {
+                  if (old.parentNode) old.parentNode.removeChild(old);
+                  nw.style.position = '';
+                  nw.style.inset = '';
+                };
+              })(cells[j], str[j], j);
+            }
+          }
+          for (var k = 0; k < counters.length; k++) buildCells(counters[k]);
+          var seen = false;
+          var io = new IntersectionObserver(function (entries) {
+            if (seen || !entries[0].isIntersecting) return;
+            seen = true;
+            io.disconnect();
+            for (var m = 0; m < counters.length; m++) {
+              (function (el) {
+                var target = parseInt(el.getAttribute('data-target'), 10);
+                var start = null;
+                function tick(ts) {
+                  if (!start) start = ts;
+                  var p = Math.min((ts - start) / 1400, 1);
+                  var eased = 1 - Math.pow(1 - p, 3);
+                  setValue(el, String(Math.round(target * eased)));
+                  if (p < 1) requestAnimationFrame(tick);
+                }
+                requestAnimationFrame(tick);
+              })(counters[m]);
+            }
+          }, { threshold: .35 });
+          io.observe(document.querySelector('.hero-stats'));
+        }
       })();
     </script>
   </body>
