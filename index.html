@@ -416,11 +416,11 @@
       .hero-lead .hl { color: var(--s-brand); }
       .hero-lead .hl-gold { color: var(--s-accent-text); }
       .hero-avail { margin-top: var(--p-space-5); }
-      /* Count-up digits (Transitions.dev number-pop-in): every digit
-         sits in its own clipped cell; only changed digits move. */
-      .count { display: inline-flex; direction: ltr; }
-      .dcell { position: relative; display: inline-block; overflow: hidden; min-width: .6em; text-align: center; }
-      .din { display: inline-block; will-change: transform, filter; }
+      /* Count-up (Transitions.dev number-pop-in spirit): the number
+         stays plain text; when its count finishes, the whole .num
+         pops once. No per-digit spans anywhere. */
+      @keyframes numPop { from { transform: scale(.97); } to { transform: scale(1); } }
+      .stat .num.pop { animation: numPop 300ms ease-out; }
       .hero-tag {
         display: inline-flex; align-items: center; gap: var(--p-space-2);
         background: var(--s-brand-tint); color: var(--s-brand-strong);
@@ -435,7 +435,7 @@
       @media (max-width: 340px) { .hero-stats { grid-template-columns: minmax(0, 1fr); } }
       /* One card style for the whole page */
       .stat { background: var(--c-card-bg); border: var(--p-border-1) solid var(--c-card-line); border-radius: var(--c-card-radius); padding: var(--p-space-4); min-width: 0; }
-      .stat .num { font-family: var(--p-font-mono); font-size: 1.9rem; font-weight: 600; color: var(--s-brand); line-height: 1.1; direction: ltr; text-align: end; overflow-wrap: anywhere; }
+      .stat .num { font-family: var(--p-font-mono); font-size: 1.9rem; font-weight: 600; color: var(--s-brand); line-height: 1.1; direction: ltr; text-align: end; white-space: nowrap; }
       .stat .lbl { color: var(--s-text-2); font-size: .93rem; font-weight: 600; margin-top: var(--p-space-1); }
 
       /* ---------- Case study visual: live product UI (dark lit panels) ----------
@@ -1487,78 +1487,17 @@
           }
         });
 
-        // Count-up stats with number-pop-in digits (Transitions.dev):
-        // counters run from 0 when the stats scroll into view, and
-        // only the digits that change animate. Under reduced motion,
-        // or without WAAPI / IntersectionObserver, the final values
-        // stay exactly as written in the HTML.
+        // Count-up stats: when the stats scroll into view, each
+        // .count animates as plain text (textContent updated once
+        // per frame, eased, ~900ms) from 0 to its data-target with
+        // its data-suffix, then settles on the exact value written
+        // in the HTML and pops once as a whole number. Under
+        // reduced motion, or without IntersectionObserver, the
+        // final values stay exactly as written in the HTML.
         var counters = document.querySelectorAll('.count');
         var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var canAnimate = !reduceMotion && 'IntersectionObserver' in window &&
-          typeof Element !== 'undefined' && !!Element.prototype.animate;
+        var canAnimate = !reduceMotion && 'IntersectionObserver' in window;
         if (counters.length && canAnimate) {
-          function makeCell(ch) {
-            var cell = document.createElement('span');
-            cell.className = 'dcell';
-            var d = document.createElement('span');
-            d.className = 'din';
-            d.textContent = ch;
-            cell.appendChild(d);
-            return cell;
-          }
-          function buildCells(el) {
-            var suffix = el.getAttribute('data-suffix') || '';
-            el.setAttribute('data-cur', '0');
-            el.innerHTML = '';
-            el.appendChild(makeCell('0'));
-            if (suffix) {
-              var s = document.createElement('span');
-              s.className = 'dsuffix';
-              s.textContent = suffix;
-              el.appendChild(s);
-            }
-          }
-          function setValue(el, str) {
-            var cur = el.getAttribute('data-cur') || '';
-            if (cur === str) return;
-            el.setAttribute('data-cur', str);
-            var cells = el.querySelectorAll('.dcell');
-            if (cells.length !== str.length) {
-              var suffixEl = el.querySelector('.dsuffix');
-              el.innerHTML = '';
-              for (var i = 0; i < str.length; i++) el.appendChild(makeCell(str[i]));
-              if (suffixEl) el.appendChild(suffixEl);
-              return;
-            }
-            for (var j = 0; j < str.length; j++) {
-              (function (cell, ch, idx) {
-                var old = cell.querySelector('.din');
-                if (!old || old.textContent === ch) return;
-                var stagger = idx >= str.length - 2 ? (str.length - 1 - idx) * 40 : 0;
-                old.animate([
-                  { transform: 'translateY(0)', opacity: 1 },
-                  { transform: 'translateY(-110%)', opacity: 0 }
-                ], { duration: 155, easing: 'ease-in', fill: 'forwards' });
-                var nw = document.createElement('span');
-                nw.className = 'din';
-                nw.textContent = ch;
-                nw.style.position = 'absolute';
-                nw.style.inset = '0';
-                cell.appendChild(nw);
-                var anim = nw.animate([
-                  { transform: 'translateY(70%) scale(.7)', filter: 'blur(4px)', opacity: 0 },
-                  { transform: 'translateY(-6%) scale(1.03)', filter: 'blur(0px)', opacity: 1, offset: .72 },
-                  { transform: 'translateY(0) scale(1)', filter: 'blur(0px)', opacity: 1 }
-                ], { duration: 600, delay: 50 + stagger, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
-                anim.onfinish = function () {
-                  if (old.parentNode) old.parentNode.removeChild(old);
-                  nw.style.position = '';
-                  nw.style.inset = '';
-                };
-              })(cells[j], str[j], j);
-            }
-          }
-          for (var k = 0; k < counters.length; k++) buildCells(counters[k]);
           var seen = false;
           var io = new IntersectionObserver(function (entries) {
             if (seen || !entries[0].isIntersecting) return;
@@ -1567,13 +1506,22 @@
             for (var m = 0; m < counters.length; m++) {
               (function (el) {
                 var target = parseInt(el.getAttribute('data-target'), 10);
+                var suffix = el.getAttribute('data-suffix') || '';
+                var finalText = el.textContent;
                 var start = null;
                 function tick(ts) {
                   if (!start) start = ts;
-                  var p = Math.min((ts - start) / 1400, 1);
+                  var p = Math.min((ts - start) / 900, 1);
                   var eased = 1 - Math.pow(1 - p, 3);
-                  setValue(el, String(Math.round(target * eased)));
-                  if (p < 1) requestAnimationFrame(tick);
+                  if (p < 1) {
+                    el.textContent = String(Math.round(target * eased)) + suffix;
+                    requestAnimationFrame(tick);
+                  } else {
+                    el.textContent = finalText;
+                    el.classList.remove('pop');
+                    void el.offsetWidth;
+                    el.classList.add('pop');
+                  }
                 }
                 requestAnimationFrame(tick);
               })(counters[m]);
