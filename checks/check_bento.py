@@ -10,6 +10,10 @@ from the bento design doc v2 + v2.1:
   * hero stat numbers in order
   * every .bento-row sums to exactly 12 columns; the stats strip has
     5 .stat elements with the 5th spanning 2 columns on mobile
+  * at tablet widths (701-900px) every visual line of every
+    .bento-row sums to exactly 6 columns after the <=900px span
+    remap (check_tablet_sums) -- a line closing short of 6 leaves a
+    ragged empty column
   * a .bento with no .bento-row wrapper FAILS (strict from Task 2 --
     no fallback to the weaker total-spans check for that case), and
     a .bento-row nested inside another .bento-row is flagged, never
@@ -451,16 +455,28 @@ class _BentoRowParser(HTMLParser):
     after a row's close is never absorbed into that row. A .bento-row
     nested inside another .bento-row is recorded in .nested as
     (outer_label, nested_label) and its spans are NOT collected into
-    the outer row's total -- nested rows are flagged, never merged."""
+    the outer row's total -- nested rows are flagged, never merged.
+    A row still open at end of document is recorded in .unclosed as
+    (label, spans) by close() -- it must FAIL, never be silently
+    discarded (final-review I-4: an unclosed row's spans were never
+    summed, so a broken row passed grid_sums)."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.rows = []  # [(label, [spans])]
         self.nested = []  # [(outer_label, nested_label)]
+        self.unclosed = []  # [(label, [spans])] still open at EOF
         self._label = None
         self._depth = 0
         self._spans = []
         self._nested_depth = 0
+
+    def close(self):
+        if self._label is not None:
+            self.unclosed.append((self._label, list(self._spans)))
+            self._label = None
+            self._spans = []
+        super().close()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -555,7 +571,13 @@ def check_grid_sums():
     notes = []
     parser = _BentoRowParser()
     parser.feed(html)
+    parser.close()
     row_starts = parser.rows
+    for label, spans in parser.unclosed:
+        problems.append(f"unclosed .bento-row {label!r} at end of "
+                        f"document (spans {spans}) -- its closing "
+                        f"</div> is missing, so its spans were never "
+                        f"summed")
     for outer_label, nested_label in parser.nested:
         problems.append(f"nested .bento-row {nested_label!r} inside row "
                         f"{outer_label!r} -- flagged, not merged")
@@ -605,6 +627,101 @@ def check_grid_sums():
                         ":nth-child(5) / :last-child)")
     else:
         notes.append("5th .stat spans 2 columns on mobile")
+    if problems:
+        return (name, False, "; ".join(notes + problems))
+    return (name, True, "; ".join(notes))
+
+
+def _tablet_span_widths(block):
+    """Tablet (<=900px) span widths as the CSS remaps them: parse the
+    @media (max-width: 900px) block inside the bento CSS and apply
+    its grid-column rules per span class. A `1 / -1` rule means the
+    tile goes full-width (6 tracks); a `span N` rule keeps N tracks;
+    a span class with no rule in the block keeps its desktop width.
+    Returns {desktop_span: tablet_width}, or None when the block is
+    missing (tablet remap undefined)."""
+    tablet = _media_inner(block, 900)
+    if tablet is None:
+        return None
+    widths = {}
+    for selector, declarations in re.findall(r"([^{}]+)\{([^{}]*)\}",
+                                             tablet):
+        spans = [int(n) for n in re.findall(r"tile--span-(\d+)",
+                                            selector)]
+        if not spans:
+            continue
+        match = re.search(r"grid-column\s*:\s*([^;]+)", declarations)
+        if match is None:
+            continue
+        value = match.group(1).strip()
+        if re.fullmatch(r"1\s*/\s*-1", value):
+            width = 6
+        else:
+            span_match = re.fullmatch(r"span\s+(\d+)", value)
+            if span_match is None:
+                continue
+            width = int(span_match.group(1))
+        for span in spans:
+            widths[span] = width
+    return widths
+
+
+def check_tablet_sums():
+    """Final-review I-1: at tablet widths (701-900px) the grid has 6
+    columns, so every visual line of every .bento-row must sum to
+    exactly 6 after the SAME span remap the <=900px CSS applies
+    (spans remapped to full width render as 6 tracks, the rest keep
+    their desktop span). Lines are simulated by wrapping: a tile
+    that does not fit the remaining tracks of the current line
+    starts a new line, and a line that closes short of 6 leaves a
+    ragged empty column -- FAIL. Span-3 tiles pair 3+3=6; span-6
+    stays 6. Desktop 12-col sums are untouched (check_grid_sums)."""
+    name = "tablet_sums"
+    html = _read_html()
+    block = _bento_block(html)
+    if not block:
+        return (name, False,
+                "bento markers missing (need /* bento:start */ and "
+                "/* bento:end */ in the CSS)")
+    widths = _tablet_span_widths(block)
+    if widths is None:
+        return (name, False,
+                "no @media (max-width: 900px) block in bento CSS -- "
+                "tablet remap undefined")
+    parser = _BentoRowParser()
+    parser.feed(html)
+    parser.close()
+    problems = []
+    notes = []
+    for label, spans in parser.rows:
+        remapped = [widths.get(span, span) for span in spans]
+        oversize = [w for w in remapped if w > 6]
+        if oversize:
+            problems.append(f"row {label!r} remaps to width(s) "
+                            f"{oversize} wider than the 6-column "
+                            f"tablet grid (desktop spans {spans})")
+            continue
+        lines = []
+        line = 0
+        for width in remapped:
+            if line + width > 6:
+                lines.append(line)
+                line = width
+            else:
+                line += width
+        lines.append(line)
+        bad = [total for total in lines if total != 6]
+        if bad:
+            problems.append(f"row {label!r} tablet lines {lines} "
+                            f"(desktop spans {spans} remapped to "
+                            f"{remapped}) -- every tablet line must "
+                            f"sum to 6, no ragged empty column")
+        else:
+            notes.append(f"row {label!r} tablet lines {lines}")
+    for label, spans in parser.unclosed:
+        problems.append(f"unclosed .bento-row {label!r} at end of "
+                        f"document (spans {spans}) -- its tablet "
+                        f"lines were never simulated")
     if problems:
         return (name, False, "; ".join(notes + problems))
     return (name, True, "; ".join(notes))
@@ -1220,7 +1337,17 @@ def check_cta_and_js_selectors():
     contact section must hold a .bento-row[data-row="contact"]
     summing to 12 whose tile carries .cta-panel + .tile +
     .tile--span-12 + .tile--cta, keeping the question, paragraph,
-    mailto button, copy-email button and the three links."""
+    mailto button, copy-email button and the three links.
+
+    No .cta-panel.tile reconciliation rule is needed: .tile--cta
+    (background var(--cta-tile-bg), invariant green-800) and
+    .cta-panel (background var(--s-cta-bg)) agree in the light
+    theme, and in dark theme .cta-panel's later position at equal
+    specificity wins by source order, so .cta-panel's dark value
+    (green-900) renders -- the backgrounds are NOT identical in
+    dark theme, and no token-equality claim is made here (corrected
+    in the final-review fix wave; Task 9's report had claimed
+    identity in both themes)."""
     name = "cta_and_js_selectors"
     html = _read_html()
     problems = []
@@ -1386,7 +1513,7 @@ def main(argv=None):
         return 0
     results = [check_baseline_snapshot(), check_metrics(),
                check_stats_order(), check_hero_bento(), check_grid_sums(),
-               check_grid_rules(), check_physical_props(),
+               check_tablet_sums(), check_grid_rules(), check_physical_props(),
                check_anchors(), check_bento_classes_present(),
                check_bento_tokens(),
                check_about_services_experience_bento(),

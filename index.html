@@ -295,11 +295,25 @@
         .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
         /* Spans wider than the 6-col tablet grid go full-width. */
         .tile--span-7, .tile--span-8, .tile--span-12 { grid-column: 1 / -1; }
+        /* Tablet rows must fill their 6 columns with no ragged empty
+           column (final-review I-1): a span-4 tile occupies 4 of 6
+           tracks, so a second span-4 wraps and a span-5 sits alone
+           at 5/6 -- both go full-width like 7/8/12. Span-3 tiles
+           stay paired 3+3=6 and span-6 stays 6. */
+        .tile--span-4, .tile--span-5 { grid-column: 1 / -1; }
         .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         /* 5th stat (6 منصات عمل حر) closes the strip spanning both
            columns -- same height and type size as the others, centered
            by the span itself, no extra emphasis. */
         .stats-strip .stat:nth-child(5) { grid-column: span 2; }
+      }
+
+      @media (max-width: 340px) {
+        /* Final-review M-3: at <=340px the stats strip is a single
+           column, so the <=900px span-2 rule for the 5th stat above
+           would create an implicit second track. Full-width here
+           instead (the <=900px rule still applies at 341-900px). */
+        .stats-strip .stat:nth-child(5) { grid-column: 1 / -1; }
       }
 
       @media (max-width: 700px) {
@@ -514,6 +528,18 @@
         text-decoration: underline; text-decoration-color: var(--s-accent-bright); text-decoration-thickness: var(--p-border-3); text-underline-offset: var(--p-space-2);
       }
       .profile-links a:hover { color: var(--s-brand); }
+      /* Final-review M-1: the profile links moved to .links-strip
+         (Task 3) but kept no CSS rule, so they rendered as default
+         green inline links. Mirror the old .profile-links a
+         treatment above (44px touch target, gold 3px underline) on
+         the new container's links. No rule on the strip itself --
+         the plan's "plain line, no box, no padding" still binds the
+         container. Tokens only. */
+      .links-strip a {
+        color: var(--s-text); font-weight: 700; display: inline-flex; align-items: center; min-height: var(--p-target-comfort);
+        text-decoration: underline; text-decoration-color: var(--s-accent-bright); text-decoration-thickness: var(--p-border-3); text-underline-offset: var(--p-space-2);
+      }
+      .links-strip a:hover { color: var(--s-brand); }
       .hero-lead { font-family: var(--p-font-display); font-weight: 800; font-size: var(--p-fs-hero-lead); line-height: 1.6; margin: 0; max-width: 24em; }
       .hero-lead .hl { color: var(--s-brand); }
       .hero-lead .hl-gold { color: var(--s-accent-text); }
@@ -663,6 +689,19 @@
       @media (max-width: 640px) { .svc-grid { grid-template-columns: minmax(0, 1fr); } }
       .svc { background: var(--c-card-bg); border: var(--p-border-1) solid var(--c-card-line); border-radius: var(--c-card-radius); padding: var(--p-space-7); min-width: 0; }
       .svc.featured { border-color: color-mix(in srgb, var(--s-brand) 45%, var(--s-line)); box-shadow: var(--s-shadow); }
+      /* Final-review I-2: the services cards are .tile, so .svc's
+         card background/border/radius/padding must not render as a
+         second bordered card inset inside the tile -- restore the
+         tile padding token, one consistent tile border and the tile
+         radius. The featured brand-tinted border and shadow go too,
+         per the edu/step precedent (Task 8 dropped their coloured
+         top accents the same way). Placed after .svc.featured
+         (equal specificity, so the later rule wins, including the
+         border shorthand resetting the featured border colour);
+         box-shadow: none removes the featured shadow (.tile itself
+         carries none). Same pattern as .sys.tile (Task 6). Tokens
+         only. */
+      .svc.tile { padding: var(--tile-pad); border: var(--p-border-1) solid var(--tile-border); border-radius: var(--tile-radius); box-shadow: none; }
       .svc .ic {
         width: calc(var(--p-space-12) + var(--p-space-1)); height: calc(var(--p-space-12) + var(--p-space-1));
         border-radius: var(--p-radius-md);

@@ -2,8 +2,8 @@
 
 Branch: `bento-redesign`, HEAD after Task 10 (see git log).
 Date: 2026-12-01. Page: the built `index.html` from Tasks 1–9.
-Checker: `python3 checks/check_bento.py` — **19/19 PASS** (18 pre-existing
-checks + new `report_exists`, added TDD-style in this task).
+Checker: `python3 checks/check_bento.py` — **20/20 PASS** (19 from Task 10
++ new `tablet_sums`, added in the final-review fix wave below).
 
 Method: headless Chromium (puppeteer-core, system Chrome
 `/opt/meta-chromium/chrome`), `file://` URL, `prefers-color-scheme`
@@ -11,15 +11,23 @@ emulated for light/dark (the page has no `data-theme` by default; it
 follows the system scheme). Tab simulated with `page.keyboard.press('Tab')`,
 `document.activeElement` recorded at each stop. Contrast computed from
 computed styles (relative luminance, effective background walked up the
-ancestors). Raw machine-readable evidence:
-`/tmp/bento-shots/task10/task10-results.json`; scripts
-`/tmp/bento-shots/task10-check.js`, `task10-probe.js`,
-`task10-countup3.js`, `task10-measure.js`.
+ancestors). Raw machine-readable evidence (committed with this report —
+the Task 10 scripts and JSON were copied verbatim from their `/tmp`
+locations into `checks/evidence/` in the fix wave; the four scripts
+lived at `/tmp/bento-shots/*.js`, the JSON at
+`/tmp/bento-shots/task10/task10-results.json`):
+`checks/evidence/task10-results.json`, `checks/evidence/task10-check.js`,
+`checks/evidence/task10-probe.js`, `checks/evidence/task10-countup3.js`,
+`checks/evidence/task10-measure.js`.
 Screenshots (also copied to
 `workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-2026-12-01/`):
 `/tmp/bento-shots/task10/task10-{1440,390}-{light,dark}.png` (+ `-full`),
 `task10-case-{280,320}.png`, `task10-diagram-{280,320}.png`,
 `task10-facts-{280,320}.png`, `task10-facts-el-{280,320}.png`.
+Fix-wave screenshots (same folder):
+`fixwave-{768,1440}-{light,dark}.png` (+ `-full`),
+`fixwave-services-1440-light.png`, `fixwave-testimonials-768-light.png`,
+`fixwave-systems-768-light.png`.
 
 Environment caveat (honest limit): the sandbox has no external network,
 so Google Fonts (Cairo / IBM Plex Sans Arabic / IBM Plex Mono) failed to
@@ -33,7 +41,7 @@ fonts on the live site.
 
 | Gate | Result | Location / evidence |
 |---|---|---|
-| Static checker (content verbatim vs frozen baseline, grid sums, tokens, anchors, JS selectors) | PASS — 19/19 | `python3 checks/check_bento.py`, exit 0. Baseline: 416 texts, 23 hrefs, 107 numbers, all match `checks/baseline_snapshot.json` (frozen, untouched). |
+| Static checker (content verbatim vs frozen baseline, grid sums, tokens, anchors, JS selectors) | PASS — 20/20 | `python3 checks/check_bento.py`, exit 0. Baseline: 416 texts, 23 hrefs, 107 numbers, all match `checks/baseline_snapshot.json` (frozen, untouched). |
 | Contrast ≥ 4.5:1 body / ≥ 3:1 large headings | PASS | Table below. Light minimum 6.37:1 (`.brand b`); dark minimum 7.40:1 (`.hero-stats .num`). Large heading `h1`: 18.32:1 light, 16.57:1 dark. No WCAG level is claimed beyond these measured ratios. |
 | Visible focus on every interactive element | PASS | Every Tab stop (31 at 1440px, 24 at 390px) matches `:focus-visible` with `outline: solid 3px` gold — light `rgb(124, 85, 16)`, dark `rgb(227, 179, 76)` — `box-shadow: none`. No stop without a visible ring. See "Tab order". |
 | No horizontal overflow from 280px up | PASS (after two minimal gate-driven fixes in `index.html`, see below) | `documentElement.scrollWidth == clientWidth` at 280, 320, 390, 768, 1440 in all four configs. BEFORE the fix this gate FAILED at 280/320 (`scrollWidth` 336 > viewport). |
@@ -60,7 +68,18 @@ fonts on the live site.
 | `.brand b` (18.4px/800) | 6.37 | 7.84 |
 | `footer` (14.88px/400) | 7.19 | 8.67 |
 | `.chip` (13.76px/600) | 9.08 | 9.20 |
+| `.hero-tag` (14.72px/700) — badge on the green hero CTA tile | 9.08 | 9.20 |
+| `.cta-panel .chip-link` (15.2px/700) — the three contact links | 9.61 | 16.61 |
+| `#process .chip-link` (15.2px/700) — Guru / Contra / Ureed | 18.32 | 16.57 |
 | `.proj-row` (17px/400) | 18.32 | 16.57 |
+
+The three bottom rows were added in the final-review fix wave (M-2),
+measured with the same Task 10 method (computed styles, effective
+background walked up the ancestors). Note the contact chip-links'
+effective background: green-800 `rgb(10,74,44)` in light, green-900
+`rgb(13,26,18)` in dark — headless confirmation that `.cta-panel`'s
+dark value renders in dark theme (see the corrected rationale in the
+fix-wave section below).
 
 ### Overflow — gate fix (the only `index.html` change in this task)
 
@@ -78,25 +97,27 @@ both spilling left in RTL:
    3–4-line nodes overlapping vertically, so a second rule scoped to
    `@media (max-width: 360px)` only sets `aspect-ratio: 1 / 1.15;
    min-height: 0` (height then derives from width: 280px viewport →
-   200×230, 320px → 240×276). After both: diagram 200×230 at 280px,
+   200×230, 320px → 238×276). After both: diagram 200×230 at 280px,
    238×276 at 320px, nodes distinct with clear gaps (screenshots
    `task10-diagram-{280,320}.png`).
 2. `.fact .num` ("El Mahalla / Cairo", 177px): `flex: none` let it push
-   its fact row 51px past the tile at 280px (row 198px vs 177 + 16 gap +
-   56 label = 249px). Fix: `flex: none` → `flex: 0 1 auto`, so
+   its fact row 51px past the tile at 280px (row available width 198px
+   vs 177 + 16 gap + 56 label = 249px). Fix: `flex: none` → `flex: 0 1 auto`, so
    `overflow-wrap: anywhere` breaks it onto two lines only when the row
    is too narrow (3 lines at 280px, 2 at 320px, 1 line unchanged at
    ≥ 360px; screenshots `task10-facts-el-{280,320}.png`).
 
-No text, href, or number changed; the static checker still passes 19/19
-and page heights are unchanged (13,516px at 1440px, 21,082px at 390px).
+No text, href, or number changed; the static checker still passes 20/20
+after the fix wave (19/19 at the time of this task) and page heights are
+unchanged (13,516px at 1440px, 21,082px at 390px).
 
 Known cosmetic wart left at ≤ 320px (not a gate failure): inside the
 narrow diagram nodes, `overflow-wrap: anywhere` breaks long Latin words
 mid-word ("Code Guardrail" → "Guardra il"; "Supabase · 9 جداول" →
 "Supabas e · 9"), and at 280px "إنستجرام" slightly exceeds its node box.
-Readable, contained, no overflow. Left as-is; fixing it would mean
-reworking the diagram's narrow layout, which is out of this task's scope.
+Readable, contained within the page, no overflow. Left as-is; fixing it
+would mean reworking the diagram's narrow layout, which is out of this
+task's scope.
 
 ## Tab order (Step 4 — RTL keyboard check)
 
@@ -271,6 +292,79 @@ deploy, even if every technical gate passed.
 
 - Participant 1: — (pending)
 - Participant 2: — (pending)
+
+## Final-review fix wave (2026-12-01)
+
+Whole-branch review verdict: "Ready to merge? With fixes" — 0 Critical,
+4 Important, 5 Minor. This wave fixed I-1–I-4 + M-1–M-4 (+ the triaged
+must-fix deferred items). M-5 dead-CSS cleanup stays deferred for a
+post-merge pass. No text, href, or number changed; checker now **20/20
+PASS** (new `tablet_sums`); `checks/baseline_snapshot.json` frozen
+(sha256 `ba2c998f…` unchanged); nothing pushed, merged, or deployed.
+
+- **I-1 — Tablet (701–900px) rows ragged.** The ≤900px block remapped
+  only spans 7/8/12 to full width; span-4/5 tiles wrapped ragged
+  (4+4+4 as three 67%-wide tiles, 7+5 second tile at 5/6). Fix: span-4
+  and span-5 also go full width at ≤900px (span-3 pairs stay 3+3=6,
+  span-6 stays 6). New checker check `tablet_sums` applies the SAME
+  remap the CSS uses (parsed from the ≤900px block), simulates
+  line-wrapping at 6 columns per `.bento-row`, and requires every
+  visual tablet line to sum to exactly 6 — TDD: RED first (19/20,
+  `tablet_sums` FAIL listing `[6, 4]`, `[6, 5]`, `[4, 4, 4]` lines),
+  then GREEN 20/20. Headless 768px geometry (light + dark, identical):
+  every row's visual lines total 100% of the grid width (span-3 pairs
+  48.3% + 48.3% + the 24px gap); `scrollWidth == clientWidth` (768).
+  Screenshots `fixwave-768-{light,dark}.png` (+ `-full`),
+  `fixwave-testimonials-768-light.png`, `fixwave-systems-768-light.png`.
+  Desktop 12-col sums still 12 (`grid_sums` PASS).
+- **I-2 — Services tiles double card chrome.** Added `.svc.tile`
+  mirroring `.sys.tile` (tile padding/border/radius); the featured
+  brand-tinted border and shadow go with it, per the edu/step
+  precedent. Verified visually (`fixwave-services-1440-light.png`,
+  `fixwave-1440-{light,dark}.png`) and by computed style at 1440px in
+  both themes: both `.svc` tiles pad 24px, radius 22px, 1px solid
+  border, `box-shadow: none`, no inner card element.
+- **I-3 — Evidence archived; wording fixed.** `task10-results.json`
+  and the four probe scripts copied verbatim into `checks/evidence/`
+  (committed); this report's evidence paths now point there. (a) The
+  320px diagram width is stated as the measured **238×276** everywhere
+  (the stray 240×276 is gone); the fact-row arithmetic labels 198px as
+  the available width. (b) The ≤320px wart is now "contained within
+  the page". (c) The Task 9 dark-theme rationale is corrected where it
+  durably lives — the `check_cta_and_js_selectors` docstring in
+  `checks/check_bento.py` and `task-9-report.md` §1/§3: ".cta-panel
+  wins by source order; backgrounds agree in light theme and
+  .cta-panel's dark value renders in dark theme" (`--cta-tile-bg` is
+  invariant green-800 while `--s-cta-bg` is green-900 in dark). The
+  contact chip-link measurement above corroborates it headlessly
+  (effective background green-900 in dark).
+- **I-4 — Checker dropped an unclosed `.bento-row`.** `_BentoRowParser`
+  now records a still-open row in `.unclosed` on `close()`, and
+  `grid_sums` (plus `tablet_sums`) FAIL on it. Negative test in a temp
+  copy (contact row's closing `</div>`s removed): new checker FAILs
+  `grid_sums` + `tablet_sums` with "unclosed .bento-row 'contact' at
+  end of document (spans [12])"; the HEAD checker on the same file
+  PASSes `grid_sums` — the broken row was silently dropped (16 rows
+  listed, contact missing). Temp copies deleted; repo untouched by
+  the test.
+- **M-1 — `.links-strip` had no CSS rule.** Added a minimal
+  `.links-strip a` rule mirroring the old `.profile-links a`
+  treatment (44px touch target, gold 3px underline). Computed style
+  at 1440px, light + dark: min-height 44px, height 44px, underline
+  3px gold `rgb(227, 179, 76)`, offset 8px, weight 700; the strip
+  itself has no border/padding (the plan's "plain line, no box, no
+  padding" still binds the container — the lost container top border
+  is NOT restored).
+- **M-2 — Contrast rows added.** See the `.hero-tag`, `.cta-panel
+  .chip-link`, and `#process .chip-link` rows in the table above
+  (9.08/9.20, 9.61/16.61, 18.32/16.57 — all ≥ 4.5:1).
+- **M-3 — Fragile ≤340px stats interaction.** Added a ≤340px
+  override (`.stats-strip .stat:nth-child(5) { grid-column: 1 / -1; }`)
+  so the ≤900px span-2 rule cannot create an implicit track in the
+  1-column strip. Re-checked: no overflow at 280/320/340px
+  (`scrollWidth == clientWidth`); 5th stat is full strip width
+  (232/232, 272/272, 292/292); at 341px the span-2 rule applies again
+  (`grid-column: span 2`, full width 293/293).
 
 ## Files changed in this task
 

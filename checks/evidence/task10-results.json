@@ -1,0 +1,2863 @@
+{
+  "results": {
+    "1440-light": {
+      "overflow": {
+        "280": {
+          "docScrollW": 280,
+          "docClientW": 280,
+          "bodyScrollW": 280,
+          "overflowX": false
+        },
+        "320": {
+          "docScrollW": 320,
+          "docClientW": 320,
+          "bodyScrollW": 320,
+          "overflowX": false
+        },
+        "390": {
+          "docScrollW": 390,
+          "docClientW": 390,
+          "bodyScrollW": 390,
+          "overflowX": false
+        },
+        "768": {
+          "docScrollW": 768,
+          "docClientW": 768,
+          "bodyScrollW": 768,
+          "overflowX": false
+        },
+        "1440": {
+          "docScrollW": 1440,
+          "docClientW": 1440,
+          "bodyScrollW": 1440,
+          "overflowX": false
+        }
+      },
+      "geometry": {
+        "pageH": 13516,
+        "dir": "rtl",
+        "lang": "ar",
+        "brand": {
+          "x": 1213,
+          "y": 16,
+          "w": 53,
+          "h": 32
+        },
+        "heroTile": {
+          "x": 546,
+          "y": 97,
+          "w": 720,
+          "h": 691
+        },
+        "ctaTile": {
+          "x": 174,
+          "y": 97,
+          "w": 348,
+          "h": 691
+        },
+        "statsStrip": {
+          "x": 174,
+          "y": 850,
+          "w": 1092,
+          "h": 124
+        },
+        "stats": [
+          {
+            "num": "4+",
+            "x": 1057,
+            "w": 209
+          },
+          {
+            "num": "60",
+            "x": 836,
+            "w": 209
+          },
+          {
+            "num": "98%",
+            "x": 616,
+            "w": 209
+          },
+          {
+            "num": "12",
+            "x": 395,
+            "w": 209
+          },
+          {
+            "num": "6",
+            "x": 174,
+            "w": 209
+          }
+        ],
+        "roles": [
+          "Data Analyst\n                  Machine Learning Engineer\n                  Power",
+          "Data Analyst\n                Machine Learning Engineer\n                Power BI ",
+          "Software and Data Systems Developer",
+          "Freelance Data Analyst and Machine Learning Engineer"
+        ],
+        "ctaEmpty": {
+          "tileH": 691,
+          "contentBottom": 238,
+          "emptyPx": 454,
+          "emptyPct": 66
+        }
+      },
+      "roleWrap": [],
+      "contrast": [
+        {
+          "sel": "body",
+          "text": "تخطَّ إلى المحتوى\n    \n      \n        عم",
+          "fg": "rgb(16, 22, 19)",
+          "effBg": "rgb(253,253,252)",
+          "ratio": 18,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": "h1",
+          "text": "عمر بدر",
+          "fg": "rgb(16, 22, 19)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 18.32,
+          "fontSize": "184px",
+          "fontWeight": "900"
+        },
+        {
+          "sel": ".lead",
+          "text": "بروفايلات العمل الحر:",
+          "fg": "rgb(61, 74, 66)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 9.31,
+          "fontSize": "17px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".hero-stats .num",
+          "text": "4+",
+          "fg": "rgb(15, 108, 64)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 6.48,
+          "fontSize": "30.4px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".hero-stats .lbl",
+          "text": "سنوات خبرة في البيانات والأتمتة",
+          "fg": "rgb(61, 74, 66)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 9.31,
+          "fontSize": "14.88px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".btn-solid",
+          "text": "احجز مكالمة تعارف: ٢٠ دقيقة",
+          "fg": "rgb(255, 255, 255)",
+          "effBg": "rgb(15,108,64)",
+          "ratio": 6.48,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".btn-ghost",
+          "text": "شوف دراسة الحالة ↓",
+          "fg": "rgb(16, 22, 19)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 18.32,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".btn-gold",
+          "text": "احجز مكالمتك بالبريد",
+          "fg": "rgb(35, 24, 10)",
+          "effBg": "rgb(227,179,76)",
+          "ratio": 8.97,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".tile--cta",
+          "text": "متاح لمشاريع جديدة: أتمتة وبيانات\n      ",
+          "fg": "rgb(242, 248, 243)",
+          "effBg": "rgb(10,74,44)",
+          "ratio": 9.61,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".tile--cta .btn-solid",
+          "text": "احجز مكالمة تعارف: ٢٠ دقيقة",
+          "fg": "rgb(255, 255, 255)",
+          "effBg": "rgb(15,108,64)",
+          "ratio": 6.48,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".tile--cta p",
+          "text": "مكالمة تعارف واحدة، ٢٠ دقيقة، نحدد فيها ",
+          "fg": "rgb(201, 220, 207)",
+          "effBg": "rgb(10,74,44)",
+          "ratio": 7.21,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".nav-links a",
+          "text": "نبذة",
+          "fg": "rgb(61, 74, 66)",
+          "effBg": "rgb(253,253,252)",
+          "ratio": 9.14,
+          "fontSize": "15.2px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".brand",
+          "text": "عمر بدر",
+          "fg": "rgb(16, 22, 19)",
+          "effBg": "rgb(253,253,252)",
+          "ratio": 18,
+          "fontSize": "18.4px",
+          "fontWeight": "800"
+        },
+        {
+          "sel": ".brand b",
+          "text": "بدر",
+          "fg": "rgb(15, 108, 64)",
+          "effBg": "rgb(253,253,252)",
+          "ratio": 6.37,
+          "fontSize": "18.4px",
+          "fontWeight": "800"
+        },
+        {
+          "sel": "footer",
+          "text": "© ٢٠٢٦ عمر أحمد أحمد بدر · أتمتة ذكاء اص",
+          "fg": "rgb(74, 90, 80)",
+          "effBg": "rgb(253,253,252)",
+          "ratio": 7.19,
+          "fontSize": "14.88px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".chip",
+          "text": "Data Analyst",
+          "fg": "rgb(10, 74, 44)",
+          "effBg": "rgb(231,243,236)",
+          "ratio": 9.08,
+          "fontSize": "13.76px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".proj-row",
+          "text": "ML\n                التنبؤ بأمراض القلب\n ",
+          "fg": "rgb(16, 22, 19)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 18.32,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".stat .lbl",
+          "text": "سنوات خبرة في البيانات والأتمتة",
+          "fg": "rgb(61, 74, 66)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 9.31,
+          "fontSize": "14.88px",
+          "fontWeight": "600"
+        }
+      ],
+      "names": {
+        "interactiveCount": 31,
+        "unnamed": [],
+        "imgs": [],
+        "svgCount": 9,
+        "svgUnlabelledVisible": 3
+      },
+      "arrows": [
+        {
+          "cls": "arr",
+          "text": "←"
+        },
+        {
+          "cls": "arr",
+          "text": "←"
+        },
+        {
+          "cls": "arr",
+          "text": "←"
+        },
+        {
+          "cls": "chip-link",
+          "text": "Guru ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "Contra ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "Ureed ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "LinkedIn ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "GitHub ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "omarbuilds.tech ↗"
+        },
+        {
+          "cls": "",
+          "text": "LinkedIn ↗"
+        },
+        {
+          "cls": "",
+          "text": "GitHub ↗"
+        },
+        {
+          "cls": "",
+          "text": "omarbuilds.tech ↗"
+        }
+      ],
+      "tabs": [
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "skip",
+          "text": "تخطَّ إلى المحتوى",
+          "href": "#top",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 1277,
+          "y": 8
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "brand",
+          "text": "عمر بدر",
+          "href": "#top",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 1213,
+          "y": 16
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "نبذة",
+          "href": "#about",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 864,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "الخدمات",
+          "href": "#services",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 782,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "الخبرة",
+          "href": "#experience",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 715,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "أنظمة الأتمتة",
+          "href": "#systems",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 606,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "المشاريع",
+          "href": "#projects",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 523,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "آراء العملاء",
+          "href": "#testimonials",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 426,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "التعليم",
+          "href": "#education",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 358,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "تواصل",
+          "href": "#contact",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 289,
+          "y": 10
+        },
+        {
+          "tag": "button",
+          "id": "themeBtn",
+          "cls": "theme-btn",
+          "text": "المظهر",
+          "href": "",
+          "ariaLabel": "تبديل المظهر الفاتح والداكن",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 174,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn btn-solid",
+          "text": "احجز مكالمة تعارف: ٢٠ دقيقة",
+          "href": "#contact",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 231,
+          "y": 214
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn btn-ghost",
+          "text": "شوف دراسة الحالة ↓",
+          "href": "#case",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 293,
+          "y": 280
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "LinkedIn",
+          "href": "https://www.linkedin.com/in/omarbadrdata",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 999,
+          "y": 793
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "GitHub",
+          "href": "https://github.com/Omar-b381",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 1078,
+          "y": 793
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "omarbuilds.tech",
+          "href": "https://omarbuilds.tech",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 1146,
+          "y": 793
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "شوف دراسة الحالة",
+          "href": "#case",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 795,
+          "y": 2700
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "شوف المشاريع",
+          "href": "#projects",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 322,
+          "y": 2737
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "الكود على GitHub",
+          "href": "https://github.com/Omar-b381/dubizzle-scraper",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 233,
+          "y": 8456
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "الكود على GitHub",
+          "href": "https://github.com/Omar-b381/Extract_data_from_amazon",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 199,
+          "y": 8538
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "Guru ↗",
+          "href": "https://www.guru.com/freelancers/omar-badr-1",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 887,
+          "y": 12095
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "Contra ↗",
+          "href": "https://contra.com/omar_badr_lgu9y63o",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 628,
+          "y": 11975
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "Ureed ↗",
+          "href": "https://app.ureed.com/profile/247256",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 526,
+          "y": 11665
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn btn-gold",
+          "text": "احجز مكالمتك بالبريد",
+          "href": "mailto:omar.work381@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D8%AA%D8%B9%D8%A7%D8%B1%D9%81%3A%20%D8%A3%D8%AA%D9%85%D8%AA%D8%A9%20%D9%88%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 787,
+          "y": 12354
+        },
+        {
+          "tag": "button",
+          "id": "copyMail",
+          "cls": "copy-btn",
+          "text": "نسخ البريد: omar.work381@gmail.com",
+          "href": "",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 448,
+          "y": 12322
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "LinkedIn ↗",
+          "href": "https://www.linkedin.com/in/omarbadrdata",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 810,
+          "y": 12368
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "GitHub ↗",
+          "href": "https://github.com/Omar-b381",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 697,
+          "y": 12245
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "omarbuilds.tech ↗",
+          "href": "https://omarbuilds.tech",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 516,
+          "y": 11807
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "LinkedIn ↗",
+          "href": "https://www.linkedin.com/in/omarbadrdata",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 465,
+          "y": 11380
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "GitHub ↗",
+          "href": "https://github.com/Omar-b381",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 352,
+          "y": 9825
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "omarbuilds.tech ↗",
+          "href": "https://omarbuilds.tech",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 174,
+          "y": 7625
+        }
+      ],
+      "shots": {
+        "viewport": "/tmp/bento-shots/task10/task10-1440-light.png",
+        "full": "/tmp/bento-shots/task10/task10-1440-light-full.png"
+      },
+      "dataTheme": null
+    },
+    "1440-dark": {
+      "overflow": {
+        "280": {
+          "docScrollW": 280,
+          "docClientW": 280,
+          "bodyScrollW": 280,
+          "overflowX": false
+        },
+        "320": {
+          "docScrollW": 320,
+          "docClientW": 320,
+          "bodyScrollW": 320,
+          "overflowX": false
+        },
+        "390": {
+          "docScrollW": 390,
+          "docClientW": 390,
+          "bodyScrollW": 390,
+          "overflowX": false
+        },
+        "768": {
+          "docScrollW": 768,
+          "docClientW": 768,
+          "bodyScrollW": 768,
+          "overflowX": false
+        },
+        "1440": {
+          "docScrollW": 1440,
+          "docClientW": 1440,
+          "bodyScrollW": 1440,
+          "overflowX": false
+        }
+      },
+      "geometry": {
+        "pageH": 13516,
+        "dir": "rtl",
+        "lang": "ar",
+        "brand": {
+          "x": 1213,
+          "y": 16,
+          "w": 53,
+          "h": 32
+        },
+        "heroTile": {
+          "x": 546,
+          "y": 97,
+          "w": 720,
+          "h": 691
+        },
+        "ctaTile": {
+          "x": 174,
+          "y": 97,
+          "w": 348,
+          "h": 691
+        },
+        "statsStrip": {
+          "x": 174,
+          "y": 850,
+          "w": 1092,
+          "h": 124
+        },
+        "stats": [
+          {
+            "num": "4+",
+            "x": 1057,
+            "w": 209
+          },
+          {
+            "num": "60",
+            "x": 836,
+            "w": 209
+          },
+          {
+            "num": "98%",
+            "x": 616,
+            "w": 209
+          },
+          {
+            "num": "12",
+            "x": 395,
+            "w": 209
+          },
+          {
+            "num": "6",
+            "x": 174,
+            "w": 209
+          }
+        ],
+        "roles": [
+          "Data Analyst\n                  Machine Learning Engineer\n                  Power",
+          "Data Analyst\n                Machine Learning Engineer\n                Power BI ",
+          "Software and Data Systems Developer",
+          "Freelance Data Analyst and Machine Learning Engineer"
+        ],
+        "ctaEmpty": {
+          "tileH": 691,
+          "contentBottom": 238,
+          "emptyPx": 454,
+          "emptyPct": 66
+        }
+      },
+      "roleWrap": [],
+      "contrast": [
+        {
+          "sel": "body",
+          "text": "تخطَّ إلى المحتوى\n    \n      \n        عم",
+          "fg": "rgb(237, 242, 238)",
+          "effBg": "rgb(7,10,8)",
+          "ratio": 17.55,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": "h1",
+          "text": "عمر بدر",
+          "fg": "rgb(237, 242, 238)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 16.57,
+          "fontSize": "184px",
+          "fontWeight": "900"
+        },
+        {
+          "sel": ".lead",
+          "text": "بروفايلات العمل الحر:",
+          "fg": "rgb(185, 198, 188)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 10.61,
+          "fontSize": "17px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".hero-stats .num",
+          "text": "4+",
+          "fg": "rgb(53, 184, 119)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 7.4,
+          "fontSize": "30.4px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".hero-stats .lbl",
+          "text": "سنوات خبرة في البيانات والأتمتة",
+          "fg": "rgb(185, 198, 188)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 10.61,
+          "fontSize": "14.88px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".btn-solid",
+          "text": "احجز مكالمة تعارف: ٢٠ دقيقة",
+          "fg": "rgb(6, 19, 11)",
+          "effBg": "rgb(53,184,119)",
+          "ratio": 7.48,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".btn-ghost",
+          "text": "شوف دراسة الحالة ↓",
+          "fg": "rgb(237, 242, 238)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 16.57,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".btn-gold",
+          "text": "احجز مكالمتك بالبريد",
+          "fg": "rgb(35, 24, 10)",
+          "effBg": "rgb(227,179,76)",
+          "ratio": 8.97,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".tile--cta",
+          "text": "متاح لمشاريع جديدة: أتمتة وبيانات\n      ",
+          "fg": "rgb(242, 248, 243)",
+          "effBg": "rgb(10,74,44)",
+          "ratio": 9.61,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".tile--cta .btn-solid",
+          "text": "احجز مكالمة تعارف: ٢٠ دقيقة",
+          "fg": "rgb(6, 19, 11)",
+          "effBg": "rgb(53,184,119)",
+          "ratio": 7.48,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".tile--cta p",
+          "text": "مكالمة تعارف واحدة، ٢٠ دقيقة، نحدد فيها ",
+          "fg": "rgb(201, 220, 207)",
+          "effBg": "rgb(13,26,18)",
+          "ratio": 12.46,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".nav-links a",
+          "text": "نبذة",
+          "fg": "rgb(185, 198, 188)",
+          "effBg": "rgb(7,10,8)",
+          "ratio": 11.24,
+          "fontSize": "15.2px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".brand",
+          "text": "عمر بدر",
+          "fg": "rgb(237, 242, 238)",
+          "effBg": "rgb(7,10,8)",
+          "ratio": 17.55,
+          "fontSize": "18.4px",
+          "fontWeight": "800"
+        },
+        {
+          "sel": ".brand b",
+          "text": "بدر",
+          "fg": "rgb(53, 184, 119)",
+          "effBg": "rgb(7,10,8)",
+          "ratio": 7.84,
+          "fontSize": "18.4px",
+          "fontWeight": "800"
+        },
+        {
+          "sel": "footer",
+          "text": "© ٢٠٢٦ عمر أحمد أحمد بدر · أتمتة ذكاء اص",
+          "fg": "rgb(157, 176, 160)",
+          "effBg": "rgb(7,10,8)",
+          "ratio": 8.67,
+          "fontSize": "14.88px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".chip",
+          "text": "Data Analyst",
+          "fg": "rgb(126, 211, 166)",
+          "effBg": "rgb(16,35,26)",
+          "ratio": 9.2,
+          "fontSize": "13.76px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".proj-row",
+          "text": "ML\n                التنبؤ بأمراض القلب\n ",
+          "fg": "rgb(237, 242, 238)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 16.57,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".stat .lbl",
+          "text": "سنوات خبرة في البيانات والأتمتة",
+          "fg": "rgb(185, 198, 188)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 10.61,
+          "fontSize": "14.88px",
+          "fontWeight": "600"
+        }
+      ],
+      "names": {
+        "interactiveCount": 31,
+        "unnamed": [],
+        "imgs": [],
+        "svgCount": 9,
+        "svgUnlabelledVisible": 3
+      },
+      "arrows": [
+        {
+          "cls": "arr",
+          "text": "←"
+        },
+        {
+          "cls": "arr",
+          "text": "←"
+        },
+        {
+          "cls": "arr",
+          "text": "←"
+        },
+        {
+          "cls": "chip-link",
+          "text": "Guru ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "Contra ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "Ureed ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "LinkedIn ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "GitHub ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "omarbuilds.tech ↗"
+        },
+        {
+          "cls": "",
+          "text": "LinkedIn ↗"
+        },
+        {
+          "cls": "",
+          "text": "GitHub ↗"
+        },
+        {
+          "cls": "",
+          "text": "omarbuilds.tech ↗"
+        }
+      ],
+      "tabs": [
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "skip",
+          "text": "تخطَّ إلى المحتوى",
+          "href": "#top",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 1277,
+          "y": 8
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "brand",
+          "text": "عمر بدر",
+          "href": "#top",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 1213,
+          "y": 16
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "نبذة",
+          "href": "#about",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 864,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "الخدمات",
+          "href": "#services",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 782,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "الخبرة",
+          "href": "#experience",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 715,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "أنظمة الأتمتة",
+          "href": "#systems",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 606,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "المشاريع",
+          "href": "#projects",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 523,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "آراء العملاء",
+          "href": "#testimonials",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 426,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "التعليم",
+          "href": "#education",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 358,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "تواصل",
+          "href": "#contact",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 289,
+          "y": 10
+        },
+        {
+          "tag": "button",
+          "id": "themeBtn",
+          "cls": "theme-btn",
+          "text": "المظهر",
+          "href": "",
+          "ariaLabel": "تبديل المظهر الفاتح والداكن",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 174,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn btn-solid",
+          "text": "احجز مكالمة تعارف: ٢٠ دقيقة",
+          "href": "#contact",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 231,
+          "y": 214
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn btn-ghost",
+          "text": "شوف دراسة الحالة ↓",
+          "href": "#case",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 293,
+          "y": 280
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "LinkedIn",
+          "href": "https://www.linkedin.com/in/omarbadrdata",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 999,
+          "y": 793
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "GitHub",
+          "href": "https://github.com/Omar-b381",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 1078,
+          "y": 793
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "omarbuilds.tech",
+          "href": "https://omarbuilds.tech",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 1146,
+          "y": 793
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "شوف دراسة الحالة",
+          "href": "#case",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 795,
+          "y": 2700
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "شوف المشاريع",
+          "href": "#projects",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 322,
+          "y": 2737
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "الكود على GitHub",
+          "href": "https://github.com/Omar-b381/dubizzle-scraper",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 233,
+          "y": 8456
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "الكود على GitHub",
+          "href": "https://github.com/Omar-b381/Extract_data_from_amazon",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 199,
+          "y": 8538
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "Guru ↗",
+          "href": "https://www.guru.com/freelancers/omar-badr-1",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 887,
+          "y": 12095
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "Contra ↗",
+          "href": "https://contra.com/omar_badr_lgu9y63o",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 628,
+          "y": 11975
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "Ureed ↗",
+          "href": "https://app.ureed.com/profile/247256",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 526,
+          "y": 11665
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn btn-gold",
+          "text": "احجز مكالمتك بالبريد",
+          "href": "mailto:omar.work381@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D8%AA%D8%B9%D8%A7%D8%B1%D9%81%3A%20%D8%A3%D8%AA%D9%85%D8%AA%D8%A9%20%D9%88%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 787,
+          "y": 12354
+        },
+        {
+          "tag": "button",
+          "id": "copyMail",
+          "cls": "copy-btn",
+          "text": "نسخ البريد: omar.work381@gmail.com",
+          "href": "",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 448,
+          "y": 12322
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "LinkedIn ↗",
+          "href": "https://www.linkedin.com/in/omarbadrdata",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 810,
+          "y": 12368
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "GitHub ↗",
+          "href": "https://github.com/Omar-b381",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 697,
+          "y": 12290
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "omarbuilds.tech ↗",
+          "href": "https://omarbuilds.tech",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 516,
+          "y": 12033
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "LinkedIn ↗",
+          "href": "https://www.linkedin.com/in/omarbadrdata",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 465,
+          "y": 11840
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "GitHub ↗",
+          "href": "https://github.com/Omar-b381",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 352,
+          "y": 10726
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "omarbuilds.tech ↗",
+          "href": "https://omarbuilds.tech",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 174,
+          "y": 8725
+        }
+      ],
+      "shots": {
+        "viewport": "/tmp/bento-shots/task10/task10-1440-dark.png",
+        "full": "/tmp/bento-shots/task10/task10-1440-dark-full.png"
+      },
+      "dataTheme": null
+    },
+    "390-light": {
+      "overflow": {
+        "280": {
+          "docScrollW": 280,
+          "docClientW": 280,
+          "bodyScrollW": 280,
+          "overflowX": false
+        },
+        "320": {
+          "docScrollW": 320,
+          "docClientW": 320,
+          "bodyScrollW": 320,
+          "overflowX": false
+        },
+        "390": {
+          "docScrollW": 390,
+          "docClientW": 390,
+          "bodyScrollW": 390,
+          "overflowX": false
+        },
+        "768": {
+          "docScrollW": 768,
+          "docClientW": 768,
+          "bodyScrollW": 768,
+          "overflowX": false
+        },
+        "1440": {
+          "docScrollW": 1440,
+          "docClientW": 1440,
+          "bodyScrollW": 1440,
+          "overflowX": false
+        }
+      },
+      "geometry": {
+        "pageH": 21082,
+        "dir": "rtl",
+        "lang": "ar",
+        "brand": {
+          "x": 313,
+          "y": 30,
+          "w": 53,
+          "h": 32
+        },
+        "heroTile": {
+          "x": 24,
+          "y": 97,
+          "w": 342,
+          "h": 747
+        },
+        "ctaTile": {
+          "x": 24,
+          "y": 856,
+          "w": 342,
+          "h": 247
+        },
+        "statsStrip": {
+          "x": 24,
+          "y": 1178,
+          "w": 342,
+          "h": 395
+        },
+        "stats": [
+          {
+            "num": "4+",
+            "x": 201,
+            "w": 165
+          },
+          {
+            "num": "60",
+            "x": 24,
+            "w": 165
+          },
+          {
+            "num": "98%",
+            "x": 201,
+            "w": 165
+          },
+          {
+            "num": "12",
+            "x": 24,
+            "w": 165
+          },
+          {
+            "num": "6",
+            "x": 24,
+            "w": 342
+          }
+        ],
+        "roles": [
+          "Data Analyst\n                  Machine Learning Engineer\n                  Power",
+          "Data Analyst\n                Machine Learning Engineer\n                Power BI ",
+          "Software and Data Systems Developer",
+          "Freelance Data Analyst and Machine Learning Engineer"
+        ],
+        "ctaEmpty": {
+          "tileH": 247,
+          "contentBottom": 230,
+          "emptyPx": 17,
+          "emptyPct": 7
+        }
+      },
+      "roleWrap": [],
+      "contrast": [
+        {
+          "sel": "body",
+          "text": "تخطَّ إلى المحتوى\n    \n      \n        عم",
+          "fg": "rgb(16, 22, 19)",
+          "effBg": "rgb(253,253,252)",
+          "ratio": 18,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": "h1",
+          "text": "عمر بدر",
+          "fg": "rgb(16, 22, 19)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 18.32,
+          "fontSize": "68px",
+          "fontWeight": "900"
+        },
+        {
+          "sel": ".lead",
+          "text": "بروفايلات العمل الحر:",
+          "fg": "rgb(61, 74, 66)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 9.31,
+          "fontSize": "17px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".hero-stats .num",
+          "text": "4+",
+          "fg": "rgb(15, 108, 64)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 6.48,
+          "fontSize": "30.4px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".hero-stats .lbl",
+          "text": "سنوات خبرة في البيانات والأتمتة",
+          "fg": "rgb(61, 74, 66)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 9.31,
+          "fontSize": "14.88px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".btn-solid",
+          "text": "احجز مكالمة تعارف: ٢٠ دقيقة",
+          "fg": "rgb(255, 255, 255)",
+          "effBg": "rgb(15,108,64)",
+          "ratio": 6.48,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".btn-ghost",
+          "text": "شوف دراسة الحالة ↓",
+          "fg": "rgb(16, 22, 19)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 18.32,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".btn-gold",
+          "text": "احجز مكالمتك بالبريد",
+          "fg": "rgb(35, 24, 10)",
+          "effBg": "rgb(227,179,76)",
+          "ratio": 8.97,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".tile--cta",
+          "text": "متاح لمشاريع جديدة: أتمتة وبيانات\n      ",
+          "fg": "rgb(242, 248, 243)",
+          "effBg": "rgb(10,74,44)",
+          "ratio": 9.61,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".tile--cta .btn-solid",
+          "text": "احجز مكالمة تعارف: ٢٠ دقيقة",
+          "fg": "rgb(255, 255, 255)",
+          "effBg": "rgb(15,108,64)",
+          "ratio": 6.48,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".tile--cta p",
+          "text": "مكالمة تعارف واحدة، ٢٠ دقيقة، نحدد فيها ",
+          "fg": "rgb(201, 220, 207)",
+          "effBg": "rgb(10,74,44)",
+          "ratio": 7.21,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".nav-links a",
+          "text": "نبذة",
+          "fg": "rgb(61, 74, 66)",
+          "effBg": "rgb(253,253,252)",
+          "ratio": 9.14,
+          "fontSize": "15.2px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".brand",
+          "text": "عمر بدر",
+          "fg": "rgb(16, 22, 19)",
+          "effBg": "rgb(253,253,252)",
+          "ratio": 18,
+          "fontSize": "18.4px",
+          "fontWeight": "800"
+        },
+        {
+          "sel": ".brand b",
+          "text": "بدر",
+          "fg": "rgb(15, 108, 64)",
+          "effBg": "rgb(253,253,252)",
+          "ratio": 6.37,
+          "fontSize": "18.4px",
+          "fontWeight": "800"
+        },
+        {
+          "sel": "footer",
+          "text": "© ٢٠٢٦ عمر أحمد أحمد بدر · أتمتة ذكاء اص",
+          "fg": "rgb(74, 90, 80)",
+          "effBg": "rgb(253,253,252)",
+          "ratio": 7.19,
+          "fontSize": "14.88px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".chip",
+          "text": "Data Analyst",
+          "fg": "rgb(10, 74, 44)",
+          "effBg": "rgb(231,243,236)",
+          "ratio": 9.08,
+          "fontSize": "13.76px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".proj-row",
+          "text": "ML\n                التنبؤ بأمراض القلب\n ",
+          "fg": "rgb(16, 22, 19)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 18.32,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".stat .lbl",
+          "text": "سنوات خبرة في البيانات والأتمتة",
+          "fg": "rgb(61, 74, 66)",
+          "effBg": "rgb(255,255,255)",
+          "ratio": 9.31,
+          "fontSize": "14.88px",
+          "fontWeight": "600"
+        }
+      ],
+      "names": {
+        "interactiveCount": 31,
+        "unnamed": [],
+        "imgs": [],
+        "svgCount": 9,
+        "svgUnlabelledVisible": 3
+      },
+      "arrows": [
+        {
+          "cls": "arr",
+          "text": "←"
+        },
+        {
+          "cls": "arr",
+          "text": "←"
+        },
+        {
+          "cls": "arr",
+          "text": "←"
+        },
+        {
+          "cls": "chip-link",
+          "text": "Guru ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "Contra ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "Ureed ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "LinkedIn ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "GitHub ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "omarbuilds.tech ↗"
+        },
+        {
+          "cls": "",
+          "text": "LinkedIn ↗"
+        },
+        {
+          "cls": "",
+          "text": "GitHub ↗"
+        },
+        {
+          "cls": "",
+          "text": "omarbuilds.tech ↗"
+        }
+      ],
+      "tabs": [
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "skip",
+          "text": "تخطَّ إلى المحتوى",
+          "href": "#top",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 227,
+          "y": 8
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "brand",
+          "text": "عمر بدر",
+          "href": "#top",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 313,
+          "y": 16
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "تواصل",
+          "href": "#contact",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 139,
+          "y": 10
+        },
+        {
+          "tag": "button",
+          "id": "themeBtn",
+          "cls": "theme-btn",
+          "text": "المظهر",
+          "href": "",
+          "ariaLabel": "تبديل المظهر الفاتح والداكن",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 24,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn btn-solid",
+          "text": "احجز مكالمة تعارف: ٢٠ دقيقة",
+          "href": "#contact",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 41,
+          "y": 939
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn btn-ghost",
+          "text": "شوف دراسة الحالة ↓",
+          "href": "#case",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 41,
+          "y": 976
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "LinkedIn",
+          "href": "https://www.linkedin.com/in/omarbadrdata",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 99,
+          "y": 1023
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "GitHub",
+          "href": "https://github.com/Omar-b381",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 178,
+          "y": 805
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "omarbuilds.tech",
+          "href": "https://omarbuilds.tech",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 246,
+          "y": 560
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "شوف دراسة الحالة",
+          "href": "#case",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 159,
+          "y": 3294
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "شوف المشاريع",
+          "href": "#projects",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 183,
+          "y": 4018
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "الكود على GitHub",
+          "href": "https://github.com/Omar-b381/dubizzle-scraper",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 174,
+          "y": 13677
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "الكود على GitHub",
+          "href": "https://github.com/Omar-b381/Extract_data_from_amazon",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 174,
+          "y": 13953
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "Guru ↗",
+          "href": "https://www.guru.com/freelancers/omar-badr-1",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 262,
+          "y": 19193
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "Contra ↗",
+          "href": "https://contra.com/omar_badr_lgu9y63o",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 249,
+          "y": 19198
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "Ureed ↗",
+          "href": "https://app.ureed.com/profile/247256",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 147,
+          "y": 19004
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn btn-gold",
+          "text": "احجز مكالمتك بالبريد",
+          "href": "mailto:omar.work381@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D8%AA%D8%B9%D8%A7%D8%B1%D9%81%3A%20%D8%A3%D8%AA%D9%85%D8%AA%D8%A9%20%D9%88%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 53,
+          "y": 19446
+        },
+        {
+          "tag": "button",
+          "id": "copyMail",
+          "cls": "copy-btn",
+          "text": "نسخ البريد: omar.work381@gmail.com",
+          "href": "",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 53,
+          "y": 19464
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "LinkedIn ↗",
+          "href": "https://www.linkedin.com/in/omarbadrdata",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 195,
+          "y": 19520
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "GitHub ↗",
+          "href": "https://github.com/Omar-b381",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 82,
+          "y": 19232
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "omarbuilds.tech ↗",
+          "href": "https://omarbuilds.tech",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 111,
+          "y": 18874
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "LinkedIn ↗",
+          "href": "https://www.linkedin.com/in/omarbadrdata",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 288,
+          "y": 17698
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "GitHub ↗",
+          "href": "https://github.com/Omar-b381",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 189,
+          "y": 15204
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "omarbuilds.tech ↗",
+          "href": "https://omarbuilds.tech",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(124, 85, 16)",
+          "boxShadow": "none",
+          "x": 24,
+          "y": 11674
+        }
+      ],
+      "shots": {
+        "viewport": "/tmp/bento-shots/task10/task10-390-light.png",
+        "full": "/tmp/bento-shots/task10/task10-390-light-full.png"
+      },
+      "dataTheme": null
+    },
+    "390-dark": {
+      "overflow": {
+        "280": {
+          "docScrollW": 280,
+          "docClientW": 280,
+          "bodyScrollW": 280,
+          "overflowX": false
+        },
+        "320": {
+          "docScrollW": 320,
+          "docClientW": 320,
+          "bodyScrollW": 320,
+          "overflowX": false
+        },
+        "390": {
+          "docScrollW": 390,
+          "docClientW": 390,
+          "bodyScrollW": 390,
+          "overflowX": false
+        },
+        "768": {
+          "docScrollW": 768,
+          "docClientW": 768,
+          "bodyScrollW": 768,
+          "overflowX": false
+        },
+        "1440": {
+          "docScrollW": 1440,
+          "docClientW": 1440,
+          "bodyScrollW": 1440,
+          "overflowX": false
+        }
+      },
+      "geometry": {
+        "pageH": 21082,
+        "dir": "rtl",
+        "lang": "ar",
+        "brand": {
+          "x": 313,
+          "y": 30,
+          "w": 53,
+          "h": 32
+        },
+        "heroTile": {
+          "x": 24,
+          "y": 97,
+          "w": 342,
+          "h": 747
+        },
+        "ctaTile": {
+          "x": 24,
+          "y": 856,
+          "w": 342,
+          "h": 247
+        },
+        "statsStrip": {
+          "x": 24,
+          "y": 1178,
+          "w": 342,
+          "h": 395
+        },
+        "stats": [
+          {
+            "num": "4+",
+            "x": 201,
+            "w": 165
+          },
+          {
+            "num": "60",
+            "x": 24,
+            "w": 165
+          },
+          {
+            "num": "98%",
+            "x": 201,
+            "w": 165
+          },
+          {
+            "num": "12",
+            "x": 24,
+            "w": 165
+          },
+          {
+            "num": "6",
+            "x": 24,
+            "w": 342
+          }
+        ],
+        "roles": [
+          "Data Analyst\n                  Machine Learning Engineer\n                  Power",
+          "Data Analyst\n                Machine Learning Engineer\n                Power BI ",
+          "Software and Data Systems Developer",
+          "Freelance Data Analyst and Machine Learning Engineer"
+        ],
+        "ctaEmpty": {
+          "tileH": 247,
+          "contentBottom": 230,
+          "emptyPx": 17,
+          "emptyPct": 7
+        }
+      },
+      "roleWrap": [],
+      "contrast": [
+        {
+          "sel": "body",
+          "text": "تخطَّ إلى المحتوى\n    \n      \n        عم",
+          "fg": "rgb(237, 242, 238)",
+          "effBg": "rgb(7,10,8)",
+          "ratio": 17.55,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": "h1",
+          "text": "عمر بدر",
+          "fg": "rgb(237, 242, 238)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 16.57,
+          "fontSize": "68px",
+          "fontWeight": "900"
+        },
+        {
+          "sel": ".lead",
+          "text": "بروفايلات العمل الحر:",
+          "fg": "rgb(185, 198, 188)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 10.61,
+          "fontSize": "17px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".hero-stats .num",
+          "text": "4+",
+          "fg": "rgb(53, 184, 119)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 7.4,
+          "fontSize": "30.4px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".hero-stats .lbl",
+          "text": "سنوات خبرة في البيانات والأتمتة",
+          "fg": "rgb(185, 198, 188)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 10.61,
+          "fontSize": "14.88px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".btn-solid",
+          "text": "احجز مكالمة تعارف: ٢٠ دقيقة",
+          "fg": "rgb(6, 19, 11)",
+          "effBg": "rgb(53,184,119)",
+          "ratio": 7.48,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".btn-ghost",
+          "text": "شوف دراسة الحالة ↓",
+          "fg": "rgb(237, 242, 238)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 16.57,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".btn-gold",
+          "text": "احجز مكالمتك بالبريد",
+          "fg": "rgb(35, 24, 10)",
+          "effBg": "rgb(227,179,76)",
+          "ratio": 8.97,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".tile--cta",
+          "text": "متاح لمشاريع جديدة: أتمتة وبيانات\n      ",
+          "fg": "rgb(242, 248, 243)",
+          "effBg": "rgb(10,74,44)",
+          "ratio": 9.61,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".tile--cta .btn-solid",
+          "text": "احجز مكالمة تعارف: ٢٠ دقيقة",
+          "fg": "rgb(6, 19, 11)",
+          "effBg": "rgb(53,184,119)",
+          "ratio": 7.48,
+          "fontSize": "16.32px",
+          "fontWeight": "700"
+        },
+        {
+          "sel": ".tile--cta p",
+          "text": "مكالمة تعارف واحدة، ٢٠ دقيقة، نحدد فيها ",
+          "fg": "rgb(201, 220, 207)",
+          "effBg": "rgb(13,26,18)",
+          "ratio": 12.46,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".nav-links a",
+          "text": "نبذة",
+          "fg": "rgb(185, 198, 188)",
+          "effBg": "rgb(7,10,8)",
+          "ratio": 11.24,
+          "fontSize": "15.2px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".brand",
+          "text": "عمر بدر",
+          "fg": "rgb(237, 242, 238)",
+          "effBg": "rgb(7,10,8)",
+          "ratio": 17.55,
+          "fontSize": "18.4px",
+          "fontWeight": "800"
+        },
+        {
+          "sel": ".brand b",
+          "text": "بدر",
+          "fg": "rgb(53, 184, 119)",
+          "effBg": "rgb(7,10,8)",
+          "ratio": 7.84,
+          "fontSize": "18.4px",
+          "fontWeight": "800"
+        },
+        {
+          "sel": "footer",
+          "text": "© ٢٠٢٦ عمر أحمد أحمد بدر · أتمتة ذكاء اص",
+          "fg": "rgb(157, 176, 160)",
+          "effBg": "rgb(7,10,8)",
+          "ratio": 8.67,
+          "fontSize": "14.88px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".chip",
+          "text": "Data Analyst",
+          "fg": "rgb(126, 211, 166)",
+          "effBg": "rgb(16,35,26)",
+          "ratio": 9.2,
+          "fontSize": "13.76px",
+          "fontWeight": "600"
+        },
+        {
+          "sel": ".proj-row",
+          "text": "ML\n                التنبؤ بأمراض القلب\n ",
+          "fg": "rgb(237, 242, 238)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 16.57,
+          "fontSize": "17px",
+          "fontWeight": "400"
+        },
+        {
+          "sel": ".stat .lbl",
+          "text": "سنوات خبرة في البيانات والأتمتة",
+          "fg": "rgb(185, 198, 188)",
+          "effBg": "rgb(14,19,15)",
+          "ratio": 10.61,
+          "fontSize": "14.88px",
+          "fontWeight": "600"
+        }
+      ],
+      "names": {
+        "interactiveCount": 31,
+        "unnamed": [],
+        "imgs": [],
+        "svgCount": 9,
+        "svgUnlabelledVisible": 3
+      },
+      "arrows": [
+        {
+          "cls": "arr",
+          "text": "←"
+        },
+        {
+          "cls": "arr",
+          "text": "←"
+        },
+        {
+          "cls": "arr",
+          "text": "←"
+        },
+        {
+          "cls": "chip-link",
+          "text": "Guru ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "Contra ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "Ureed ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "LinkedIn ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "GitHub ↗"
+        },
+        {
+          "cls": "chip-link",
+          "text": "omarbuilds.tech ↗"
+        },
+        {
+          "cls": "",
+          "text": "LinkedIn ↗"
+        },
+        {
+          "cls": "",
+          "text": "GitHub ↗"
+        },
+        {
+          "cls": "",
+          "text": "omarbuilds.tech ↗"
+        }
+      ],
+      "tabs": [
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "skip",
+          "text": "تخطَّ إلى المحتوى",
+          "href": "#top",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 227,
+          "y": 8
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "brand",
+          "text": "عمر بدر",
+          "href": "#top",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 313,
+          "y": 16
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "تواصل",
+          "href": "#contact",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 139,
+          "y": 10
+        },
+        {
+          "tag": "button",
+          "id": "themeBtn",
+          "cls": "theme-btn",
+          "text": "المظهر",
+          "href": "",
+          "ariaLabel": "تبديل المظهر الفاتح والداكن",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 24,
+          "y": 10
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn btn-solid",
+          "text": "احجز مكالمة تعارف: ٢٠ دقيقة",
+          "href": "#contact",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 41,
+          "y": 939
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn btn-ghost",
+          "text": "شوف دراسة الحالة ↓",
+          "href": "#case",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 41,
+          "y": 976
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "LinkedIn",
+          "href": "https://www.linkedin.com/in/omarbadrdata",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 99,
+          "y": 1023
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "GitHub",
+          "href": "https://github.com/Omar-b381",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 178,
+          "y": 906
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "omarbuilds.tech",
+          "href": "https://omarbuilds.tech",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 246,
+          "y": 560
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "شوف دراسة الحالة",
+          "href": "#case",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 159,
+          "y": 3294
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "شوف المشاريع",
+          "href": "#projects",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 183,
+          "y": 4018
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "الكود على GitHub",
+          "href": "https://github.com/Omar-b381/dubizzle-scraper",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 174,
+          "y": 13677
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "lm",
+          "text": "الكود على GitHub",
+          "href": "https://github.com/Omar-b381/Extract_data_from_amazon",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 174,
+          "y": 13953
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "Guru ↗",
+          "href": "https://www.guru.com/freelancers/omar-badr-1",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 262,
+          "y": 19193
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "Contra ↗",
+          "href": "https://contra.com/omar_badr_lgu9y63o",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 249,
+          "y": 19198
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "Ureed ↗",
+          "href": "https://app.ureed.com/profile/247256",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 147,
+          "y": 19004
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "btn btn-gold",
+          "text": "احجز مكالمتك بالبريد",
+          "href": "mailto:omar.work381@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D9%83%D8%A7%D9%84%D9%85%D8%A9%20%D8%AA%D8%B9%D8%A7%D8%B1%D9%81%3A%20%D8%A3%D8%AA%D9%85%D8%AA%D8%A9%20%D9%88%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 53,
+          "y": 19446
+        },
+        {
+          "tag": "button",
+          "id": "copyMail",
+          "cls": "copy-btn",
+          "text": "نسخ البريد: omar.work381@gmail.com",
+          "href": "",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 53,
+          "y": 19464
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "LinkedIn ↗",
+          "href": "https://www.linkedin.com/in/omarbadrdata",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 195,
+          "y": 19520
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "GitHub ↗",
+          "href": "https://github.com/Omar-b381",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 82,
+          "y": 19395
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "chip-link",
+          "text": "omarbuilds.tech ↗",
+          "href": "https://omarbuilds.tech",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 111,
+          "y": 19039
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "LinkedIn ↗",
+          "href": "https://www.linkedin.com/in/omarbadrdata",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 288,
+          "y": 18100
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "GitHub ↗",
+          "href": "https://github.com/Omar-b381",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 189,
+          "y": 15978
+        },
+        {
+          "tag": "a",
+          "id": "",
+          "cls": "",
+          "text": "omarbuilds.tech ↗",
+          "href": "https://omarbuilds.tech",
+          "ariaLabel": "",
+          "focusVisible": true,
+          "outline": "solid 3px rgb(227, 179, 76)",
+          "boxShadow": "none",
+          "x": 24,
+          "y": 12535
+        }
+      ],
+      "shots": {
+        "viewport": "/tmp/bento-shots/task10/task10-390-dark.png",
+        "full": "/tmp/bento-shots/task10/task10-390-dark-full.png"
+      },
+      "dataTheme": null
+    }
+  },
+  "reducedMotion": {
+    "counts": [
+      "4+",
+      "60",
+      "98%",
+      "12",
+      "6"
+    ],
+    "scrollBehavior": "auto",
+    "wordmarkAnim": "1e-05s/none",
+    "heroStatsAnim": "1e-05s",
+    "checkPopDisplay": "none",
+    "reducedMatches": true,
+    "countsAfterScroll": [
+      "4+",
+      "60",
+      "98%",
+      "12",
+      "6"
+    ]
+  },
+  "js": {
+    "samples": [
+      "4+|60|98%|12|6",
+      "4+|60|98%|12|6",
+      "4+|60|98%|12|6",
+      "4+|60|98%|12|6",
+      "4+|60|98%|12|6",
+      "4+|60|98%|12|6"
+    ],
+    "settled": {
+      "vals": [
+        "4+",
+        "60",
+        "98%",
+        "12",
+        "6"
+      ],
+      "pop": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "theme": [
+      {
+        "attr": null,
+        "bg": "rgb(253, 253, 252)",
+        "label": "تبديل المظهر الفاتح والداكن"
+      },
+      {
+        "attr": "dark",
+        "bg": "rgb(7, 10, 8)",
+        "label": "التبديل إلى المظهر الفاتح"
+      },
+      {
+        "attr": "light",
+        "bg": "rgb(253, 253, 252)",
+        "label": "التبديل إلى المظهر الداكن"
+      }
+    ],
+    "copy": [
+      {
+        "label": "نسخ البريد: omar.work381@gmail.com",
+        "popShow": false,
+        "busy": null,
+        "loading": false
+      },
+      {
+        "label": "اتنسخ: omar.work381@gmail.com",
+        "popShow": true,
+        "busy": null,
+        "loading": false
+      },
+      {
+        "label": "نسخ البريد: omar.work381@gmail.com",
+        "popShow": false,
+        "busy": null,
+        "loading": false
+      }
+    ],
+    "links": {
+      "total": 29,
+      "mailto": "mailto:omar.work381@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%",
+      "githubLinks": [
+        "https://github.com/Omar-b381",
+        "https://github.com/Omar-b381/dubizzle-scraper",
+        "https://github.com/Omar-b381/Extract_data_from_amazon",
+        "https://github.com/Omar-b381",
+        "https://github.com/Omar-b381"
+      ]
+    }
+  },
+  "errors": [
+    "1440-light console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "1440-dark console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "390-light console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "390-light console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "390-light console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "390-dark console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "390-dark console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED",
+    "390-dark console: Failed to load resource: net::ERR_TUNNEL_CONNECTION_FAILED"
+  ]
+}
