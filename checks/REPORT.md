@@ -206,17 +206,29 @@ Screenshots: `task10-{1440,390}-{light,dark}.png` (+ `-full` full-page).
 Source: `workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-2026-12-01/NOTES.md`
 (8 items). Re-verified against the current HEAD in this task.
 
-1. **Desktop CTA tile ~60% empty green space — CONFIRMED, deferred.**
-   Measured 66% empty (454 of 691px; content ends 238px into the tile).
-   On mobile the tile fits its content (7% empty). No gate fails because
-   of it; filling or vertically centring it is a design decision for Omar,
-   not a Task 10 fix.
-2. **Mobile CTA just below the fold — CONFIRMED, deferred.** CTA tile
-   y=856..1102 at 390px; first viewport is 844px tall, so it starts 12px
-   below the fold. No gate fails because of it (and it is Tab stop 5 on
-   mobile, so keyboard users reach it immediately). Moving it above the
-   fold would reorder the hero/CTA DOM order, which the RTL spec pins —
-   Omar's call.
+1. **Desktop CTA tile ~60% empty green space — FIXED (post-Task-10
+   CTA fix, 2026-12-01).** The hero CTA tile content is now
+   vertically centred (flex column, `justify-content: center`,
+   hero-scoped so the contact panel is untouched): empty space is
+   exactly 206.4px above and 206.4px below the content (was 21px /
+   429.6px), and the buttons are enlarged 54.5→71.4px tall,
+   full-width, stacked. Largest contiguous empty run: 206px (29.8%
+   of the 691.4px tile) vs 430px (62%) before. Honest limit: total
+   empty area is still 66.6% — the tile height is grid-bound to the
+   hero tile, so centring balances the empty space rather than
+   removing it. Contact panel geometry identical before/after
+   (y 12822.4, h 375.5; mailto button unchanged).
+2. **Mobile CTA just below the fold — FIXED (post-Task-10 CTA fix,
+   2026-12-01).** The primary CTA button's bottom edge is now at
+   763.4px, fully inside the first 844px viewport with 80.6px to
+   spare (was 1018.9px); the ghost button ends at 830px and the
+   whole CTA tile ends at 843.0px. Hero tile shrank 746.6→523.1px
+   (wordmark 68→41.6px, still the dominant hero element; hero-tile
+   padding 32→16px; lead/sub smaller). Stats strip intact below
+   (y 919..1313.5, 5th stat «6» still spanning 2 columns); links
+   strip intact (y 843..887). Mobile page height 20,959→20,700px
+   in this run's measurements (brief baseline 21,082px was measured
+   with a different viewport height).
 3. **Role-label wrap puts the gold dash on the continuation line (mobile)
    — CONFIRMED, deferred.** Re-observed in `task10-390-light.png` and
    `task10-390-dark.png`: «MACHINE LEARNING ENGINEER» and «AI AUTOMATION
@@ -272,9 +284,12 @@ Source: `workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-202
   الفاتح والداكن». After 1st click: `data-theme="dark"`, body
   `rgb(7, 10, 8)`, aria-label «التبديل إلى المظهر الفاتح». After 2nd
   click: back to `data-theme="light"`, body `rgb(253, 253, 252)`.
-- **Adversarial whole-branch review:** NOT done by this task — the
-  controller dispatches a fresh reviewer after this report (per the
-  task assignment). This report is the verification half only.
+- **Adversarial whole-branch review:** DONE after this report — the
+  final whole-branch review verdict was "Ready to merge? With fixes"
+  (0 Critical, 4 Important, 5 Minor), and the final-review fix wave
+  addressed all findings (I-1–I-4 + M-1–M-4; M-5 dead-CSS cleanup
+  stays deferred) and re-verified **20/20 PASS** — see the
+  "Final-review fix wave (2026-12-01)" section below.
 
 ## 10-second test (Step 6)
 

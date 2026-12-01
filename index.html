@@ -287,6 +287,23 @@
       /* Large hero tile (Task 1 handoff): wider padding, same tile. */
       .tile--hero { --tile-pad: 32px; }
       .tile--cta { background: var(--cta-tile-bg); color: var(--cta-tile-ink); }
+      /* CTA fix (2026-12-01, post-Task-10): hero CTA tile ONLY.
+         .tile--cta is ALSO the full-width contact panel, so every
+         rule below is scoped under .hero and the contact panel is
+         untouched. Desktop: flex-centre the tile content (the tile
+         height is grid-bound to the hero tile, so centring splits
+         the empty green instead of stranding it all below the
+         content) and enlarge the hero CTA buttons. Mobile
+         (<=700px): shrink the hero tile -- tighter tile padding,
+         smaller wordmark / lead / sub -- until the primary CTA
+         button's bottom edge is inside the first 844px viewport.
+         Tokens only; logical properties only. */
+      .hero .tile--cta { display: flex; flex-direction: column; justify-content: center; gap: var(--p-space-8); }
+      .hero .tile--cta .hero-avail { margin-block-start: 0; }
+      .hero .tile--cta .hero-cta { margin-block-start: 0; }
+      @media (min-width: 901px) {
+        .hero .tile--cta .btn { inline-size: 100%; font-size: var(--p-fs-lead); padding-block: var(--p-space-5); }
+      }
 
       /* Stats strip: independent grid, not part of the 12-col bento. */
       .stats-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--tile-gap); }
@@ -320,6 +337,17 @@
         .bento { grid-template-columns: minmax(0, 1fr); }
         /* Single column: every span goes full-width. */
         .tile--span-3, .tile--span-4, .tile--span-5, .tile--span-6, .tile--span-7, .tile--span-8, .tile--span-12 { grid-column: 1 / -1; }
+        /* CTA fix (2026-12-01, post-Task-10): mobile hero shrink --
+           these rules live in the existing <=700px block (not a new
+           one) because the checker reads the first such block in the
+           bento CSS. Tighter hero-tile padding, smaller wordmark /
+           lead / sub, tighter hero CTA tile, until the primary CTA
+           button's bottom edge is inside the first 844px viewport. */
+        .tile--hero { --tile-pad: var(--p-space-4); }
+        .hero .wordmark { font-size: var(--p-fs-secnum); }
+        .hero .hero-lead { font-size: var(--p-fs-lead); }
+        .hero .hero-sub { font-size: var(--p-fs-sm); }
+        .hero .tile--cta { --tile-pad: var(--p-space-3); gap: var(--p-space-5); }
       }
 
       /* Projects frame + index list (Task 7): one shared frame holds
