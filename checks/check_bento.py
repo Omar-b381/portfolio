@@ -20,7 +20,9 @@ Python stdlib only. Run from the repo root:
     python3 checks/check_bento.py             # run all checks
     python3 checks/check_bento.py --snapshot  # (Task 0 only) create the
                                                # frozen baseline snapshot;
-                                               # refuses to overwrite it
+                                               # refuses if it already
+                                               # exists -- there is no
+                                               # --force override
 
 Exit code 0 only when every check passes.
 """
@@ -130,9 +132,16 @@ def check_baseline_snapshot():
         return (name, False, f"baseline_snapshot.json unreadable: {exc}")
     current = extract_snapshot_data(_read_html())
     joined = " ".join(current["texts"])
+    baseline_joined = " ".join(baseline.get("texts", []))
+    baseline_hrefs = set(baseline.get("hrefs", []))
     missing_texts = [t for t in baseline.get("texts", []) if t not in joined]
+    # New texts: each current chunk must occur in the baseline joined
+    # visible text, so re-chunking words across elements still passes
+    # while genuinely new words fail.
+    new_texts = [t for t in current["texts"] if t not in baseline_joined]
     missing_hrefs = [h for h in baseline.get("hrefs", [])
                      if h not in current["hrefs"]]
+    new_hrefs = sorted(set(current["hrefs"]) - baseline_hrefs)
     base_numbers = {n["value"] for n in baseline.get("numbers", [])}
     cur_numbers = {n["value"] for n in current["numbers"]}
     new_numbers = sorted(cur_numbers - base_numbers)
@@ -142,9 +151,16 @@ def check_baseline_snapshot():
         problems.append(
             f"{len(missing_texts)} baseline text(s) missing, first: "
             f"{missing_texts[0][:80]!r}")
+    if new_texts:
+        problems.append(
+            f"{len(new_texts)} new text(s) not in baseline, first: "
+            f"{new_texts[0][:80]!r}")
     if missing_hrefs:
         problems.append(f"{len(missing_hrefs)} baseline href(s) missing: "
                         + ", ".join(missing_hrefs[:3]))
+    if new_hrefs:
+        problems.append("new href(s) not in baseline: "
+                        + ", ".join(new_hrefs[:3]))
     if new_numbers:
         problems.append("new number(s) not in baseline: "
                         + ", ".join(new_numbers[:5]))
@@ -182,21 +198,80 @@ def check_stats_order():
     return (name, True, "hero stats in order: " + ", ".join(found))
 
 
+def _media_blocks(css):
+    """Yield the inner text of every @media block in css, brace-matched."""
+    blocks = []
+    for match in re.finditer(r"@media\b", css):
+        open_brace = css.find("{", match.start())
+        if open_brace == -1:
+            continue
+        depth = 1
+        i = open_brace + 1
+        while i < len(css) and depth:
+            if css[i] == "{":
+                depth += 1
+            elif css[i] == "}":
+                depth -= 1
+            i += 1
+        blocks.append(css[open_brace + 1:i - 1])
+    return blocks
+
+
 def _fifth_stat_spans_two_on_mobile(html):
-    """True if a rule for the 5th (or last) .stat sets grid-column to
-    span 2 columns (span 2, 1 / -1, or 1 / span 2)."""
-    style = re.search(r"<style[^>]*>(.*?)</style>", html, re.S)
-    css = style.group(1) if style else html
+    """True if a rule for the 5th (or last) .stat, inside an @media
+    block, sets grid-column to span 2 columns (span 2, 1 / -1, or
+    1 / span 2). A desktop-only (non-@media) rule does not count."""
     span_re = re.compile(
         r"grid-column\s*:\s*(span\s+2|1\s*/\s*-1|1\s*/\s*span\s+2)")
-    for selector, declarations in re.findall(r"([^{}]+)\{([^{}]*)\}", css):
-        if ".stat" not in selector:
-            continue
-        if "nth-child(5)" not in selector and "last-child" not in selector:
-            continue
-        if span_re.search(declarations):
-            return True
+    for style in re.findall(r"<style[^>]*>(.*?)</style>", html, re.S):
+        for css in _media_blocks(style):
+            for selector, declarations in re.findall(
+                    r"([^{}]+)\{([^{}]*)\}", css):
+                if ".stat" not in selector:
+                    continue
+                if ("nth-child(5)" not in selector
+                        and "last-child" not in selector):
+                    continue
+                if span_re.search(declarations):
+                    return True
     return False
+
+
+class _BentoRowParser(HTMLParser):
+    """Collect tile--span-N values per .bento-row, bounded by each
+    row's matching closing </div> (tracked via <div> depth). Markup
+    after a row's close is never absorbed into that row."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.rows = []  # [(label, [spans])]
+        self._label = None
+        self._depth = 0
+        self._spans = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = attrs.get("class", "").split()
+        if self._label is None:
+            if tag == "div" and "bento-row" in classes:
+                self._label = attrs.get("data-row", "")
+                self._depth = 1
+                self._spans = []
+            return
+        if tag == "div":
+            self._depth += 1
+        for cls in classes:
+            match = re.fullmatch(r"tile--span-(\d+)", cls)
+            if match:
+                self._spans.append(int(match.group(1)))
+
+    def handle_endtag(self, tag):
+        if self._label is not None and tag == "div":
+            self._depth -= 1
+            if self._depth == 0:
+                self.rows.append((self._label, self._spans))
+                self._label = None
+                self._spans = []
 
 
 def check_grid_sums():
@@ -204,14 +279,11 @@ def check_grid_sums():
     html = _read_html()
     problems = []
     notes = []
-    row_starts = [(m.start(), m.group(1)) for m in re.finditer(
-        r'<div class="bento-row" data-row="([^"]*)">', html)]
+    parser = _BentoRowParser()
+    parser.feed(html)
+    row_starts = parser.rows
     if row_starts:
-        for i, (pos, label) in enumerate(row_starts):
-            end = (row_starts[i + 1][0] if i + 1 < len(row_starts)
-                   else len(html))
-            spans = [int(n) for n in
-                     re.findall(r"tile--span-(\d+)", html[pos:end])]
+        for label, spans in row_starts:
             total = sum(spans)
             if total != 12:
                 problems.append(f"row {label!r} sums to {total} "
@@ -284,7 +356,10 @@ def check_anchors():
 def check_bento_classes_present():
     name = "bento_classes_present"
     html = _read_html()
-    missing = [cls for cls in EXPECTED_BENTO_CLASSES if cls not in html]
+    tokens = set()
+    for value in re.findall(r"""class=["']([^"']*)["']""", html):
+        tokens.update(value.split())
+    missing = [cls for cls in EXPECTED_BENTO_CLASSES if cls not in tokens]
     if missing:
         return (name, False, "missing: " + ", ".join(missing))
     return (name, True, "all present: " + ", ".join(EXPECTED_BENTO_CLASSES))
@@ -293,7 +368,7 @@ def check_bento_classes_present():
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "--snapshot":
-        if SNAPSHOT.exists() and "--force" not in argv:
+        if SNAPSHOT.exists():
             print(f"REFUSE {SNAPSHOT} already exists -- the baseline "
                   f"snapshot is frozen and must never be regenerated.")
             return 1
