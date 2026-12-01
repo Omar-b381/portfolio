@@ -198,6 +198,45 @@ def check_baseline_snapshot():
             f"{len(current['numbers'])} numbers -- all match baseline")
 
 
+def check_hero_bento():
+    """Task 3: the hero is a .bento whose first tile in DOM is the
+    hero tile (span 8, .tile--hero) and whose second tile is the CTA
+    tile (span 4, .tile--cta). The profile links sit in a plain
+    .links-strip below the bento, and the stats carry .stats-strip
+    alongside .hero-stats (the JS count-up observer still finds
+    .hero-stats). Class-attribute strings are matched, not bare
+    substrings -- the bento CSS itself defines .tile--span-8 and
+    .tile--cta, so a bare find would compare CSS positions."""
+    name = "hero_bento"
+    html = _read_html()
+    problems = []
+    hero = 'class="tile tile--span-8 tile--hero"'
+    cta = 'class="tile tile--span-4 tile--cta"'
+    hero_pos = html.find(hero)
+    cta_pos = html.find(cta)
+    if hero_pos == -1:
+        problems.append(f"hero tile {hero} not found")
+    if cta_pos == -1:
+        problems.append(f"CTA tile {cta} not found")
+    if hero_pos != -1 and cta_pos != -1 and hero_pos > cta_pos:
+        problems.append("hero tile must come before the CTA tile in DOM "
+                        "(DOM order = RTL visual order)")
+    if 'class="bento-row" data-row="hero"' not in html:
+        problems.append('hero bento row wrapper '
+                        '<div class="bento-row" data-row="hero"> not found')
+    if 'class="links-strip"' not in html:
+        problems.append(".links-strip line below the bento not found")
+    if 'class="hero-stats stats-strip"' not in html:
+        problems.append('.hero-stats element must also carry .stats-strip '
+                        '(class="hero-stats stats-strip")')
+    if problems:
+        return (name, False, "; ".join(problems))
+    return (name, True,
+            "hero tile tile--span-8 tile--hero first in DOM, CTA tile "
+            "tile--span-4 tile--cta second; hero bento-row wrapped; "
+            ".links-strip present; .hero-stats carries .stats-strip")
+
+
 def check_metrics():
     name = "metrics"
     found = re.findall(r'class="metric">([^<]+)<', _read_html())
@@ -210,9 +249,13 @@ def check_metrics():
 def check_stats_order():
     name = "stats_order"
     html = _read_html()
-    start = html.find('class="hero-stats"')
-    if start == -1:
+    # Token-aware: the .hero-stats element also carries .stats-strip
+    # (Task 3 ruling b), so match a class attribute containing the
+    # hero-stats token instead of the exact class="hero-stats" string.
+    match = re.search(r'class="[^"]*\bhero-stats\b[^"]*"', html)
+    if match is None:
         return (name, False, ".hero-stats not found")
+    start = match.start()
     end = html.find("</header>", start)
     region = html[start:end if end != -1 else len(html)]
     found = re.findall(r'<div class="num count"[^>]*>([^<]+)<', region)
@@ -655,7 +698,7 @@ def main(argv=None):
               f"{counts['hrefs']} hrefs, {counts['numbers']} numbers")
         return 0
     results = [check_baseline_snapshot(), check_metrics(),
-               check_stats_order(), check_grid_sums(),
+               check_stats_order(), check_hero_bento(), check_grid_sums(),
                check_grid_rules(), check_physical_props(),
                check_anchors(), check_bento_classes_present(),
                check_bento_tokens()]
