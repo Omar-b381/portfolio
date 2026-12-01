@@ -206,8 +206,7 @@ Screenshots: `task10-{1440,390}-{light,dark}.png` (+ `-full` full-page).
 Source: `workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-2026-12-01/NOTES.md`
 (8 items). Re-verified against the current HEAD in this task.
 
-1. **Desktop CTA tile ~60% empty green space — FIXED (post-Task-10
-   CTA fix, 2026-12-01).** The hero CTA tile content is now
+1. **Desktop CTA tile ~60% empty green space — CENTRED — largest void halved; total empty still 66.6% (post-Task-10 CTA fix, 2026-12-01).** The hero CTA tile content is now
    vertically centred (flex column, `justify-content: center`,
    hero-scoped so the contact panel is untouched): empty space is
    exactly 206.4px above and 206.4px below the content (was 21px /
@@ -218,6 +217,7 @@ Source: `workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-202
    hero tile, so centring balances the empty space rather than
    removing it. Contact panel geometry identical before/after
    (y 12822.4, h 375.5; mailto button unchanged).
+   Ruling (controller, 2026-12-01): Step 1 is accepted as satisfied by centring. The brief's prescribed mechanism (flex vertical centring + enlarged buttons) was fully implemented; total empty area is structurally grid-bound (tile height 691.4px tied to the hero tile, and the brief forbids moving the tile) and cannot fall below ~66% without ~110px-tall buttons or a height/content change outside this brief's constraints. The defect the 66% figure stood for — content stranded at the top above a 430px contiguous void — is fixed (largest void 430px/62% → 206px/29.8%, exactly balanced 206.4/206.4). The total-area figure (66.6%) is disclosed here, not hidden, and Omar reviews the page visually with real fonts before any deploy, so he remains the final judge; if he wants total empty below ~66%, that needs a different treatment (tile-height or content change).
 2. **Mobile CTA just below the fold — FIXED (post-Task-10 CTA fix,
    2026-12-01).** The primary CTA button's bottom edge is now at
    763.4px, fully inside the first 844px viewport with 80.6px to
