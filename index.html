@@ -249,7 +249,7 @@
         /* Bento tiles (Task 1): values are theme-invariant -- --s-surface
            and --s-line already flip per theme, so one definition serves
            light and dark. Large hero tile overrides --tile-pad to 32px
-           per tile (Task 2, when the hero tile class exists). */
+           per tile (.tile--hero rule, Task 2). */
         --tile-bg: var(--s-surface);
         --tile-border: var(--s-line);
         --tile-radius: var(--p-radius-xl);
@@ -266,6 +266,47 @@
           --tile-pad: 16px;
         }
       }
+
+      /* bento:start */
+      /* Bento grid (Task 2): 12-col desktop / 6-col tablet / 1-col mobile.
+         Row wrappers are display: contents so tiles stay grid items of
+         .bento. All rules use logical properties only; spacing and
+         colours come from the Task 1 tokens -- nothing hardcoded here.
+         Mobile gap (12px) and tile padding (16px) come from the Task 1
+         :root overrides under 700px, not from rules here. */
+      .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--tile-gap); }
+      .bento-row { display: contents; }
+      .tile { background: var(--tile-bg); border: var(--tile-border); border-radius: var(--tile-radius); padding: var(--tile-pad); min-width: 0; }
+      .tile--span-4 { grid-column: span 4; }
+      .tile--span-5 { grid-column: span 5; }
+      .tile--span-6 { grid-column: span 6; }
+      .tile--span-7 { grid-column: span 7; }
+      .tile--span-8 { grid-column: span 8; }
+      .tile--span-12 { grid-column: span 12; }
+      /* Large hero tile (Task 1 handoff): wider padding, same tile. */
+      .tile--hero { --tile-pad: 32px; }
+      .tile--cta { background: var(--cta-tile-bg); color: var(--cta-tile-ink); }
+
+      /* Stats strip: independent grid, not part of the 12-col bento. */
+      .stats-strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--tile-gap); }
+
+      @media (max-width: 900px) {
+        .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+        /* Spans wider than the 6-col tablet grid go full-width. */
+        .tile--span-7, .tile--span-8, .tile--span-12 { grid-column: 1 / -1; }
+        .stats-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        /* 5th stat (6 منصات عمل حر) closes the strip spanning both
+           columns -- same height and type size as the others, centered
+           by the span itself, no extra emphasis. */
+        .stats-strip .stat:nth-child(5) { grid-column: span 2; }
+      }
+
+      @media (max-width: 700px) {
+        .bento { grid-template-columns: minmax(0, 1fr); }
+        /* Single column: every span goes full-width. */
+        .tile--span-4, .tile--span-5, .tile--span-6, .tile--span-7, .tile--span-8, .tile--span-12 { grid-column: 1 / -1; }
+      }
+      /* bento:end */
 
       /* ---------- Base (atoms) ---------- */
       * { box-sizing: border-box; }

@@ -10,6 +10,14 @@ from the bento design doc v2 + v2.1:
   * hero stat numbers in order
   * every .bento-row sums to exactly 12 columns; the stats strip has
     5 .stat elements with the 5th spanning 2 columns on mobile
+  * a .bento with no .bento-row wrapper FAILS (strict from Task 2 --
+    no fallback to the weaker total-spans check for that case), and
+    a .bento-row nested inside another .bento-row is flagged, never
+    silently merged into the outer row's total
+  * the grid rules exist: .bento (12-col desktop / 6-col tablet /
+    1-col mobile), the six pinned span classes, .tile--cta,
+    .tile--hero (--tile-pad: 32px), .stats-strip (5-col desktop /
+    2-col tablet/mobile, 5th .stat spanning 2)
   * only logical CSS properties inside the bento block
     (/* bento:start */ ... /* bento:end */)
   * every href="#..." has a matching id="..."
@@ -233,6 +241,40 @@ def _media_blocks(css):
     return blocks
 
 
+def _media_inner(css, max_width):
+    """Inner text of the first @media (max-width: <max_width>px) block
+    in css, brace-matched; None when no such block exists."""
+    for match in re.finditer(
+            r"@media\s*\([^)]*max-width:\s*(\d+)px[^)]*\)", css):
+        if int(match.group(1)) != max_width:
+            continue
+        open_brace = css.find("{", match.start())
+        if open_brace == -1:
+            continue
+        depth = 1
+        i = open_brace + 1
+        while i < len(css) and depth:
+            if css[i] == "{":
+                depth += 1
+            elif css[i] == "}":
+                depth -= 1
+            i += 1
+        return css[open_brace + 1:i - 1]
+    return None
+
+
+def _bento_block(html):
+    """CSS between /* bento:start */ and /* bento:end */; empty string
+    when the markers are missing."""
+    start_marker = "/* bento:start */"
+    end_marker = "/* bento:end */"
+    start = html.find(start_marker)
+    end = html.find(end_marker)
+    if start == -1 or end == -1 or end <= start:
+        return ""
+    return html[start:end]
+
+
 def _fifth_stat_spans_two_on_mobile(html):
     """True if a rule for the 5th (or last) .stat, inside an @media
     block, sets grid-column to span 2 columns (span 2, 1 / -1, or
@@ -256,14 +298,19 @@ def _fifth_stat_spans_two_on_mobile(html):
 class _BentoRowParser(HTMLParser):
     """Collect tile--span-N values per .bento-row, bounded by each
     row's matching closing </div> (tracked via <div> depth). Markup
-    after a row's close is never absorbed into that row."""
+    after a row's close is never absorbed into that row. A .bento-row
+    nested inside another .bento-row is recorded in .nested as
+    (outer_label, nested_label) and its spans are NOT collected into
+    the outer row's total -- nested rows are flagged, never merged."""
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.rows = []  # [(label, [spans])]
+        self.nested = []  # [(outer_label, nested_label)]
         self._label = None
         self._depth = 0
         self._spans = []
+        self._nested_depth = 0
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -273,9 +320,19 @@ class _BentoRowParser(HTMLParser):
                 self._label = attrs.get("data-row", "")
                 self._depth = 1
                 self._spans = []
+                self._nested_depth = 0
             return
         if tag == "div":
             self._depth += 1
+            if "bento-row" in classes:
+                if self._nested_depth == 0:
+                    self.nested.append((self._label,
+                                        attrs.get("data-row", "")))
+                self._nested_depth += 1
+            elif self._nested_depth > 0:
+                self._nested_depth += 1
+        if self._nested_depth > 0:
+            return
         for cls in classes:
             match = re.fullmatch(r"tile--span-(\d+)", cls)
             if match:
@@ -284,6 +341,8 @@ class _BentoRowParser(HTMLParser):
     def handle_endtag(self, tag):
         if self._label is not None and tag == "div":
             self._depth -= 1
+            if self._nested_depth > 0:
+                self._nested_depth -= 1
             if self._depth == 0:
                 self.rows.append((self._label, self._spans))
                 self._label = None
@@ -298,6 +357,9 @@ def check_grid_sums():
     parser = _BentoRowParser()
     parser.feed(html)
     row_starts = parser.rows
+    for outer_label, nested_label in parser.nested:
+        problems.append(f"nested .bento-row {nested_label!r} inside row "
+                        f"{outer_label!r} -- flagged, not merged")
     if row_starts:
         for label, spans in row_starts:
             total = sum(spans)
@@ -306,11 +368,25 @@ def check_grid_sums():
                                 f"(spans {spans}), expected 12")
             else:
                 notes.append(f"row {label!r} = 12")
+    elif any("bento" in value.split()
+             for value in re.findall(r"""class=["']([^"']*)["']""", html)):
+        # Strict from Task 2 (Omar's instruction): a .bento with no
+        # .bento-row wrapper FAILS -- no weaker-check fallback.
+        problems.append(".bento exists without a .bento-row wrapper -- "
+                        "every bento row must be wrapped in "
+                        "<div class=\"bento-row\" data-row=\"...\">")
     else:
-        # No row can be wrapped yet: weaker check, named, never silent.
-        spans = [int(n) for n in re.findall(r"tile--span-(\d+)", html)]
+        # No .bento in the markup yet: weaker check, named, never silent.
+        # Count span classes in HTML class attributes ONLY -- the bento
+        # CSS itself defines .tile--span-N selectors, which must not be
+        # counted as markup spans (they made the old whole-document
+        # scan report 111 after Task 2 added the rules).
+        spans = []
+        for value in re.findall(r"""class=["']([^"']*)["']""", html):
+            spans += [int(n) for n in re.findall(r"tile--span-(\d+)",
+                                                  value)]
         total = sum(spans)
-        notes.append(f"no .bento-row wrappers found -- weaker check used: "
+        notes.append(f"no .bento in markup yet -- weaker check used: "
                      f"total spans {total}, {total} % 12 == {total % 12}")
         if total % 12 != 0:
             problems.append(f"total spans {total} not divisible by 12")
@@ -328,6 +404,77 @@ def check_grid_sums():
     if problems:
         return (name, False, "; ".join(notes + problems))
     return (name, True, "; ".join(notes))
+
+
+def check_grid_rules():
+    """Task 2: the bento grid rules exist inside the bento block --
+    .bento (12-col desktop / 6-col tablet / 1-col mobile), the six
+    pinned span classes, .bento-row as display: contents, .tile--cta,
+    the large-hero-tile --tile-pad: 32px override (.tile--hero), and
+    .stats-strip (5-col desktop / 2-col tablet-mobile). Physical
+    properties inside the block are covered separately by
+    check_physical_props."""
+    name = "grid_rules"
+    html = _read_html()
+    block = _bento_block(html)
+    if not block:
+        return (name, False,
+                "bento markers missing (need /* bento:start */ and "
+                "/* bento:end */ in the CSS)")
+    problems = []
+    if ".bento" not in block or "display: grid" not in block:
+        problems.append(".bento display: grid rule missing")
+    if "grid-template-columns: repeat(12, minmax(0, 1fr))" not in block:
+        problems.append(".bento is not repeat(12, minmax(0, 1fr)) "
+                        "on desktop")
+    if ".bento-row" not in block or "display: contents" not in block:
+        problems.append(".bento-row display: contents rule missing "
+                        "(rows must not break the outer grid)")
+    for span in (4, 5, 6, 7, 8, 12):
+        if f".tile--span-{span}" not in block:
+            problems.append(f".tile--span-{span} rule missing")
+        elif f"grid-column: span {span}" not in block:
+            problems.append(f".tile--span-{span} is not "
+                            f"grid-column: span {span}")
+    if ".tile--cta" not in block:
+        problems.append(".tile--cta rule missing")
+    else:
+        if "var(--cta-tile-bg)" not in block:
+            problems.append(".tile--cta does not use --cta-tile-bg")
+        if "var(--cta-tile-ink)" not in block:
+            problems.append(".tile--cta does not use --cta-tile-ink")
+    if ".tile--hero" not in block or "--tile-pad: 32px" not in block:
+        problems.append("large-hero-tile override missing "
+                        "(.tile--hero { --tile-pad: 32px; })")
+    if ".stats-strip" not in block:
+        problems.append(".stats-strip rule missing")
+    elif "grid-template-columns: repeat(5, minmax(0, 1fr))" not in block:
+        problems.append(".stats-strip is not repeat(5, minmax(0, 1fr)) "
+                        "on desktop")
+    tablet = _media_inner(block, 900)
+    if tablet is None:
+        problems.append("no @media (max-width: 900px) block in bento CSS")
+    else:
+        if (".bento" not in tablet
+                or "repeat(6, minmax(0, 1fr))" not in tablet):
+            problems.append(".bento is not repeat(6, minmax(0, 1fr)) "
+                            "at <= 900px")
+        if (".stats-strip" not in tablet
+                or "repeat(2, minmax(0, 1fr))" not in tablet):
+            problems.append(".stats-strip is not repeat(2, minmax(0, 1fr)) "
+                            "at <= 900px")
+    mobile = _media_inner(block, 700)
+    if mobile is None:
+        problems.append("no @media (max-width: 700px) block in bento CSS")
+    elif (".bento" not in mobile
+            or "grid-template-columns: minmax(0, 1fr)" not in mobile):
+        problems.append(".bento is not a single column at <= 700px")
+    if problems:
+        return (name, False, "; ".join(problems))
+    return (name, True,
+            ".bento 12/6/1 cols; spans 4/5/6/7/8/12; .bento-row contents; "
+            ".tile--cta token colours; .tile--hero --tile-pad 32px; "
+            ".stats-strip 5 cols / 2 cols tablet-mobile")
 
 
 def check_physical_props():
@@ -442,8 +589,9 @@ def main(argv=None):
         return 0
     results = [check_baseline_snapshot(), check_metrics(),
                check_stats_order(), check_grid_sums(),
-               check_physical_props(), check_anchors(),
-               check_bento_classes_present(), check_bento_tokens()]
+               check_grid_rules(), check_physical_props(),
+               check_anchors(), check_bento_classes_present(),
+               check_bento_tokens()]
     for check_name, ok, detail in results:
         print(("PASS" if ok else "FAIL") + f" {check_name}: {detail}")
     return 0 if all(r[1] for r in results) else 1
