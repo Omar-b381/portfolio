@@ -1,9 +1,10 @@
 # Bento redesign — verification report (Task 10)
 
-Branch: `bento-redesign`, HEAD after Task 10 (see git log).
+Branch: `bento-redesign`, HEAD `95677b9` (post-CTA-fix; Task 10 state at `2977e02`).
 Date: 2026-12-01. Page: the built `index.html` from Tasks 1–9.
-Checker: `python3 checks/check_bento.py` — **20/20 PASS** (19 from Task 10
-+ new `tablet_sums`, added in the final-review fix wave below).
+Checker: `python3 checks/check_bento.py` — **21/21 PASS** (19 from Task 10
++ `tablet_sums`, added in the final-review fix wave below, + `hero_cta_css`,
+added in the CTA fix round).
 
 Method: headless Chromium (puppeteer-core, system Chrome
 `/opt/meta-chromium/chrome`), `file://` URL, `prefers-color-scheme`
@@ -41,7 +42,7 @@ fonts on the live site.
 
 | Gate | Result | Location / evidence |
 |---|---|---|
-| Static checker (content verbatim vs frozen baseline, grid sums, tokens, anchors, JS selectors) | PASS — 20/20 | `python3 checks/check_bento.py`, exit 0. Baseline: 416 texts, 23 hrefs, 107 numbers, all match `checks/baseline_snapshot.json` (frozen, untouched). |
+| Static checker (content verbatim vs frozen baseline, grid sums, tokens, anchors, JS selectors) | PASS — 21/21 | `python3 checks/check_bento.py`, exit 0. Baseline: 416 texts, 23 hrefs, 107 numbers, all match `checks/baseline_snapshot.json` (frozen, untouched). |
 | Contrast ≥ 4.5:1 body / ≥ 3:1 large headings | PASS | Table below. Light minimum 6.37:1 (`.brand b`); dark minimum 7.40:1 (`.hero-stats .num`). Large heading `h1`: 18.32:1 light, 16.57:1 dark. No WCAG level is claimed beyond these measured ratios. |
 | Visible focus on every interactive element | PASS | Every Tab stop (31 at 1440px, 24 at 390px) matches `:focus-visible` with `outline: solid 3px` gold — light `rgb(124, 85, 16)`, dark `rgb(227, 179, 76)` — `box-shadow: none`. No stop without a visible ring. See "Tab order". |
 | No horizontal overflow from 280px up | PASS (after two minimal gate-driven fixes in `index.html`, see below) | `documentElement.scrollWidth == clientWidth` at 280, 320, 390, 768, 1440 in all four configs. BEFORE the fix this gate FAILED at 280/320 (`scrollWidth` 336 > viewport). |
@@ -108,8 +109,10 @@ both spilling left in RTL:
    ≥ 360px; screenshots `task10-facts-el-{280,320}.png`).
 
 No text, href, or number changed; the static checker still passes 20/20
-after the fix wave (19/19 at the time of this task) and page heights are
-unchanged (13,516px at 1440px, 21,082px at 390px).
+after the fix wave — the count at the end of the final-review fix wave
+(HEAD `2977e02`; 19/19 at the time of Task 10) — and page heights are
+unchanged (13,516px at 1440px, 21,082px at 390px; the 21,082px figure is
+the Task 10 pre-CTA-fix measurement at 390px).
 
 Known cosmetic wart left at ≤ 320px (not a gate failure): inside the
 narrow diagram nodes, `overflow-wrap: anywhere` breaks long Latin words
@@ -228,8 +231,11 @@ Source: `workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-202
    padding 32→16px; lead/sub smaller). Stats strip intact below
    (y 919..1313.5, 5th stat «6» still spanning 2 columns); links
    strip intact (y 843..887). Mobile page height 20,959→20,700px
-   in this run's measurements (brief baseline 21,082px was measured
-   with a different viewport height).
+   in this run's measurements (390×844) — a −259px change within this
+   harness, from the hero tile shrinking 746.6→523.1px (223.5px) plus
+   surrounding reflow. The brief baseline 21,082px is the Task 10
+   measurement, taken with a different harness/viewport height, so
+   21,082−20,700 = 382px is not the fix delta.
 3. **Role-label wrap puts the gold dash on the continuation line (mobile)
    — CONFIRMED, deferred.** Re-observed in `task10-390-light.png` and
    `task10-390-dark.png`: «MACHINE LEARNING ENGINEER» and «AI AUTOMATION
@@ -243,9 +249,10 @@ Source: `workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-202
    Featured tiles + 10 rows, GitHub links exactly once each (checker
    `projects_bento` PASS), no overflow; seen again in the Task 10
    full-page screenshots.
-5. **Mobile page length 21,082px (~25 screens), contact at ~screen 24 —
-   CONFIRMED, accepted as-is.** Re-measured 21,082px at 390px (13,516px
-   at 1440px). This is the known price of the v2 all-open design (no
+5. **Mobile page length 20,700px (~24.5 screens at an 844px viewport), contact at ~screen 24 —
+   CONFIRMED, accepted as-is.** Re-measured 20,700px at 390px in the
+   CTA-fix harness (13,516px at 1440px is the Task 10 measurement); the
+   earlier Task 10 figure was 21,082px at 390px. This is the known price of the v2 all-open design (no
    accordion); Omar was already shown the number before Task 9. No gate
    fails because of it.
 6. **Dark mode fine in both widths — confirmed as-is, no action.**
@@ -289,7 +296,9 @@ Source: `workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-202
   final whole-branch review verdict was "Ready to merge? With fixes"
   (0 Critical, 4 Important, 5 Minor), and the final-review fix wave
   addressed all findings (I-1–I-4 + M-1–M-4; M-5 dead-CSS cleanup
-  stays deferred) and re-verified **20/20 PASS** — see the
+  stays deferred) and re-verified **20/20 PASS** at the end of the
+  final-review fix wave (HEAD `2977e02`), before the CTA fix round
+  added the 21st check — see the
   "Final-review fix wave (2026-12-01)" section below.
 
 ## 10-second test (Step 6)
@@ -315,7 +324,7 @@ Whole-branch review verdict: "Ready to merge? With fixes" — 0 Critical,
 4 Important, 5 Minor. This wave fixed I-1–I-4 + M-1–M-4 (+ the triaged
 must-fix deferred items). M-5 dead-CSS cleanup stays deferred for a
 post-merge pass. No text, href, or number changed; checker now **20/20
-PASS** (new `tablet_sums`); `checks/baseline_snapshot.json` frozen
+PASS** at the end of the final-review fix wave (HEAD `2977e02`; new `tablet_sums`); `checks/baseline_snapshot.json` frozen
 (sha256 `ba2c998f…` unchanged); nothing pushed, merged, or deployed.
 
 - **I-1 — Tablet (701–900px) rows ragged.** The ≤900px block remapped
@@ -327,7 +336,7 @@ PASS** (new `tablet_sums`); `checks/baseline_snapshot.json` frozen
   line-wrapping at 6 columns per `.bento-row`, and requires every
   visual tablet line to sum to exactly 6 — TDD: RED first (19/20,
   `tablet_sums` FAIL listing `[6, 4]`, `[6, 5]`, `[4, 4, 4]` lines),
-  then GREEN 20/20. Headless 768px geometry (light + dark, identical):
+  then GREEN 20/20 (fix-wave state, HEAD `2977e02`). Headless 768px geometry (light + dark, identical):
   every row's visual lines total 100% of the grid width (span-3 pairs
   48.3% + 48.3% + the 24px gap); `scrollWidth == clientWidth` (768).
   Screenshots `fixwave-768-{light,dark}.png` (+ `-full`),
@@ -361,8 +370,9 @@ PASS** (new `tablet_sums`); `checks/baseline_snapshot.json` frozen
   a deficit propagating all the way to EOF (truncation): the parser
   closes a row on *any* `</div>` that brings its depth to 0, so an
   ancestor's close absorbs a single deleted tile close and the row
-  still sums to 12. The confirmation review showed the pre-fix
-  checker still passing 20/20 with the contact tile's closing
+  still sums to 12. The confirmation review showed the pre-div-balance
+  checker (HEAD `2977e02`, before the confirmation-review fix wave added
+  the balance check) still passing 20/20 with the contact tile's closing
   `</div>` deleted, and with the tile + row closes both deleted, so
   the negative test as originally written did not reproduce. The
   checker now ALSO runs a document-level `<div>`/`</div>` balance
@@ -404,7 +414,7 @@ PASS** (new `tablet_sums`); `checks/baseline_snapshot.json` frozen
 
 - `checks/check_bento.py` — added `test_report_exists` as the 19th check
   (brief Step 1, adapted to the checker's `(name, ok, detail)` tuple
-  convention) + `import os`. TDD: RED first — `18/19, FAIL report_exists:
+  convention) + `import os`. TDD (Task 10): RED first — `18/19, FAIL report_exists:
   checks/REPORT.md does not exist yet` (exit 1) — then GREEN after this
   report was written (`19/19`, exit 0).
 - `checks/REPORT.md` — this file (created).
@@ -413,6 +423,18 @@ PASS** (new `tablet_sums`); `checks/baseline_snapshot.json` frozen
   ≤ 360px `aspect-ratio: 1 / 1.15` rule; `.fact .num` `flex: none` →
   `flex: 0 1 auto`. No text, href, or number changed.
 - `checks/baseline_snapshot.json` — untouched (frozen).
+- Final-review fix wave (`d62cef0..2977e02`): new `tablet_sums` check in
+  `checks/check_bento.py` (checker 19/19 → 20/20); Task 10 scripts and
+  JSON copied verbatim into `checks/evidence/`; tablet-span and
+  services-chrome CSS fixes in `index.html`. No text, href, or number
+  changed.
+- CTA fix round (`a589343`, `4d133b8`, `95677b9`): hero CTA tile centred
+  and mobile CTA brought above the fold, CSS only (`a589343`); report
+  wording and controller ruling recorded (`4d133b8`); new `hero_cta_css`
+  check plus the `<div>` balance check (`_DivBalanceParser` wired into
+  `grid_sums`/`tablet_sums`) (`95677b9`) — checker 20/20 → 21/21.
+- Checker count history: 19/19 at Task 10 → 20/20 after the
+  final-review fix wave → 21/21 after the CTA fix round.
 - Screenshots archived (outside the repo) in
   `workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-2026-12-01/task10-*.png`.
 - Nothing pushed, merged, or deployed; live site untouched.
