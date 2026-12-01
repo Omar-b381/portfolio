@@ -280,6 +280,69 @@ def check_about_services_experience_bento():
             f"tiles; bento rows about/services/experience wrapped")
 
 
+def check_task4_review_fixes():
+    """Task 4 fix round 1 (review I-1, I-2): the stylesheet
+    reconciliation rules for the Task 4 tiles.
+
+    I-1: `.exp.tile` restores the tile padding token and one
+    consistent border on all four sides, and sits after
+    `.exp:last-child` in the stylesheet so it wins at equal
+    specificity (both are two-class selectors) -- including that
+    rule's border-bottom.
+    I-2: `.about-facts.tile` carries the 2-column facts layout in
+    the stylesheet (column-gap token only) with a single-column
+    fallback under the 700px bento mobile breakpoint, and no inline
+    style remains on the facts tile."""
+    name = "task4_review_fixes"
+    html = _read_html()
+    style_match = re.search(r"<style>(.*?)</style>", html, re.S)
+    style = style_match.group(1) if style_match else ""
+    problems = []
+
+    exp_match = re.search(r"\.exp\.tile\s*\{([^}]*)\}", style)
+    if not exp_match:
+        problems.append(".exp.tile reconciliation rule not found")
+    else:
+        body = exp_match.group(1)
+        if "padding: var(--tile-pad)" not in body:
+            problems.append(".exp.tile does not restore padding "
+                            "var(--tile-pad)")
+        if "border: var(--p-border-1) solid var(--tile-border)" not in body:
+            problems.append(".exp.tile does not set a single consistent "
+                            "border var(--p-border-1) solid "
+                            "var(--tile-border)")
+        last_child_pos = style.find(".exp:last-child")
+        if last_child_pos == -1 or exp_match.start() < last_child_pos:
+            problems.append(".exp.tile must come after .exp:last-child "
+                            "to win at equal specificity")
+
+    facts_match = re.search(r"\.about-facts\.tile\s*\{([^}]*)\}", style)
+    if not facts_match:
+        problems.append(".about-facts.tile rule not found")
+    else:
+        body = facts_match.group(1)
+        if "grid-template-columns: repeat(2, minmax(0, 1fr))" not in body:
+            problems.append(".about-facts.tile is not 2-column on desktop")
+        if "column-gap: var(--p-space-5)" not in body:
+            problems.append(".about-facts.tile column-gap is not "
+                            "var(--p-space-5)")
+    if not re.search(
+            r"@media\s*\(max-width:\s*700px\)\s*\{[^}]*"
+            r"\.about-facts\.tile\s*\{[^}]*"
+            r"grid-template-columns:\s*minmax\(0,\s*1fr\)", style):
+        problems.append(".about-facts.tile has no single-column fallback "
+                        "under 700px")
+    for tag in re.findall(r"<[^>]*about-facts[^>]*>", html):
+        if "style=" in tag:
+            problems.append("facts tile still carries an inline style")
+    if problems:
+        return (name, False, "; ".join(problems))
+    return (name, True,
+            ".exp.tile restores tile padding + one border, after "
+            ".exp:last-child; .about-facts.tile is 2-col desktop / "
+            "1-col under 700px with no inline style")
+
+
 def check_metrics():
     name = "metrics"
     found = re.findall(r'class="metric">([^<]+)<', _read_html())
@@ -745,7 +808,8 @@ def main(argv=None):
                check_grid_rules(), check_physical_props(),
                check_anchors(), check_bento_classes_present(),
                check_bento_tokens(),
-               check_about_services_experience_bento()]
+               check_about_services_experience_bento(),
+               check_task4_review_fixes()]
     for check_name, ok, detail in results:
         print(("PASS" if ok else "FAIL") + f" {check_name}: {detail}")
     return 0 if all(r[1] for r in results) else 1
