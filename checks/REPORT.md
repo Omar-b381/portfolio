@@ -450,3 +450,17 @@ Div-balance check: works as claimed — wired into both `grid_sums` and `tablet_
 - Screenshots archived (outside the repo) in
   `workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-2026-12-01/task10-*.png`.
 - Nothing pushed, merged, or deployed; live site untouched.
+
+## Deployment note (2026-12-01)
+
+- **10-second test: NOT run.** No participants were ever provided despite
+  repeated asks (Pause 2 after Task 8, and again before Task 10). No
+  participant names, answers, or pass/fail were invented or recorded. If
+  Omar later provides participants, the test can still be run against the
+  live site and the answers recorded here verbatim.
+- **Deploy authorized by Omar's explicit instruction of 1 Dec 2026
+  ("كمل للنهاية")**, with `checks/REPORT.md` approved and the deferred
+  desktop CTA 66.6% empty-space decision resolved as-is.
+- This note supersedes the "Nothing pushed, merged, or deployed; live site
+  untouched" line above: `bento-redesign` was merged into `main` and
+  pushed to origin on 2026-12-01 (see "Live verification" below).
