@@ -462,5 +462,18 @@ Div-balance check: works as claimed — wired into both `grid_sums` and `tablet_
   ("كمل للنهاية")**, with `checks/REPORT.md` approved and the deferred
   desktop CTA 66.6% empty-space decision resolved as-is.
 - This note supersedes the "Nothing pushed, merged, or deployed; live site
-  untouched" line above: `bento-redesign` was merged into `main` and
-  pushed to origin on 2026-12-01 (see "Live verification" below).
+  untouched" line above in part: `bento-redesign` was merged into `main`
+  LOCALLY on 2026-12-01 (fast-forward 1a430d6..c8e09d2, checker 21/21 PASS
+  on the merged tree). The push to origin did NOT happen — see "Push
+  blocked" below.
+- **Push blocked (2026-12-01):** `git push origin main` failed with
+  `fatal: could not read Username for 'https://github.com': No such device
+  or address` (exit 128). No git credential helper is configured in this
+  environment, `gh` is not logged in, and SSH to github.com is blocked by
+  the egress proxy. The GitHub connector (MCP) is connected and offers
+  `push_files`, but a snapshot push cannot carry the local merge history,
+  so it was not used — the merge must be pushed via git once credentials
+  are available.
+- **Live verification: NOT done** — nothing was pushed, so
+  https://omarbuilds.tech still serves the previous version. Verify after
+  the push succeeds.
