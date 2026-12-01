@@ -847,6 +847,74 @@ def check_case_bento():
             "numbers intact")
 
 
+def check_systems_bento():
+    """Task 6: the systems are bento -- S.01 span 8 + S.02 span 4,
+    S.03 + S.04 + S.05 span 4 each, S.06 span 12 as the full-width
+    closing tile, each row wrapped in its own .bento-row
+    (systems-a / systems-b / systems-c).
+
+    The brief's Step 1 test ("S.06" in html + a span-12 tile exists)
+    would already pass after Task 5 (the case panel is a span-12
+    tile), so it cannot prove this task did anything. This check
+    instead pins S.06 inside a tile--span-12 tile and verifies the
+    systems row sums exactly (8+4, 4+4+4, 12) via the row parser.
+
+    Span counts are token-aware, not exact class-attribute strings:
+    the tiles keep their semantic class (.sys) because the existing
+    descendant CSS (.sys h3, .sys p, .sys .sys-num, ...) depends on
+    it. The row sums themselves are verified independently by
+    check_grid_sums. All six descriptions and tag lines are kept
+    verbatim (covered in full by check_baseline_snapshot); the
+    S.01--S.06 kickers already exist in the page and are reused
+    as-is -- no new kicker text is invented here."""
+    name = "systems_bento"
+    html = _read_html()
+    problems = []
+    parser = _BentoRowParser()
+    parser.feed(html)
+    rows = dict(parser.rows)
+    expected_rows = {"systems-a": [8, 4], "systems-b": [4, 4, 4],
+                     "systems-c": [12]}
+    for label, expected in expected_rows.items():
+        if label not in rows:
+            problems.append(f'bento row wrapper data-row="{label}" '
+                            f"not found")
+        elif rows[label] != expected:
+            problems.append(f"row {label!r} spans {rows[label]}, "
+                            f"expected {expected}")
+    expected_spans = {"S.01": 8, "S.02": 4, "S.03": 4,
+                      "S.04": 4, "S.05": 4, "S.06": 12}
+    for match in re.finditer(
+            r'<article([^>]*)>(.*?)</article>', html, re.S):
+        body = match.group(2)
+        num_match = re.search(r"S\.0\d", body)
+        if not num_match:
+            continue
+        num = num_match.group(0)
+        if num not in expected_spans:
+            continue
+        # Parse the class attribute exactly: the opening tag may carry
+        # several attributes, so match class="..." rather than splitting
+        # the whole tag.
+        class_match = re.search(r"""class=["']([^"']*)["']""",
+                                match.group(0))
+        tokens = set(class_match.group(1).split()) if class_match else set()
+        if "tile" not in tokens:
+            problems.append(f"{num} article is not a .tile")
+        elif f"tile--span-{expected_spans[num]}" not in tokens:
+            problems.append(f"{num} article is not "
+                            f"tile--span-{expected_spans[num]}")
+    for num in expected_spans:
+        if num not in html:
+            problems.append(f"{num} kicker not found")
+    if problems:
+        return (name, False, "; ".join(problems))
+    return (name, True,
+            "S.01 span-8 + S.02 span-4, S.03/S.04/S.05 span-4 each, "
+            "S.06 span-12 full-width closing tile; bento rows "
+            "systems-a/systems-b/systems-c wrapped")
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "--snapshot":
@@ -869,7 +937,8 @@ def main(argv=None):
                check_anchors(), check_bento_classes_present(),
                check_bento_tokens(),
                check_about_services_experience_bento(),
-               check_task4_review_fixes(), check_case_bento()]
+               check_task4_review_fixes(), check_case_bento(),
+               check_systems_bento()]
     for check_name, ok, detail in results:
         print(("PASS" if ok else "FAIL") + f" {check_name}: {detail}")
     return 0 if all(r[1] for r in results) else 1

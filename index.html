@@ -748,6 +748,15 @@
       @media (max-width: 900px) { .sys-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
       @media (max-width: 600px) { .sys-grid { grid-template-columns: minmax(0, 1fr); } }
       .sys { background: var(--c-card-bg); border: var(--p-border-1) solid var(--c-card-line); border-radius: var(--c-card-radius); padding: var(--p-space-6); display: flex; flex-direction: column; gap: var(--p-space-2); min-width: 0; }
+      /* Task 6: the systems cards are .tile, so .sys's 16px card radius
+         must not override the tile chrome -- restore the tile padding
+         token, one consistent tile border and the tile radius. The
+         padding matters under 700px too: --tile-pad drops to 16px
+         there while .sys's 24px would not. Background and border
+         colour already equal the tile tokens (--c-card-bg is
+         var(--s-surface), --c-card-line is var(--s-line)), so they
+         need no override. Tokens only. */
+      .sys.tile { padding: var(--tile-pad); border: var(--p-border-1) solid var(--tile-border); border-radius: var(--tile-radius); }
       .sys .sys-num { font-family: var(--p-font-mono); color: var(--s-accent-text); font-weight: 600; font-size: .95rem; }
       .sys h3 { font-size: 1.12rem; font-weight: 800; }
       .sys p { color: var(--s-text-2); margin: 0; font-size: .97rem; flex: 1; }
@@ -1238,43 +1247,49 @@
         <div class="wrap">
           <div class="sec-head"><span class="sec-num">05</span><h2>أنظمة الأتمتة</h2></div>
           <p class="sec-lead">ستة أنظمة أتمتة مبنية ومشغّلة فعليًا: من وكيل محادثة بيرد على العملاء، لنشر تلقائي، لبوتات تقارير وتحليل.</p>
-          <div class="sys-grid">
-            <article class="sys">
+          <div class="bento">
+            <div class="bento-row" data-row="systems-a">
+          <article class="sys tile tile--span-8">
               <span class="sys-num">S.01</span>
               <h3>وكيل Data Analyzer AR</h3>
               <p>وكيل ذكاء اصطناعي من 60 عقدة n8n بيرد على رسائل ماسنجر وإنستجرام، بقاعدة معرفة Supabase من 9 جداول و7 خدمات و27 سؤال تأهيل و11 سياسة، وتصنيف نية بـ Gemini، وحارس برمجي يمنع أي ذكر للأسعار.</p>
               <div class="tags"><span class="tag">n8n</span><span class="tag">Supabase</span><span class="tag">Gemini</span></div>
             </article>
-            <article class="sys">
+            <article class="sys tile tile--span-4">
               <span class="sys-num">S.02</span>
               <h3>نظام النشر التلقائي</h3>
               <p>نشر مجدول من Google Sheets إلى فيسبوك وإنستجرام، بموافقة بريدية بنافذة 10 دقائق قبل النشر، وتنبيهات تليجرام بالنجاح والفشل. بيفحص الجدول كل 5 دقائق وينشر منشورًا واحدًا كحد أقصى في كل تشغيل.</p>
               <div class="tags"><span class="tag">n8n</span><span class="tag">Google Sheets</span><span class="tag">Telegram</span></div>
             </article>
-            <article class="sys">
+            </div>
+            <div class="bento-row" data-row="systems-b">
+            <article class="sys tile tile--span-4">
               <span class="sys-num">S.03</span>
               <h3>بوت تليجرام لتحليل المبيعات</h3>
               <p>بوت تليجرام عربي لتحليل المبيعات والإجابة عن أسئلة الأرقام من البيانات مباشرة، مبني بـ n8n و Gemini و Supabase.</p>
               <div class="tags"><span class="tag">Telegram Bot</span><span class="tag">n8n</span><span class="tag">Gemini</span></div>
             </article>
-            <article class="sys">
+            <article class="sys tile tile--span-4">
               <span class="sys-num">S.04</span>
               <h3>شات بوت متعدد العملاء</h3>
               <p>نظام شات بوت لماسنجر وإنستجرام قابل للتوسع لعدة عملاء (Multi-tenant)، بقاعدة معرفة وسياسات منفصلة لكل عميل عبر Facebook Graph API.</p>
               <div class="tags"><span class="tag">Messenger</span><span class="tag">Instagram</span><span class="tag">Graph API</span></div>
             </article>
-            <article class="sys">
+            <article class="sys tile tile--span-4">
               <span class="sys-num">S.05</span>
               <h3>سلسلة ريلز الشات بوت</h3>
               <p>5 ريلز تعليمية عن وكيل المحادثة الآلي، اتبنت واترفعت واتجدولت واتنشرت عبر نظام النشر التلقائي نفسه: خط إنتاج محتوى كامل من الجدول للنشر.</p>
               <div class="tags"><span class="tag">Reels</span><span class="tag">Facebook</span><span class="tag">Instagram</span></div>
             </article>
-            <article class="sys">
+            </div>
+            <div class="bento-row" data-row="systems-c">
+          <article class="sys tile tile--span-12">
               <span class="sys-num">S.06</span>
               <h3>خطوط محتوى بالذكاء الاصطناعي</h3>
               <p>خطوط إنتاج محتوى دوري بتجمع من خلاصات RSS وتولّد المحتوى بـ Cloudflare Workers AI وتحفظه على Google Drive جاهزًا للنشر.</p>
               <div class="tags"><span class="tag">Cloudflare Workers AI</span><span class="tag">RSS</span><span class="tag">Drive</span></div>
             </article>
+            </div>
           </div>
         </div>
       </section>
