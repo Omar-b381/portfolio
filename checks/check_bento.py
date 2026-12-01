@@ -1203,6 +1203,152 @@ def check_task8_sections():
             "place")
 
 
+def check_cta_and_js_selectors():
+    """Task 9: #contact is one full-width CTA tile, the footer text
+    is unchanged, and the <script> still references the classes/ids
+    the count-up, copy-email and theme toggle depend on.
+
+    The brief's Step 1 assertions alone would PASS on the pre-Task-9
+    file: 'id="contact"', the mailto, 'id="themeBtn"', 'id="copyMail"',
+    "querySelector('.hero-stats')" and "querySelectorAll('.count')"
+    are all already present -- no class renamed in Tasks 3-8 is
+    referenced by the script, so no JS selector needed renaming in
+    this task (the manual/headless browser check is the real gate
+    for the three behaviours; recorded honestly). The structural pins
+    below are what make this check FAIL before the conversion: the
+    contact section must hold a .bento-row[data-row="contact"]
+    summing to 12 whose tile carries .cta-panel + .tile +
+    .tile--span-12 + .tile--cta, keeping the question, paragraph,
+    mailto button, copy-email button and the three links."""
+    name = "cta_and_js_selectors"
+    html = _read_html()
+    problems = []
+    # Brief Step 1, verbatim.
+    if 'id="contact"' not in html or 'mailto:omar.work381@gmail.com' \
+            not in html:
+        problems.append('id="contact" and/or '
+                        'mailto:omar.work381@gmail.com not found')
+    if 'id="themeBtn"' not in html or 'id="copyMail"' not in html:
+        problems.append('id="themeBtn" and/or id="copyMail" not found')
+    if "querySelector('.hero-stats')" not in html:
+        problems.append("count-up observer querySelector('.hero-stats') "
+                        "not found -- the stats strip must keep "
+                        ".hero-stats")
+    if "querySelectorAll('.count')" not in html:
+        problems.append("querySelectorAll('.count') not found")
+    # Structural pins: contact as one full-width CTA tile. The slices
+    # below are guarded: if id="contact" / <footer> were missing, the
+    # problems above already record it and index() must not crash
+    # the whole run with a ValueError.
+    parser = _BentoRowParser()
+    parser.feed(html)
+    row_map = dict(parser.rows)
+    if row_map.get("contact") != [12]:
+        problems.append(f"row 'contact' spans {row_map.get('contact')}, "
+                        f"expected [12] (one full-width tile)")
+    if 'id="contact"' in html:
+        contact_start = html.index('id="contact"')
+        contact = html[contact_start:html.index("</section>",
+                                                contact_start)]
+        class_attrs = re.findall(r"""class=["']([^"']*)["']""", contact)
+        token_sets = [set(value.split()) for value in class_attrs]
+        cta_tile = sum(1 for tokens in token_sets
+                       if {"cta-panel", "tile", "tile--span-12",
+                           "tile--cta"} <= tokens)
+        if cta_tile != 1:
+            problems.append(f"{cta_tile} contact CTA tile(s) "
+                            f"(.cta-panel.tile.tile--span-12.tile--cta), "
+                            f"expected exactly 1")
+        for url in ("mailto:omar.work381@gmail.com",
+                    "https://www.linkedin.com/in/omarbadrdata",
+                    "https://github.com/Omar-b381",
+                    "https://omarbuilds.tech"):
+            if url not in contact:
+                problems.append(f"{url} missing from #contact")
+        if 'id="copyMail"' not in contact:
+            problems.append('copy-email button id="copyMail" not in '
+                            '#contact')
+    # Footer text unchanged (also covered in full by the frozen
+    # baseline snapshot; pinned here because the brief names it).
+    if "<footer>" in html:
+        foot_start = html.index("<footer>")
+        footer = html[foot_start:html.index("</footer>", foot_start)]
+        for text in ("© ٢٠٢٦ عمر أحمد أحمد بدر · أتمتة ذكاء اصطناعي "
+                     "وتحليل بيانات",
+                     "المحلة الكبرى · القاهرة، مصر، وعن بُعد"):
+            if text not in footer:
+                problems.append(f"footer text changed/missing: {text!r}")
+    if problems:
+        return (name, False, "; ".join(problems))
+    return (name, True,
+            "contact is one full-width CTA tile (.cta-panel.tile."
+            "tile--span-12.tile--cta, row 'contact' = 12) with "
+            "mailto + copy-email + 3 links; footer text unchanged; "
+            "themeBtn/copyMail ids and .hero-stats/.count JS selectors "
+            "present")
+
+
+def check_separator_exception():
+    """Task 9: the codified "·" separator exception (plan Global
+    Constraints, Omar's instruction, approval to Task 9). The
+    baseline check allows at most 2 extra "·" separator text nodes
+    over the baseline count, and ONLY inside .links-strip. Any
+    additional "·" (a 3rd extra, or one anywhere outside
+    .links-strip) = FAIL.
+
+    This must be an explicit assertion, not a silent tolerance: the
+    baseline check's new-text test only requires each current chunk
+    to occur somewhere in the baseline joined text, and "·" already
+    occurs inside longer baseline chunks ("n8n · Supabase ..."), so
+    a bare "·" chunk would slip through it. Task 3 added exactly 2
+    standalone "·" nodes (the .links-strip separators, text count
+    414 -> 416); the baseline snapshot itself holds 0 standalone
+    "·" chunks, so any standalone "·" outside .links-strip is by
+    definition an unallowed extra. Only chunks equal to "·" after
+    whitespace normalisation count -- "·" embedded in a longer
+    chunk (e.g. "مواسم الخيرات · Mawasem El-Kheirat") is ordinary
+    baseline text, not a separator node."""
+    name = "separator_exception"
+    if not SNAPSHOT.exists():
+        return (name, False,
+                "checks/baseline_snapshot.json missing -- cannot count "
+                "baseline '·' nodes")
+    try:
+        baseline = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError) as exc:
+        return (name, False, f"baseline_snapshot.json unreadable: {exc}")
+    base_dots = sum(1 for t in baseline.get("texts", []) if t == "·")
+    html = _read_html()
+    current = extract_snapshot_data(html)
+    total = sum(1 for t in current["texts"] if t == "·")
+    inside = 0
+    strip_found = False
+    for match in re.finditer(r'class="links-strip"[^>]*>(.*?)</div>',
+                             html, re.S):
+        strip_found = True
+        strip_texts = extract_snapshot_data(match.group(1))["texts"]
+        inside += sum(1 for t in strip_texts if t == "·")
+    outside = total - inside
+    extra = total - base_dots
+    problems = []
+    if not strip_found:
+        problems.append(".links-strip not found")
+    if outside > 0:
+        problems.append(f"{outside} standalone '·' separator node(s) "
+                        f"outside .links-strip -- separators are "
+                        f"allowed only inside .links-strip")
+    if extra > 2:
+        problems.append(f"{extra} extra standalone '·' node(s) over "
+                        f"the baseline count {base_dots}, allowed at "
+                        f"most 2")
+    if problems:
+        return (name, False, "; ".join(problems))
+    return (name, True,
+            f"baseline {base_dots} standalone '·' node(s), current "
+            f"{total} ({inside} inside .links-strip, {outside} "
+            f"outside); {extra} extra, allowed at most 2")
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "--snapshot":
@@ -1227,7 +1373,8 @@ def main(argv=None):
                check_about_services_experience_bento(),
                check_task4_review_fixes(), check_case_bento(),
                check_systems_bento(), check_projects_bento(),
-               check_task8_sections()]
+               check_task8_sections(), check_cta_and_js_selectors(),
+               check_separator_exception()]
     for check_name, ok, detail in results:
         print(("PASS" if ok else "FAIL") + f" {check_name}: {detail}")
     return 0 if all(r[1] for r in results) else 1
