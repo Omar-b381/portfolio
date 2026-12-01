@@ -410,6 +410,18 @@ PASS** at the end of the final-review fix wave (HEAD `2977e02`; new `tablet_sums
   (232/232, 272/272, 292/292); at 341px the span-2 rule applies again
   (`grid-column: span 2`, full width 293/293).
 
+## CTA fix + div-balance confirmation review (2026-12-01)
+
+On 2026-12-01, a fresh reviewer who had never reviewed this work before did a focused confirmation review of (a) the CTA fix (diff `2977e02..95677b9`, CSS only) against the CTA-fix screenshots/measurements, and (b) the `<div>` balance check in `checks/check_bento.py`.
+Verdict: Spec ✅ compliant, Task quality Approved — 0 Critical, 0 Important, 3 Minor.
+Independent verification: re-ran `python3 checks/check_bento.py` (21 `^PASS` lines, 0 FAIL, exit 0); re-measured the mobile CTA at 390×844 headlessly — primary button bottom 763.4px (matches the claimed 763.4px), hero tile 523.1px, CTA tile 632.1–843.0px, ghost button bottom 830px, page height 20,699px (claimed 20,700px; 1px integer rounding).
+Div-balance negative tests were reproduced on `/tmp` copies (repo untouched): one deleted contact-tile `</div>` → FAIL `grid_sums` + `tablet_sums` ("1 `<div>` element(s) never closed (233 opens, 232 closes)"); tile + row closes deleted → "2 never closed (233 opens, 231 closes)"; truncation mid-contact-tile → FAIL with exit 1 and no crash; snapshot sha256 `ba2c998f…` unchanged.
+Minor findings: (1) the fix-wave TDD RED state `19/20` at REPORT.md:337 carries no explicit stage tag of its own (inside the I-1 fix-wave bullet, followed by the labelled GREEN line, so not plausibly a passing total);
+(2) `check_hero_cta_css` reads only the first `@media (max-width: 700px)` block — a second 700px block would be invisible to the check (documented fragility: the check's docstring and the CSS comment at index.html:342-345 say the mobile rules live in the existing block);
+(3) `_DivBalanceParser` is count-only — a deleted `</div>` compensated by a later stray `</div>` would net to depth 0 and pass (contrived pair; the realistic single-deletion and truncation cases are caught, as verified).
+CTA fix: hero-scoped — every new rule sits under `.hero`, and the contact panel uses `.tile--cta` outside `.hero`, so it is untouched by construction; the measurements reproduce exactly.
+Div-balance check: works as claimed — wired into both `grid_sums` and `tablet_sums`, and the negative tests reproduce exactly.
+
 ## Files changed in this task
 
 - `checks/check_bento.py` — added `test_report_exists` as the 19th check
