@@ -18,6 +18,14 @@ from the bento design doc v2 + v2.1:
     no fallback to the weaker total-spans check for that case), and
     a .bento-row nested inside another .bento-row is flagged, never
     silently merged into the outer row's total
+  * a document-level <div> balance check -- every <div> must have a
+    matching </div> (check_grid_sums / check_tablet_sums FAIL on any
+    imbalance, so a single deleted close is caught even though the
+    row sums still pass; the row parser alone cannot see it because
+    an ancestor's close absorbs the deficit)
+  * the hero CTA CSS from the post-Task-10 fix: .hero .tile--cta
+    flex-centred on desktop, and the <=700px block shrinking
+    .hero .wordmark below its desktop size (check_hero_cta_css)
   * the grid rules exist: .bento (12-col desktop / 6-col tablet /
     1-col mobile), the six pinned span classes, .tile--cta,
     .tile--hero (--tile-pad: 32px), .stats-strip (5-col desktop /
@@ -564,6 +572,67 @@ class _BentoWrapperParser(HTMLParser):
         self.stack = []
 
 
+class _DivBalanceParser(HTMLParser):
+    """Document-level <div> balance: every <div> must have a matching
+    </div> somewhere later in the document.
+
+    Counts <div> opens minus </div> closes over the whole document.
+    A nonzero depth at EOF (a deleted close, or truncation with divs
+    still open) or a negative depth at any point (a stray close) is
+    an imbalance. This is what catches the realistic one-line
+    breakage the row parser cannot see: _BentoRowParser closes a row
+    on ANY </div> that brings its depth to 0, so an ancestor's close
+    absorbs a single missing tile close and the spans still land in
+    the right row -- the row sums pass while the markup is
+    mis-nested (confirmation-review Finding 1: the pre-fix checker
+    passed 20/20 with the contact tile's closing </div> deleted, and
+    with the tile + row closes both deleted). The balance count has
+    no such absorption: one deleted </div> leaves depth +1 at EOF
+    whatever closes it in the tree.
+
+    Only <div> is counted: it is the only element whose closes the
+    row parser relies on, and counting every element would also flag
+    harmless void-element / parser-recovery differences. <div>
+    strings inside <script>/<style> are data to HTMLParser (CDATA
+    mode), not tags, so the JS/CSS cannot disturb the count."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.depth = 0
+        self.min_depth = 0
+        self.opens = 0
+        self.closes = 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "div":
+            self.depth += 1
+            self.opens += 1
+
+    def handle_endtag(self, tag):
+        if tag == "div":
+            self.depth -= 1
+            self.closes += 1
+            if self.depth < self.min_depth:
+                self.min_depth = self.depth
+
+
+def _div_balance(html):
+    """(opens, closes, problem): document-level <div> balance for
+    html; problem is None when opens == closes and no stray close
+    was seen, otherwise a one-line description of the imbalance."""
+    parser = _DivBalanceParser()
+    parser.feed(html)
+    parser.close()
+    if parser.min_depth < 0:
+        return (parser.opens, parser.closes,
+                f"{-parser.min_depth} stray </div> close(s) with no "
+                f"matching <div>")
+    if parser.depth != 0:
+        return (parser.opens, parser.closes,
+                f"{parser.depth} <div> element(s) never closed")
+    return (parser.opens, parser.closes, None)
+
+
 def check_grid_sums():
     name = "grid_sums"
     html = _read_html()
@@ -616,6 +685,19 @@ def check_grid_sums():
                      f"total spans {total}, {total} % 12 == {total % 12}")
         if total % 12 != 0:
             problems.append(f"total spans {total} not divisible by 12")
+    # Document-level <div> balance (confirmation-review Finding 1):
+    # a single deleted </div> leaves every row sum at 12 (an
+    # ancestor's close absorbs the deficit in _BentoRowParser), so
+    # the row sums alone cannot catch it -- the balance count can.
+    opens, closes, balance = _div_balance(html)
+    if balance is not None:
+        problems.append(f"<div> imbalance: {balance} ({opens} <div> "
+                        f"opens, {closes} </div> closes) -- a deleted "
+                        f"or missing </div> leaves the document "
+                        f"mis-nested even when every row still sums "
+                        f"to 12")
+    else:
+        notes.append(f"<div> balance: {opens} opens / {closes} closes")
     stat_count = len(re.findall(r'<div class="stat">', html))
     if stat_count != 5:
         problems.append(f"{stat_count} .stat elements, expected 5")
@@ -722,6 +804,19 @@ def check_tablet_sums():
         problems.append(f"unclosed .bento-row {label!r} at end of "
                         f"document (spans {spans}) -- its tablet "
                         f"lines were never simulated")
+    # Same document-level <div> balance as check_grid_sums
+    # (confirmation-review Finding 1): a single deleted </div>
+    # leaves every tablet line at 6 too, so the line simulation
+    # alone cannot catch it.
+    opens, closes, balance = _div_balance(html)
+    if balance is not None:
+        problems.append(f"<div> imbalance: {balance} ({opens} <div> "
+                        f"opens, {closes} </div> closes) -- a deleted "
+                        f"or missing </div> leaves the document "
+                        f"mis-nested even when every tablet line "
+                        f"still sums to 6")
+    else:
+        notes.append(f"<div> balance: {opens} opens / {closes} closes")
     if problems:
         return (name, False, "; ".join(notes + problems))
     return (name, True, "; ".join(notes))
@@ -1365,9 +1460,11 @@ def check_cta_and_js_selectors():
     if "querySelectorAll('.count')" not in html:
         problems.append("querySelectorAll('.count') not found")
     # Structural pins: contact as one full-width CTA tile. The slices
-    # below are guarded: if id="contact" / <footer> were missing, the
-    # problems above already record it and index() must not crash
-    # the whole run with a ValueError.
+    # below are guarded: if id="contact" / <footer> / the closing
+    # tags were missing, the problems above already record it and
+    # index() must not crash the whole run with a ValueError (a
+    # truncated file must report its FAILs, not die mid-run --
+    # confirmation-review Finding 1 truncation case).
     parser = _BentoRowParser()
     parser.feed(html)
     row_map = dict(parser.rows)
@@ -1376,36 +1473,52 @@ def check_cta_and_js_selectors():
                         f"expected [12] (one full-width tile)")
     if 'id="contact"' in html:
         contact_start = html.index('id="contact"')
-        contact = html[contact_start:html.index("</section>",
-                                                contact_start)]
-        class_attrs = re.findall(r"""class=["']([^"']*)["']""", contact)
-        token_sets = [set(value.split()) for value in class_attrs]
-        cta_tile = sum(1 for tokens in token_sets
-                       if {"cta-panel", "tile", "tile--span-12",
-                           "tile--cta"} <= tokens)
-        if cta_tile != 1:
-            problems.append(f"{cta_tile} contact CTA tile(s) "
-                            f"(.cta-panel.tile.tile--span-12.tile--cta), "
-                            f"expected exactly 1")
-        for url in ("mailto:omar.work381@gmail.com",
-                    "https://www.linkedin.com/in/omarbadrdata",
-                    "https://github.com/Omar-b381",
-                    "https://omarbuilds.tech"):
-            if url not in contact:
-                problems.append(f"{url} missing from #contact")
-        if 'id="copyMail"' not in contact:
-            problems.append('copy-email button id="copyMail" not in '
-                            '#contact')
+        section_end = html.find("</section>", contact_start)
+        if section_end == -1:
+            # Unclosed section (truncation): record it once and skip
+            # the inner pins -- they would all spuriously fail against
+            # the empty slice, and grid_sums / tablet_sums already
+            # FAIL on the imbalance / unclosed row.
+            problems.append('#contact section has no closing '
+                            '</section> -- the document may be '
+                            'truncated')
+        else:
+            contact = html[contact_start:section_end]
+            class_attrs = re.findall(r"""class=["']([^"']*)["']""",
+                                     contact)
+            token_sets = [set(value.split()) for value in class_attrs]
+            cta_tile = sum(1 for tokens in token_sets
+                           if {"cta-panel", "tile", "tile--span-12",
+                               "tile--cta"} <= tokens)
+            if cta_tile != 1:
+                problems.append(f"{cta_tile} contact CTA tile(s) "
+                                f"(.cta-panel.tile.tile--span-12."
+                                f"tile--cta), expected exactly 1")
+            for url in ("mailto:omar.work381@gmail.com",
+                        "https://www.linkedin.com/in/omarbadrdata",
+                        "https://github.com/Omar-b381",
+                        "https://omarbuilds.tech"):
+                if url not in contact:
+                    problems.append(f"{url} missing from #contact")
+            if 'id="copyMail"' not in contact:
+                problems.append('copy-email button id="copyMail" not '
+                                'in #contact')
     # Footer text unchanged (also covered in full by the frozen
     # baseline snapshot; pinned here because the brief names it).
     if "<footer>" in html:
         foot_start = html.index("<footer>")
-        footer = html[foot_start:html.index("</footer>", foot_start)]
-        for text in ("© ٢٠٢٦ عمر أحمد أحمد بدر · أتمتة ذكاء اصطناعي "
-                     "وتحليل بيانات",
-                     "المحلة الكبرى · القاهرة، مصر، وعن بُعد"):
-            if text not in footer:
-                problems.append(f"footer text changed/missing: {text!r}")
+        foot_end = html.find("</footer>", foot_start)
+        if foot_end == -1:
+            problems.append("<footer> has no closing </footer> -- the "
+                            "document may be truncated")
+        else:
+            footer = html[foot_start:foot_end]
+            for text in ("© ٢٠٢٦ عمر أحمد أحمد بدر · أتمتة ذكاء "
+                         "اصطناعي وتحليل بيانات",
+                         "المحلة الكبرى · القاهرة، مصر، وعن بُعد"):
+                if text not in footer:
+                    problems.append(f"footer text changed/missing: "
+                                    f"{text!r}")
     if problems:
         return (name, False, "; ".join(problems))
     return (name, True,
@@ -1414,6 +1527,136 @@ def check_cta_and_js_selectors():
             "mailto + copy-email + 3 links; footer text unchanged; "
             "themeBtn/copyMail ids and .hero-stats/.count JS selectors "
             "present")
+
+
+def _size_components(value):
+    """Numeric (number, unit) components of a CSS size value: the
+    three components of clamp(min, preferred, max), or the single
+    component of a plain size. None when the value is not parseable
+    as sizes (e.g. a var() reference or a calc())."""
+    match = re.fullmatch(r"clamp\(([^)]*)\)", value.strip())
+    parts = match.group(1).split(",") if match else [value.strip()]
+    components = []
+    for part in parts:
+        size = re.fullmatch(r"([0-9]*\.?[0-9]+)(rem|em|px|vw|vh|%)",
+                            part.strip())
+        if size is None:
+            return None
+        components.append((float(size.group(1)), size.group(2)))
+    return components
+
+
+def check_hero_cta_css():
+    """Confirmation-review Finding 2: the post-Task-10 CTA fix (hero
+    CTA tile flex-centred on desktop; smaller wordmark under 700px
+    so the mobile CTA button sits inside the first 844px viewport)
+    had no checker assertion -- a later hero CSS touch could
+    un-centre the tile or push the button below the fold while the
+    gate stayed green. This pins the two load-bearing rules:
+
+    * `.hero .tile--cta` (hero-scoped, so the full-width contact
+      panel is untouched) has `display: flex` and
+      `justify-content: center`;
+    * the FIRST @media (max-width: 700px) block in the bento CSS
+      (the checker reads the first such block -- a second 700px
+      block would be invisible to it, and the mobile CTA rules live
+      in the existing block for exactly this reason) sets
+      `.hero .wordmark` to a `var(--p-fs-*)` token whose clamp() is
+      below the desktop wordmark token's clamp() at every
+      component, so the mobile wordmark is smaller than the desktop
+      one at every viewport width.
+    """
+    name = "hero_cta_css"
+    html = _read_html()
+    block = _bento_block(html)
+    if not block:
+        return (name, False,
+                "bento markers missing (need /* bento:start */ and "
+                "/* bento:end */ in the CSS)")
+    problems = []
+    mobile_token = mobile_val = desktop_token = desktop_val = None
+    # Desktop flex centring: search every .hero .tile--cta rule (the
+    # base rule carries it; the <=700px block re-opens the selector
+    # for padding only, so the first match is not the only one).
+    cta_bodies = re.findall(r"\.hero\s+\.tile--cta\s*\{([^}]*)\}", block)
+    if not cta_bodies:
+        problems.append(".hero .tile--cta rule missing from bento CSS")
+    elif not any(re.search(r"display\s*:\s*flex", body)
+                 and re.search(r"justify-content\s*:\s*center", body)
+                 for body in cta_bodies):
+        problems.append(".hero .tile--cta has no rule with "
+                        "display: flex + justify-content: center "
+                        "(desktop hero CTA content is not centred)")
+    # Mobile wordmark: first <=700px block in the bento CSS.
+    mobile = _media_inner(block, 700)
+    if mobile is None:
+        problems.append("no @media (max-width: 700px) block in bento CSS")
+    else:
+        wordmark = re.search(r"\.hero\s+\.wordmark\s*\{([^}]*)\}", mobile)
+        if wordmark is None:
+            problems.append(".hero .wordmark rule missing from the "
+                            "<=700px block in bento CSS")
+        else:
+            size = re.search(r"font-size\s*:\s*var\((--p-fs-[a-z-]+)\)",
+                             wordmark.group(1))
+            if size is None:
+                problems.append(".hero .wordmark in the <=700px block "
+                                "does not set a var(--p-fs-*) token "
+                                "font-size")
+            else:
+                mobile_token = size.group(1)
+                # Desktop wordmark token: the bare .wordmark rule
+                # (outside any @media block) in the full stylesheet.
+                style = "".join(
+                    re.findall(r"<style[^>]*>(.*?)</style>", html, re.S))
+                for selector, body in re.findall(
+                        r"([^{}]+)\{([^{}]*)\}", style):
+                    if selector.strip() != ".wordmark":
+                        continue
+                    desktop = re.search(
+                        r"font-size\s*:\s*var\((--p-fs-[a-z-]+)\)", body)
+                    if desktop is not None:
+                        desktop_token = desktop.group(1)
+                        break
+                if desktop_token is None:
+                    problems.append("desktop .wordmark rule with a "
+                                    "var(--p-fs-*) token font-size not "
+                                    "found")
+                else:
+                    # Token values from :root (first definition wins;
+                    # the <=700px :root override redefines only
+                    # --tile-gap / --tile-pad).
+                    tokens = {}
+                    for tok, value in re.findall(
+                            r"(--p-fs-[a-z-]+)\s*:\s*([^;]+);", style):
+                        tokens.setdefault(tok, value.strip())
+                    mobile_val = tokens.get(mobile_token)
+                    desktop_val = tokens.get(desktop_token)
+                    if mobile_val is None or desktop_val is None:
+                        problems.append(
+                            f"token value(s) not found in :root: "
+                            f"{mobile_token}={mobile_val!r}, "
+                            f"{desktop_token}={desktop_val!r}")
+                    else:
+                        m = _size_components(mobile_val)
+                        d = _size_components(desktop_val)
+                        if (m is None or d is None or len(m) != len(d)
+                                or any(mu != du or mv >= dv
+                                       for (mv, mu), (dv, du)
+                                       in zip(m, d))):
+                            problems.append(
+                                f"mobile wordmark token {mobile_token} "
+                                f"({mobile_val}) is not below the "
+                                f"desktop token {desktop_token} "
+                                f"({desktop_val}) at every size "
+                                f"component")
+    if problems:
+        return (name, False, "; ".join(problems))
+    return (name, True,
+            f".hero .tile--cta display: flex + justify-content: "
+            f"center; .hero .wordmark {mobile_token} ({mobile_val}) "
+            f"below desktop {desktop_token} ({desktop_val}) in the "
+            f"first <=700px block")
 
 
 def check_separator_exception():
@@ -1520,6 +1763,7 @@ def main(argv=None):
                check_task4_review_fixes(), check_case_bento(),
                check_systems_bento(), check_projects_bento(),
                check_task8_sections(), check_cta_and_js_selectors(),
+               check_hero_cta_css(),
                check_separator_exception(), test_report_exists()]
     for check_name, ok, detail in results:
         print(("PASS" if ok else "FAIL") + f" {check_name}: {detail}")

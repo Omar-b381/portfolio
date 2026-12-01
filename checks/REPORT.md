@@ -209,8 +209,9 @@ Source: `workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-202
 1. **Desktop CTA tile ~60% empty green space — CENTRED — largest void halved; total empty still 66.6% (post-Task-10 CTA fix, 2026-12-01).** The hero CTA tile content is now
    vertically centred (flex column, `justify-content: center`,
    hero-scoped so the contact panel is untouched): empty space is
-   exactly 206.4px above and 206.4px below the content (was 21px /
-   429.6px), and the buttons are enlarged 54.5→71.4px tall,
+   exactly 206.4px above and 206.4px below the content, measured
+   inside the 24px tile padding (was 21px / 429.6px), and the buttons
+   are enlarged 54.5→71.4px tall,
    full-width, stacked. Largest contiguous empty run: 206px (29.8%
    of the 691.4px tile) vs 430px (62%) before. Honest limit: total
    empty area is still 66.6% — the tile height is grid-bound to the
@@ -353,15 +354,33 @@ PASS** (new `tablet_sums`); `checks/baseline_snapshot.json` frozen
   invariant green-800 while `--s-cta-bg` is green-900 in dark). The
   contact chip-link measurement above corroborates it headlessly
   (effective background green-900 in dark).
-- **I-4 — Checker dropped an unclosed `.bento-row`.** `_BentoRowParser`
-  now records a still-open row in `.unclosed` on `close()`, and
-  `grid_sums` (plus `tablet_sums`) FAIL on it. Negative test in a temp
-  copy (contact row's closing `</div>`s removed): new checker FAILs
-  `grid_sums` + `tablet_sums` with "unclosed .bento-row 'contact' at
-  end of document (spans [12])"; the HEAD checker on the same file
-  PASSes `grid_sums` — the broken row was silently dropped (16 rows
-  listed, contact missing). Temp copies deleted; repo untouched by
-  the test.
+- **I-4 — Checker dropped an unclosed `.bento-row` (scope widened in
+  the confirmation-review fix wave, 2026-12-01).** `_BentoRowParser`
+  records a still-open row in `.unclosed` on `close()`, and
+  `grid_sums` (plus `tablet_sums`) FAIL on it — but that only catches
+  a deficit propagating all the way to EOF (truncation): the parser
+  closes a row on *any* `</div>` that brings its depth to 0, so an
+  ancestor's close absorbs a single deleted tile close and the row
+  still sums to 12. The confirmation review showed the pre-fix
+  checker still passing 20/20 with the contact tile's closing
+  `</div>` deleted, and with the tile + row closes both deleted, so
+  the negative test as originally written did not reproduce. The
+  checker now ALSO runs a document-level `<div>`/`</div>` balance
+  check (`_DivBalanceParser` in `checks/check_bento.py`: opens minus
+  closes over the whole document) and `grid_sums` + `tablet_sums`
+  FAIL on any imbalance — one deleted `</div>`, several, or
+  truncation. Negative tests in `/tmp` copies (repo untouched):
+  contact tile close deleted → FAILs `grid_sums` + `tablet_sums`
+  ("1 `<div>` element(s) never closed (233 opens, 232 closes)");
+  tile + row closes deleted → FAILs ("2 `<div>` element(s) never
+  closed (233 opens, 231 closes)"); truncation mid-contact-tile →
+  FAILs (`.unclosed` + imbalance, 5 unclosed); pristine HEAD copy →
+  21/21 PASS. The `</section>` / `</footer>` lookups in
+  `check_cta_and_js_selectors` are guarded so a truncated file
+  reports its FAILs instead of crashing the run with ValueError.
+  A second new check, `hero_cta_css`, pins the post-Task-10 CTA CSS
+  (`.hero .tile--cta` flex-centred; the first ≤700px block sets
+  `.hero .wordmark` to a token font-size below the desktop value).
 - **M-1 — `.links-strip` had no CSS rule.** Added a minimal
   `.links-strip a` rule mirroring the old `.profile-links a`
   treatment (44px touch target, gold 3px underline). Computed style
