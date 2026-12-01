@@ -14,6 +14,8 @@ from the bento design doc v2 + v2.1:
     (/* bento:start */ ... /* bento:end */)
   * every href="#..." has a matching id="..."
   * the new bento classes exist
+  * the bento component tokens exist with the brief's values
+    (Task 1), including the under-700px gap/pad overrides
 
 Python stdlib only. Run from the repo root:
 
@@ -42,6 +44,20 @@ EXPECTED_METRICS = ["98%", "3,444", "ML", "BI", "11", "KSA",
 EXPECTED_STATS = ["4+", "60", "98%", "12", "6"]
 EXPECTED_BENTO_CLASSES = ["bento", "tile--cta", "stats-strip",
                           "proj-list", "proj-row", "skill-row"]
+
+# Bento component tokens (Task 1) -- names Task 2+ consume exactly.
+BENTO_TOKENS = ["--tile-bg", "--tile-border", "--tile-radius", "--tile-gap",
+                "--tile-pad", "--cta-tile-bg", "--cta-tile-ink"]
+# Brief-verbatim base values (Task 1 Step 3).
+BENTO_TOKEN_VALUES = {
+    "--tile-bg": "var(--s-surface)",
+    "--tile-border": "var(--s-line)",
+    "--tile-radius": "var(--p-radius-xl)",
+    "--tile-gap": "24px",
+    "--tile-pad": "24px",
+    "--cta-tile-bg": "var(--p-green-800)",
+    "--cta-tile-ink": "#F2F8F3",
+}
 
 # Latin + Arabic-Indic digits, with . or , thousand/decimal separators.
 NUMBER_RE = re.compile(r"[0-9\u0660-\u0669]+(?:[.,][0-9\u0660-\u0669]+)*")
@@ -353,6 +369,49 @@ def check_anchors():
                         + ", ".join(anchors))
 
 
+def check_bento_tokens():
+    """Task 1: the 7 bento component tokens exist with the brief's
+    verbatim base values, and the under-700px overrides (--tile-gap:
+    12px, --tile-pad: 16px) sit inside a max-width: 700px @media
+    block on :root."""
+    name = "bento_tokens"
+    html = _read_html()
+    missing = [tok for tok in BENTO_TOKENS if tok not in html]
+    if missing:
+        return (name, False, "missing token(s): " + ", ".join(missing))
+    problems = []
+    for tok, value in BENTO_TOKEN_VALUES.items():
+        if f"{tok}: {value}" not in html:
+            problems.append(f"{tok} is not {value}")
+    style = "".join(re.findall(r"<style[^>]*>(.*?)</style>", html, re.S))
+    responsive = False
+    for match in re.finditer(r"@media\s*\([^)]*max-width:\s*700px[^)]*\)",
+                             style):
+        open_brace = style.find("{", match.start())
+        if open_brace == -1:
+            continue
+        depth = 1
+        i = open_brace + 1
+        while i < len(style) and depth:
+            if style[i] == "{":
+                depth += 1
+            elif style[i] == "}":
+                depth -= 1
+            i += 1
+        block = style[open_brace + 1:i - 1]
+        if (":root" in block and "--tile-gap: 12px" in block
+                and "--tile-pad: 16px" in block):
+            responsive = True
+    if not responsive:
+        problems.append("no max-width: 700px :root override with "
+                        "--tile-gap: 12px / --tile-pad: 16px")
+    if problems:
+        return (name, False, "; ".join(problems))
+    return (name, True,
+            "all 7 bento tokens present with brief values; "
+            "700px overrides 12px gap / 16px pad present")
+
+
 def check_bento_classes_present():
     name = "bento_classes_present"
     html = _read_html()
@@ -384,7 +443,7 @@ def main(argv=None):
     results = [check_baseline_snapshot(), check_metrics(),
                check_stats_order(), check_grid_sums(),
                check_physical_props(), check_anchors(),
-               check_bento_classes_present()]
+               check_bento_classes_present(), check_bento_tokens()]
     for check_name, ok, detail in results:
         print(("PASS" if ok else "FAIL") + f" {check_name}: {detail}")
     return 0 if all(r[1] for r in results) else 1

@@ -246,6 +246,25 @@
         --c-chip-hot-text: var(--s-brand-strong);
         --c-nav-bg: var(--s-bg);
         --c-input-focus-ring: var(--s-focus);
+        /* Bento tiles (Task 1): values are theme-invariant -- --s-surface
+           and --s-line already flip per theme, so one definition serves
+           light and dark. Large hero tile overrides --tile-pad to 32px
+           per tile (Task 2, when the hero tile class exists). */
+        --tile-bg: var(--s-surface);
+        --tile-border: var(--s-line);
+        --tile-radius: var(--p-radius-xl);
+        --tile-gap: 24px;
+        --tile-pad: 24px;
+        --cta-tile-bg: var(--p-green-800);
+        --cta-tile-ink: #F2F8F3;
+      }
+
+      /* Bento tiles: tighter rhythm under 700px (Task 1) */
+      @media (max-width: 700px) {
+        :root {
+          --tile-gap: 12px;
+          --tile-pad: 16px;
+        }
       }
 
       /* ---------- Base (atoms) ---------- */
