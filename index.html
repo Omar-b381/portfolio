@@ -277,6 +277,7 @@
       .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--tile-gap); }
       .bento-row { display: contents; }
       .tile { background: var(--tile-bg); border: var(--p-border-1) solid var(--tile-border); border-radius: var(--tile-radius); padding: var(--tile-pad); min-width: 0; }
+      .tile--span-3 { grid-column: span 3; }
       .tile--span-4 { grid-column: span 4; }
       .tile--span-5 { grid-column: span 5; }
       .tile--span-6 { grid-column: span 6; }
@@ -304,7 +305,7 @@
       @media (max-width: 700px) {
         .bento { grid-template-columns: minmax(0, 1fr); }
         /* Single column: every span goes full-width. */
-        .tile--span-4, .tile--span-5, .tile--span-6, .tile--span-7, .tile--span-8, .tile--span-12 { grid-column: 1 / -1; }
+        .tile--span-3, .tile--span-4, .tile--span-5, .tile--span-6, .tile--span-7, .tile--span-8, .tile--span-12 { grid-column: 1 / -1; }
       }
 
       /* Projects frame + index list (Task 7): one shared frame holds
@@ -336,6 +337,17 @@
       .proj-row p { flex: 1 1 100%; order: 1; margin-block-start: var(--p-space-1); margin-block-end: 0; margin-inline-start: calc(5ch + var(--tile-gap)); color: var(--s-text-2); font-size: var(--p-fs-sm); }
       .proj-row::after { content: "↖"; flex: none; font-family: var(--p-font-mono); color: var(--s-brand); opacity: 0; transition: opacity var(--p-motion-fast) ease; }
       .proj-row:hover::after { opacity: 1; }
+
+      /* Skills frame (Task 8, v2.1): the 5 .skill-row rows live in one
+         shared frame, not bento tiles -- same tile tokens as
+         .proj-frame. The frame border is the outer boundary, so the
+         first row's top rule and the last row's bottom rule are
+         removed; the remaining top rules are the separators between
+         rows. Row layout (240px group name + wrapping chips) is
+         unchanged from the existing .skill-row rule. */
+      .skill-rows { background: var(--tile-bg); border: var(--p-border-1) solid var(--tile-border); border-radius: var(--tile-radius); padding: var(--tile-pad); }
+      .skill-rows .skill-row:first-child { border-top: none; }
+      .skill-rows .skill-row:last-child { border-bottom: none; }
       /* bento:end */
 
       /* ---------- Base (atoms) ---------- */
@@ -854,6 +866,14 @@
         padding: calc(var(--p-space-6) + var(--p-space-1)) var(--p-space-6);
         display: flex; flex-direction: column; gap: var(--p-space-4); min-width: 0; margin: 0;
       }
+      /* Task 8: the testimonial cards are .tile, so .testi's asymmetric
+         padding and 16px card radius must not override the tile chrome
+         -- restore the tile padding token, one consistent tile border
+         and the tile radius. Background and border colour already
+         equal the tile tokens (--c-card-bg is var(--s-surface),
+         --c-card-line is var(--s-line)), so they need no override.
+         Same pattern as .sys.tile (Task 6). Tokens only. */
+      .testi.tile { padding: var(--tile-pad); border: var(--p-border-1) solid var(--tile-border); border-radius: var(--tile-radius); }
       .testi .qmark { font-family: var(--p-font-display); font-size: 2.4rem; line-height: .6; color: var(--s-accent-bright); font-weight: 900; }
       .testi blockquote { margin: 0; color: var(--s-text); font-size: 1.02rem; line-height: 1.85; flex: 1; }
       .testi figcaption { border-top: var(--p-border-1) dashed var(--s-line); padding-top: var(--p-space-3); display: flex; align-items: baseline; gap: var(--p-space-2); flex-wrap: wrap; }
@@ -880,6 +900,14 @@
       @media (max-width: 900px) { .edu-grid { grid-template-columns: minmax(0, 1fr); } }
       .edu { border-top: var(--p-border-3) solid var(--s-brand); padding-top: var(--p-space-5); min-width: 0; }
       .edu:nth-child(2) { border-top-color: var(--s-accent-bright); }
+      /* Task 8: the education cards are .tile, so .edu's 3px brand
+         top border and top-only padding must not override the tile
+         chrome -- restore the tile padding token and one consistent
+         border on all four sides. Placed after .edu:nth-child(2)
+         (equal specificity, so the later rule wins, including its
+         accent top-border colour). The coloured top accent goes, as
+         in .exp.tile / .sys.tile (Tasks 4/6). Tokens only. */
+      .edu.tile { padding: var(--tile-pad); border: var(--p-border-1) solid var(--tile-border); }
       .edu h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: var(--p-space-3); }
       .edu p { color: var(--s-text-2); margin: 0 0 var(--p-space-2); }
       .edu p:last-child { margin-bottom: 0; }
@@ -891,12 +919,26 @@
       @media (max-width: 540px) { .steps { grid-template-columns: minmax(0, 1fr); } }
       .step-card { border-top: var(--p-border-3) solid var(--s-brand); padding: var(--p-space-5) 0 0; min-width: 0; }
       .step-card:nth-child(even) { border-top-color: var(--s-accent-bright); }
+      /* Task 8: the step cards are .tile, so .step-card's 3px brand
+         top border and top-only padding must not override the tile
+         chrome -- restore the tile padding token and one consistent
+         border on all four sides. Placed after
+         .step-card:nth-child(even) (equal specificity, so the later
+         rule wins, including its accent top-border colour). The
+         coloured top accent goes, as in .exp.tile / .edu.tile
+         (Tasks 4/8). Tokens only. */
+      .step-card.tile { padding: var(--tile-pad); border: var(--p-border-1) solid var(--tile-border); }
       .step-card .n { font-family: var(--p-font-mono); color: var(--s-accent-text); font-weight: 600; font-size: 1.05rem; }
       .step-card h3 { font-size: 1.08rem; font-weight: 800; margin: var(--p-space-2) 0; }
       .step-card p { color: var(--s-text-2); margin: 0; font-size: .96rem; }
 
       /* ---------- Platforms / CTA / footer ---------- */
       .platforms { display: flex; flex-wrap: wrap; align-items: center; gap: var(--p-space-2); margin-top: var(--p-space-10); }
+      /* Task 8: the platforms bar is a .tile, so its top margin goes:
+         the bento gap already separates the rows, and a margin on the
+         tile would offset it inside its own grid track. Same pattern
+         as .pipe.tile (Task 5). Logical property only. */
+      .platforms.tile { margin-block-start: 0; }
       .platforms .lead { font-weight: 700; color: var(--s-text-2); margin-inline-end: var(--p-space-2); }
       .chip-link {
         display: inline-flex; align-items: center; gap: var(--p-space-2); text-decoration: none;
@@ -1442,22 +1484,24 @@
         <div class="wrap">
           <div class="sec-head"><span class="sec-num">07</span><h2>آراء العملاء</h2></div>
           <p class="sec-lead">آراء حقيقية من عملاء اشتغلت معاهم عبر منصة مستقل، بالنص كما كتبوه.</p>
-          <div class="testi-grid">
-            <figure class="testi">
+          <div class="bento">
+            <div class="bento-row" data-row="testimonials">
+            <figure class="testi tile tile--span-4">
               <div class="qmark" aria-hidden="true">”</div>
               <blockquote>والله محترم ومميز.. تأخرت عليه في التسليم ومع ذلك كان في غاية الاحترام والتعاون شاكر لك يا أ.عمر وبإذن الله ما يكون آخر تعامل.</blockquote>
               <figcaption><span class="tname">عبد الملك</span><span class="tsrc">عميل عبر مستقل</span></figcaption>
             </figure>
-            <figure class="testi">
+            <figure class="testi tile tile--span-4">
               <div class="qmark" aria-hidden="true">”</div>
               <blockquote>عمر شخص محترف و سريع في العمل ومتعاون جدا انصح بالعمل معه شكراً عمر.</blockquote>
               <figcaption><span class="tname">عماد</span><span class="tsrc">عميل عبر مستقل</span></figcaption>
             </figure>
-            <figure class="testi">
+            <figure class="testi tile tile--span-4">
               <div class="qmark" aria-hidden="true">”</div>
               <blockquote>الاستاذ عمر شاكر ومقدر لكم التعاون معه جدا سلسل والاحترفية عالية بادارة البيانات وتحليلها.</blockquote>
               <figcaption><span class="tname">هشام</span><span class="tsrc">عميل عبر مستقل</span></figcaption>
             </figure>
+            </div>
           </div>
         </div>
       </section>
@@ -1531,23 +1575,25 @@
         <div class="wrap">
           <div class="sec-head"><span class="sec-num">09</span><h2>التعليم واللغات والتعلم المستمر</h2></div>
           <p class="sec-lead">خلفية هندسية، ولغتان للشغل مع عملاء محليين ودوليين، وتعلم مستمر في التعلم الآلي.</p>
-          <div class="edu-grid">
-            <article class="edu">
+          <div class="bento">
+            <div class="bento-row" data-row="education">
+            <article class="edu tile tile--span-4">
               <h3>التعليم</h3>
               <p class="big">بكالوريوس هندسة مدنية</p>
               <p>كلية الهندسة، جامعة طنطا</p>
               <p>طالب حاليًا، التخرج المتوقع 2027</p>
             </article>
-            <article class="edu">
+            <article class="edu tile tile--span-4">
               <h3>اللغات</h3>
               <p><span class="big">العربية</span>: لغة أم</p>
               <p><span class="big">الإنجليزية</span>: احترافية (Professional)</p>
             </article>
-            <article class="edu">
+            <article class="edu tile tile--span-4">
               <h3>تعلم مستمر</h3>
               <p class="big">مسار Machine Learning Engineer: DataCamp</p>
               <p>قيد التعلم حاليًا: مسار جارٍ، وليس شهادة مكتملة.</p>
             </article>
+            </div>
           </div>
         </div>
       </section>
@@ -1557,21 +1603,27 @@
         <div class="wrap">
           <div class="sec-head"><span class="sec-num">10</span><h2>طريقة الشغل</h2></div>
           <p class="sec-lead">أربع خطوات ثابتة، من أول مكالمة لحد ما النظام يشتغل وانت مطمّن.</p>
-          <div class="steps">
-            <div class="step-card"><div class="n">01</div><h3>مكالمة تعارف: ٢٠ دقيقة</h3><p>نفهم المشكلة والهدف والوضع الحالي. لو الأتمتة مش هي الحل، هقولك بصراحة.</p></div>
-            <div class="step-card"><div class="n">02</div><h3>نطاق واضح ومخرجات محددة</h3><p>إيه اللي هيتبني بالظبط، وامتى، وبأي أدوات. مكتوب قبل ما نبدأ.</p></div>
-            <div class="step-card"><div class="n">03</div><h3>بناء واختبار على بيانات حقيقية</h3><p>النظام بيعدّي بمراحل اختبار قبل الإطلاق، زي اختبارات الـ Webhook والحراس البرمجية.</p></div>
-            <div class="step-card"><div class="n">04</div><h3>إطلاق ومتابعة</h3><p>مراقبة وإشعارات فورية عند أي فشل، وتقارير دورية بحالة النظام ونتائجه.</p></div>
+          <div class="bento">
+            <div class="bento-row" data-row="process-steps">
+            <div class="step-card tile tile--span-3"><div class="n">01</div><h3>مكالمة تعارف: ٢٠ دقيقة</h3><p>نفهم المشكلة والهدف والوضع الحالي. لو الأتمتة مش هي الحل، هقولك بصراحة.</p></div>
+            <div class="step-card tile tile--span-3"><div class="n">02</div><h3>نطاق واضح ومخرجات محددة</h3><p>إيه اللي هيتبني بالظبط، وامتى، وبأي أدوات. مكتوب قبل ما نبدأ.</p></div>
+            <div class="step-card tile tile--span-3"><div class="n">03</div><h3>بناء واختبار على بيانات حقيقية</h3><p>النظام بيعدّي بمراحل اختبار قبل الإطلاق، زي اختبارات الـ Webhook والحراس البرمجية.</p></div>
+            <div class="step-card tile tile--span-3"><div class="n">04</div><h3>إطلاق ومتابعة</h3><p>مراقبة وإشعارات فورية عند أي فشل، وتقارير دورية بحالة النظام ونتائجه.</p></div>
+            </div>
           </div>
 
-          <div class="platforms">
-            <span class="lead">بروفايلات العمل الحر:</span>
-            <span class="chip-static">Upwork</span>
-            <a class="chip-link" href="https://www.guru.com/freelancers/omar-badr-1" target="_blank" rel="noopener">Guru ↗</a>
-            <span class="chip-static">PeoplePerHour</span>
-            <a class="chip-link" href="https://contra.com/omar_badr_lgu9y63o" target="_blank" rel="noopener">Contra ↗</a>
-            <a class="chip-link" href="https://app.ureed.com/profile/247256" target="_blank" rel="noopener">Ureed ↗</a>
-            <span class="chip-static">مستقل · ENG_omar381</span>
+          <div class="bento">
+            <div class="bento-row" data-row="process-platforms">
+              <div class="platforms tile tile--span-12">
+                <span class="lead">بروفايلات العمل الحر:</span>
+                <span class="chip-static">Upwork</span>
+                <a class="chip-link" href="https://www.guru.com/freelancers/omar-badr-1" target="_blank" rel="noopener">Guru ↗</a>
+                <span class="chip-static">PeoplePerHour</span>
+                <a class="chip-link" href="https://contra.com/omar_badr_lgu9y63o" target="_blank" rel="noopener">Contra ↗</a>
+                <a class="chip-link" href="https://app.ureed.com/profile/247256" target="_blank" rel="noopener">Ureed ↗</a>
+                <span class="chip-static">مستقل · ENG_omar381</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

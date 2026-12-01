@@ -611,8 +611,8 @@ def check_grid_sums():
 
 def check_grid_rules():
     """Task 2: the bento grid rules exist inside the bento block --
-    .bento (12-col desktop / 6-col tablet / 1-col mobile), the six
-    pinned span classes, .bento-row as display: contents, .tile--cta,
+    .bento (12-col desktop / 6-col tablet / 1-col mobile), the seven
+    pinned span classes (3 added by Task 8 for the process steps),
     the large-hero-tile --tile-pad: 32px override (.tile--hero), and
     .stats-strip (5-col desktop / 2-col tablet-mobile). Physical
     properties inside the block are covered separately by
@@ -645,7 +645,7 @@ def check_grid_rules():
                         "'border: var(--p-border-1) solid "
                         "var(--tile-border)' -- a bare colour sets "
                         "border-style: none and renders borderless")
-    for span in (4, 5, 6, 7, 8, 12):
+    for span in (3, 4, 5, 6, 7, 8, 12):
         if f".tile--span-{span}" not in block:
             problems.append(f".tile--span-{span} rule missing")
         elif f"grid-column: span {span}" not in block:
@@ -687,7 +687,7 @@ def check_grid_rules():
     if problems:
         return (name, False, "; ".join(problems))
     return (name, True,
-            ".bento 12/6/1 cols; spans 4/5/6/7/8/12; .bento-row contents; "
+            ".bento 12/6/1 cols; spans 3/4/5/6/7/8/12; .bento-row contents; "
             ".tile border var(--p-border-1) solid var(--tile-border); "
             ".tile--cta token colours; .tile--hero --tile-pad 32px; "
             ".stats-strip 5 cols / 2 cols tablet-mobile")
@@ -1047,6 +1047,162 @@ def check_projects_bento():
             "verbatim; 12 descriptions kept")
 
 
+def check_task8_sections():
+    """Task 8: testimonials 3 tiles span 4, skills 5 rows in one shared
+    frame, education 3 tiles span 4, process 4 step tiles span 3 +
+    platforms tile span 12, each wrapped in its own .bento-row.
+
+    The brief's Step 1 test (html.count('class="skill-row"') == 5)
+    would already pass before this task: the original markup already
+    used .skill-row divs. It cannot prove the conversion, so this
+    check pins the bento structure instead -- token-aware tile counts,
+    the row sums, the shared skills frame, and the reconciliation
+    rules -- while keeping the brief's verbatim assertions (the
+    testimonial quote, "Power BI", "n8n"). Span counts are
+    token-aware, not exact class-attribute strings: the tiles keep
+    their semantic classes (.testi / .edu / .step-card / .platforms)
+    because the existing descendant CSS (.testi blockquote, .edu h3,
+    .step-card .n, .platforms .lead, ...) depends on them -- an
+    exact 'class="tile tile--span-4"' match would force dropping
+    those classes and lose the card styling. The row sums themselves
+    are verified independently by check_grid_sums. No new kicker
+    text is invented: the tiles keep their existing headings (names
+    / h3s / step numbers)."""
+    name = "task8_sections"
+    html = _read_html()
+    problems = []
+    # Brief verbatim assertions (existing texts, kept as-is).
+    if "والله محترم ومميز" not in html:
+        problems.append("testimonial quote 'والله محترم ومميز' not found")
+    if "Power BI" not in html or "n8n" not in html:
+        problems.append('"Power BI" and/or "n8n" not found')
+    class_attrs = re.findall(r"""class=["']([^"']*)["']""", html)
+    token_sets = [set(value.split()) for value in class_attrs]
+
+    def count_tiles(*required):
+        return sum(1 for tokens in token_sets
+                   if all(tok in tokens for tok in required))
+    if count_tiles("testi", "tile", "tile--span-4") != 3:
+        problems.append("expected 3 testimonial tiles "
+                        "(.testi.tile.tile--span-4)")
+    if count_tiles("edu", "tile", "tile--span-4") != 3:
+        problems.append("expected 3 education tiles "
+                        "(.edu.tile.tile--span-4)")
+    if count_tiles("step-card", "tile", "tile--span-3") != 4:
+        problems.append("expected 4 process step tiles "
+                        "(.step-card.tile.tile--span-3)")
+    if count_tiles("platforms", "tile", "tile--span-12") != 1:
+        problems.append("expected 1 platforms tile "
+                        "(.platforms.tile.tile--span-12)")
+    if sum(1 for tokens in token_sets if "skill-row" in tokens) != 5:
+        problems.append("expected 5 .skill-row rows")
+    parser = _BentoRowParser()
+    parser.feed(html)
+    row_map = dict(parser.rows)
+    for label, expected in (("testimonials", [4, 4, 4]),
+                            ("education", [4, 4, 4]),
+                            ("process-steps", [3, 3, 3, 3]),
+                            ("process-platforms", [12])):
+        if row_map.get(label) != expected:
+            problems.append(f"row {label!r} spans "
+                            f"{row_map.get(label)}, expected {expected}")
+    # The old grid wrappers are gone (replaced by .bento rows).
+    for wrapper in ('class="testi-grid"', 'class="edu-grid"',
+                    'class="steps"'):
+        if wrapper in html:
+            problems.append(f"old wrapper {wrapper} still present")
+    # Testimonials: no CTA, no contact bar -- no links in the section.
+    testi_start = html.index('id="testimonials"')
+    testi = html[testi_start:html.index('id="skills"', testi_start)]
+    if "<a " in testi:
+        problems.append("testimonials section contains a link "
+                        "(no CTA / contact bar allowed)")
+    for tname in ("عبد الملك", "عماد", "هشام"):
+        if tname not in testi:
+            problems.append(f"testimonial name {tname} missing")
+    # Skills: all 5 groups and every chip kept (29 chips), inside one
+    # shared frame.
+    skills_start = html.index('id="skills"')
+    skills = html[skills_start:html.index('id="education"', skills_start)]
+    for group in ("البرمجة وتحليل البيانات", "التعلم الآلي",
+                  "ذكاء الأعمال: Power BI", "قواعد البيانات",
+                  "الأتمتة والتكامل"):
+        if group not in skills:
+            problems.append(f"skill group {group!r} missing")
+    chips = re.findall(r'class="chip(?:\s[^"]*)?"', skills)
+    if len(chips) != 29:
+        problems.append(f"{len(chips)} skill chips, expected 29")
+    block = _bento_block(html)
+    for snippet in (".skill-rows { background: var(--tile-bg)",
+                    ".skill-rows .skill-row:first-child",
+                    ".skill-rows .skill-row:last-child"):
+        if snippet not in block:
+            problems.append(f"bento CSS missing {snippet!r}")
+    # .tile--span-3 exists and goes full-width under 700px.
+    if "grid-column: span 3" not in block:
+        problems.append(".tile--span-3 rule missing from bento CSS")
+    mobile = _media_inner(block, 700)
+    if mobile is None or ".tile--span-3" not in mobile:
+        problems.append(".tile--span-3 has no full-width rule under "
+                        "700px")
+    # Process: all 6 freelance platforms, same links.
+    proc_start = html.index('id="process"')
+    proc = html[proc_start:html.index('id="contact"', proc_start)]
+    for platform in ("Upwork", "Guru", "PeoplePerHour", "Contra",
+                     "Ureed", "مستقل"):
+        if platform not in proc:
+            problems.append(f"platform {platform!r} missing from "
+                            f"#process")
+    for url in ("https://www.guru.com/freelancers/omar-badr-1",
+                "https://contra.com/omar_badr_lgu9y63o",
+                "https://app.ureed.com/profile/247256"):
+        if html.count(url) != 1:
+            problems.append(f"{url} occurs {html.count(url)} times, "
+                            f"expected exactly once")
+    # Reconciliation rules (Tasks 4/6/7 pattern): scoped .X.tile,
+    # specificity 0,2,0, tokens only, placed after the rules they
+    # must beat.
+    style_match = re.search(r"<style>(.*?)</style>", html, re.S)
+    style = style_match.group(1) if style_match else ""
+    recon = {
+        ".testi.tile": (".testi {", ("var(--tile-pad)",
+                                     "var(--tile-border)",
+                                     "var(--tile-radius)")),
+        ".edu.tile": (".edu:nth-child(2)", ("var(--tile-pad)",
+                                            "var(--tile-border)")),
+        ".step-card.tile": (".step-card:nth-child(even)",
+                            ("var(--tile-pad)", "var(--tile-border)")),
+        ".platforms.tile": (".platforms {", ()),
+    }
+    for selector, (after, tokens) in recon.items():
+        match = re.search(re.escape(selector) + r"\s*\{([^}]*)\}", style)
+        if match is None:
+            problems.append(f"{selector} reconciliation rule missing")
+            continue
+        for token in tokens:
+            if token not in match.group(1):
+                problems.append(f"{selector} missing {token}")
+        anchor = style.find(after)
+        if anchor == -1 or match.start() < anchor:
+            problems.append(f"{selector} must come after {after!r} to "
+                            f"win at equal specificity")
+    plat_match = re.search(r"\.platforms\.tile\s*\{([^}]*)\}", style)
+    if plat_match is not None and "margin-block-start: 0" \
+            not in plat_match.group(1):
+        problems.append(".platforms.tile does not neutralise the "
+                        "platforms top margin (margin-block-start: 0)")
+    if problems:
+        return (name, False, "; ".join(problems))
+    return (name, True,
+            "3 testimonial span-4 tiles (quotes verbatim, no links), "
+            "5 .skill-row rows (5 groups, 29 chips) in one shared "
+            "frame, 3 education span-4 tiles, 4 step span-3 tiles + "
+            "platforms span-12 tile (6 platforms, 3 links once each); "
+            "rows testimonials/education/process-steps/"
+            "process-platforms sum to 12; reconciliation rules in "
+            "place")
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "--snapshot":
@@ -1070,7 +1226,8 @@ def main(argv=None):
                check_bento_tokens(),
                check_about_services_experience_bento(),
                check_task4_review_fixes(), check_case_bento(),
-               check_systems_bento(), check_projects_bento()]
+               check_systems_bento(), check_projects_bento(),
+               check_task8_sections()]
     for check_name, ok, detail in results:
         print(("PASS" if ok else "FAIL") + f" {check_name}: {detail}")
     return 0 if all(r[1] for r in results) else 1
