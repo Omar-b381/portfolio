@@ -513,6 +513,13 @@
       .vcard-head .wdots i:first-child { background: var(--s-accent-bright); }
       .vcard-title { font-family: var(--p-font-display); font-weight: 800; font-size: .98rem; }
       .vcard-title .en { color: var(--s-accent-bright); font-size: .85rem; }
+      /* Task 5: the diagram cards are .tile, so .vcard's 20px padding /
+         panel-line border / 16px card radius must not override the tile
+         chrome -- restore the tile padding token, one consistent tile
+         border and the tile radius. The dark panel background and shadow
+         stay: they are the deliberate "dark lit panel" look, like
+         .tile--cta's variant background. Tokens only. */
+      .vcard.tile { padding: var(--tile-pad); border: var(--p-border-1) solid var(--tile-border); border-radius: var(--tile-radius); }
       /* Power BI fragment: KPI tiles + report list, real figures only */
       .bi-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--p-space-2); }
       .bi-kpi { background: var(--s-panel-surface); border: var(--p-border-1) solid var(--s-panel-line); border-radius: var(--p-radius-md); padding: var(--p-space-3); min-width: 0; }
@@ -669,6 +676,13 @@
       }
       .panel .note { margin-top: var(--p-space-5); font-size: .95rem; color: var(--s-panel-text-2); border-top: var(--p-border-1) dashed var(--s-panel-line); padding-top: var(--p-space-4); }
       .panel .note b { color: var(--s-panel-text); }
+      /* Task 5: the case panel is a .tile, so .panel's clamp padding /
+         panel-line border / 16px card radius must not override the tile
+         chrome -- restore the tile padding token, one consistent tile
+         border and the tile radius. The dark panel background stays: it
+         is the deliberate "dark lit panel" look, like .tile--cta's
+         variant background. Tokens only. */
+      .panel.tile { padding: var(--tile-pad); border: var(--p-border-1) solid var(--tile-border); border-radius: var(--tile-radius); }
 
       /* ---------- Pipeline rows ---------- */
       .pipe { background: var(--s-bg-soft); border: var(--p-border-1) solid var(--s-line); border-radius: var(--c-card-radius); padding: var(--p-space-7); margin-top: var(--p-space-5); }
@@ -684,6 +698,14 @@
       .panel .flow .step { color: var(--s-panel-text); }
       .pipe .flow .step { background: var(--s-surface); border-color: var(--s-line); color: var(--s-text); }
       .pipe .flow .arr { color: var(--s-brand); }
+      /* Task 5: the pipeline/reels rows are .tile, so .pipe's 28px
+         padding / 16px card radius must not override the tile chrome --
+         restore the tile padding token, one consistent tile border and
+         the tile radius. The top margin goes too: the bento gap already
+         separates the rows, and a margin on the tile would offset it
+         inside its own grid track. The soft background stays: it is the
+         deliberate pipe look. Tokens only. */
+      .pipe.tile { padding: var(--tile-pad); border: var(--p-border-1) solid var(--tile-border); border-radius: var(--tile-radius); margin-top: 0; }
       .rules { display: flex; flex-wrap: wrap; gap: var(--p-space-2); margin-top: var(--p-space-5); }
       .rule {
         background: var(--s-brand-tint); color: var(--s-brand-strong); border-radius: var(--p-radius-pill);
@@ -1095,7 +1117,9 @@
           <div class="sec-head"><span class="sec-num">04</span><h2>دراسة حالة</h2></div>
           <p class="sec-lead">مش كلام نظري: دي أنظمة شغالة فعليًا دلوقتي على صفحات حقيقية.</p>
 
-          <div class="panel">
+          <div class="bento">
+            <div class="bento-row" data-row="case-panel">
+          <div class="panel tile tile--span-12">
             <span class="kicker">CASE STUDY · DATA ANALYZER AR</span>
             <h3>وكيل ذكاء اصطناعي من ٦٠ عقدة بيرد على عملاء صفحة «Data Analyzer AR»</h3>
             <p>نظام مبني بـ n8n بيستقبل رسائل ماسنجر وإنستجرام، يصنّف نية العميل بـ Google Gemini، ويجاوب من قاعدة معرفة Supabase خاصة بالخدمات والسياسات وأسئلة التأهيل، مع حارس برمجي (Code Guardrail) بيمنع أي ذكر للأسعار قبل اعتمادها، عشان الوكيل ميخترعش أرقام من عنده.</p>
@@ -1119,9 +1143,9 @@
             </div>
             <p class="note">التحقق من الـ Webhook اجتاز الاختبار بنجاح، وفرع الرد على التعليقات <b>مغلق افتراضيًا</b> لحين اكتمال مراحل الاختبار التالية: الانضباط ده جزء من الشغل، مش تفصيلة. النظام قابل للتوسع لعدة عملاء (Multi-tenant) بقاعدة معرفة منفصلة لكل عميل.</p>
           </div>
-
-          <div class="case-visual">
-            <div class="vcard">
+            </div>
+            <div class="bento-row" data-row="case-visual">
+            <div class="vcard tile tile--span-6">
               <div class="vcard-head">
                 <span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="vcard-title">وكيل n8n <span class="en">Data Analyzer AR</span></span>
@@ -1147,7 +1171,7 @@
                 <div class="nnode out-grd"><b>حارس الأسعار</b><span class="en">Code Guardrail</span></div>
               </div>
             </div>
-            <div class="vcard">
+            <div class="vcard tile tile--span-6">
               <div class="vcard-head">
                 <span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span>
                 <span class="vcard-title">داشبورد <span class="en">Power BI</span></span>
@@ -1163,9 +1187,9 @@
                 <li><span>تحليل مكتبة هنداوي</span><span class="en">Hindawi Books Analysis</span><span class="st">Python</span></li>
               </ul>
             </div>
-          </div>
-
-          <div class="pipe">
+            </div>
+            <div class="bento-row" data-row="case-pipeline">
+          <div class="pipe tile tile--span-12">
             <h3>نظام النشر التلقائي: من الجدول للصفحة من غير ما تلمس حاجة</h3>
             <p>ورك فلو n8n مستضاف ذاتيًا على AWS EC2 بـ Docker، بيفحص جدول النشر كل ٥ دقائق وينفّذ الدورة كاملة: معاينة وموافقة، نشر، ثم تأكيد.</p>
             <div class="flow" aria-label="سير عمل النشر">
@@ -1181,8 +1205,9 @@
               <span class="rule">دعم صور وفيديو وريلز</span>
             </div>
           </div>
-
-          <div class="pipe">
+            </div>
+            <div class="bento-row" data-row="case-reels">
+          <div class="pipe tile tile--span-12">
             <h3>سلسلة ريلز الشات بوت: ٥ فيديوهات من نفس خط الإنتاج</h3>
             <p>سلسلة تعليمية عن وكيل المحادثة الآلي، اتبنت واترفعت واتجدولت كلها من خلال نظام النشر نفسه: أول تطبيق عملي للنظام على محتواه.</p>
             <div class="rules">
@@ -1191,6 +1216,8 @@
               <span class="rule">ريل ٠٢: مجدول ٣ ديسمبر ٢٠٢٦</span>
               <span class="rule">ريل ٠٣: مجدول ٨ ديسمبر ٢٠٢٦</span>
               <span class="rule">ريل ٠٥: مجدول ١٠ ديسمبر ٢٠٢٦</span>
+            </div>
+          </div>
             </div>
           </div>
         </div>

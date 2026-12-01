@@ -787,6 +787,66 @@ def check_bento_classes_present():
     return (name, True, "all present: " + ", ".join(EXPECTED_BENTO_CLASSES))
 
 
+def check_case_bento():
+    """Task 5: the case study is bento -- case panel span 12, two
+    diagram tiles span 6 each (n8n + Power BI), pipeline span 12,
+    reels span 12, each wrapped in its own .bento-row.
+
+    Span counts are token-aware, not exact class-attribute strings:
+    the tiles keep their semantic classes (panel / vcard / pipe)
+    because the existing descendant CSS (.panel h3, .vcard-head,
+    .pipe .flow, ...) depends on them -- an exact
+    'class="tile tile--span-12"' match would force dropping those
+    classes and lose the card/diagram styling. The row sums
+    themselves are verified independently by check_grid_sums.
+    The .case-visual wrapper must be gone: the vcards are direct
+    grid items of the case-visual bento row, not children of a
+    nested display:grid div. Case numbers stay verbatim (covered
+    in full by check_baseline_snapshot; the brief's "60 عقدة" +
+    "27" spot checks are asserted here too)."""
+    name = "case_bento"
+    html = _read_html()
+    class_attrs = re.findall(r"""class=["']([^"']*)["']""", html)
+    token_sets = [set(value.split()) for value in class_attrs]
+
+    def count_tiles(*required):
+        return sum(1 for tokens in token_sets
+                   if all(tok in tokens for tok in required))
+    problems = []
+    if "60 عقدة" not in html:
+        problems.append('"60 عقدة" (case numbers) not found')
+    if "27" not in html:
+        problems.append('"27" (case numbers) not found')
+    panel = count_tiles("panel", "tile", "tile--span-12")
+    if panel < 1:
+        problems.append("case panel tile (.panel.tile.tile--span-12) "
+                        "not found")
+    vcards = count_tiles("vcard", "tile", "tile--span-6")
+    if vcards < 2:
+        problems.append(f"{vcards} vcard tile(s) (.vcard.tile."
+                        f"tile--span-6), expected >= 2 (n8n + Power BI)")
+    pipes = count_tiles("pipe", "tile", "tile--span-12")
+    if pipes < 2:
+        problems.append(f"{pipes} pipe tile(s) (.pipe.tile."
+                        f"tile--span-12), expected >= 2 (pipeline + "
+                        f"reels)")
+    if 'class="case-visual"' in html:
+        problems.append(".case-visual wrapper still present -- the "
+                        "vcards must be direct grid items of the "
+                        "case-visual bento row")
+    for row in ("case-panel", "case-visual", "case-pipeline",
+                "case-reels"):
+        if f'class="bento-row" data-row="{row}"' not in html:
+            problems.append(f'bento row wrapper data-row="{row}" not found')
+    if problems:
+        return (name, False, "; ".join(problems))
+    return (name, True,
+            "case panel span-12, 2 vcard span-6 tiles, 2 pipe span-12 "
+            "tiles; bento rows case-panel/case-visual/case-pipeline/"
+            "case-reels wrapped; .case-visual wrapper removed; case "
+            "numbers intact")
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "--snapshot":
@@ -809,7 +869,7 @@ def main(argv=None):
                check_anchors(), check_bento_classes_present(),
                check_bento_tokens(),
                check_about_services_experience_bento(),
-               check_task4_review_fixes()]
+               check_task4_review_fixes(), check_case_bento()]
     for check_name, ok, detail in results:
         print(("PASS" if ok else "FAIL") + f" {check_name}: {detail}")
     return 0 if all(r[1] for r in results) else 1
