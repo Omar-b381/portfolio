@@ -915,6 +915,138 @@ def check_systems_bento():
             "systems-a/systems-b/systems-c wrapped")
 
 
+def check_projects_bento():
+    """Task 7: the projects are bento -- Breast Cancer 98% span 7 +
+    Hindawi 3,444 span 5 as .proj-featured tiles in row
+    'projects-featured', then the remaining 10 projects as .proj-row
+    rows in a .proj-list inside the same .proj-frame as the featured
+    tiles (sec-lead inside the frame; the first row's top border is
+    the divider between the featured tiles and the list). Both
+    GitHub links (Dubizzle, Amazon) exist exactly once; the metrics
+    list is verbatim (also covered by check_metrics -- the brief's
+    Step 1 asserts it here too).
+
+    Matching is token-aware, not exact class-attribute strings: the
+    featured tiles keep their semantic class (.proj) because the
+    existing descendant CSS (.proj .metric, .proj h3, .proj p, ...)
+    depends on it. The rows themselves carry only .proj-row, so an
+    exact 'class="proj-row"' count would also be 10.
+
+    The 10 descriptions are kept verbatim as a compact second line
+    in each row: dropping them would fail the frozen baseline
+    snapshot, and the brief's Step 4 expects the full checker to
+    PASS -- so each row keeps every baseline text and the index line
+    carries the metric + title + English name + tags + link."""
+    name = "projects_bento"
+    html = _read_html()
+    problems = []
+    section_start = html.index('id="projects"')
+    section = html[section_start:html.index('id="testimonials"',
+                                            section_start)]
+    class_attrs = re.findall(r"""class=["']([^"']*)["']""", section)
+    token_sets = [set(value.split()) for value in class_attrs]
+    rows = sum(1 for tokens in token_sets if "proj-row" in tokens)
+    if rows != 10:
+        problems.append(f"{rows} .proj-row rows in #projects, "
+                        f"expected 10")
+    for url in ("https://github.com/Omar-b381/dubizzle-scraper",
+                "https://github.com/Omar-b381/Extract_data_from_amazon"):
+        if html.count(url) != 1:
+            problems.append(f"{url} occurs {html.count(url)} times, "
+                            f"expected exactly once")
+    metrics = re.findall(r'class="metric">([^<]+)<', html)
+    if metrics != EXPECTED_METRICS:
+        problems.append(f"metrics list {metrics}, expected "
+                        f"{EXPECTED_METRICS}")
+    # Featured tiles: exactly 2 articles, span 7 = Breast Cancer 98%,
+    # span 5 = Hindawi 3,444 (full descriptions + tags kept).
+    featured = {}
+    featured_tiles_ok = True
+    for match in re.finditer(r'<article([^>]*)>(.*?)</article>',
+                             section, re.S):
+        class_match = re.search(r"""class=["']([^"']*)["']""",
+                                match.group(0))
+        tokens = set(class_match.group(1).split()) \
+            if class_match else set()
+        if "proj-featured" not in tokens:
+            continue
+        if "tile" not in tokens or "proj" not in tokens:
+            featured_tiles_ok = False
+        span_match = [t for t in tokens
+                      if t.startswith("tile--span-")]
+        span = int(span_match[0].split("-")[-1]) if span_match else None
+        featured[span] = match.group(2)
+    if not featured_tiles_ok:
+        problems.append("featured tiles must keep .proj and carry .tile")
+    if set(featured) != {7, 5}:
+        problems.append("featured tiles spans "
+                        f"{sorted(featured)}, expected [5, 7]")
+    else:
+        if "98%" not in featured[7] \
+                or "تصنيف سرطان الثدي" not in featured[7]:
+            problems.append("span-7 featured tile is not Breast Cancer "
+                            "98%")
+        if "3,444" not in featured[5] \
+                or "تحليل مكتبة هنداوي" not in featured[5]:
+            problems.append("span-5 featured tile is not Hindawi 3,444")
+    parser = _BentoRowParser()
+    parser.feed(html)
+    row_map = dict(parser.rows)
+    if row_map.get("projects-featured") != [7, 5]:
+        problems.append("row 'projects-featured' spans "
+                        f"{row_map.get('projects-featured')}, "
+                        f"expected [7, 5]")
+    # Shared frame: sec-lead inside .proj-frame, before the featured
+    # row; the list after the featured row; all 12 descriptions
+    # present in the section (2 featured + 10 rows).
+    frame_idx = section.find('class="proj-frame"')
+    lead_idx = section.find("اتناشر مشروعًا")
+    list_idx = section.find('class="proj-list"')
+    feat_idx = section.find('data-row="projects-featured"')
+    if frame_idx < 0:
+        problems.append(".proj-frame wrapper missing")
+    elif not (frame_idx < lead_idx < feat_idx < list_idx):
+        problems.append("sec-lead / featured row / .proj-list are not "
+                        "in order inside .proj-frame")
+    # <p> counts only bare <p> tags (the sec-lead is <p class=...>):
+    # 12 descriptions, 2 featured + 10 rows.
+    if section.count("<p>") != 12:
+        problems.append(f"{section.count('<p>')} bare <p> elements in "
+                        f"#projects, expected 12 (2 featured + "
+                        f"10 rows)")
+    # Frame / list CSS lives between the bento markers.
+    block = _bento_block(html)
+    if block is None:
+        problems.append("bento markers missing")
+    else:
+        for snippet in (".proj-frame { background: var(--tile-bg)",
+                        ".proj-row {", "border-block-start:",
+                        ".proj-row:hover", ".proj-row::after",
+                        "flex: 0 0 5ch"):
+            if snippet not in block:
+                problems.append(f"bento CSS missing {snippet!r}")
+    # .proj.tile reconciliation (Tasks 4/6 pattern): after the
+    # .proj:nth-child rules, restores tile padding/border/radius and
+    # undoes the 4n+1 pill metric on the first featured tile.
+    recon = re.search(r"\.proj\.tile\s*\{([^}]*)\}", html)
+    if recon is None:
+        problems.append(".proj.tile reconciliation rule missing")
+    else:
+        for token in ("var(--tile-pad)", "var(--tile-border)",
+                      "var(--tile-radius)"):
+            if token not in recon.group(1):
+                problems.append(f".proj.tile missing {token}")
+    if ".proj.tile .metric" not in html:
+        problems.append(".proj.tile .metric pill reset missing")
+    if problems:
+        return (name, False, "; ".join(problems))
+    return (name, True,
+            "Breast Cancer 98% span-7 + Hindawi 3,444 span-5 featured "
+            "tiles; 10 .proj-row rows in .proj-list inside .proj-frame "
+            "(sec-lead inside); both GitHub links once; metrics "
+            "verbatim; 12 descriptions kept")
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "--snapshot":
@@ -938,7 +1070,7 @@ def main(argv=None):
                check_bento_tokens(),
                check_about_services_experience_bento(),
                check_task4_review_fixes(), check_case_bento(),
-               check_systems_bento()]
+               check_systems_bento(), check_projects_bento()]
     for check_name, ok, detail in results:
         print(("PASS" if ok else "FAIL") + f" {check_name}: {detail}")
     return 0 if all(r[1] for r in results) else 1

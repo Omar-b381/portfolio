@@ -306,6 +306,36 @@
         /* Single column: every span goes full-width. */
         .tile--span-4, .tile--span-5, .tile--span-6, .tile--span-7, .tile--span-8, .tile--span-12 { grid-column: 1 / -1; }
       }
+
+      /* Projects frame + index list (Task 7): one shared frame holds
+         the section lead, the two featured tiles and the 10-row list --
+         no visually separate section. The frame reuses the tile
+         tokens (tile-bg / tile-border / tile-radius). The first
+         .proj-row's top border is the divider between the featured
+         tiles and the list; every row carries a top border, so rows
+         are separated by the same 1px line. The list bleeds to the
+         frame's inner edges (negative inline margin + row inline
+         padding) so the divider and the row hover background run
+         full-width. Row hover: soft background + a decorative
+         RTL-mirrored arrow (up-left) that fades in at the row's
+         inline end -- pure CSS content, so it adds no text to the
+         baseline snapshot. The description stays as the row's second
+         line (order: 1, full-width basis, aligned under the title)
+         because dropping it would fail the frozen baseline snapshot.
+         All values are tokens except 0 / 5ch resets and widths. */
+      .proj-frame { background: var(--tile-bg); border: var(--p-border-1) solid var(--tile-border); border-radius: var(--tile-radius); padding: var(--tile-pad); }
+      .proj-frame .sec-lead { margin-block-end: var(--tile-gap); }
+      .proj-list { margin-block-start: var(--tile-gap); margin-inline: calc(var(--tile-pad) * -1); }
+      .proj-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--tile-gap); row-gap: var(--p-space-1); padding-block: var(--p-space-3); padding-inline: var(--tile-pad); border-block-start: var(--p-border-1) solid var(--tile-border); }
+      .proj-row:hover { background: var(--s-bg-soft); }
+      .proj-row .metric { flex: 0 0 5ch; font-family: var(--p-font-mono); font-size: var(--p-fs-body); font-weight: 600; color: var(--s-brand); line-height: 1.1; }
+      .proj-row h3 { font-size: var(--p-fs-body); font-weight: 800; min-width: 0; }
+      .proj-row .en-name { font-family: var(--p-font-mono); font-size: var(--p-fs-xs); color: var(--s-accent-text); direction: ltr; overflow-wrap: anywhere; min-width: 0; }
+      .proj-row .tags { margin-block-start: 0; margin-inline-start: auto; }
+      .proj-row .lm { margin-block-start: 0; }
+      .proj-row p { flex: 1 1 100%; order: 1; margin-block-start: var(--p-space-1); margin-block-end: 0; margin-inline-start: calc(5ch + var(--tile-gap)); color: var(--s-text-2); font-size: var(--p-fs-sm); }
+      .proj-row::after { content: "↖"; flex: none; font-family: var(--p-font-mono); color: var(--s-brand); opacity: 0; transition: opacity var(--p-motion-fast) ease; }
+      .proj-row:hover::after { opacity: 1; }
       /* bento:end */
 
       /* ---------- Base (atoms) ---------- */
@@ -783,6 +813,17 @@
       .proj h3 { font-size: 1.15rem; font-weight: 800; }
       .proj .en-name { font-family: var(--p-font-mono); font-size: var(--p-fs-xs); color: var(--s-accent-text); direction: ltr; text-align: end; overflow-wrap: anywhere; }
       .proj p { color: var(--s-text-2); margin: 0; font-size: .97rem; flex: 1; }
+      /* Featured tiles (Task 7): .proj keeps its semantic class for
+         the descendant rules (.proj .metric, .proj h3, .proj p, ...),
+         so the tile restores tile padding/border/radius here -- after
+         the .proj:nth-child(4n+*) rules, so this 0,2,0 rule wins
+         those 0,2,0 ties (rotating radii, the 6px brand top border,
+         the accent inline-start border). The 4n+1 pill metric is
+         undone by .proj.tile .metric: 0,3,0 beats the 0,3,0 pill rule
+         by order (0 / auto are resets, not design values). Same
+         pattern as .exp.tile / .sys.tile (Tasks 4/6). */
+      .proj.tile { padding: var(--tile-pad); border: var(--p-border-1) solid var(--tile-border); border-radius: var(--tile-radius); }
+      .proj.tile .metric { align-self: auto; background: var(--tile-bg); border-radius: 0; padding: 0; }
       /* Learn-more pill link (Transitions.dev learn-more-hover):
          pure CSS, no JavaScript. The chevron points left in RTL,
          slides 2px left on hover, and its two arms rotate apart
@@ -1298,94 +1339,100 @@
       <section id="projects">
         <div class="wrap">
           <div class="sec-head"><span class="sec-num">06</span><h2>مشاريع البيانات والتعلم الآلي</h2></div>
-          <p class="sec-lead">اتناشر مشروعًا في تحليل البيانات والتعلم الآلي: داشبوردات Power BI، ونماذج تقسيم عملاء RFM، وتحليلات أعمال وسلوك عملاء، وأدوات جمع بيانات، ونماذج تنبؤ بالمغادرة وأمراض، وتطبيق فواتير ومخزون.</p>
-          <div class="proj-grid">
-            <article class="proj">
-              <div class="metric">98%</div>
-              <h3>تصنيف سرطان الثدي</h3>
-              <div class="en-name">Breast Cancer Classification</div>
-              <p>نموذج تعلم آلة لتصنيف الأورام حميدة/خبيثة بدقة ٩٨٪، تنظيف بيانات، هندسة خصائص، وتقييم كامل بمصفوفة الارتباك ومنحنى ROC.</p>
-              <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Classification</span></div>
-            </article>
-            <article class="proj">
-              <div class="metric">3,444</div>
-              <h3>تحليل مكتبة هنداوي</h3>
-              <div class="en-name">Hindawi Books Analysis</div>
-              <p>تحليل استكشافي لمكتبة مؤسسة هنداوي كاملة، ٣٬٤٤٤ كتابًا: التوزيع حسب التصنيف وسنة النشر والمؤلفين، واستخراج أنماط النشر العربي الرقمي.</p>
-              <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">EDA</span></div>
-            </article>
-            <article class="proj">
-              <div class="metric">ML</div>
-              <h3>التنبؤ بأمراض القلب</h3>
-              <div class="en-name">Heart Disease Prediction</div>
-              <p>نموذج تنبؤ بخطر الإصابة بأمراض القلب من مؤشرات سريرية، مع مقارنة عدة خوارزميات واختيار الأفضل بمعايير طبية حساسة للخطأ.</p>
-              <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Prediction</span></div>
-            </article>
-            <article class="proj">
-              <div class="metric">BI</div>
-              <h3>تحليل مبيعات Adidas</h3>
-              <div class="en-name">Adidas Sales Analysis</div>
-              <p>تحليل مبيعات Adidas بـ Power BI: المنتجات الأكثر ربحية، وأداء قنوات البيع، والمبيعات حسب المناطق، في داشبورد تفاعلي يوضح أين يأتي الربح فعليًا.</p>
-              <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Sales Analysis</span></div>
-            </article>
-            <article class="proj">
-              <div class="metric">11</div>
-              <h3>تقسيم العملاء RFM: Power BI</h3>
-              <div class="en-name">RFM Customer Segmentation · Power BI</div>
-              <p>نموذج RFM مبني بـ DAX داخل Power BI لتصنيف العملاء إلى 11 شريحة حسب حداثة آخر شراء وتكرار الشراء وقيمته النقدية، لدعم قرارات التسويق والاحتفاظ بالعملاء.</p>
-              <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">RFM</span></div>
-            </article>
-            <article class="proj">
-              <div class="metric">KSA</div>
-              <h3>تحليل السجلات التجارية السعودية</h3>
-              <div class="en-name">Saudi Commercial Records Analysis</div>
-              <p>تحليل السجلات التجارية في السعودية: نمو الأعمال، والتوزيع الجغرافي للأنشطة، والتنوع القطاعي، لقراءة اتجاهات السوق وفرصه من البيانات الرسمية.</p>
-              <div class="tags"><span class="tag">Data Analysis</span><span class="tag">Business Growth</span><span class="tag">Saudi Arabia</span></div>
-            </article>
-            <article class="proj">
-              <div class="metric">PY</div>
-              <h3>أداة جمع بيانات دوبيزل</h3>
-              <div class="en-name">Dubizzle Data Scraping Tool</div>
-              <p>أداة بـ Python و Selenium لجمع بيانات إعلانات السيارات من دوبيزل تلقائيًا وتنظيمها في جداول جاهزة للتحليل والمقارنة.</p>
-              <div class="tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">Web Scraping</span></div>
-              <a class="lm" href="https://github.com/Omar-b381/dubizzle-scraper" target="_blank" rel="noopener">الكود على GitHub <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arm arm-up" d="M15.5 5.5 8.5 12"/><path class="arm arm-lo" d="M8.5 12 15.5 18.5"/></svg></a>
-            </article>
-            <article class="proj">
-              <div class="metric">PY</div>
-              <h3>أداة جمع بيانات أمازون</h3>
-              <div class="en-name">Amazon Data Scraping Tool</div>
-              <p>أداة بـ Python و BeautifulSoup لاستخراج عنوان المنتج وسعره وتقييمه من أمازون وتنظيم النتائج لاستخدامها في التحليل والمقارنة.</p>
-              <div class="tags"><span class="tag">Python</span><span class="tag">BeautifulSoup</span><span class="tag">Web Scraping</span></div>
-              <a class="lm" href="https://github.com/Omar-b381/Extract_data_from_amazon" target="_blank" rel="noopener">الكود على GitHub <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arm arm-up" d="M15.5 5.5 8.5 12"/><path class="arm arm-lo" d="M8.5 12 15.5 18.5"/></svg></a>
-            </article>
-            <article class="proj">
-              <div class="metric">11</div>
-              <h3>تقسيم العملاء RFM: Python</h3>
-              <div class="en-name">RFM Customer Segmentation · Python</div>
-              <p>نفس نموذج RFM لتصنيف العملاء إلى 11 شريحة، منفّذ بـ Python: حساب درجات الحداثة والتكرار والقيمة النقدية وبناء الشرائح برمجيًا بشكل قابل لإعادة الاستخدام.</p>
-              <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">RFM</span></div>
-            </article>
-            <article class="proj">
-              <div class="metric">XGB</div>
-              <h3>التنبؤ بمغادرة العملاء</h3>
-              <div class="en-name">Customer Churn Prediction</div>
-              <p>نموذج تعلم آلة للتنبؤ باحتمالية مغادرة العميل قبل ما تحصل، مبني بـ XGBoost و Random Forest مع هندسة خصائص وتقييم كامل للنموذج، عشان فرق الاحتفاظ بالعملاء تتحرك بدري.</p>
-              <div class="tags"><span class="tag">XGBoost</span><span class="tag">Random Forest</span><span class="tag">Churn</span></div>
-            </article>
-            <article class="proj">
-              <div class="metric">GEO</div>
-              <h3>تحليل سلوك العملاء والتوزيع الجغرافي</h3>
-              <div class="en-name">Customer Behavior &amp; Geographic Analysis</div>
-              <p>تحليل سلوك العملاء وتوزيعهم الجغرافي بـ Pandas و Plotly: خرائط ورسوم تفاعلية توضح أين يتركز العملاء وكيف يتصرفون، لدعم قرارات التوسع والتسويق.</p>
-              <div class="tags"><span class="tag">Pandas</span><span class="tag">Plotly</span><span class="tag">Geo Analysis</span></div>
-            </article>
-            <article class="proj">
-              <div class="metric">APP</div>
-              <h3>تطبيق الفواتير والمخزون</h3>
-              <div class="en-name">Invoicing &amp; Inventory Desktop App</div>
-              <p>تطبيق ديسكتوب لإدارة الفواتير والمخزون بـ Python و CustomTkinter، مربوط بقاعدة بيانات Supabase سحابية، مع بوت تليجرام مصاحب لتقارير المبيعات والفواتير.</p>
-              <div class="tags"><span class="tag">Python</span><span class="tag">CustomTkinter</span><span class="tag">Supabase</span></div>
-            </article>
+          <div class="proj-frame">
+            <p class="sec-lead">اتناشر مشروعًا في تحليل البيانات والتعلم الآلي: داشبوردات Power BI، ونماذج تقسيم عملاء RFM، وتحليلات أعمال وسلوك عملاء، وأدوات جمع بيانات، ونماذج تنبؤ بالمغادرة وأمراض، وتطبيق فواتير ومخزون.</p>
+            <div class="bento">
+              <div class="bento-row" data-row="projects-featured">
+                <article class="proj proj-featured tile tile--span-7">
+                  <div class="metric">98%</div>
+                  <h3>تصنيف سرطان الثدي</h3>
+                  <div class="en-name">Breast Cancer Classification</div>
+                  <p>نموذج تعلم آلة لتصنيف الأورام حميدة/خبيثة بدقة ٩٨٪، تنظيف بيانات، هندسة خصائص، وتقييم كامل بمصفوفة الارتباك ومنحنى ROC.</p>
+                  <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Classification</span></div>
+                </article>
+                <article class="proj proj-featured tile tile--span-5">
+                  <div class="metric">3,444</div>
+                  <h3>تحليل مكتبة هنداوي</h3>
+                  <div class="en-name">Hindawi Books Analysis</div>
+                  <p>تحليل استكشافي لمكتبة مؤسسة هنداوي كاملة، ٣٬٤٤٤ كتابًا: التوزيع حسب التصنيف وسنة النشر والمؤلفين، واستخراج أنماط النشر العربي الرقمي.</p>
+                  <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">EDA</span></div>
+                </article>
+              </div>
+            </div>
+            <div class="proj-list">
+              <div class="proj-row">
+                <div class="metric">ML</div>
+                <h3>التنبؤ بأمراض القلب</h3>
+                <div class="en-name">Heart Disease Prediction</div>
+                <div class="tags"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Prediction</span></div>
+                <p>نموذج تنبؤ بخطر الإصابة بأمراض القلب من مؤشرات سريرية، مع مقارنة عدة خوارزميات واختيار الأفضل بمعايير طبية حساسة للخطأ.</p>
+              </div>
+              <div class="proj-row">
+                <div class="metric">BI</div>
+                <h3>تحليل مبيعات Adidas</h3>
+                <div class="en-name">Adidas Sales Analysis</div>
+                <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">Sales Analysis</span></div>
+                <p>تحليل مبيعات Adidas بـ Power BI: المنتجات الأكثر ربحية، وأداء قنوات البيع، والمبيعات حسب المناطق، في داشبورد تفاعلي يوضح أين يأتي الربح فعليًا.</p>
+              </div>
+              <div class="proj-row">
+                <div class="metric">11</div>
+                <h3>تقسيم العملاء RFM: Power BI</h3>
+                <div class="en-name">RFM Customer Segmentation · Power BI</div>
+                <div class="tags"><span class="tag">Power BI</span><span class="tag">DAX</span><span class="tag">RFM</span></div>
+                <p>نموذج RFM مبني بـ DAX داخل Power BI لتصنيف العملاء إلى 11 شريحة حسب حداثة آخر شراء وتكرار الشراء وقيمته النقدية، لدعم قرارات التسويق والاحتفاظ بالعملاء.</p>
+              </div>
+              <div class="proj-row">
+                <div class="metric">KSA</div>
+                <h3>تحليل السجلات التجارية السعودية</h3>
+                <div class="en-name">Saudi Commercial Records Analysis</div>
+                <div class="tags"><span class="tag">Data Analysis</span><span class="tag">Business Growth</span><span class="tag">Saudi Arabia</span></div>
+                <p>تحليل السجلات التجارية في السعودية: نمو الأعمال، والتوزيع الجغرافي للأنشطة، والتنوع القطاعي، لقراءة اتجاهات السوق وفرصه من البيانات الرسمية.</p>
+              </div>
+              <div class="proj-row">
+                <div class="metric">PY</div>
+                <h3>أداة جمع بيانات دوبيزل</h3>
+                <div class="en-name">Dubizzle Data Scraping Tool</div>
+                <div class="tags"><span class="tag">Python</span><span class="tag">Selenium</span><span class="tag">Web Scraping</span></div>
+                <a class="lm" href="https://github.com/Omar-b381/dubizzle-scraper" target="_blank" rel="noopener">الكود على GitHub <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arm arm-up" d="M15.5 5.5 8.5 12"/><path class="arm arm-lo" d="M8.5 12 15.5 18.5"/></svg></a>
+                <p>أداة بـ Python و Selenium لجمع بيانات إعلانات السيارات من دوبيزل تلقائيًا وتنظيمها في جداول جاهزة للتحليل والمقارنة.</p>
+              </div>
+              <div class="proj-row">
+                <div class="metric">PY</div>
+                <h3>أداة جمع بيانات أمازون</h3>
+                <div class="en-name">Amazon Data Scraping Tool</div>
+                <div class="tags"><span class="tag">Python</span><span class="tag">BeautifulSoup</span><span class="tag">Web Scraping</span></div>
+                <a class="lm" href="https://github.com/Omar-b381/Extract_data_from_amazon" target="_blank" rel="noopener">الكود على GitHub <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arm arm-up" d="M15.5 5.5 8.5 12"/><path class="arm arm-lo" d="M8.5 12 15.5 18.5"/></svg></a>
+                <p>أداة بـ Python و BeautifulSoup لاستخراج عنوان المنتج وسعره وتقييمه من أمازون وتنظيم النتائج لاستخدامها في التحليل والمقارنة.</p>
+              </div>
+              <div class="proj-row">
+                <div class="metric">11</div>
+                <h3>تقسيم العملاء RFM: Python</h3>
+                <div class="en-name">RFM Customer Segmentation · Python</div>
+                <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">RFM</span></div>
+                <p>نفس نموذج RFM لتصنيف العملاء إلى 11 شريحة، منفّذ بـ Python: حساب درجات الحداثة والتكرار والقيمة النقدية وبناء الشرائح برمجيًا بشكل قابل لإعادة الاستخدام.</p>
+              </div>
+              <div class="proj-row">
+                <div class="metric">XGB</div>
+                <h3>التنبؤ بمغادرة العملاء</h3>
+                <div class="en-name">Customer Churn Prediction</div>
+                <div class="tags"><span class="tag">XGBoost</span><span class="tag">Random Forest</span><span class="tag">Churn</span></div>
+                <p>نموذج تعلم آلة للتنبؤ باحتمالية مغادرة العميل قبل ما تحصل، مبني بـ XGBoost و Random Forest مع هندسة خصائص وتقييم كامل للنموذج، عشان فرق الاحتفاظ بالعملاء تتحرك بدري.</p>
+              </div>
+              <div class="proj-row">
+                <div class="metric">GEO</div>
+                <h3>تحليل سلوك العملاء والتوزيع الجغرافي</h3>
+                <div class="en-name">Customer Behavior &amp; Geographic Analysis</div>
+                <div class="tags"><span class="tag">Pandas</span><span class="tag">Plotly</span><span class="tag">Geo Analysis</span></div>
+                <p>تحليل سلوك العملاء وتوزيعهم الجغرافي بـ Pandas و Plotly: خرائط ورسوم تفاعلية توضح أين يتركز العملاء وكيف يتصرفون، لدعم قرارات التوسع والتسويق.</p>
+              </div>
+              <div class="proj-row">
+                <div class="metric">APP</div>
+                <h3>تطبيق الفواتير والمخزون</h3>
+                <div class="en-name">Invoicing &amp; Inventory Desktop App</div>
+                <div class="tags"><span class="tag">Python</span><span class="tag">CustomTkinter</span><span class="tag">Supabase</span></div>
+                <p>تطبيق ديسكتوب لإدارة الفواتير والمخزون بـ Python و CustomTkinter، مربوط بقاعدة بيانات Supabase سحابية، مع بوت تليجرام مصاحب لتقارير المبيعات والفواتير.</p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
