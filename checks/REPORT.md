@@ -1,0 +1,290 @@
+# Bento redesign — verification report (Task 10)
+
+Branch: `bento-redesign`, HEAD after Task 10 (see git log).
+Date: 2026-12-01. Page: the built `index.html` from Tasks 1–9.
+Checker: `python3 checks/check_bento.py` — **19/19 PASS** (18 pre-existing
+checks + new `report_exists`, added TDD-style in this task).
+
+Method: headless Chromium (puppeteer-core, system Chrome
+`/opt/meta-chromium/chrome`), `file://` URL, `prefers-color-scheme`
+emulated for light/dark (the page has no `data-theme` by default; it
+follows the system scheme). Tab simulated with `page.keyboard.press('Tab')`,
+`document.activeElement` recorded at each stop. Contrast computed from
+computed styles (relative luminance, effective background walked up the
+ancestors). Raw machine-readable evidence:
+`/tmp/bento-shots/task10/task10-results.json`; scripts
+`/tmp/bento-shots/task10-check.js`, `task10-probe.js`,
+`task10-countup3.js`, `task10-measure.js`.
+Screenshots (also copied to
+`workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-2026-12-01/`):
+`/tmp/bento-shots/task10/task10-{1440,390}-{light,dark}.png` (+ `-full`),
+`task10-case-{280,320}.png`, `task10-diagram-{280,320}.png`,
+`task10-facts-{280,320}.png`, `task10-facts-el-{280,320}.png`.
+
+Environment caveat (honest limit): the sandbox has no external network,
+so Google Fonts (Cairo / IBM Plex Sans Arabic / IBM Plex Mono) failed to
+load here (`ERR_TUNNEL_CONNECTION_FAILED` console errors on every run)
+and all measurements and screenshots use system fallback fonts. Ratios,
+geometry and Tab order are unaffected by that; exact line-breaks (notably
+visual note 3, the role-label wrap) may shift slightly with the real
+fonts on the live site.
+
+## Gate results (Step 3)
+
+| Gate | Result | Location / evidence |
+|---|---|---|
+| Static checker (content verbatim vs frozen baseline, grid sums, tokens, anchors, JS selectors) | PASS — 19/19 | `python3 checks/check_bento.py`, exit 0. Baseline: 416 texts, 23 hrefs, 107 numbers, all match `checks/baseline_snapshot.json` (frozen, untouched). |
+| Contrast ≥ 4.5:1 body / ≥ 3:1 large headings | PASS | Table below. Light minimum 6.37:1 (`.brand b`); dark minimum 7.40:1 (`.hero-stats .num`). Large heading `h1`: 18.32:1 light, 16.57:1 dark. No WCAG level is claimed beyond these measured ratios. |
+| Visible focus on every interactive element | PASS | Every Tab stop (31 at 1440px, 24 at 390px) matches `:focus-visible` with `outline: solid 3px` gold — light `rgb(124, 85, 16)`, dark `rgb(227, 179, 76)` — `box-shadow: none`. No stop without a visible ring. See "Tab order". |
+| No horizontal overflow from 280px up | PASS (after two minimal gate-driven fixes in `index.html`, see below) | `documentElement.scrollWidth == clientWidth` at 280, 320, 390, 768, 1440 in all four configs. BEFORE the fix this gate FAILED at 280/320 (`scrollWidth` 336 > viewport). |
+| Every image has an accessible name or is decorative | PASS | Zero `<img>` elements. 9 inline SVGs, all decorative: 6 carry `aria-hidden="true"` directly; 2 sit inside `<div class="ic" aria-hidden="true">`; 1 sits inside `<span class="check-pop" aria-hidden="true">`. 31 interactive elements (`a`/`button`), 0 without an accessible name (text content or `aria-label`). |
+| `prefers-reduced-motion` shows final values with no motion | PASS | With reduced motion emulated: counters read `4+ / 60 / 98% / 12 / 6` on load and after scrolling the stats into view; `scroll-behavior: auto`; `.wordmark` animation `0.01ms / none`, `.hero-stats` animation `0.01ms`; `.check-pop` `display: none`. |
+
+### Contrast — measured ratios (computed styles)
+
+| Selector | Light | Dark |
+|---|---|---|
+| `body` (17px/400) | 18.00 | 17.55 |
+| `h1` (184px/900, large) | 18.32 | 16.57 |
+| `.lead` (17px/700) | 9.31 | 10.61 |
+| `.hero-stats .num` (30.4px/600, large) | 6.48 | 7.40 |
+| `.hero-stats .lbl` / `.stat .lbl` (14.88px/600) | 9.31 | 10.61 |
+| `.btn-solid` (16.32px/700) | 6.48 | 7.48 |
+| `.btn-ghost` (16.32px/700) | 18.32 | 16.57 |
+| `.btn-gold` (16.32px/700) | 8.97 | 8.97 |
+| `.tile--cta` (17px/400) | 9.61 | 9.61 |
+| `.tile--cta .btn-solid` | 6.48 | 7.48 |
+| `.tile--cta p` (17px/400) | 7.21 | 12.46 |
+| `.nav-links a` (15.2px/600) | 9.14 | 11.24 |
+| `.brand` (18.4px/800) | 18.00 | 17.55 |
+| `.brand b` (18.4px/800) | 6.37 | 7.84 |
+| `footer` (14.88px/400) | 7.19 | 8.67 |
+| `.chip` (13.76px/600) | 9.08 | 9.20 |
+| `.proj-row` (17px/400) | 18.32 | 16.57 |
+
+### Overflow — gate fix (the only `index.html` change in this task)
+
+BEFORE the fix, at 280px and 320px viewports `scrollWidth` was 336
+(`> clientWidth`), i.e. this gate FAILED. Two independent culprits,
+both spilling left in RTL:
+
+1. `.ndiagram` (n8n case diagram): `min-height: 280px` with
+   `aspect-ratio: 1 / .95` forced the diagram to 280 / .95 = 295px wide,
+   wider than its tile (content 200px at a 280px viewport, 240px at
+   320px). Fix: `min-height: 280px` → `190px` in the existing
+   `@media (max-width: 480px)` rule (190 = 200 × .95, so it fits from
+   280px up; ≥ 390px viewports are height-driven-by-width and unchanged).
+   Follow-up found by screenshot: at ≤ 360px the 190px height left the
+   3–4-line nodes overlapping vertically, so a second rule scoped to
+   `@media (max-width: 360px)` only sets `aspect-ratio: 1 / 1.15;
+   min-height: 0` (height then derives from width: 280px viewport →
+   200×230, 320px → 240×276). After both: diagram 200×230 at 280px,
+   238×276 at 320px, nodes distinct with clear gaps (screenshots
+   `task10-diagram-{280,320}.png`).
+2. `.fact .num` ("El Mahalla / Cairo", 177px): `flex: none` let it push
+   its fact row 51px past the tile at 280px (row 198px vs 177 + 16 gap +
+   56 label = 249px). Fix: `flex: none` → `flex: 0 1 auto`, so
+   `overflow-wrap: anywhere` breaks it onto two lines only when the row
+   is too narrow (3 lines at 280px, 2 at 320px, 1 line unchanged at
+   ≥ 360px; screenshots `task10-facts-el-{280,320}.png`).
+
+No text, href, or number changed; the static checker still passes 19/19
+and page heights are unchanged (13,516px at 1440px, 21,082px at 390px).
+
+Known cosmetic wart left at ≤ 320px (not a gate failure): inside the
+narrow diagram nodes, `overflow-wrap: anywhere` breaks long Latin words
+mid-word ("Code Guardrail" → "Guardra il"; "Supabase · 9 جداول" →
+"Supabas e · 9"), and at 280px "إنستجرام" slightly exceeds its node box.
+Readable, contained, no overflow. Left as-is; fixing it would mean
+reworking the diagram's narrow layout, which is out of this task's scope.
+
+## Tab order (Step 4 — RTL keyboard check)
+
+Expected (brief): theme toggle → hero CTA button («احجز مكالمة تعارف») →
+«شوف دراسة الحالة» → profile links → … → contact mailto button →
+copy-email button. Focus order must match RTL reading order.
+
+**PASS in all four configs.** The measured sequence matches the expected
+order from the theme toggle onward exactly. Preceding the theme toggle,
+Tab visits the skip link, the brand, and the nav links — that is the DOM
+order (which is the RTL visual order, right to left), and the skip link
+being first is the intended accessible behaviour, not a deviation.
+Every stop below was `:focus-visible` with a solid 3px gold outline
+(light `rgb(124, 85, 16)`, dark `rgb(227, 179, 76)`).
+
+### 1440px — light and dark (identical; 31 stops)
+
+1. `a.skip` — «تخطَّ إلى المحتوى»
+2. `a.brand` — «عمر بدر»
+3. `a` — «نبذة» (#about)
+4. `a` — «الخدمات» (#services)
+5. `a` — «الخبرة» (#experience)
+6. `a` — «أنظمة الأتمتة» (#systems)
+7. `a` — «المشاريع» (#projects)
+8. `a` — «آراء العملاء» (#testimonials)
+9. `a` — «التعليم» (#education)
+10. `a` — «تواصل» (#contact)
+11. `button#themeBtn.theme-btn` — «المظهر»
+12. `a.btn.btn-solid` — «احجز مكالمة تعارف: ٢٠ دقيقة» (hero CTA)
+13. `a.btn.btn-ghost` — «شوف دراسة الحالة ↓»
+14. `a` — «LinkedIn» (links-strip)
+15. `a` — «GitHub» (links-strip)
+16. `a` — «omarbuilds.tech» (links-strip)
+17. `a.lm` — «شوف دراسة الحالة»
+18. `a.lm` — «شوف المشاريع»
+19. `a.lm` — «الكود على GitHub» (Dubizzle)
+20. `a.lm` — «الكود على GitHub» (Amazon)
+21. `a.chip-link` — «Guru ↗»
+22. `a.chip-link` — «Contra ↗»
+23. `a.chip-link` — «Ureed ↗»
+24. `a.btn.btn-gold` — «احجز مكالمتك بالبريد» (contact mailto)
+25. `button#copyMail.copy-btn` — «نسخ البريد: omar.work381@gmail.com»
+26. `a.chip-link` — «LinkedIn ↗» (contact)
+27. `a.chip-link` — «GitHub ↗» (contact)
+28. `a.chip-link` — «omarbuilds.tech ↗» (contact)
+29. `a` — «LinkedIn ↗» (footer)
+30. `a` — «GitHub ↗» (footer)
+31. `a` — «omarbuilds.tech ↗» (footer)
+— then Tab wraps to stop 1.
+
+### 390px — light and dark (identical; 24 stops)
+
+Same as 1440px except the nav collapses: at ≤ 760px only the last nav
+link stays visible (`@media (max-width: 760px) { .nav-links
+a:not(:last-child) { display: none; } }`), so stops 3–9 above (نبذة،
+الخدمات، الخبرة، أنظمة الأتمتة، المشاريع، آراء العملاء، التعليم) are
+correctly skipped by Tab. Sequence: 1. skip link «تخطَّ إلى المحتوى»,
+2. brand «عمر بدر», 3. «تواصل», 4. `#themeBtn` «المظهر»,
+5. hero CTA «احجز مكالمة تعارف: ٢٠ دقيقة», 6. «شوف دراسة الحالة ↓»,
+7–9. profile links (LinkedIn, GitHub, omarbuilds.tech),
+10. «شوف دراسة الحالة», 11. «شوف المشاريع», 12–13. «الكود على GitHub» ×2,
+14–16. Guru / Contra / Ureed, 17. mailto «احجز مكالمتك بالبريد»,
+18. `#copyMail` «نسخ البريد: omar.work381@gmail.com»,
+19–21. contact chip-links, 22–24. footer links — then wraps to stop 1.
+
+## RTL screenshot check (Step 5)
+
+Screenshots: `task10-{1440,390}-{light,dark}.png` (+ `-full` full-page).
+**PASS.**
+
+- Wordmark «عمر بدر» on the right in all four (desktop x=1213, mobile
+  x=313); hero tile (span 8, x=546 at 1440px) on the right, CTA tile
+  (span 4, x=174) immediately after it in DOM/reading order; on mobile
+  the hero tile is first (y=97..844) and the CTA tile follows (y=856).
+- Arrows point the correct way for Arabic: pipeline connectors are «←»
+  (3×, forward in RTL reading order); external links use «↗»; the
+  «شوف دراسة الحالة ↓» ghost button points down to the section below.
+- Stats strip visual order (right to left): `4+, 60, 98%, 12, 6`
+  (desktop x: 1057, 836, 616, 395, 174; mobile 2-column grid, 5th stat
+  «6» spanning 2 columns at the bottom, x=24).
+- Dark mode: wordmark «عمر» white + «بدر» gold, CTA tile green, no
+  visible contrast problems (measured dark minimum 7.40:1, above).
+
+## Pre-Task-9 visual notes — triage
+
+Source: `workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-2026-12-01/NOTES.md`
+(8 items). Re-verified against the current HEAD in this task.
+
+1. **Desktop CTA tile ~60% empty green space — CONFIRMED, deferred.**
+   Measured 66% empty (454 of 691px; content ends 238px into the tile).
+   On mobile the tile fits its content (7% empty). No gate fails because
+   of it; filling or vertically centring it is a design decision for Omar,
+   not a Task 10 fix.
+2. **Mobile CTA just below the fold — CONFIRMED, deferred.** CTA tile
+   y=856..1102 at 390px; first viewport is 844px tall, so it starts 12px
+   below the fold. No gate fails because of it (and it is Tab stop 5 on
+   mobile, so keyboard users reach it immediately). Moving it above the
+   fold would reorder the hero/CTA DOM order, which the RTL spec pins —
+   Omar's call.
+3. **Role-label wrap puts the gold dash on the continuation line (mobile)
+   — CONFIRMED, deferred.** Re-observed in `task10-390-light.png` and
+   `task10-390-dark.png`: «MACHINE LEARNING ENGINEER» and «AI AUTOMATION
+   SPECIALIST» wrap to two lines and the gold dash sits before
+   «ENGINEER» / «SPECIALIST» on the second line. (Note: the roles here
+   are the hero role list, not the About `.about-roles` chips, which wrap
+   cleanly one chip per line.) No gate fails because of it; the fix (keep
+   the dash with the first line, or retune tracking/size) is a small CSS
+   decision deferred to Omar.
+4. **Projects list clean in both widths — confirmed as-is, no action.**
+   Featured tiles + 10 rows, GitHub links exactly once each (checker
+   `projects_bento` PASS), no overflow; seen again in the Task 10
+   full-page screenshots.
+5. **Mobile page length 21,082px (~25 screens), contact at ~screen 24 —
+   CONFIRMED, accepted as-is.** Re-measured 21,082px at 390px (13,516px
+   at 1440px). This is the known price of the v2 all-open design (no
+   accordion); Omar was already shown the number before Task 9. No gate
+   fails because of it.
+6. **Dark mode fine in both widths — confirmed as-is, no action.**
+   Screenshots + measured dark contrast (minimum 7.40:1).
+7. **Mobile nav shows «تواصل» + theme button only, rest hidden with no
+   menu — CONFIRMED, accepted as-is.** Pre-bento behaviour, not from
+   Tasks 1–8; Tab order on mobile reflects it (only «تواصل» is tabbable).
+   A menu is a future decision for Omar, not a Task 10 fix.
+8. **Stats strip order correct; 5th «6» spans 2 columns on mobile —
+   confirmed as-is, no action.** Visual order `4+, 60, 98%, 12, 6`
+   right-to-left in both widths; checker `stats_order` and `grid_sums`
+   PASS.
+
+## Verification before completion (Step 7 — verification half)
+
+- **Every number / text / link as in the spec:** covered by the static
+  checker — `baseline_snapshot` PASS (416 texts, 23 hrefs, 107 numbers,
+  all match the frozen baseline), `metrics` PASS (12 metrics in order:
+  98%, 3,444, ML, BI, 11, KSA, PY, PY, 11, XGB, GEO, APP), `stats_order`
+  PASS (`4+, 60, 98%, 12, 6`), both GitHub project links occur exactly
+  once, all 10 `#…` anchors resolve. Live inventory: 29 `a[href]`
+  elements; mailto `mailto:omar.work381@gmail.com?subject=طلب مكالمة
+  تعارف: أتمتة وبيانات` present in `#contact`.
+- **Count-up — PASS (re-tested).** Polling alone showed final values from
+  the first sample (the 900ms animation finishes before a first poll
+  lands), so this run proved it with a `MutationObserver` installed at
+  `domcontentloaded`: 280 text mutations, starting `0+ / 0 / 0% / 0 / 0`
+  at 909ms, through intermediates (`3`, `5%`, `6`, …), settling on the
+  exact finals `4+ / 60 / 98% / 12 / 6` at ~1826ms with the `pop` class
+  on all five `.count` elements.
+- **Copy-email — PASS (re-tested).** Before: label «نسخ البريد:
+  omar.work381@gmail.com», no pop, not busy. After click (+400ms):
+  label «اتنسخ: omar.work381@gmail.com», `.check-pop.show` true.
+  After +2.6s: label restored to «نسخ البريد: …», pop hidden.
+- **Theme toggle — PASS (re-tested).** Before: no `data-theme`
+  (system light), body `rgb(253, 253, 252)`, aria-label «تبديل المظهر
+  الفاتح والداكن». After 1st click: `data-theme="dark"`, body
+  `rgb(7, 10, 8)`, aria-label «التبديل إلى المظهر الفاتح». After 2nd
+  click: back to `data-theme="light"`, body `rgb(253, 253, 252)`.
+- **Adversarial whole-branch review:** NOT done by this task — the
+  controller dispatches a fresh reviewer after this report (per the
+  task assignment). This report is the verification half only.
+
+## 10-second test (Step 6)
+
+**PENDING — awaiting Omar's two participants (names/times).**
+
+Omar has not yet sent the names/times of the two participants, so the
+test was NOT run. No participants were invented, no answers fabricated.
+To run when Omar sends them: show the preview at 390px and at 1440px
+for 10 seconds each to two people who do not know the site; ask verbatim
+«الراجل ده بيعمل إيه؟» and «وهتعمل إيه بعد كده؟»; record both answers
+verbatim here. PASS = first answer mentions automation (or «systems that
+reply to customers») and second mentions booking a call / contacting.
+FAIL = any other answer — then rework the Hero CTA hierarchy before
+deploy, even if every technical gate passed.
+
+- Participant 1: — (pending)
+- Participant 2: — (pending)
+
+## Files changed in this task
+
+- `checks/check_bento.py` — added `test_report_exists` as the 19th check
+  (brief Step 1, adapted to the checker's `(name, ok, detail)` tuple
+  convention) + `import os`. TDD: RED first — `18/19, FAIL report_exists:
+  checks/REPORT.md does not exist yet` (exit 1) — then GREEN after this
+  report was written (`19/19`, exit 0).
+- `checks/REPORT.md` — this file (created).
+- `index.html` — two minimal, gate-driven CSS fixes only (see "Overflow —
+  gate fix" above): `.ndiagram` min-height 280px → 190px (≤ 480px) plus a
+  ≤ 360px `aspect-ratio: 1 / 1.15` rule; `.fact .num` `flex: none` →
+  `flex: 0 1 auto`. No text, href, or number changed.
+- `checks/baseline_snapshot.json` — untouched (frozen).
+- Screenshots archived (outside the repo) in
+  `workspace/goals/omarbuilds-tech-portfolio-rebuild/files/screenshots-2026-12-01/task10-*.png`.
+- Nothing pushed, merged, or deployed; live site untouched.

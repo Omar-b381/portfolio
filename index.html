@@ -604,12 +604,27 @@
       .nnode.out-sup { top: 50%; left: 1%; transform: translateY(-50%); }
       .nnode.out-grd { bottom: 3%; left: 1%; }
       @media (max-width: 480px) {
-        .ndiagram { aspect-ratio: 1 / .95; min-height: 280px; }
+        /* Task 10 gate (no horizontal overflow from 280px): the old
+           280px min-height forced the diagram to 280 / .95 = 295px
+           wide, wider than the tile below ~375px viewports (tile
+           content is 200px at a 280px viewport), spilling left in
+           RTL. 190px = 200px x .95, so it fits from 280px up;
+           at >= 390px the height is driven by the width anyway. */
+        .ndiagram { aspect-ratio: 1 / .95; min-height: 190px; }
         .nnode { width: 31%; padding: var(--p-space-1) var(--p-space-2); }
         .nnode b { font-size: .8rem; }
         .nnode span { font-size: .75rem; }
         .nnode.hub { width: 32%; }
         .nnode.hub b { font-size: .88rem; }
+      }
+      /* Task 10 gate, narrow follow-up (<= 360px only): the 190px
+         height above leaves the 3-4-line nodes overlapping
+         vertically (node height ~78px needs H > ~223px). A taller
+         aspect ratio here — height then derives from the width, so
+         no overflow: 280px viewport -> 200x230, 320px -> 240x276.
+         >= 390px viewports keep the rule above, unchanged. */
+      @media (max-width: 360px) {
+        .ndiagram { aspect-ratio: 1 / 1.15; min-height: 0; }
       }
 
       /* ---------- About: editorial split (text + fact rows) ---------- */
@@ -626,7 +641,12 @@
       @media (max-width: 700px) { .about-facts.tile { grid-template-columns: minmax(0, 1fr); } }
       .fact { display: flex; align-items: baseline; gap: var(--p-space-4); padding: var(--p-space-4) 0; border-top: var(--p-border-1) solid var(--s-line); min-width: 0; }
       .fact:last-child { border-bottom: var(--p-border-1) solid var(--s-line); }
-      .fact .num { font-family: var(--p-font-mono); font-size: 1.55rem; font-weight: 600; color: var(--s-brand); line-height: 1.1; direction: ltr; flex: none; min-width: 3.2em; text-align: end; overflow-wrap: anywhere; }
+      /* Task 10 gate (no horizontal overflow from 280px): flex: none
+         let the "El Mahalla / Cairo" num (177px) push its fact row
+         51px past the tile at a 280px viewport. flex-shrink lets
+         overflow-wrap: anywhere break it onto two lines only when
+         the row is too narrow; wider viewports never shrink. */
+      .fact .num { font-family: var(--p-font-mono); font-size: 1.55rem; font-weight: 600; color: var(--s-brand); line-height: 1.1; direction: ltr; flex: 0 1 auto; min-width: 3.2em; text-align: end; overflow-wrap: anywhere; }
       .fact .num.word { font-size: 1.02rem; padding-top: var(--p-space-1); }
       .fact .lbl { color: var(--s-text-2); font-weight: 600; }
 

@@ -38,6 +38,7 @@ Exit code 0 only when every check passes.
 """
 
 import json
+import os
 import re
 import sys
 from html.parser import HTMLParser
@@ -1349,6 +1350,24 @@ def check_separator_exception():
             f"outside); {extra} extra, allowed at most 2")
 
 
+def test_report_exists():
+    """Task 10 Step 1 (brief verbatim assertions, adapted to the
+    checker's (name, ok, detail) tuple convention): checks/REPORT.md
+    exists and contains "10-second test" and "Tab order"."""
+    name = "report_exists"
+    if not os.path.exists("checks/REPORT.md"):
+        return (name, False, "checks/REPORT.md does not exist yet")
+    report = open("checks/REPORT.md", encoding="utf-8").read()
+    missing = [s for s in ("10-second test", "Tab order")
+               if s not in report]
+    if missing:
+        return (name, False,
+                "REPORT.md missing: " + ", ".join(missing))
+    return (name, True,
+            'REPORT.md exists and contains "10-second test" and '
+            '"Tab order"')
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "--snapshot":
@@ -1374,7 +1393,7 @@ def main(argv=None):
                check_task4_review_fixes(), check_case_bento(),
                check_systems_bento(), check_projects_bento(),
                check_task8_sections(), check_cta_and_js_selectors(),
-               check_separator_exception()]
+               check_separator_exception(), test_report_exists()]
     for check_name, ok, detail in results:
         print(("PASS" if ok else "FAIL") + f" {check_name}: {detail}")
     return 0 if all(r[1] for r in results) else 1
