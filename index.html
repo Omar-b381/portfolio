@@ -968,8 +968,9 @@
       <section id="about">
         <div class="wrap">
           <div class="sec-head"><span class="sec-num">01</span><h2>نبذة عني</h2></div>
-          <div class="about-grid">
-            <div>
+          <div class="bento">
+            <div class="bento-row" data-row="about">
+            <div class="tile tile--span-7">
               <p class="about-lead">عمر أحمد أحمد بدر، بخبرة 4+ سنوات في تحليل البيانات والتعلم الآلي وبناء أنظمة الأتمتة للشركات والعملاء الأحرار. شغلي بيجمع بين شقين: بيانات تتحول لقرارات، وأنظمة ذكاء اصطناعي بتشتغل مكان الفريق في المهام المتكررة.</p>
               <div class="about-roles" aria-label="الأدوار المهنية">
                 <span class="chip hot">Data Analyst</span>
@@ -979,11 +980,12 @@
                 <span class="chip hot">n8n Expert</span>
               </div>
             </div>
-            <div class="about-facts">
+            <div class="tile tile--span-5 about-facts" style="grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--p-space-5);">
               <div class="fact"><div class="num">4+</div><div class="lbl">سنوات خبرة في البيانات والأتمتة</div></div>
               <div class="fact"><div class="num word">El Mahalla / Cairo</div><div class="lbl">المحلة الكبرى / القاهرة، مصر</div></div>
               <div class="fact"><div class="num">2020</div><div class="lbl">بداية العمل الحر على مستقل، ومستمر حتى الآن</div></div>
               <div class="fact"><div class="num">2025</div><div class="lbl">مطوّر أنظمة برمجيات وبيانات في مواسم الخيرات</div></div>
+            </div>
             </div>
           </div>
         </div>
@@ -999,8 +1001,9 @@
               <li><span class="rn">01</span> أتمتة بالذكاء الاصطناعي</li>
               <li><span class="rn">02</span> تحليل بيانات وتعلم آلة</li>
             </ol>
-            <div class="svc-grid">
-            <article class="svc featured">
+            <div class="bento">
+            <div class="bento-row" data-row="services">
+            <article class="svc featured tile tile--span-7">
               <div class="ic" aria-hidden="true">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="3"/><path d="M8 21h8M12 17v4"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
               </div>
@@ -1015,7 +1018,7 @@
               <div class="tools"><b>الأدوات:</b> <span class="en">n8n · Supabase · PostgreSQL · Facebook Graph API · Google Gemini · Cloudflare Workers AI · Docker · AWS</span></div>
               <a class="lm" href="#case">شوف دراسة الحالة <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arm arm-up" d="M15.5 5.5 8.5 12"/><path class="arm arm-lo" d="M8.5 12 15.5 18.5"/></svg></a>
             </article>
-            <article class="svc">
+            <article class="svc tile tile--span-5">
               <div class="ic" aria-hidden="true">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
               </div>
@@ -1031,6 +1034,7 @@
               <a class="lm" href="#projects">شوف المشاريع <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="arm arm-up" d="M15.5 5.5 8.5 12"/><path class="arm arm-lo" d="M8.5 12 15.5 18.5"/></svg></a>
             </article>
             </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1040,8 +1044,9 @@
         <div class="wrap">
           <div class="sec-head"><span class="sec-num">03</span><h2>الخبرة العملية</h2></div>
           <p class="sec-lead">مساران بيكملوا بعض: تطوير أنظمة بيانات داخل شركة، وعمل حر في تحليل البيانات والتعلم الآلي من 2020.</p>
-          <div class="exp-list">
-            <article class="exp">
+          <div class="bento">
+            <div class="bento-row" data-row="experience">
+            <article class="exp tile tile--span-6">
               <div class="exp-head">
                 <h3>مطوّر أنظمة برمجيات وبيانات</h3>
                 <span class="org">مواسم الخيرات · Mawasem El-Kheirat</span>
@@ -1054,7 +1059,7 @@
                 <li>تحليل العملاء والتوزيع الجغرافي بـ Pandas و Plotly</li>
               </ul>
             </article>
-            <article class="exp">
+            <article class="exp tile tile--span-6">
               <div class="exp-head">
                 <h3>محلل بيانات ومهندس تعلم آلة، عمل حر</h3>
                 <span class="org">مستقل · Mostaql</span>
@@ -1068,6 +1073,7 @@
                 <li>نماذج تعلم آلة: التنبؤ بمغادرة العملاء، أنظمة التوصية، تحليل المشاعر</li>
               </ul>
             </article>
+            </div>
           </div>
         </div>
       </section>

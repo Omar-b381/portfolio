@@ -237,6 +237,49 @@ def check_hero_bento():
             ".links-strip present; .hero-stats carries .stats-strip")
 
 
+def check_about_services_experience_bento():
+    """Task 4: about is 7+5 (text + facts), services is 7+5 (automation
+    featured + data/ML), experience is 6+6 (Mawasem / Mostaql), each
+    wrapped in its own .bento-row.
+
+    Span counts are token-aware, not exact class-attribute strings:
+    the tiles keep their semantic classes (svc featured / svc / exp /
+    about-facts) because the existing descendant CSS (.svc h3,
+    .svc ul, .exp .org, ...) depends on them -- an exact
+    'class="tile tile--span-7"' match would force dropping those
+    classes and lose the card/list styling. The row sums themselves
+    are verified independently by check_grid_sums."""
+    name = "about_services_experience_bento"
+    html = _read_html()
+    class_attrs = re.findall(r"""class=["']([^"']*)["']""", html)
+    token_sets = [set(value.split()) for value in class_attrs]
+
+    def count_span(span):
+        return sum(1 for tokens in token_sets
+                   if "tile" in tokens and f"tile--span-{span}" in tokens)
+    problems = []
+    span7 = count_span(7)
+    span5 = count_span(5)
+    span6 = count_span(6)
+    if span7 < 2:
+        problems.append(f"{span7} tile--span-7 tile(s), expected >= 2 "
+                        f"(about text + automation service)")
+    if span5 < 2:
+        problems.append(f"{span5} tile--span-5 tile(s), expected >= 2 "
+                        f"(about facts + data/ML service)")
+    if span6 < 2:
+        problems.append(f"{span6} tile--span-6 tile(s), expected >= 2 "
+                        f"(Mawasem + Mostaql experience)")
+    for row in ("about", "services", "experience"):
+        if f'class="bento-row" data-row="{row}"' not in html:
+            problems.append(f'bento row wrapper data-row="{row}" not found')
+    if problems:
+        return (name, False, "; ".join(problems))
+    return (name, True,
+            f"{span7} span-7 tiles, {span5} span-5 tiles, {span6} span-6 "
+            f"tiles; bento rows about/services/experience wrapped")
+
+
 def check_metrics():
     name = "metrics"
     found = re.findall(r'class="metric">([^<]+)<', _read_html())
@@ -701,7 +744,8 @@ def main(argv=None):
                check_stats_order(), check_hero_bento(), check_grid_sums(),
                check_grid_rules(), check_physical_props(),
                check_anchors(), check_bento_classes_present(),
-               check_bento_tokens()]
+               check_bento_tokens(),
+               check_about_services_experience_bento()]
     for check_name, ok, detail in results:
         print(("PASS" if ok else "FAIL") + f" {check_name}: {detail}")
     return 0 if all(r[1] for r in results) else 1
