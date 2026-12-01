@@ -349,6 +349,55 @@ class _BentoRowParser(HTMLParser):
                 self._spans = []
 
 
+class _BentoWrapperParser(HTMLParser):
+    """Count .bento elements that have no .bento-row descendant.
+
+    Tracks every open element on a stack; when a .bento-row starts,
+    every enclosing .bento ancestor is marked as wrapped. A .bento
+    is unwrapped when its closing tag is reached (or the document
+    ends) with no .bento-row seen inside it. This is independent of
+    how many wrapped rows exist elsewhere in the document -- a stray
+    unwrapped .bento coexisting with wrapped rows is still flagged.
+    """
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.stack = []  # [{"tag", "bento", "has_row"}]
+        self.bento_total = 0
+        self.unwrapped = 0
+
+    def handle_starttag(self, tag, attrs):
+        classes = dict(attrs).get("class", "").split()
+        is_bento = "bento" in classes
+        is_row = "bento-row" in classes
+        if is_row:
+            for entry in self.stack:
+                if entry["bento"]:
+                    entry["has_row"] = True
+        if is_bento:
+            self.bento_total += 1
+        self.stack.append({"tag": tag, "bento": is_bento,
+                           "has_row": is_bento and is_row})
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, -1, -1):
+            if self.stack[i]["tag"] == tag:
+                popped = self.stack[i:]
+                del self.stack[i:]
+                for entry in popped:
+                    if entry["bento"] and not entry["has_row"]:
+                        self.unwrapped += 1
+                break
+
+    def finish(self):
+        """Count any .bento left open at end of document as unwrapped
+        when it saw no .bento-row descendant."""
+        for entry in self.stack:
+            if entry["bento"] and not entry["has_row"]:
+                self.unwrapped += 1
+        self.stack = []
+
+
 def check_grid_sums():
     name = "grid_sums"
     html = _read_html()
@@ -368,14 +417,19 @@ def check_grid_sums():
                                 f"(spans {spans}), expected 12")
             else:
                 notes.append(f"row {label!r} = 12")
-    elif any("bento" in value.split()
-             for value in re.findall(r"""class=["']([^"']*)["']""", html)):
-        # Strict from Task 2 (Omar's instruction): a .bento with no
-        # .bento-row wrapper FAILS -- no weaker-check fallback.
-        problems.append(".bento exists without a .bento-row wrapper -- "
-                        "every bento row must be wrapped in "
-                        "<div class=\"bento-row\" data-row=\"...\">")
-    else:
+    # Strict from Task 2 (Omar's instruction): a .bento with no
+    # .bento-row wrapper FAILS -- no weaker-check fallback. This runs
+    # independently of the row-sums branch above, so a stray unwrapped
+    # .bento FAILS even when wrapped rows exist alongside it.
+    wrapper_parser = _BentoWrapperParser()
+    wrapper_parser.feed(html)
+    wrapper_parser.finish()
+    if wrapper_parser.unwrapped:
+        n = wrapper_parser.unwrapped
+        problems.append(f"{n} .bento element(s) without a .bento-row "
+                        f"wrapper -- every bento row must be wrapped in "
+                        f"<div class=\"bento-row\" data-row=\"...\">")
+    elif wrapper_parser.bento_total == 0:
         # No .bento in the markup yet: weaker check, named, never silent.
         # Count span classes in HTML class attributes ONLY -- the bento
         # CSS itself defines .tile--span-N selectors, which must not be
@@ -430,6 +484,18 @@ def check_grid_rules():
     if ".bento-row" not in block or "display: contents" not in block:
         problems.append(".bento-row display: contents rule missing "
                         "(rows must not break the outer grid)")
+    # .tile base rule, rule-scoped: the border must carry an explicit
+    # style (var(--p-border-1) solid ...) -- `border: <colour>` alone
+    # sets border-style: none and renders borderless (review I-1).
+    tile_match = re.search(r"\.tile\s*\{([^}]*)\}", block)
+    if tile_match is None:
+        problems.append(".tile base rule missing")
+    elif ("border: var(--p-border-1) solid var(--tile-border)"
+            not in tile_match.group(1)):
+        problems.append(".tile border must be "
+                        "'border: var(--p-border-1) solid "
+                        "var(--tile-border)' -- a bare colour sets "
+                        "border-style: none and renders borderless")
     for span in (4, 5, 6, 7, 8, 12):
         if f".tile--span-{span}" not in block:
             problems.append(f".tile--span-{span} rule missing")
@@ -473,6 +539,7 @@ def check_grid_rules():
         return (name, False, "; ".join(problems))
     return (name, True,
             ".bento 12/6/1 cols; spans 4/5/6/7/8/12; .bento-row contents; "
+            ".tile border var(--p-border-1) solid var(--tile-border); "
             ".tile--cta token colours; .tile--hero --tile-pad 32px; "
             ".stats-strip 5 cols / 2 cols tablet-mobile")
 
