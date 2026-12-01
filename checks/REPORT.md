@@ -477,3 +477,27 @@ Div-balance check: works as claimed — wired into both `grid_sums` and `tablet_
 - **Live verification: NOT done** — nothing was pushed, so
   https://omarbuilds.tech still serves the previous version. Verify after
   the push succeeds.
+
+## Deployment note — update (2026-12-01 ~11:02 EET): PUSHED AND LIVE
+
+- **Push succeeded.** Omar chose "log in to GitHub here"; `gh auth login
+  --web` completed (device code authorized by Omar, logged in as
+  Omar-b381), `gh auth setup-git` wired git's credential helper to `gh`,
+  and `git push origin main` ran clean: `1a430d6..8f7e553 main -> main`,
+  0 commits ahead. No force-push, no history rewrite.
+- **Live verification: DONE, bento version confirmed.** Fetched
+  https://omarbuilds.tech ~11:03 EET: HTTP 200, 130,637 bytes (was
+  109,994 pre-deploy). Markers present: `class="bento"` ×12,
+  `tile--cta` ×11, `stats-strip` ×5, `/* bento:start */` ×1, hero CTA
+  text «احجز مكالمة تعارف» present, hero stats in order 4+, 60, 98%,
+  12, 6. The single remaining "Godly" hit is a CSS comment
+  ("Godly F_M reference: a giant bold name spans the width"), not the old
+  page. Pre-deploy check confirmed the old version (109,994 bytes, 0
+  bento markers) before the push.
+- **Post-push checker:** `python3 checks/check_bento.py` 21/21 PASS,
+  exit 0; snapshot sha256 `ba2c998f…` unchanged.
+- **Branch cleanup:** local `bento-redesign` deleted after the successful
+  push (fully merged into `main` at `c8e09d2`); `main` is at `8f7e553`
+  plus this report update.
+- **10-second test: still NOT run** (no participants provided). It can
+  still be run against the live site if Omar provides participants.
