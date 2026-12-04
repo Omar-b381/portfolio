@@ -24,6 +24,7 @@
         --butter:#FFE9C7;
         --peach:#FFE3D3;
         --lav:#E4E0F7;
+        --pink:#FADFE8;
         --muted:#4c5a70;
         --shadow:6px 6px 0 var(--ink);
         --shadow-sm:4px 4px 0 var(--ink);
@@ -40,6 +41,7 @@
           --butter:#5c4a17;
           --peach:#5c3a2a;
           --lav:#3d3560;
+          --pink:#4a2f42;
           --gold-soft:#4a3d15;
           --shadow:6px 6px 0 rgba(0,0,0,.55);
           --shadow-sm:4px 4px 0 rgba(0,0,0,.55);
@@ -73,24 +75,53 @@
       /* ---------- pill nav ---------- */
       .topbar{position:sticky;top:10px;z-index:60;margin-top:14px}
       .pills{
-        display:flex;gap:6px;flex-wrap:wrap;align-items:center;justify-content:center;
-        background:var(--card);border:3px solid var(--ink);border-radius:999px;
-        box-shadow:var(--shadow-sm);padding:8px 10px;
+        position:relative;display:flex;flex-wrap:nowrap;gap:10px;align-items:center;justify-content:space-between;
+        background:var(--card);background:color-mix(in srgb,var(--card) 84%,transparent);
+        -webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);
+        border:3px solid var(--ink);border-radius:999px;
+        box-shadow:0 10px 28px rgba(16,36,62,.13);padding:7px 12px;
       }
-      .brand{font-weight:900;font-size:1.05rem;display:flex;align-items:center;gap:9px;padding:0 8px}
+      @media (prefers-color-scheme: dark){.pills{box-shadow:0 10px 28px rgba(0,0,0,.45)}}
+      .brand{font-weight:900;font-size:1.02rem;display:flex;align-items:center;gap:9px;padding:0 4px;flex:none;text-decoration:none}
       .brand svg{flex:none;display:block}
+      .brand-ar{color:var(--green-deep);font-weight:900;font-size:.95rem;white-space:nowrap}
+      @media (prefers-color-scheme: dark){.brand-ar{color:var(--green)}}
       .wordmark{direction:ltr;font-weight:800;letter-spacing:.2px;white-space:nowrap}
       .wordmark em{font-style:normal;color:var(--green-deep);font-size:.72em;font-weight:800;letter-spacing:2.5px}
       @media (prefers-color-scheme: dark){.wordmark em{color:var(--green)}}
       .btn.call{background:var(--gold);color:#10243E}
-      .pills a.cta.call{background:var(--gold);color:#10243E}
-      .pills a{text-decoration:none;font-weight:700;font-size:.93rem;padding:6px 12px;border-radius:999px;border:3px solid transparent;min-height:36px;display:inline-flex;align-items:center}
-      .pills a:hover{border-color:var(--ink);background:var(--gold-soft)}
-      .pills a.cta{background:var(--green);color:#fff;border-color:var(--ink)}
-      .pills a.cta:hover{background:var(--green-deep)}
+      .nav-links{display:flex;align-items:center;gap:2px;flex-wrap:nowrap}
+      .nav-links a{text-decoration:none;font-weight:700;font-size:.9rem;padding:6px 11px;border-radius:999px;border:3px solid transparent;min-height:36px;display:inline-flex;align-items:center;white-space:nowrap;transition:background .15s ease,color .15s ease,border-color .15s ease}
+      .nav-links a:hover{border-color:var(--ink);background:var(--gold-soft)}
+      .nav-links a.active{background:var(--gold);color:#10243E;border-color:var(--ink)}
+      .nav-end{display:flex;align-items:center;gap:8px;flex:none}
       .lang-btn{font-family:inherit;font-weight:900;font-size:.9rem;padding:6px 14px;border-radius:999px;border:3px solid var(--ink);background:var(--butter);color:var(--ink);cursor:pointer;box-shadow:3px 3px 0 var(--ink);min-height:36px}
       .lang-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
       @media (prefers-color-scheme: dark){.lang-btn{background:var(--sky);color:#10243E}}
+      .burger{display:none;width:40px;height:40px;min-height:40px;border:3px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink);cursor:pointer;align-items:center;justify-content:center;padding:0;flex:none}
+      .burger svg{display:block}
+      .burger:hover{background:var(--gold-soft)}
+      /* keep the bar on one line on desktop: tighten as the viewport narrows */
+      @media (max-width:1240px){
+        .nav-links a{font-size:.86rem;padding:6px 8px}
+        .brand-ar{display:none}
+      }
+      @media (max-width:1120px){
+        .wordmark em{display:none}
+        .brand{font-size:.98rem}
+      }
+      /* mobile: hamburger + drop-down panel, no sideways overflow */
+      @media (max-width:1020px){
+        .burger{display:inline-flex}
+        .nav-links{
+          display:none;position:absolute;top:calc(100% + 10px);inset-inline:0;z-index:61;
+          background:var(--card);border:3px solid var(--ink);border-radius:22px;
+          box-shadow:0 14px 30px rgba(16,36,62,.18);padding:10px;
+          flex-direction:column;align-items:stretch;gap:4px;
+        }
+        .pills.open .nav-links{display:flex}
+        .pills.open .nav-links a{justify-content:flex-start;padding:9px 14px;font-size:1rem}
+      }
 
       /* ---------- hero ---------- */
       .hero{text-align:center;padding:52px 0 8px}
@@ -134,6 +165,58 @@
         .room.wide{border-top:3px solid var(--ink)}
       }
 
+      /* ---------- tiny office hero: compact 3D voxel office ---------- */
+      .ofc-hero{padding:44px 20px 30px;margin-top:26px;background:linear-gradient(180deg,#10243E 0%,#16324f 100%);border:3.5px solid #0A1A2E;border-radius:28px;box-shadow:6px 6px 0 rgba(16,36,62,.35);color:#fff}
+      .ofc-head{text-align:center;max-width:780px;margin:0 auto}
+      .ofc-head h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;line-height:1.35;margin:0 0 10px;color:#fff}
+      .ofc-head h1 .hl{background:var(--gold);border:3px solid #0A1A2E;border-radius:12px;padding:0 14px;display:inline-block;box-shadow:4px 4px 0 rgba(0,0,0,.45);transform:rotate(-1deg);color:#10243E}
+      .ofc-head > p{color:#C7D5E8;font-size:1.12rem;font-weight:600;margin:0}
+      .ofc-hint{display:inline-block;margin-top:16px;background:#16324f;color:#fff;border:3px solid #FF6B2C;border-radius:999px;padding:3px 18px;font-weight:800;font-size:.92rem;box-shadow:3px 3px 0 rgba(0,0,0,.45)}
+      .ofc-hero .btn{border-color:#FF6B2C;box-shadow:4px 4px 0 rgba(0,0,0,.45)}
+      .ofc-hero .btn:hover{box-shadow:6px 6px 0 rgba(0,0,0,.45)}
+      .ofc-hero .btn:not(.primary):not(.gold):not(.call){background:#16324f;color:#fff}
+      .ofc-building{position:relative;margin:42px auto 0;max-width:920px;background:#0D2036;border:3.5px solid #FF6B2C;border-radius:26px;box-shadow:6px 6px 0 rgba(0,0,0,.45);padding:30px 16px 16px}
+      .ofc-plan-tag{position:absolute;top:-19px;inset-inline-start:26px;background:var(--gold);color:#10243E;border:3px solid var(--ink);border-radius:999px;padding:2px 18px;font-weight:900;font-size:.95rem;box-shadow:var(--shadow-sm);z-index:6}
+      .ofc-stage{position:relative;border:3px solid #2d3047;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#16324f 0%,#10243E 100%);margin-top:8px;height:400px}
+      .ofc-stage canvas{display:block;width:100%;height:100%}
+      @media (max-width:680px){.ofc-stage{height:290px}}
+      .ofc3-chip{position:absolute;left:0;top:0;transform:translate(-50%,-115%);background:#10243E;color:#fff;border:2.5px solid #FF6B2C;border-radius:999px;padding:1px 12px;font-weight:900;font-size:.78rem;line-height:1.6;box-shadow:2.5px 2.5px 0 rgba(0,0,0,.5);pointer-events:none;white-space:nowrap;z-index:4}
+      .ofc3-bubble{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:#16324f;color:#fff;border:2.5px solid #FF6B2C;border-radius:14px;padding:7px 12px;font-size:.84rem;font-weight:800;line-height:1.7;box-shadow:3px 3px 0 rgba(0,0,0,.5);max-width:250px;width:max-content;text-align:center;z-index:6;pointer-events:none}
+      .ofc3-bubble::after{content:"";position:absolute;bottom:-10px;left:50%;margin-left:-8px;width:15px;height:15px;background:#16324f;border-inline-start:2.5px solid #FF6B2C;border-bottom:2.5px solid #FF6B2C;transform:rotate(-45deg) skew(8deg,8deg)}
+      .ofc3-hit{position:absolute;left:0;top:0;width:76px;height:122px;transform:translate(-50%,-100%);background:transparent;border:none;cursor:pointer;padding:0;z-index:5;border-radius:14px;-webkit-tap-highlight-color:transparent;min-height:0}
+      .ofc3-hit:hover{background:rgba(255,107,44,.10)}
+      .ofc3-hit:focus-visible{outline:3px solid #FF6B2C;outline-offset:1px;background:rgba(255,107,44,.16)}
+      .ofc3-fallback{display:none;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+      .ofc3-fallback.show{display:grid}
+      @media (max-width:860px){.ofc3-fallback{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:480px){.ofc3-fallback{grid-template-columns:1fr}}
+      .ofc3-fcard{border:3px solid #FF6B2C;border-radius:14px;padding:14px;cursor:pointer;font-family:inherit;text-align:start;color:#10243E;box-shadow:3px 3px 0 rgba(0,0,0,.5);width:100%}
+      .ofc3-fcard .ofc3-froom{display:block;font-weight:800;font-size:.78rem;opacity:.75}
+      .ofc3-fcard b{display:block;font-size:1.02rem;font-weight:900;margin-top:2px}
+      .ofc3-fcard .ofc3-fdesc{display:block;font-weight:600;font-size:.88rem;margin-top:5px;line-height:1.7}
+      .ofc-card{margin:20px auto 0;max-width:920px;background:linear-gradient(180deg,#16324f,#10243E);border:3.5px solid #FF6B2C;border-radius:20px;box-shadow:4px 4px 0 rgba(0,0,0,.45);padding:18px 22px;display:flex;gap:18px;align-items:flex-start;text-align:start;color:#fff}
+      .ofc-card-av{flex:none;width:66px;height:66px;border:3px solid #FF6B2C;border-radius:16px;display:flex;align-items:center;justify-content:center;background:var(--butter);overflow:hidden}
+      .ofc-card-main{flex:1;min-width:0}
+      .ofc-card h3{margin:0;font-size:1.25rem;font-weight:900;line-height:1.4;color:#fff}
+      .ofc-card .role{margin:0;color:#FF9E66;font-weight:800;font-size:.92rem}
+      @media (prefers-color-scheme: dark){.ofc-card .role{color:#FF9E66}}
+      .ofc-card .desc{margin:6px 0 0;color:#C7D5E8;font-weight:600}
+      .ofc-card-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+      .ofc-card-actions:empty{margin-top:0}
+      @media (max-width:560px){
+        .ofc-hero{padding:34px 10px 22px}
+        .ofc-building{padding:26px 10px 10px}
+        .ofc-plan-tag{font-size:.85rem;inset-inline-start:14px}
+        .ofc-card{flex-direction:column;padding:16px}
+        .ofc3-bubble{max-width:200px;font-size:.78rem}
+        .ofc3-chip{font-size:.7rem;padding:0 9px}
+      }
+      /* on small screens the office is fully visible from the
+         start (no scroll-reveal hiding) so every room stays tappable */
+      @media (max-width:980px){
+        .ofc-building.rv{opacity:1;transform:none}
+      }
+
       /* ---------- stats sticky notes ---------- */
       .stats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:34px auto 0;max-width:900px}
       .note{border:3px solid var(--ink);border-radius:6px;box-shadow:var(--shadow-sm);padding:16px 26px;text-align:center;min-width:170px;color:#10243E}
@@ -174,7 +257,7 @@
         .brand .wordmark em{display:none}
         .brand svg{width:28px;height:28px}
         .pills{gap:5px;padding:7px 8px}
-        .pills a{padding:5px 9px;font-size:.84rem}
+        .nav-links a{padding:5px 9px;font-size:.84rem}
       }
       .lab .hint{color:var(--muted);font-weight:600;font-size:.92rem}
       .readout{display:grid;gap:14px}
@@ -423,81 +506,70 @@
   <body>
     <div class="wrap">
       <div class="topbar">
-        <nav class="pills" aria-label="Main">
-          <span class="brand">
+        <nav class="pills" id="mainNav" aria-label="Main">
+          <a class="brand" href="#office" aria-label="Omar Badr — Automation">
             <svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14.5" fill="none" stroke="#10243E" stroke-width="3.4"/><path d="M24 24 24 9.5M24 24l12.5 9M24 24 11.5 33" stroke="#10243E" stroke-width="2.4"/><circle cx="24" cy="24" r="3.4" fill="#FF6B2C" stroke="#10243E" stroke-width="2.4"/><circle cx="24" cy="9.5" r="4" fill="#FF6B2C" stroke="#10243E" stroke-width="2.4"/><circle cx="36.5" cy="33" r="3.4" fill="#0E9594" stroke="#10243E" stroke-width="2.4"/><circle cx="11.5" cy="33" r="3.4" fill="#10243E"/></svg>
+            <span class="brand-ar">حلقة أتمتة</span>
             <span class="wordmark">Omar Badr <em>— AUTOMATION</em></span>
-          </span>
-          <a href="#office" data-i18n="navOffice">المكتب</a>
-          <a href="#services" data-i18n="navServices">الخدمات</a>
-          <a href="#lab" data-i18n="navLab">المختبر</a>
-          <a href="#projects" data-i18n="navProjects">المشاريع</a>
-          <a href="#journey" data-i18n="navJourney">رحلتي</a>
-          <a href="#blog" data-i18n="navBlog">المدونة</a>
-          <a href="#voices" data-i18n="navVoices">آراء العملاء</a>
-          <a href="#contact" data-i18n="navContact">تواصل معي</a>
-          <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">EN</button>
-          <a class="cta call" href="https://calendly.com/omar-work381/30min" target="_blank" rel="noopener" data-i18n="cta">احجز مكالمة تعارف 20 دقيقة</a>
+          </a>
+          <div class="nav-links" id="navLinks">
+            <a href="#office" data-i18n="navOffice">المكتب</a>
+            <a href="#services" data-i18n="navServices">الخدمات</a>
+            <a href="#lab" data-i18n="navLab">المختبر</a>
+            <a href="#projects" data-i18n="navProjects">المشاريع</a>
+            <a href="#journey" data-i18n="navJourney">رحلتي</a>
+            <a href="#blog" data-i18n="navBlog">المدونة</a>
+            <a href="#voices" data-i18n="navVoices">آراء العملاء</a>
+            <a href="#contact" data-i18n="navContact">تواصل معي</a>
+          </div>
+          <div class="nav-end">
+            <button type="button" class="lang-btn" id="langToggle" aria-label="Switch language">EN</button>
+            <button type="button" class="burger" id="navBurger" aria-label="القائمة" aria-expanded="false" aria-controls="navLinks">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+          </div>
         </nav>
       </div>
 
-      <header class="hero">
-        <h1 data-i18n-html="heroTitle">أصنع من بياناتك <span class="hl">أقوى أصولك</span></h1>
-        <p data-i18n="heroSub">أساعد الشركات على النمو من خلال تحويل الأرقام المعقدة إلى رؤى استراتيجية واضحة باستخدام أحدث تقنيات تحليل البيانات والذكاء الاصطناعي.</p>
+      <!-- ======= The Tiny Office hero ======= -->
+      <section class="ofc-hero" id="office">
+        <div class="ofc-head rv">
+          <h1 data-i18n-html="heroTitle">أصنع من بياناتك <span class="hl">أقوى أصولك</span></h1>
+          <p data-i18n="heroSub">أساعد الشركات على النمو من خلال تحويل الأرقام المعقدة إلى رؤى استراتيجية واضحة باستخدام أحدث تقنيات تحليل البيانات والذكاء الاصطناعي.</p>
+          <span class="ofc-hint" data-off="hint">المكتب شغال دلوقتي — اضغط على أي شخصية عشان تعرف بتعمل إيه</span>
+        </div>
+
+        <div class="ofc-building rv">
+          <span class="ofc-plan-tag" data-off="planTitle">مكتب عمر بدر – مخطط الطابق</span>
+          <div class="ofc-stage" id="ofc3Stage" role="group" aria-label="3D mini office">
+            <span class="ofc3-chip" data-chip="sales"></span>
+            <span class="ofc3-chip" data-chip="analyst"></span>
+            <span class="ofc3-chip" data-chip="ml"></span>
+            <span class="ofc3-chip" data-chip="bi"></span>
+            <div class="ofc3-bubble" id="ofc3Bubble"></div>
+            <button type="button" class="ofc3-hit" data-hit="sales" aria-label="AI Sales Agent"></button>
+            <button type="button" class="ofc3-hit" data-hit="analyst" aria-label="Data Analyst"></button>
+            <button type="button" class="ofc3-hit" data-hit="ml" aria-label="ML Engineer"></button>
+            <button type="button" class="ofc3-hit" data-hit="bi" aria-label="Dashboard Designer"></button>
+          </div>
+          <div class="ofc3-fallback" id="ofc3Fallback"></div>
+        </div>
+
+        <div class="ofc-card" id="ofcCard" aria-live="polite">
+          <div class="ofc-card-av" id="ofcCardAv" aria-hidden="true"></div>
+          <div class="ofc-card-main">
+            <h3 id="ofcCardName"></h3>
+            <p class="role" id="ofcCardRole"></p>
+            <p class="desc" id="ofcCardDesc"></p>
+            <div class="ofc-card-actions" id="ofcCardActions"></div>
+          </div>
+        </div>
+
         <div class="hero-actions">
-          <a class="btn primary" href="#projects" data-i18n="heroWork">اكتشف أعمالي</a>
-          <a class="btn gold" href="https://calendly.com/omar-work381/30min" target="_blank" rel="noopener" data-i18n="heroDiscuss">لنتحدث عن مشروعك</a>
+          <a class="btn primary" href="https://calendly.com/omar-work381/30min" target="_blank" rel="noopener" data-i18n="cta">احجز مكالمة تعارف 20 دقيقة</a>
+          <a class="btn" href="#projects" data-i18n="heroWork">اكتشف أعمالي</a>
         </div>
-      </header>
-
-      <!-- ======= The Tiny Office floor plan ======= -->
-      <div class="office-frame rv" id="office" data-label="مكتب عمر بدر — مخطط الطابق">
-        <div class="floor">
-          <div class="room" style="background:var(--butter)">
-            <span class="sign" data-i18n="roomAutoSign">غرفة الأتمتة — وكلاء ذكاء اصطناعي و n8n</span>
-            <div class="bubble-row">
-              <div class="person" aria-hidden="true">
-                <svg width="54" height="62" viewBox="0 0 54 62"><circle cx="27" cy="18" r="13" fill="#8a5a3b" stroke="#10243E" stroke-width="3"/><path d="M14 15a13 13 0 0 1 26 0v-3H14z" fill="#10243E"/><circle cx="22" cy="19" r="1.8" fill="#fff"/><circle cx="32" cy="19" r="1.8" fill="#fff"/><path d="M22 25q5 4 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M8 62V50a19 12 0 0 1 38 0v12z" fill="#FF6B2C" stroke="#10243E" stroke-width="3"/></svg>
-              </div>
-              <div class="bubble" data-i18n="roomAutoBubble">أنا وكيل مبيعات ذكي — برد على عملائك وبأكّد طلباتهم على مدار الساعة 🤖</div>
-            </div>
-            <div class="desk"><span class="desk-table" data-i18n="roomAutoDesk">مكتب الأتمتة — سير عمل n8n يربط أدواتك ويشغّل الشغل المتكرر لوحده</span></div>
-          </div>
-
-          <div class="room room-reception">
-            <span class="sign" data-i18n="roomDataSign">مكتب التحليل — تحليل البيانات الاستراتيجي</span>
-            <div class="bubble-row">
-              <div class="person" aria-hidden="true">
-                <svg width="54" height="62" viewBox="0 0 54 62"><circle cx="27" cy="18" r="13" fill="#f6c48f" stroke="#10243E" stroke-width="3"/><path d="M14 16a13 13 0 0 1 26 0l-2-9H16z" fill="#10243E"/><circle cx="22" cy="19" r="1.8" fill="#10243E"/><circle cx="32" cy="19" r="1.8" fill="#10243E"/><path d="M22 25q5 4 10 0" stroke="#10243E" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M8 62V50a19 12 0 0 1 38 0v12z" fill="#0E9594" stroke="#10243E" stroke-width="3"/></svg>
-              </div>
-              <div class="bubble" data-i18n="roomDataBubble">بغوص في أعماق بياناتك عشان أكشف الفرص الخفية والأنماط اللي تدفع عملك للنمو 🔍</div>
-            </div>
-            <div class="desk"><span class="desk-table" data-i18n="roomDataDesk">مكتب التحليل — تنظيف البيانات، مؤشرات أداء KPIs، ودراسة سلوك العملاء</span></div>
-          </div>
-
-          <div class="room room-auto" style="border-top:3px solid var(--ink);border-inline-start:none">
-            <span class="sign" data-i18n="roomBiSign">استوديو اللوحات — Power BI</span>
-            <div class="bubble-row">
-              <div class="person" aria-hidden="true">
-                <svg width="54" height="62" viewBox="0 0 54 62"><circle cx="27" cy="18" r="13" fill="#8a5a3b" stroke="#10243E" stroke-width="3"/><path d="M14 15a13 13 0 0 1 26 0v-3H14z" fill="#10243E"/><circle cx="22" cy="19" r="1.8" fill="#fff"/><circle cx="32" cy="19" r="1.8" fill="#fff"/><path d="M22 25q5 4 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M8 62V50a19 12 0 0 1 38 0v12z" fill="#FF6B2C" stroke="#10243E" stroke-width="3"/></svg>
-              </div>
-              <div class="bubble" data-i18n="roomBiBubble">بصمّم لوحات Power BI تحوّل بياناتك لقصة بصرية سهلة الفهم لمتخذي القرار 📊</div>
-            </div>
-            <div class="desk"><span class="desk-table" data-i18n="roomBiDesk">استوديو اللوحات — Dashboards تفاعلية تحكي قصة أرقامك</span></div>
-          </div>
-
-          <div class="room room-data" style="border-top:3px solid var(--ink)">
-            <span class="sign" data-i18n="roomMlSign">مختبر النماذج — تعلم الآلة</span>
-            <div class="bubble-row">
-              <div class="person" aria-hidden="true">
-                <svg width="54" height="62" viewBox="0 0 54 62"><circle cx="27" cy="18" r="13" fill="#f6c48f" stroke="#10243E" stroke-width="3"/><path d="M13 14a14 14 0 0 1 28 0l-3-8H16z" fill="#b3541e"/><circle cx="22" cy="19" r="1.8" fill="#10243E"/><circle cx="32" cy="19" r="1.8" fill="#10243E"/><path d="M22 25q5 4 10 0" stroke="#10243E" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M8 62V50a19 12 0 0 1 38 0v12z" fill="#ff8a70" stroke="#10243E" stroke-width="3"/></svg>
-              </div>
-              <div class="bubble" data-i18n="roomMlBubble">ببني نماذج تنبؤية تتوقع سلوك العملاء والمبيعات بدقة عالية 🤖</div>
-            </div>
-            <div class="desk"><span class="desk-table" data-i18n="roomMlDesk">مختبر النماذج — نماذج مخصصة لتوقع المتغيرات الحيوية لعملك</span></div>
-          </div>
-        </div>
-      </div>
+      </section>
 
       <div class="stats">
         <div class="note rv"><b>+4</b><span data-i18n="statExp">سنوات خبرة</span></div>
@@ -637,7 +709,7 @@
             <div class="follow-row">
               <span data-i18n="followMe">تابعني</span>
               <a class="icon-btn" href="https://www.linkedin.com/in/omarbadrdata/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.22 8.09h4.56V23H.22V8.09zM8.34 8.09h4.37v2.04h.06c.61-1.15 2.1-2.37 4.32-2.37 4.62 0 5.47 3.04 5.47 7v8.24h-4.55v-7.3c0-1.74-.03-3.99-2.43-3.99-2.44 0-2.81 1.9-2.81 3.86V23H8.34V8.09z"/></svg></a>
-              <a class="icon-btn" href="https://github.com/Omar-b381" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .3a12 12 0 0 0-3.79 23.39c.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.5 1 .1-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.11-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.49 1.33.57.48 1.08.48 2.17 0 1.57-.01 2.83-.01 3.21 0 .32.22.7.83.58A12 12 0 0 0 12 .3z"/></svg></a>
+              <a class="icon-btn" href="https://github.com/Omar-b381" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.627-5.373-12-12-12"/></svg></a>
             </div>
             <div>
               <span class="typing" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -1410,7 +1482,624 @@
         els.forEach(function(el){ io.observe(el); });
       }
 
+      /* ---------- nav: mobile menu + active section ---------- */
+      var navBar=document.getElementById("mainNav");
+      var burger=document.getElementById("navBurger");
+      burger.addEventListener("click",function(){
+        var open=navBar.classList.toggle("open");
+        burger.setAttribute("aria-expanded",open?"true":"false");
+      });
+      navBar.querySelectorAll(".nav-links a").forEach(function(a){
+        a.addEventListener("click",function(){
+          navBar.classList.remove("open");
+          burger.setAttribute("aria-expanded","false");
+        });
+      });
+      if("IntersectionObserver" in window){
+        var spy=new IntersectionObserver(function(entries){
+          entries.forEach(function(en){
+            if(en.isIntersecting){
+              navBar.querySelectorAll(".nav-links a").forEach(function(a){
+                a.classList.toggle("active",a.getAttribute("href")==="#"+en.target.id);
+              });
+            }
+          });
+        },{rootMargin:"-40% 0px -55% 0px"});
+        ["office","services","lab","projects","journey","blog","voices","contact"].forEach(function(id){
+          var s=document.getElementById(id); if(s) spy.observe(s);
+        });
+      }
+
       applyLang();
+    })();
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+    /* ---------- Tiny Office 3D: compact voxel office, 4 characters ---------- */
+    (function(){
+      "use strict";
+      var CAL = "https://calendly.com/omar-work381/30min";
+      var OFF = {
+        ar: {
+          hint: "المكتب شغال دلوقتي — اضغط على أي شخصية عشان تعرف بتعمل إيه",
+          planTitle: "مكتب عمر بدر – مخطط الطابق",
+          roomAuto: "غرفة الأتمتة – وكلاء ذكاء اصطناعي و n8n",
+          roomAnalysis: "مكتب التحليل – تحليل البيانات الاستراتيجي",
+          roomBI: "استوديو اللوحات – Power BI",
+          roomML: "مختبر النماذج – تعلم الآلة",
+          chip_sales: "غرفة الأتمتة",
+          chip_analyst: "مكتب التحليل",
+          chip_ml: "مختبر النماذج",
+          chip_bi: "استوديو اللوحات",
+          stripAuto: "مكتب الأتمتة – سير عمل n8n يربط أدواتك ويشغّل الشغل المتكرر لوحده (وكيل المبيعات: 59 عقدة)",
+          stripAnalysis: "مكتب التحليل – تنظيف البيانات، مؤشرات أداء KPIs، ودراسة سلوك العملاء",
+          stripBI: "استوديو اللوحات – Dashboards تفاعلية تحكي قصة أرقامك",
+          stripML: "مختبر النماذج – نماذج مخصصة لتوقع المتغيرات الحيوية لعملك",
+          openProj: "افتح المشروع", bookCall: "احجز مكالمة تعارف 20 دقيقة",
+          cardName: "مكتب عمر بدر – مخطط الطابق", cardRole: "أربع غرف شغل، أربع شخصيات",
+          cardDesc: "مكتب صغير ومركّز: غرفة أتمتة بوكلاء ذكاء اصطناعي، مكتب تحليل بيانات، مختبر نماذج تعلم آلة، واستوديو لوحات Power BI. اضغط على أي شخصية فوق عشان تعرف شغلها بالظبط وتفتح مشروعها."
+        },
+        en: {
+          hint: "The office is live — click any character to see what they do",
+          planTitle: "Omar Badr's Office – Floor Plan",
+          roomAuto: "Automation Room – AI Agents & n8n",
+          roomAnalysis: "Analysis Office – Strategic Data Analysis",
+          roomBI: "Dashboards Studio – Power BI",
+          roomML: "Models Lab – Machine Learning",
+          chip_sales: "Automation Room",
+          chip_analyst: "Analysis Office",
+          chip_ml: "Models Lab",
+          chip_bi: "Dashboards Studio",
+          stripAuto: "Automation office – n8n workflows that connect your tools and run the repetitive work on their own (Sales Agent: 59 nodes)",
+          stripAnalysis: "Analysis office – data cleaning, KPI dashboards, and customer-behavior studies",
+          stripBI: "Dashboards studio – interactive dashboards that tell the story of your numbers",
+          stripML: "Models lab – custom models that forecast the vital variables of your business",
+          openProj: "Open the project", bookCall: "Book a 20-min discovery call",
+          cardName: "Omar Badr's Office – Floor Plan", cardRole: "Four work rooms, four characters",
+          cardDesc: "One small, focused office: an automation room with AI agents, a data-analysis office, a machine-learning models lab, and a Power BI dashboards studio. Click any character above to see exactly what they do and open their project."
+        }
+      };
+      var AGENTS = {
+        sales: { name: { ar: "وكيل المبيعات الذكي", en: "AI Sales Agent" }, type: "bot", color: "#FF6B2C", delay: "0s",
+          role: { ar: "غرفة الأتمتة – وكلاء ذكاء اصطناعي و n8n", en: "Automation Room – AI Agents & n8n" },
+          desc: { ar: "وكيل مبيعات ذكي بيرد على عملاء Messenger و Instagram وبيأكّد طلباتهم على مدار الساعة. وراه سير عمل n8n حي من 59 عقدة و7 أدوات يربط أدواتك ويشغّل الشغل المتكرر لوحده — مع تدخّل بشري من عمر ومراجعة ليلية.", en: "A smart sales agent that replies to Messenger and Instagram customers and confirms their orders around the clock. Behind it sits a live 59-node, 7-tool n8n workflow that connects your tools and runs the repetitive work on its own — with human takeover by Omar and a nightly review." },
+          bubble: { ar: "أنا وكيل مبيعات ذكي – برد على عملائك ويأكد طلباتهم على مدار الساعة", en: "I'm a smart sales agent – I reply to your customers and confirm their orders around the clock" }, proj: "sales-agent" },
+        analyst: { name: { ar: "محلل البيانات", en: "Data Analyst" }, type: "human", prop: "mag", color: "#0E9594", skin: "#F6C48F", hair: "#10243E", delay: "-.6s",
+          role: { ar: "مكتب التحليل – تحليل البيانات الاستراتيجي", en: "Analysis Office – Strategic Data Analysis" },
+          desc: { ar: "تنظيف البيانات، مؤشرات أداء KPIs، ودراسة سلوك العملاء — بيغوص في أعماق بياناتك عشان يكشف الفرص الخفية والأنماط اللي تدفع عملك للنمو.", en: "Data cleaning, KPI dashboards and customer-behavior studies — he dives deep into your data to uncover the hidden opportunities and patterns that drive your business growth." },
+          bubble: { ar: "بغوص في أعماق بياناتك عشان أكشف الفرص الخفية والأنماط اللي تدفع عملك للنمو", en: "I dive deep into your data to uncover the hidden opportunities and patterns that drive your business growth" }, proj: "rfm-analysis" },
+        bi: { name: { ar: "مصمم لوحات البيانات", en: "Dashboard Designer" }, type: "human", prop: "chart", color: "#2E6FB7", skin: "#8A5A3B", hair: "#10243E", delay: "-1.2s",
+          role: { ar: "استوديو اللوحات – Power BI", en: "Dashboards Studio – Power BI" },
+          desc: { ar: "Dashboards تفاعلية تحكي قصة أرقامك — بيصمم لوحات Power BI تحوّل بياناتك لقصة بصرية سهلة الفهم لمتخذي القرار.", en: "Interactive dashboards that tell the story of your numbers — he designs Power BI dashboards that turn your data into a clear visual story decision-makers can grasp at a glance." },
+          bubble: { ar: "بصمم لوحات Power BI تحول بياناتك لقصة بصيرة سهلة الفهم لمتخذي القرار", en: "I design Power BI dashboards that turn your data into a clear visual story for decision-makers" }, proj: "adidas-sales" },
+        ml: { name: { ar: "مهندس تعلم الآلة", en: "ML Engineer" }, type: "human", prop: "flask", color: "#D96BA0", skin: "#C68863", hair: "#2B2B2B", delay: "-1.8s",
+          role: { ar: "مختبر النماذج – تعلم الآلة", en: "Models Lab – Machine Learning" },
+          desc: { ar: "نماذج مخصصة لتوقع المتغيرات الحيوية لعملك — بيبني نماذج تنبؤية تتوقع سلوك العملاء والمبيعات بدقة عالية.", en: "Custom models that forecast the vital variables of your business — he builds predictive models that anticipate customer behavior and sales with high accuracy." },
+          bubble: { ar: "ببني نماذج تنبؤية توقع سلوك العملاء والمبيعات بدقة عالية", en: "I build predictive models that forecast customer behavior and sales with high accuracy" }, proj: "heart-disease-prediction" }
+      };
+      var ORDER = ["sales","analyst","ml","bi"];
+      function lang(){ return document.documentElement.lang === "en" ? "en" : "ar"; }
+      function T2(o){ return o[lang()] || o.ar; }
+      function esc2(s){ return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+      /* small flat figure used only as the info-card avatar */
+      function fig(a, small){
+        var ink = "#10243E", head, top = "";
+        if (a.type === "bot") {
+          top = '<line x1="30" y1="3" x2="30" y2="10" stroke="' + ink + '" stroke-width="3"/><circle cx="30" cy="4" r="3.4" fill="#FF6B2C" stroke="' + ink + '" stroke-width="2.2"/>' +
+            '<rect x="7" y="19" width="6" height="11" rx="3" fill="' + a.color + '" stroke="' + ink + '" stroke-width="2.4"/>' +
+            '<rect x="47" y="19" width="6" height="11" rx="3" fill="' + a.color + '" stroke="' + ink + '" stroke-width="2.4"/>';
+          head = '<rect x="13" y="10" width="34" height="30" rx="9" fill="' + a.color + '" stroke="' + ink + '" stroke-width="3"/>' +
+            '<rect x="18" y="16" width="24" height="18" rx="6" fill="#EAF4FF"/>' +
+            '<circle cx="25.5" cy="24" r="2.2" fill="' + ink + '"/><circle cx="34.5" cy="24" r="2.2" fill="' + ink + '"/>' +
+            '<path d="M26 29.5q4 3 8 0" stroke="' + ink + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+        } else {
+          head = '<circle cx="30" cy="23" r="14" fill="' + (a.skin || "#F6C48F") + '" stroke="' + ink + '" stroke-width="3"/>' +
+            '<path d="M16 21a14 14 0 0 1 28 0l-2-9H18z" fill="' + (a.hair || "#10243E") + '"/>' +
+            '<circle cx="25" cy="24" r="1.9" fill="' + ink + '"/><circle cx="35" cy="24" r="1.9" fill="' + ink + '"/>' +
+            '<path d="M25.5 29.5q4.5 3.5 9 0" stroke="' + ink + '" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+        }
+        var body = '<rect x="15" y="40" width="30" height="13" rx="6" fill="' + a.color + '" stroke="' + ink + '" stroke-width="2.6"/>';
+        var lap = '<rect x="23" y="43" width="14" height="10" rx="2" fill="' + ink + '"/><rect x="25.5" y="45.5" width="9" height="5" rx="1" fill="#7FE3E0"/>';
+        var desk = '<rect x="4" y="53" width="52" height="10" rx="4" fill="#fff" stroke="' + ink + '" stroke-width="3"/>';
+        var prop = "";
+        if (a.prop === "mag") {
+          prop = '<circle cx="49" cy="43" r="6.5" fill="rgba(190,228,255,.55)" stroke="' + ink + '" stroke-width="2.6"/><line x1="53.5" y1="48" x2="58" y2="54.5" stroke="' + ink + '" stroke-width="3.6" stroke-linecap="round"/>';
+        } else if (a.prop === "chart") {
+          prop = '<rect x="43" y="36" width="15" height="20" rx="2" fill="#fff" stroke="' + ink + '" stroke-width="2.4"/><path d="M47 51v-5M51 51v-8.5M55 51v-3.5" stroke="#FF6B2C" stroke-width="2.6" stroke-linecap="round"/>';
+        } else if (a.prop === "flask") {
+          prop = '<path d="M49.5 36h5v5.5l3.8 9.3a2.6 2.6 0 0 1-2.4 3.7h-7.8a2.6 2.6 0 0 1-2.4-3.7l3.8-9.3z" fill="#D8F2FF" stroke="' + ink + '" stroke-width="2.4"/><path d="M47.9 47.5h8.2" stroke="#D96BA0" stroke-width="3"/>';
+        }
+        var w = small ? 40 : 54, h = small ? 47 : 64;
+        return '<svg width="' + w + '" height="' + h + '" viewBox="0 0 60 66" aria-hidden="true" focusable="false">' + top + body + head + lap + desk + prop + '</svg>';
+      }
+
+      function agentName(a){ return typeof a.name === "object" ? T2(a.name) : a.name; }
+
+      var current = null;
+      function showAgent(id){
+        current = id;
+        var L = lang(), o = OFF[L];
+        document.querySelectorAll(".ofc3-hit").forEach(function(b){
+          b.setAttribute("aria-current", b.getAttribute("data-hit") === id ? "true" : "false");
+        });
+        var av = document.getElementById("ofcCardAv"),
+            nm = document.getElementById("ofcCardName"),
+            rl = document.getElementById("ofcCardRole"),
+            ds = document.getElementById("ofcCardDesc"),
+            ac = document.getElementById("ofcCardActions");
+        if (!id || !AGENTS[id]) {
+          av.innerHTML = '<svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="14.5" fill="none" stroke="#10243E" stroke-width="3.4"/><path d="M24 24 24 9.5M24 24l12.5 9M24 24 11.5 33" stroke="#10243E" stroke-width="2.4"/><circle cx="24" cy="24" r="3.4" fill="#FF6B2C" stroke="#10243E" stroke-width="2.4"/><circle cx="24" cy="9.5" r="4" fill="#FF6B2C" stroke="#10243E" stroke-width="2.4"/><circle cx="36.5" cy="33" r="3.4" fill="#0E9594" stroke="#10243E" stroke-width="2.4"/><circle cx="11.5" cy="33" r="3.4" fill="#10243E"/></svg>';
+          av.style.background = "var(--butter)";
+          nm.textContent = o.cardName; rl.textContent = o.cardRole; ds.textContent = o.cardDesc;
+          ac.innerHTML = '<a class="btn gold" href="' + CAL + '" target="_blank" rel="noopener">' + esc2(o.bookCall) + '</a>';
+          return;
+        }
+        var a = AGENTS[id];
+        av.innerHTML = fig(a, true);
+        av.style.background = a.color;
+        nm.textContent = agentName(a);
+        rl.textContent = T2(a.role);
+        ds.textContent = T2(a.desc);
+        var html = "";
+        if (a.proj) html += '<button type="button" class="btn primary" data-open-proj="' + a.proj + '">' + esc2(o.openProj) + '</button>';
+        ac.innerHTML = html;
+      }
+
+      var stage = document.getElementById("ofc3Stage");
+      var bubbleEl = document.getElementById("ofc3Bubble");
+      var fallbackEl = document.getElementById("ofc3Fallback");
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var speaker = "sales";
+
+      function setBubbleText(){
+        if (bubbleEl && AGENTS[speaker]) bubbleEl.textContent = T2(AGENTS[speaker].bubble);
+      }
+
+      /* ---------- static fallback (no WebGL / no three.js) ---------- */
+      var fbBuilt = false;
+      function buildFallback(){
+        if (fbBuilt || !fallbackEl) return;
+        fbBuilt = true;
+        var pastels = { sales:"#FFB27A", analyst:"#7FCFC0", ml:"#F09CC2", bi:"#8FC1EE" };
+        fallbackEl.innerHTML = ORDER.map(function(id){
+          var a = AGENTS[id];
+          return '<button type="button" class="ofc3-fcard" data-fb="' + id + '" style="background:' + pastels[id] + '">' +
+            '<span class="ofc3-froom">' + esc2(T2(a.role)) + '</span>' +
+            '<b>' + esc2(agentName(a)) + '</b>' +
+            '<span class="ofc3-fdesc">' + esc2(T2(a.desc)) + '</span></button>';
+        }).join("");
+        fallbackEl.querySelectorAll("[data-fb]").forEach(function(b){
+          b.addEventListener("click", function(){ showAgent(b.getAttribute("data-fb")); });
+        });
+      }
+      function refreshFallback(){
+        if (fbBuilt && fallbackEl) { fbBuilt = false; fallbackEl.innerHTML = ""; buildFallback(); }
+      }
+      function showFallback(){
+        if (stage) stage.style.display = "none";
+        if (fallbackEl) { fallbackEl.classList.add("show"); buildFallback(); }
+      }
+
+      function renderTexts(){
+        var L = lang();
+        document.querySelectorAll("[data-off]").forEach(function(el){
+          var k = el.getAttribute("data-off");
+          if (OFF[L][k]) el.textContent = OFF[L][k];
+        });
+        document.querySelectorAll("[data-chip]").forEach(function(el){
+          var k = "chip_" + el.getAttribute("data-chip");
+          if (OFF[L][k]) el.textContent = OFF[L][k];
+        });
+        document.querySelectorAll("[data-hit]").forEach(function(el){
+          var a = AGENTS[el.getAttribute("data-hit")];
+          if (a) el.setAttribute("aria-label", agentName(a) + " — " + T2(a.role));
+        });
+        refreshFallback();
+        setBubbleText();
+        showAgent(current);
+      }
+
+      document.querySelectorAll(".ofc3-hit").forEach(function(b){
+        b.addEventListener("click", function(){ showAgent(b.getAttribute("data-hit")); });
+      });
+
+      /* ---------- 3D voxel office (three.js, written from scratch) ---------- */
+      var CHARS = {
+        sales:   { body:0xFF6B2C, belly:0xFFE3D3, head:0xC9D1DE, dark:0x8A93A6, robot:true,  prop:"chat" },
+        analyst: { body:0x0E9594, belly:0xCDEADB, head:0xF6C48F, dark:0x10243E, prop:"mag" },
+        ml:      { body:0xD96BA0, belly:0xFADFE8, head:0xC68863, dark:0x2B2B2B, prop:"flask" },
+        bi:      { body:0x2E6FB7, belly:0xDCEFF7, head:0x8A5A3B, dark:0x10243E, prop:"chart" }
+      };
+      var ROOMS = [
+        { id:"sales",   fa:0xFF9E66, fb:0xE86A1E, accent:0xFF6B2C },
+        { id:"analyst", fa:0x2AA79F, fb:0x0E9594, accent:0x0E9594 },
+        { id:"ml",      fa:0xE88AB8, fb:0xD14E8C, accent:0xD96BA0 },
+        { id:"bi",      fa:0x4A90D9, fb:0x2E6FB7, accent:0x2E6FB7 }
+      ];
+      var NAVY = 0x10243E, WALL = 0xEADDC4, EDGE = 0x2D3047;
+
+      var scene, camera, renderer, clock = null, rafId = null, inView = true;
+      var chars = {}, charHit = [], roomHit = [], roomCx = {};
+      var raycaster = null, speakerTimer = 0, speakerIdx = 0, walkTimer = 5, walkCount = 0, walker = null;
+      var projV = null;
+
+      function M(c){ return new THREE.MeshLambertMaterial({ color: c }); }
+      function box(w, h, d, color, x, y, z, parent){
+        var m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(color));
+        m.position.set(x || 0, y || 0, z || 0);
+        if (parent) parent.add(m);
+        return m;
+      }
+      function plant(parent, x, z){
+        var g = new THREE.Group();
+        g.position.set(x, 0.12, z);
+        parent.add(g);
+        box(0.36, 0.3, 0.36, 0xC96F4A, 0, 0.15, 0, g);
+        box(0.08, 0.3, 0.08, 0x7A4A2B, 0, 0.42, 0, g);
+        box(0.52, 0.4, 0.52, 0x3E9B4F, 0, 0.78, 0, g);
+        box(0.38, 0.3, 0.38, 0x5DBB63, 0.12, 1.06, 0.05, g);
+      }
+
+      function buildRoom(r, cx){
+        var g = new THREE.Group();
+        scene.add(g);
+        var i, j;
+        /* dark grout slab under the tiles so the joints read clearly */
+        box(5, 0.08, 5.6, EDGE, cx, 0.02, 0, g);
+        for (i = 0; i < 4; i++) for (j = 0; j < 4; j++) {
+          var t = box(1.15, 0.12, 1.3, ((i + j) % 2 === 0) ? r.fa : r.fb, cx - 1.875 + i * 1.25, 0.06, -2.1 + j * 1.4, g);
+          t.userData.agentId = r.id;
+          roomHit.push(t);
+        }
+        /* low back wall in warm sand plaster + deep navy trim */
+        box(5, 1.7, 0.18, WALL, cx, 0.97, -2.71, g);
+        box(5.02, 0.14, 0.26, EDGE, cx, 1.89, -2.71, g);
+        /* desk with glowing monitor + keyboard */
+        box(2.1, 0.1, 0.95, 0xD9B98A, cx, 0.8, -1.05, g);
+        box(0.09, 0.68, 0.85, NAVY, cx - 0.98, 0.46, -1.05, g);
+        box(0.09, 0.68, 0.85, NAVY, cx + 0.98, 0.46, -1.05, g);
+        box(0.1, 0.25, 0.1, NAVY, cx, 0.97, -1.38, g);
+        box(0.9, 0.58, 0.06, NAVY, cx, 1.2, -1.38, g);
+        var scr = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.46, 0.02), new THREE.MeshBasicMaterial({ color: 0x7FE3E0 }));
+        scr.position.set(cx, 1.2, -1.34); g.add(scr);
+        box(0.62, 0.04, 0.24, 0xCBB894, cx, 0.87, -1.0, g);
+        /* chair */
+        box(0.14, 0.4, 0.14, NAVY, cx + 0.9, 0.32, -1.72, g);
+        box(0.56, 0.09, 0.5, r.accent, cx + 0.9, 0.55, -1.72, g);
+        box(0.56, 0.62, 0.09, r.accent, cx + 0.9, 0.9, -1.95, g);
+        /* plants */
+        plant(g, cx - 2.05, -2.25);
+        plant(g, cx + 2.02, 2.28);
+        /* one signature extra per room */
+        if (r.id === "sales") {
+          box(1.3, 0.52, 0.05, 0xFF6B2C, cx, 1.22, -2.6, g);
+          box(0.62, 0.3, 0.03, 0xF5EDD8, cx, 1.22, -2.56, g);
+          [-0.18, 0, 0.18].forEach(function(dx){ box(0.09, 0.09, 0.02, 0x0E9594, cx + dx, 1.22, -2.54, g); });
+        } else if (r.id === "analyst") {
+          box(0.07, 1.35, 0.07, NAVY, cx - 2.0, 0.79, 2.2, g);
+          var shade = new THREE.Mesh(new THREE.ConeGeometry(0.27, 0.3, 4), M(0xFF6B2C));
+          shade.position.set(cx - 2.0, 1.58, 2.2); shade.rotation.y = Math.PI / 4; g.add(shade);
+        } else if (r.id === "ml") {
+          box(1.1, 1.0, 0.16, 0x8A5A3B, cx + 1.35, 1.05, -2.58, g);
+          var bookCols = [0xFF6B2C, 0x0E9594, 0x2E6FB7, 0xD96BA0, 0xFFC46B, 0x10243E];
+          bookCols.forEach(function(c, k){
+            box(0.13, 0.34 + (k % 3) * 0.07, 0.1, c, cx + 0.95 + k * 0.16, 0.95, -2.56, g);
+            box(0.13, 0.3 + ((k + 1) % 3) * 0.06, 0.1, bookCols[(k + 3) % 6], cx + 0.95 + k * 0.16, 1.32, -2.56, g);
+          });
+        } else if (r.id === "bi") {
+          box(1.5, 0.95, 0.05, 0xF5EDD8, cx, 1.12, -2.6, g);
+          box(0.16, 0.3, 0.03, 0xFF6B2C, cx - 0.45, 0.95, -2.56, g);
+          box(0.16, 0.52, 0.03, 0x0E9594, cx - 0.05, 1.06, -2.56, g);
+          box(0.16, 0.4, 0.03, NAVY, cx + 0.35, 1.0, -2.56, g);
+        }
+      }
+
+      function buildProp(kind, parent){
+        var p = new THREE.Group();
+        parent.add(p);
+        var k;
+        if (kind === "chat") {
+          box(0.54, 0.4, 0.07, 0xFFFFFF, 0, 0, 0, p);
+          var tail = box(0.13, 0.13, 0.07, 0xFFFFFF, -0.13, -0.24, 0, p);
+          tail.rotation.z = Math.PI / 4;
+          [-0.15, 0, 0.15].forEach(function(dx){ box(0.08, 0.08, 0.03, 0x0E9594, dx, 0, 0.05, p); });
+        } else if (kind === "mag") {
+          box(0.36, 0.07, 0.05, NAVY, 0, 0.24, 0, p);
+          box(0.36, 0.07, 0.05, NAVY, 0, -0.08, 0, p);
+          box(0.07, 0.26, 0.05, NAVY, -0.16, 0.08, 0, p);
+          box(0.07, 0.26, 0.05, NAVY, 0.16, 0.08, 0, p);
+          var glass = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.27, 0.02), new THREE.MeshLambertMaterial({ color: 0xBEE4FF, transparent: true, opacity: 0.5 }));
+          glass.position.set(0, 0.08, 0); p.add(glass);
+          var handle = box(0.08, 0.34, 0.06, NAVY, 0.2, -0.28, 0, p);
+          handle.rotation.z = 0.5;
+        } else if (kind === "flask") {
+          var glassF = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.2, 0.38, 4), new THREE.MeshLambertMaterial({ color: 0xD8F2FF, transparent: true, opacity: 0.75 }));
+          glassF.rotation.y = Math.PI / 4; p.add(glassF);
+          var liq = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.17, 0.15, 4), M(0xD96BA0));
+          liq.rotation.y = Math.PI / 4; liq.position.y = -0.1; p.add(liq);
+          box(0.11, 0.14, 0.11, 0xD8F2FF, 0, 0.25, 0, p);
+          for (k = 0; k < 3; k++) box(0.05, 0.05, 0.05, 0xFFFFFF, (k - 1) * 0.07, 0.02 + k * 0.06, 0, p);
+        } else if (kind === "chart") {
+          box(0.56, 0.46, 0.05, 0xFFFFFF, 0, 0, 0, p);
+          box(0.1, 0.18, 0.03, 0xFF6B2C, -0.16, -0.08, 0.04, p);
+          box(0.1, 0.3, 0.03, 0x0E9594, 0, -0.02, 0.04, p);
+          box(0.1, 0.24, 0.03, NAVY, 0.16, -0.05, 0.04, p);
+        }
+        return p;
+      }
+
+      function buildChar(id, cx){
+        var s = CHARS[id];
+        var g = new THREE.Group();
+        var inner = new THREE.Group();
+        g.add(inner);
+        var pants = s.robot ? 0x8A93A6 : 0x2A3B55;
+        function makeLeg(side){
+          var pivot = new THREE.Group();
+          pivot.position.set(0.15 * side, 0.5, 0);
+          inner.add(pivot);
+          box(0.21, 0.5, 0.24, pants, 0, -0.25, 0, pivot);
+          box(0.22, 0.09, 0.3, NAVY, 0, -0.46, 0.03, pivot);
+          return pivot;
+        }
+        function makeArm(side){
+          var pivot = new THREE.Group();
+          pivot.position.set(0.41 * side, 1.06, 0);
+          inner.add(pivot);
+          box(0.18, 0.54, 0.2, s.body, 0, -0.24, 0, pivot);
+          box(0.17, 0.12, 0.19, s.head, 0, -0.52, 0, pivot);
+          return pivot;
+        }
+        var legL = makeLeg(-1), legR = makeLeg(1);
+        var armL = makeArm(-1), armR = makeArm(1);
+        /* body + belly */
+        box(0.64, 0.62, 0.42, s.body, 0, 0.81, 0, inner);
+        box(0.47, 0.4, 0.05, s.belly, 0, 0.78, 0.215, inner);
+        /* head */
+        var headG = new THREE.Group();
+        headG.position.set(0, 1.12, 0);
+        inner.add(headG);
+        box(0.57, 0.53, 0.52, s.head, 0, 0.28, 0, headG);
+        box(0.08, 0.11, 0.03, NAVY, -0.12, 0.3, 0.265, headG);
+        box(0.08, 0.11, 0.03, NAVY, 0.12, 0.3, 0.265, headG);
+        box(0.17, 0.04, 0.03, NAVY, 0, 0.14, 0.265, headG);
+        var light = null;
+        if (s.robot) {
+          box(0.09, 0.22, 0.22, 0x8A93A6, -0.33, 0.28, 0, headG);
+          box(0.09, 0.22, 0.22, 0x8A93A6, 0.33, 0.28, 0, headG);
+          box(0.05, 0.2, 0.05, 0x8A93A6, 0, 0.64, 0, headG);
+          light = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.14, 0.14), new THREE.MeshBasicMaterial({ color: 0xFF6B2C }));
+          light.position.set(0, 0.8, 0);
+          headG.add(light);
+        } else {
+          box(0.61, 0.15, 0.56, s.dark, 0, 0.58, 0, headG);
+          box(0.61, 0.3, 0.08, s.dark, 0, 0.42, -0.24, headG);
+        }
+        /* prop in hand: chat bubble in the robot's left hand, tools in the right */
+        var propHost = (s.prop === "chat") ? armL : armR;
+        var prop = buildProp(s.prop, propHost);
+        prop.position.set(0, -0.62, 0.12);
+        if (s.prop === "chat") prop.rotation.x = -0.5;
+        /* soft blob shadow (stays on the floor while the body bobs) */
+        var shadow = new THREE.Mesh(new THREE.CircleGeometry(0.5, 20), new THREE.MeshBasicMaterial({ color: NAVY, transparent: true, opacity: 0.16 }));
+        shadow.rotation.x = -Math.PI / 2;
+        shadow.position.y = 0.125;
+        g.add(shadow);
+        g.traverse(function(o){ if (o.isMesh && o !== shadow) { o.userData.agentId = id; charHit.push(o); } });
+        var home = new THREE.Vector3(cx - 0.35, 0, -1.8);
+        g.position.copy(home);
+        scene.add(g);
+        return { id: id, group: g, inner: inner, legL: legL, legR: legR, armL: armL, armR: armR,
+                 light: light, home: home, homeCx: cx, mode: "idle", path: [], onArrive: null,
+                 pauseT: 0, pauseRot: 0, phase: Math.random() * 6.28 };
+      }
+
+      function faceToward(c, target, dt){
+        var cur = c.group.rotation.y;
+        var diff = ((target - cur + Math.PI * 3) % (Math.PI * 2)) - Math.PI;
+        c.group.rotation.y = cur + diff * Math.min(1, dt * 7);
+      }
+
+      function startWalk(c){
+        var targets = ORDER.filter(function(id){ return id !== c.id; });
+        var tid = targets[Math.floor(Math.random() * targets.length)];
+        var tcx = roomCx[tid];
+        c.path = [
+          { x: c.group.position.x, z: 1.75 },
+          { x: tcx, z: 1.75 },
+          { x: tcx, z: -0.55 }
+        ];
+        c.onArrive = function(){
+          c.pauseT = 1.8;
+          c.pauseRot = Math.PI;
+          c.path = [
+            { x: tcx, z: 1.75 },
+            { x: c.home.x, z: 1.75 },
+            { x: c.home.x, z: c.home.z }
+          ];
+          c.onArrive = function(){
+            c.mode = "idle";
+            if (walker === c) walker = null;
+          };
+        };
+        c.mode = "walk";
+        walker = c;
+        speaker = c.id;
+        setBubbleText();
+      }
+
+      function updateChar(c, dt, t){
+        var g = c.group;
+        if (c.mode === "walk") {
+          if (c.pauseT > 0) {
+            c.pauseT -= dt;
+            faceToward(c, c.pauseRot, dt);
+            c.legL.rotation.x *= 0.8; c.legR.rotation.x *= 0.8;
+            c.armL.rotation.x *= 0.85; c.armR.rotation.x *= 0.85;
+            c.inner.position.y = 0;
+          } else if (c.path.length) {
+            var target = c.path[0];
+            var dx = target.x - g.position.x, dz = target.z - g.position.z;
+            var dist = Math.sqrt(dx * dx + dz * dz);
+            var step = 2.3 * dt;
+            if (dist <= step) {
+              g.position.x = target.x; g.position.z = target.z;
+              c.path.shift();
+              if (!c.path.length && c.onArrive) { var f = c.onArrive; c.onArrive = null; f(); }
+            } else {
+              g.position.x += dx / dist * step;
+              g.position.z += dz / dist * step;
+            }
+            faceToward(c, Math.atan2(dx, dz), dt);
+            var sw = Math.sin(t * 11 + c.phase);
+            c.legL.rotation.x = sw * 0.55;
+            c.legR.rotation.x = -sw * 0.55;
+            c.armL.rotation.x = -sw * 0.35;
+            c.armR.rotation.x = sw * 0.35;
+            c.inner.position.y = Math.abs(Math.sin(t * 11 + c.phase)) * 0.05;
+          }
+        } else {
+          c.inner.position.y = Math.sin(t * 1.7 + c.phase) * 0.025;
+          c.legL.rotation.x *= 0.8; c.legR.rotation.x *= 0.8;
+          var ty = Math.sin(t * 7 + c.phase) * 0.13;
+          c.armL.rotation.x = -0.55 + ty;
+          c.armR.rotation.x = -0.55 - ty;
+          faceToward(c, 0, dt);
+        }
+        if (c.light) {
+          var sc = 1 + Math.sin(t * 3.2) * 0.2;
+          c.light.scale.set(sc, sc, sc);
+        }
+      }
+
+      function project(x, y, z){
+        projV.set(x, y, z).project(camera);
+        return { x: (projV.x * 0.5 + 0.5) * stage.clientWidth, y: (-projV.y * 0.5 + 0.5) * stage.clientHeight, ok: projV.z < 1 };
+      }
+      function placeOverlays(){
+        if (!stage || stage.style.display === "none") return;
+        document.querySelectorAll("[data-chip]").forEach(function(el){
+          var id = el.getAttribute("data-chip");
+          var p = project(roomCx[id], 2.35, -2.7);
+          el.style.left = p.x + "px";
+          el.style.top = p.y + "px";
+          el.style.display = p.ok ? "" : "none";
+        });
+        document.querySelectorAll("[data-hit]").forEach(function(el){
+          var c = chars[el.getAttribute("data-hit")];
+          if (!c) return;
+          var p = project(c.group.position.x, 2.0, c.group.position.z);
+          el.style.left = p.x + "px";
+          el.style.top = p.y + "px";
+          el.style.display = p.ok ? "" : "none";
+        });
+        var sc2 = chars[speaker];
+        if (sc2 && bubbleEl) {
+          var bp = project(sc2.group.position.x, 2.15, sc2.group.position.z);
+          var bx = Math.max(100, Math.min(stage.clientWidth - 100, bp.x));
+          bubbleEl.style.left = bx + "px";
+          bubbleEl.style.top = bp.y + "px";
+          bubbleEl.style.display = bp.ok ? "" : "none";
+        }
+      }
+
+      function fit(){
+        if (!renderer || !stage) return;
+        var w = stage.clientWidth, h = stage.clientHeight;
+        if (!w || !h) return;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        var s = camera.aspect >= 1.9 ? 1 : Math.min(2.1, 1.9 / Math.max(camera.aspect, 0.6));
+        camera.position.set(0, 12.5 * s, 15.5 * s);
+        camera.lookAt(0, 0.1, -0.2);
+        camera.updateProjectionMatrix();
+      }
+
+      function loop(){
+        rafId = requestAnimationFrame(loop);
+        if (!inView || document.hidden) return;
+        var dt = Math.min(clock.getDelta(), 0.05);
+        var t = clock.elapsedTime;
+        ORDER.forEach(function(id){ if (chars[id]) updateChar(chars[id], dt, t); });
+        /* walking schedule: one character at a time visits another room */
+        walkTimer -= dt;
+        if (walkTimer <= 0) {
+          if (!walker) { startWalk(chars[ORDER[walkCount % ORDER.length]]); walkCount++; }
+          walkTimer = 9 + Math.random() * 3;
+        }
+        /* speech: the walker talks; otherwise the line rotates room to room */
+        speakerTimer -= dt;
+        if (speakerTimer <= 0) {
+          speakerTimer = 4.2;
+          if (walker) { if (speaker !== walker.id) { speaker = walker.id; setBubbleText(); } }
+          else { speakerIdx = (speakerIdx + 1) % ORDER.length; speaker = ORDER[speakerIdx]; setBubbleText(); }
+        }
+        placeOverlays();
+        renderer.render(scene, camera);
+      }
+
+      function init3D(){
+        renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        scene = new THREE.Scene();
+        camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
+        projV = new THREE.Vector3();
+        raycaster = new THREE.Raycaster();
+        scene.add(new THREE.HemisphereLight(0xffffff, 0xD8C9A8, 0.95));
+        var dir = new THREE.DirectionalLight(0xffffff, 0.5);
+        dir.position.set(6, 14, 9);
+        scene.add(dir);
+        /* navy plinth the whole office model sits on */
+        box(20.7, 0.32, 6.3, NAVY, 0, -0.16, 0, scene);
+        /* room centres: in RTL the automation room leads from the right */
+        var rtl = document.documentElement.dir === "rtl";
+        ROOMS.forEach(function(r, i){
+          var base = (i - 1.5) * 5;
+          roomCx[r.id] = rtl ? -base : base;
+        });
+        ROOMS.forEach(function(r){ buildRoom(r, roomCx[r.id]); });
+        /* divider walls between the rooms */
+        for (var k = 0; k <= 4; k++) box(0.16, 1.7, 5.6, WALL, -10 + k * 5, 0.97, 0, scene);
+        ORDER.forEach(function(id){ chars[id] = buildChar(id, roomCx[id]); });
+        stage.insertBefore(renderer.domElement, stage.firstChild);
+        /* click a character or a room floor to open its card */
+        var downX = 0, downY = 0;
+        renderer.domElement.addEventListener("pointerdown", function(e){ downX = e.clientX; downY = e.clientY; });
+        renderer.domElement.addEventListener("pointerup", function(e){
+          if (Math.abs(e.clientX - downX) + Math.abs(e.clientY - downY) > 8) return;
+          var rect = renderer.domElement.getBoundingClientRect();
+          var m = new THREE.Vector2(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
+          raycaster.setFromCamera(m, camera);
+          var hits = raycaster.intersectObjects(charHit.concat(roomHit), false);
+          if (hits.length && hits[0].object.userData.agentId) showAgent(hits[0].object.userData.agentId);
+        });
+        fit();
+        window.addEventListener("resize", function(){ fit(); if (reduced) { placeOverlays(); renderer.render(scene, camera); } });
+        if (window.IntersectionObserver) {
+          new IntersectionObserver(function(en){ inView = en[0].isIntersecting; }, { threshold: 0.05 }).observe(stage);
+        }
+        if (reduced) {
+          placeOverlays();
+          renderer.render(scene, camera);
+        } else {
+          clock = new THREE.Clock();
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      /* ---------- boot ---------- */
+      renderTexts();
+      var ok3d = false;
+      if (window.THREE && stage) {
+        try { init3D(); ok3d = true; } catch (e) { ok3d = false; }
+      }
+      if (!ok3d) showFallback();
+
+      /* re-render office texts when the AR/EN toggle flips <html lang> */
+      if (window.MutationObserver) {
+        new MutationObserver(function(){ renderTexts(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      }
     })();
     </script>
   </body>
