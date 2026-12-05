@@ -108,7 +108,7 @@
       .final.band p{color:var(--band-mut)}
 
       /* ---------- scroll progress rail: a ladder the tiny voxel bot climbs ---------- */
-      .scroll-rail{position:fixed;top:0;bottom:0;inset-inline-start:4px;width:46px;z-index:40;pointer-events:none;--rung:16px;--ladder-w:26px}
+      .scroll-rail{position:fixed;top:0;bottom:0;inset-inline-start:4px;width:62px;z-index:40;pointer-events:none;--rung:16px;--ladder-w:26px}
       /* the unclimbed ladder: two navy side posts + horizontal rungs,
          drawn as layered backgrounds so the rungs repeat every --rung */
       .scroll-rail::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:var(--ladder-w);margin-left:calc(var(--ladder-w) / -2);background:
@@ -125,23 +125,23 @@
         repeating-linear-gradient(to bottom, rgba(14,149,148,.95) 0, rgba(14,149,148,.95) 3px, transparent 3px, transparent var(--rung)),
         linear-gradient(to right, #FF6B2C 0, #FF6B2C 3px, transparent 3px, transparent calc(100% - 3px), #FF6B2C calc(100% - 3px), #FF6B2C 100%)}
       /* the bot: a small voxel figure in the same cube language as the
-         office characters — isometric head + body cubes, bold navy
-         outline, orange antenna — inside a white pill so it stays
-         clearly readable over cream and navy sections alike */
-      .scroll-rail-bot{position:absolute;top:6px;left:50%;width:42px;height:50px;transform:translate(-50%,0);background:#fff;border:3px solid #10243E;border-radius:14px;box-shadow:3px 3px 0 rgba(16,36,62,.85),0 0 0 3px rgba(255,107,44,.22);display:flex;align-items:center;justify-content:center;will-change:transform}
-      @media (prefers-color-scheme: dark){.scroll-rail-bot{border-color:#0A1A2E;box-shadow:3px 3px 0 rgba(0,0,0,.6),0 0 0 3px rgba(255,107,44,.25)}}
-      .scroll-rail-bot svg{display:block;width:32px;height:42px}
+         office characters — isometric head + body cubes, orange
+         antenna — rendered directly on the ladder with NO background,
+         border, pill or shadow behind it: the transparent three.js
+         canvas is the figure itself, nothing else */
+      .scroll-rail-bot{position:absolute;top:2px;left:50%;width:58px;height:74px;transform:translate(-50%,0);background:transparent;border:none;border-radius:0;box-shadow:none;display:flex;align-items:center;justify-content:center;will-change:transform}
+      .scroll-rail-bot svg{display:block;width:44px;height:58px}
       /* live three.js canvas replaces the SVG once three loads */
-      .scroll-rail-bot canvas{display:block;width:36px;height:44px}
+      .scroll-rail-bot canvas{display:block;width:56px;height:72px}
       @media (prefers-reduced-motion: no-preference){
         .scroll-rail-bot-inner{animation:botBob 1.7s ease-in-out infinite}
         @keyframes botBob{0%,100%{transform:translateY(.5px) rotate(-2deg)}50%{transform:translateY(-2.5px) rotate(2deg)}}
       }
       @media (max-width:680px){
-        .scroll-rail{inset-inline-start:1px;width:38px;--rung:14px;--ladder-w:22px}
-        .scroll-rail-bot{width:35px;height:43px;border-width:2.5px;border-radius:12px}
-        .scroll-rail-bot svg{width:27px;height:36px}
-        .scroll-rail-bot canvas{width:30px;height:37px}
+        .scroll-rail{inset-inline-start:1px;width:52px;--rung:14px;--ladder-w:22px}
+        .scroll-rail-bot{width:48px;height:62px}
+        .scroll-rail-bot svg{width:37px;height:49px}
+        .scroll-rail-bot canvas{width:46px;height:60px}
       }
 
       /* ---------- floating dots in hero areas ---------- */
@@ -1850,6 +1850,7 @@ try{e.ColorManagement.enabled=!1}catch{}var t={ar:{hint:`المكتب شغال �
           g.position.set(0.23*side,-0.79,0);
           var leg=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.40,0.34),mat(NAVY));
           leg.position.set(0,-0.20,0);
+          g.rotation.x=-0.18;
           g.add(leg);
           var foot=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.17,0.58),mat(ORANGE));
           foot.position.set(0,-0.40,0.10);
@@ -1863,9 +1864,26 @@ try{e.ColorManagement.enabled=!1}catch{}var t={ar:{hint:`المكتب شغال �
         cube(1.16,0.20,0.76,0,-0.68,0,mat(ORANGE_D));
         cube(0.62,0.46,0.06,0,-0.32,0.40,mat(FACE));
         cube(0.20,0.20,0.05,0,-0.32,0.44,mat(TEAL));
-        /* arms */
-        cube(0.26,0.72,0.30,-0.73,-0.34,0,mat(TEAL_D));
-        cube(0.26,0.72,0.30, 0.73,-0.34,0,mat(TEAL_D));
+        /* arms: shoulder-pivot groups like the office characters'
+           limbs, each holding an arm cube plus a chunky orange hand
+           cube. The rest pose is a climber's grip — both arms rotated
+           up and out so the hands hold the ladder rungs overhead —
+           and the tick alternates the reach rung by rung */
+        function makeArm(side){
+          var g=new THREE.Group();
+          g.position.set(0.74*side,0.02,0.03);
+          g.rotation.x=-2.72;
+          g.rotation.z=-0.24*side;
+          var arm=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.62,0.30),mat(TEAL_D));
+          arm.position.set(0,-0.28,0);
+          g.add(arm);
+          var hand=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.24,0.36),mat(ORANGE));
+          hand.position.set(0,-0.64,0.03);
+          g.add(hand);
+          botGroup.add(g);
+          return g;
+        }
+        var armL=makeArm(-1), armR=makeArm(1);
         /* head: teal cube, lighter top plate, orange ear caps */
         cube(1.26,0.90,0.90,0,0.56,0,mat(TEAL));
         cube(1.26,0.10,0.90,0,1.06,0,mat(TEAL_L));
@@ -1912,12 +1930,24 @@ try{e.ColorManagement.enabled=!1}catch{}var t={ar:{hint:`المكتب شغال �
           stepPhase=p*(travelPx/rungPx)*Math.PI;
           stepAmp+=((Math.abs(dp)>0.0003?1:0)-stepAmp)*0.12;
           var sw=Math.sin(stepPhase)*0.55*stepAmp;
-          legL.rotation.x=sw;
-          legR.rotation.x=-sw;
-          legL.position.y=-0.79+Math.max(0, Math.sin(stepPhase))*0.10*stepAmp;
-          legR.position.y=-0.79+Math.max(0,-Math.sin(stepPhase))*0.10*stepAmp;
-          botGroup.position.y=Math.sin(t*2.1)*0.055+Math.abs(Math.sin(stepPhase))*0.035*stepAmp;
-          botGroup.rotation.y=Math.sin(t*0.55)*0.30+p*1.1;
+          legL.rotation.x=-0.18+sw;
+          legR.rotation.x=-0.18-sw;
+          legL.position.y=-0.79+Math.max(0, Math.sin(stepPhase))*0.13*stepAmp;
+          legR.position.y=-0.79+Math.max(0,-Math.sin(stepPhase))*0.13*stepAmp;
+          /* arms climb like a person's: both hands stay gripped on
+             the rungs overhead and alternate — one hand reaches up
+             to the next rung while the other pulls down, in
+             counter-phase with the legs (left hand with right foot),
+             and the whole reach reverses as the bot climbs back up */
+          var reach=Math.sin(stepPhase)*0.38*stepAmp;
+          armL.rotation.x=-2.72+reach;
+          armR.rotation.x=-2.72-reach;
+          armL.rotation.z= 0.24+reach*0.25;
+          armR.rotation.z=-0.24+reach*0.25;
+          botGroup.position.y=Math.sin(t*2.1)*0.04+Math.abs(Math.sin(stepPhase))*0.035*stepAmp;
+          botGroup.rotation.y=Math.sin(t*0.55)*0.16;
+          botGroup.rotation.z=Math.sin(stepPhase)*0.045*stepAmp;
+          botGroup.rotation.x=-0.05;
           tip.material.emissiveIntensity=0.45+0.35*Math.sin(t*2.6);
           var blink=(t%3.4)>3.22?0.12:1;
           eyeL.scale.y=blink; eyeR.scale.y=blink;
