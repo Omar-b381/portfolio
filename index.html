@@ -1819,11 +1819,14 @@ try{e.ColorManagement.enabled=!1}catch{}var t={ar:{hint:`المكتب شغال �
         camera.lookAt(0,0.10,0);
 
         scene.add(new THREE.HemisphereLight(0xffffff,0x8a97a8,1.05));
+        /* the bot climbs with its back to the viewer, so the key
+           light sits on the ladder side (-Z) to light the back the
+           camera actually sees */
         var sun=new THREE.DirectionalLight(0xfff1dd,1.6);
-        sun.position.set(3,5,4);
+        sun.position.set(3,5,-4);
         scene.add(sun);
         var rim=new THREE.DirectionalLight(0xbfd9ff,0.5);
-        rim.position.set(-4,2,-3);
+        rim.position.set(-4,2,3);
         scene.add(rim);
 
         function mat(color,extra){
@@ -1859,11 +1862,13 @@ try{e.ColorManagement.enabled=!1}catch{}var t={ar:{hint:`المكتب شغال �
           return g;
         }
         var legL=makeLeg(-1), legR=makeLeg(1);
-        /* body: orange torso, light chest panel, teal core dot */
+        /* body: orange torso with the light panel and teal core dot
+           on the BACK (-Z): the bot faces the ladder at all times, so
+           the back of the torso is what the viewer sees */
         cube(1.16,0.86,0.76,0,-0.36,0,mat(ORANGE));
         cube(1.16,0.20,0.76,0,-0.68,0,mat(ORANGE_D));
-        cube(0.62,0.46,0.06,0,-0.32,0.40,mat(FACE));
-        cube(0.20,0.20,0.05,0,-0.32,0.44,mat(TEAL));
+        cube(0.62,0.46,0.06,0,-0.32,-0.40,mat(FACE));
+        cube(0.20,0.20,0.05,0,-0.32,-0.44,mat(TEAL));
         /* arms: shoulder-pivot groups like the office characters'
            limbs, each holding an arm cube plus a chunky orange hand
            cube. The rest pose is a climber's grip — both arms rotated
@@ -1889,13 +1894,22 @@ try{e.ColorManagement.enabled=!1}catch{}var t={ar:{hint:`المكتب شغال �
         cube(1.26,0.10,0.90,0,1.06,0,mat(TEAL_L));
         cube(0.14,0.42,0.52,-0.70,0.56,0,mat(ORANGE));
         cube(0.14,0.42,0.52, 0.70,0.56,0,mat(ORANGE));
-        /* face: light screen, two navy eyes */
-        cube(0.96,0.56,0.06,0,0.54,0.46,mat(FACE));
-        var eyeL=cube(0.13,0.17,0.05,-0.24,0.60,0.50,mat(NAVY));
-        var eyeR=cube(0.13,0.17,0.05, 0.24,0.60,0.50,mat(NAVY));
+        /* back of the head: a dark teal plate with an orange port —
+           no face at all; the face looks at the ladder, never at the
+           viewer, whether the bot climbs up or down */
+        cube(0.96,0.56,0.06,0,0.54,-0.46,mat(TEAL_D));
+        cube(0.24,0.24,0.05,0,0.54,-0.50,mat(ORANGE));
         /* antenna: navy stem + glowing orange tip cube */
         cube(0.07,0.34,0.07,0,1.28,0,mat(NAVY));
         var tip=cube(0.24,0.24,0.24,0,1.56,0,mat(ORANGE,{emissive:0xFF6B2C,emissiveIntensity:0.55}));
+        /* the whole figure is turned 180°: back to the viewer, face
+           to the ladder, leaning slightly into the rungs. The arms'
+           local grip pose (rotated up toward local +Z) now reaches
+           away from the camera, so both hands hold the rungs in front
+           of the bot, and the orange shoes point toe-first at the
+           ladder as they step */
+        botGroup.rotation.y=Math.PI;
+        botGroup.rotation.x=0.06;
         scene.add(botGroup);
 
         var swapped=false;
@@ -1945,12 +1959,13 @@ try{e.ColorManagement.enabled=!1}catch{}var t={ar:{hint:`المكتب شغال �
           armL.rotation.z= 0.24+reach*0.25;
           armR.rotation.z=-0.24+reach*0.25;
           botGroup.position.y=Math.sin(t*2.1)*0.04+Math.abs(Math.sin(stepPhase))*0.035*stepAmp;
-          botGroup.rotation.y=Math.sin(t*0.55)*0.16;
+          /* back to the viewer at all times: the base yaw stays at
+             180° (face to the ladder) with only a small sway around
+             it — it never turns toward the camera, going up or down */
+          botGroup.rotation.y=Math.PI+Math.sin(t*0.55)*0.16;
           botGroup.rotation.z=Math.sin(stepPhase)*0.045*stepAmp;
-          botGroup.rotation.x=-0.05;
+          botGroup.rotation.x=0.06;
           tip.material.emissiveIntensity=0.45+0.35*Math.sin(t*2.6);
-          var blink=(t%3.4)>3.22?0.12:1;
-          eyeL.scale.y=blink; eyeR.scale.y=blink;
           frame();
           requestAnimationFrame(tick);
         }
