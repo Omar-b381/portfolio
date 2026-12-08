@@ -719,6 +719,56 @@
 
       </section>
 
+      <style>/* working-office MVP preview: task intake + result */
+      .task{margin:22px auto 0;max-width:920px;background:#fff;border:3.5px solid #10243E;border-radius:22px;box-shadow:6px 6px 0 rgba(16,36,62,.35);padding:20px;color:#10243E}
+      .task h2{margin:0 0 4px;font-size:1.5rem;font-weight:900}
+      .task .sub{margin:0 0 14px;color:#43536b;font-weight:600}
+      .task-presets{display:flex;gap:10px;flex-wrap:wrap}
+      .task-preset{border:3px solid #10243E;background:#FBF6EC;border-radius:999px;padding:8px 16px;font-weight:800;cursor:pointer;font-family:inherit}
+      .task-preset.sel{background:#FF6B2C}
+      .task-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:14px}
+      @media (max-width:680px){.task-grid{grid-template-columns:1fr}}
+      .task label{font-weight:800;font-size:.92rem;display:block}
+      .task input[type=number],.task input[type=file]{width:100%;margin-top:6px;padding:9px;border:2.5px solid #10243E;border-radius:12px;font-family:inherit;font-weight:700;background:#fff}
+      .task .privacy{font-size:.88rem;color:#0E9594;font-weight:800;margin-top:8px}
+      .task-run{margin-top:16px;background:#10243E;color:#fff;border:3px solid #10243E;border-radius:999px;padding:11px 26px;font-weight:900;font-size:1.05rem;cursor:pointer;font-family:inherit}
+      .task-run:disabled{opacity:.55;cursor:wait}
+      .task-status{margin-top:12px;font-weight:800;min-height:1.7em}
+      .task-result{display:none;margin-top:16px;border-top:3px dashed #10243E;padding-top:16px}
+      .task-result.show{display:block}
+      .wf{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+      .wf-node{background:#10243E;color:#fff;border-radius:12px;padding:8px 12px;font-weight:800;font-size:.9rem}
+      .wf-arrow{font-weight:900;color:#FF6B2C}
+      .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:10px}
+      .kpi{background:#FBF6EC;border:2.5px solid #10243E;border-radius:14px;padding:12px}
+      .kpi b{display:block;font-size:1.35rem}
+      .kpi span{font-weight:700;color:#43536b;font-size:.88rem}
+    </style>
+      <section class="task" id="taskSection" aria-label="سلّم مهمة للمكتب">
+        <h2>إيه اللي واجع شغلك دلوقتي؟</h2>
+        <p class="sub">اختار مشكلة، والمكتب هيشتغل عليها قدامك غرفة غرفة ويطلع لك نتيجة.</p>
+        <div class="task-presets" id="taskPresets">
+          <button type="button" class="task-preset sel" data-preset="replies">بنرد على رسايل العملاء يدوي وبنتأخر</button>
+          <button type="button" class="task-preset" data-preset="reports">تقارير المبيعات بتتعمل يدوي كل أسبوع</button>
+          <button type="button" class="task-preset" data-preset="orders">متابعة الطلبات والشحن بتضيع مننا</button>
+        </div>
+        <div class="task-grid">
+          <label>ساعات الشغل اليدوي أسبوعيًا
+            <input type="number" id="taskHours" value="10" min="0" max="168" step="0.5">
+          </label>
+          <label>نسبة اللي الأتمتة تقدر تغطيه %
+            <input type="number" id="taskCoverage" value="70" min="0" max="100" step="5">
+          </label>
+          <label>ملف CSV للتحليل (اختياري)
+            <input type="file" id="taskCsv" accept=".csv,text/csv">
+          </label>
+        </div>
+        <p class="privacy">ملفك ما بيتبعتش لأي سيرفر — التحليل كله بيتم في متصفحك.</p>
+        <button type="button" class="task-run" id="taskRun">سلّم المهمة للمكتب</button>
+        <p class="task-status" id="taskStatus" aria-live="polite"></p>
+        <div class="task-result" id="taskResult"></div>
+      </section>
+
       <div class="stats">
         <div class="note rv"><b>+4</b><span data-i18n="statExp">سنوات خبرة</span></div>
         <div class="note rv d1"><b>+50</b><span data-i18n="statDone">مشروع مكتمل</span></div>
@@ -1988,5 +2038,132 @@ try{e.ColorManagement.enabled=!1}catch{}var t={ar:{hint:`المكتب شغال �
       }).catch(function(){ /* keep the SVG bot */ });
     })();
     </script>
-  </body>
+      <script>
+    /* Working-office MVP: deterministic presets + in-browser CSV.
+       No network calls, no invented numbers: savings come only from
+       the visitor's own hours/coverage inputs. */
+    (function () {
+      var PRESETS = {
+        replies: { title: "وكيل رد على رسايل العملاء",
+          nodes: ["رسالة عميل", "تصنيف النية", "رد من قاعدة المعرفة", "تصعيد لبشري عند الحاجة", "تسجيل في CRM"],
+          steps: ["وكيل المبيعات بيستلم المشكلة ويصنّفها", "المحلّل بيراجع أنماط الأسئلة المتكررة",
+                  "مختبر ML بيظبط فهم النية واللهجة", "استوديو BI بيرسم النتيجة"] },
+        reports: { title: "تقرير مبيعات تلقائي",
+          nodes: ["مصدر البيانات", "تنظيف وتجميع", "حساب المؤشرات", "لوحة KPI", "إرسال مجدول"],
+          steps: ["وكيل المبيعات بيستلم طلب التقرير", "المحلّل بينضّف البيانات ويجمّعها",
+                  "مختبر ML بيراجع الشذوذ والاتجاه", "استوديو BI بيبني اللوحة"] },
+        orders: { title: "متابعة طلبات وشحن تلقائية",
+          nodes: ["طلب جديد", "تحديث الحالة", "إشعار العميل", "تنبيه التأخير", "ملخص يومي"],
+          steps: ["وكيل المبيعات بيستلم الطلبات", "المحلّل بيتابع حالات الشحن",
+                  "مختبر ML بيتنبأ بالتأخير", "استوديو BI بيرسم خريطة الحالات"] }
+      };
+      var ROOMS = ["sales", "analyst", "ml", "bi"];
+      var preset = "replies", csvStats = null;
+      var statusEl = document.getElementById("taskStatus");
+      var resultEl = document.getElementById("taskResult");
+      var runBtn = document.getElementById("taskRun");
+
+      document.querySelectorAll(".task-preset").forEach(function (b) {
+        b.addEventListener("click", function () {
+          document.querySelectorAll(".task-preset").forEach(function (x) { x.classList.remove("sel"); });
+          b.classList.add("sel"); preset = b.getAttribute("data-preset");
+        });
+      });
+
+      function parseCsv(text) {
+        var rows = [], row = [], cur = "", q = false;
+        for (var i = 0; i < text.length; i++) {
+          var ch = text[i];
+          if (q) {
+            if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; }
+            else cur += ch;
+          } else if (ch === '"') q = true;
+          else if (ch === ",") { row.push(cur); cur = ""; }
+          else if (ch === "\n") { row.push(cur); rows.push(row); row = []; cur = ""; }
+          else if (ch !== "\r") cur += ch;
+        }
+        if (cur !== "" || row.length) { row.push(cur); rows.push(row); }
+        return rows.filter(function (r) { return r.some(function (c) { return c.trim() !== ""; }); });
+      }
+      function analyseCsv(text) {
+        var rows = parseCsv(text);
+        if (rows.length < 2) return null;
+        var head = rows[0], data = rows.slice(1), out = { rows: data.length, cols: head.length, kpis: [] };
+        head.forEach(function (h, ci) {
+          var nums = [], counts = {};
+          data.forEach(function (r) {
+            var v = (r[ci] || "").trim();
+            var n = Number(v.replace(/,/g, ""));
+            if (v !== "" && isFinite(n)) nums.push(n);
+            if (v !== "") counts[v] = (counts[v] || 0) + 1;
+          });
+          if (nums.length >= Math.max(2, data.length * 0.6)) {
+            var sum = nums.reduce(function (a, b) { return a + b; }, 0);
+            out.kpis.push({ label: "مجموع " + h, value: Math.round(sum).toLocaleString("en") });
+            out.kpis.push({ label: "متوسط " + h, value: (sum / nums.length).toFixed(1) });
+          } else {
+            var top = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; })[0];
+            if (top) out.kpis.push({ label: "الأكثر تكرارًا في " + h, value: top + " (" + counts[top] + ")" });
+          }
+        });
+        out.kpis = out.kpis.slice(0, 6);
+        return out;
+      }
+      document.getElementById("taskCsv").addEventListener("change", function (e) {
+        var f = e.target.files[0]; csvStats = null;
+        if (!f) return;
+        f.text().then(function (t) {
+          csvStats = analyseCsv(t);
+          statusEl.textContent = csvStats
+            ? "اتقرأ الملف: " + csvStats.rows + " صف و" + csvStats.cols + " عمود — جاهز للتحليل."
+            : "الملف مش CSV صالح للتحليل، هنكمل من غيره.";
+        });
+      });
+
+      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+      function renderResult() {
+        var p = PRESETS[preset];
+        var hours = Math.max(0, Number(document.getElementById("taskHours").value) || 0);
+        var cov = Math.min(100, Math.max(0, Number(document.getElementById("taskCoverage").value) || 0));
+        var saved = hours * 4.33 * cov / 100;
+        var wf = p.nodes.map(function (n) { return '<span class="wf-node">' + esc(n) + "</span>"; })
+          .join('<span class="wf-arrow">←</span>');
+        var kpis = '<div class="kpi"><b>' + saved.toFixed(1) + ' ساعة</b><span>توفير شهري تقديري من أرقامك انت (' +
+          hours + ' ساعة/أسبوع × ' + cov + '٪ تغطية)</span></div>';
+        if (csvStats) {
+          kpis += '<div class="kpi"><b>' + csvStats.rows + '</b><span>صف اتحلل من ملفك في متصفحك</span></div>';
+          csvStats.kpis.forEach(function (k) {
+            kpis += '<div class="kpi"><b>' + esc(k.value) + "</b><span>" + esc(k.label) + "</span></div>";
+          });
+        }
+        resultEl.innerHTML = "<h3>النتيجة: " + esc(p.title) + '</h3><div class="wf">' + wf +
+          '</div><div class="kpis">' + kpis + '</div>' +
+          '<p style="margin-top:14px"><a class="btn primary" href="https://calendly.com/omar-work381/30min" ' +
+          'target="_blank" rel="noopener">احجز مكالمة اكتشاف 20 دقيقة</a></p>';
+        resultEl.classList.add("show");
+      }
+
+      runBtn.addEventListener("click", function () {
+        var p = PRESETS[preset];
+        runBtn.disabled = true; resultEl.classList.remove("show");
+        document.getElementById("ofc3Stage").scrollIntoView({ behavior: "smooth", block: "center" });
+        ROOMS.forEach(function (room, i) {
+          setTimeout(function () {
+            statusEl.textContent = "المشهد " + (i + 1) + " من 4: " + p.steps[i] + "…";
+            var hit = document.querySelector('[data-hit="' + room + '"]');
+            if (hit) hit.click();
+            if (window.__ofcFlow) window.__ofcFlow.arrive(room, true);
+            if (i === ROOMS.length - 1) setTimeout(function () {
+              statusEl.textContent = "المهمة خلصت — دي نتيجتك.";
+              renderResult();
+              resultEl.scrollIntoView({ behavior: "smooth", block: "center" });
+              runBtn.disabled = false;
+            }, 1500);
+          }, 700 + i * 1700);
+        });
+      });
+    })();
+    </script>
+</body>
 </html>
