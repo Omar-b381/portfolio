@@ -652,7 +652,12 @@
       .rich th,.rich td{border:2px solid var(--ink);padding:6px 10px;text-align:start}
       body.locked{overflow:hidden}
     </style>
-  </head>
+  <style>
+.sec-more{display:flex;justify-content:center;margin-top:26px}
+.sec-more a{display:inline-block;background:#FF6B2C;color:#fff;font-weight:900;border:2.5px solid #10243E;border-radius:999px;padding:11px 30px;box-shadow:4px 4px 0 #10243E;text-decoration:none}
+.sec-more a:hover{transform:translate(-2px,-2px)}
+</style>
+</head>
   <body>
     <div class="scroll-rail" id="scrollRail" aria-hidden="true"><span class="scroll-rail-fill"></span><span class="scroll-rail-bot"><span class="scroll-rail-bot-inner"><svg viewBox="0 0 64 88" aria-hidden="true" focusable="false"><line x1="32" y1="12" x2="32" y2="5" stroke="#10243E" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="5" r="4.5" fill="#FF6B2C" stroke="#10243E" stroke-width="2.4"/><polygon points="32,13 53,23.5 32,34 11,23.5" fill="#8FD8D2" stroke="#10243E" stroke-width="2.4" stroke-linejoin="round"/><polygon points="11,23.5 32,34 32,58 11,47.5" fill="#0E9594" stroke="#10243E" stroke-width="2.4" stroke-linejoin="round"/><polygon points="32,34 53,23.5 53,47.5 32,58" fill="#0B6E6A" stroke="#10243E" stroke-width="2.4" stroke-linejoin="round"/><circle cx="21.5" cy="38" r="3.4" fill="#fff"/><circle cx="42.5" cy="38" r="3.4" fill="#FF6B2C" stroke="#10243E" stroke-width="1.4"/><polygon points="32,59 47,66.5 32,74 17,66.5" fill="#FFC46B" stroke="#10243E" stroke-width="2.4" stroke-linejoin="round"/><polygon points="17,66.5 32,74 32,86 17,78.5" fill="#FF6B2C" stroke="#10243E" stroke-width="2.4" stroke-linejoin="round"/><polygon points="32,74 47,66.5 47,78.5 32,86" fill="#E85A24" stroke="#10243E" stroke-width="2.4" stroke-linejoin="round"/><polygon points="32,65 37.5,67.8 32,70.8 26.5,67.8" fill="#fff" opacity=".92"/></svg></span></span></div>
     <div class="wrap">
@@ -788,6 +793,7 @@
           <p data-i18n="svcSub">الأتمتة أولًا، وبعدها التحليل واللوحات والنماذج — وكل غرفة بتسلّم اللي بعدها.</p>
         </div>
         <div class="cards" id="serviceCards"></div>
+        <div class="sec-more"><a class="sec-more-link" data-section="services" data-ar="كل الخدمات وصفحاتها" data-en="All services & their pages" href="/ar/services/">كل الخدمات وصفحاتها ←</a></div>
       </section>
 
       <!-- ======= Lab widget ======= -->
@@ -823,6 +829,7 @@
         <div class="board rv">
           <div class="board-cols" id="boardCols" data-stagger></div>
         </div>
+        <div class="sec-more"><a class="sec-more-link" data-section="projects" data-ar="كل المشاريع ودراسات الحالة" data-en="All projects & case studies" href="/ar/projects/">كل المشاريع ودراسات الحالة ←</a></div>
       </section>
 
       <!-- ======= Journey + About ======= -->
@@ -863,6 +870,7 @@
         </div>
         <div class="blog-grid" id="blogGrid" data-stagger></div>
         <p class="no-results" id="blogEmpty" style="display:none" data-i18n="blogEmpty">لا توجد نتائج تطابق بحثك.</p>
+        <div class="sec-more"><a class="sec-more-link" data-section="blog" data-ar="كل المقالات" data-en="All articles" href="/ar/blog/">كل المقالات ←</a></div>
       </section>
 
       <!-- ======= Testimonials ======= -->
@@ -2171,5 +2179,12 @@ try{e.ColorManagement.enabled=!1}catch{}var t={ar:{hint:`المكتب شغال �
       });
     })();
     </script>
+<script>
+(function(){function sync(){var en=document.documentElement.lang==='en';
+document.querySelectorAll('.sec-more-link').forEach(function(a){
+a.href='/'+(en?'en':'ar')+'/'+a.dataset.section+'/';
+a.textContent=(en?a.dataset.en:a.dataset.ar)+(en?' →':' ←');});}
+sync();new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['lang','dir']});})();
+</script>
 </body>
 </html>
