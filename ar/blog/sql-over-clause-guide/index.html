@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل شامل لشرح دالة OVER() في SQL | عمر بدر — أتمتة</title>
+<meta name="description" content="دليل مفصل وعملي يشرح كيفية استخدام دالة OVER() مع دوال النوافذ التحليلية مثل LAG, LEAD, RANK, و NTILE لتحسين استعلامات SQL الخاصة بك.">
+<link rel="canonical" href="https://omarbuilds.tech/ar/blog/sql-over-clause-guide/">
+<link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/blog/sql-over-clause-guide/">
+<link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/blog/sql-over-clause-guide/">
+<link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/ar/blog/sql-over-clause-guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omar Badr — Automation">
+<meta property="og:title" content="دليل شامل لشرح دالة OVER() في SQL | عمر بدر — أتمتة">
+<meta property="og:description" content="دليل مفصل وعملي يشرح كيفية استخدام دالة OVER() مع دوال النوافذ التحليلية مثل LAG, LEAD, RANK, و NTILE لتحسين استعلامات SQL الخاصة بك.">
+<meta property="og:url" content="https://omarbuilds.tech/ar/blog/sql-over-clause-guide/">
+<meta property="og:image" content="https://omarbuilds.tech/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دليل شامل لشرح دالة OVER() في SQL | عمر بدر — أتمتة">
+<meta name="twitter:description" content="دليل مفصل وعملي يشرح كيفية استخدام دالة OVER() مع دوال النوافذ التحليلية مثل LAG, LEAD, RANK, و NTILE لتحسين استعلامات SQL الخاصة بك.">
+<meta name="twitter:image" content="https://omarbuilds.tech/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Cairo,Rubik,system-ui,sans-serif;background:#0b1a2e;color:#e8eef5;line-height:1.9}
+a{color:#2dd4bf;text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 24px;background:#10243E;border-bottom:3px solid #0E9594}
+.logo{font-weight:900;color:#fff;font-size:20px}.logo b{color:#FF6B2C}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#cfe0ef;font-weight:700}
+main{max-width:860px;margin:0 auto;padding:36px 22px 60px}
+h1{font-size:34px;line-height:1.4;color:#fff}h2{color:#fff;margin-top:34px}h3{color:#e8eef5}
+.lead{font-size:19px;color:#b9cbdd}.meta{color:#8fa8bf;font-size:15px}
+.chip{display:inline-block;background:#14304f;color:#7fe3dc;border:1px solid #0E9594;border-radius:999px;padding:2px 12px;margin:2px;font-size:14px}
+.card{background:#10243E;border:1px solid #1d3d63;border-radius:14px;padding:20px;margin:16px 0}
+.card h2,.card h3{margin-top:0}.card p{color:#b9cbdd}
+.cta{background:linear-gradient(135deg,#10243E,#0d3b4c);border:1px solid #0E9594;border-radius:16px;padding:26px;margin-top:44px;text-align:center}
+.btn{display:inline-block;background:#FF6B2C;color:#fff;font-weight:800;border-radius:10px;padding:12px 26px;margin-top:10px}
+table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid #1d3d63;padding:8px 10px}
+code{background:#14304f;padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
+pre{background:#0a1626;padding:16px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left}
+footer{padding:24px;text-align:center;color:#8fa8bf;border-top:1px solid #1d3d63}
+img{max-width:100%;height:auto}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "دليل شامل لشرح دالة OVER() في SQL", "description": "دليل مفصل وعملي يشرح كيفية استخدام دالة OVER() مع دوال النوافذ التحليلية مثل LAG, LEAD, RANK, و NTILE لتحسين استعلامات SQL الخاصة بك.", "url": "https://omarbuilds.tech/ar/blog/sql-over-clause-guide/", "inLanguage": "ar", "author": {"@type": "Person", "name": "Omar Badr", "url": "https://omarbuilds.tech/"}, "image": "https://omarbuilds.tech/assets/og-image.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://omarbuilds.tech/"}, {"@type": "ListItem", "position": 2, "name": "المدونة", "item": "https://omarbuilds.tech/ar/blog/"}, {"@type": "ListItem", "position": 3, "name": "دليل شامل لشرح دالة OVER() في SQL"}]}]}</script>
+</head>
+<body>
+<header>
+<a class="logo" href="/">OMAR <b>BADR</b> · AUTOMATION</a>
+<nav>
+<a href="/">الرئيسية</a><a href="/ar/services/">الخدمات</a><a href="/ar/projects/">المشاريع</a><a href="/ar/blog/">المدونة</a><a href="/#contact">تواصل معي</a><a href="/en/blog/sql-over-clause-guide/">English</a>
+</nav>
+</header>
+<main>
+<h1>دليل شامل لشرح دالة OVER() في SQL</h1><p class="meta">15 سبتمبر 2025 · 9 دقائق</p><p><span class="chip">SQL</span><span class="chip">Window Functions</span><span class="chip">شروحات تقنية</span></p><h2>مقدمة: ما هي دالة OVER() في SQL؟</h2><p>دالة <strong>OVER()</strong> هي حجر الزاوية في وظائف النوافذ (Window Functions). هي لا تقوم بأي حساب بنفسها، بل تُنشئ "نافذة" (Window) أو مجموعة فرعية من الصفوف لكل صف في نتيجة الاستعلام. بعد ذلك، يمكن تطبيق دوال تحليلية (مثل SUM, RANK, LAG) على هذه النافذة، مما يسمح بإجراء حسابات تراكمية أو ترتيبية مع الحفاظ على تفاصيل كل صف على حدة.</p><hr><h2>استخدامات مهمة مع أمثلة عملية</h2><h3>1. دوال الوصول للصفوف المجاورة: LAG و LEAD</h3><p>تمكنك هذه الدوال من "النظر" إلى الصفوف السابقة أو اللاحقة بالنسبة للصف الحالي داخل النافذة، وهي مفيدة للغاية في تحليلات السلاسل الزمنية والمقارنات.</p><h4>مثال: تتبع المدن المستضيفة للأولمبياد</h4><pre><code class='language-sql'>WITH Hosts AS (
+  SELECT DISTINCT Year, City
+  FROM Summer_Medals
+)
+SELECT 
+  Year, City,
+  LEAD(City, 1) OVER (ORDER BY Year ASC) AS Next_City,
+  LEAD(City, 2) OVER (ORDER BY Year ASC) AS After_Next_City
+FROM Hosts
+ORDER BY Year ASC;</code></pre><ul><li><code>LEAD(City, 1) OVER (ORDER BY Year ASC)</code>: لكل صف، تعرض هذه الدالة قيمة عمود <code>City</code> من الصف التالي مباشرة (بفارق صف واحد)، بناءً على ترتيب الأعوام تصاعديًا.</li><li><code>LEAD(City, 2)</code>: تعرض المدينة التي ستستضيف بعد دورتين.</li></ul><h3>2. دوال القيمة الأولى والأخيرة: FIRST_VALUE و LAST_VALUE</h3><p>تُستخدم هذه الدوال للحصول على القيمة الأولى أو الأخيرة ضمن إطار النافذة المحدد.</p><h4>مثال: تحديد أول وآخر مدينة مستضيفة</h4><pre><code class='language-sql'>SELECT 
+  Year, City,
+  FIRST_VALUE(City) OVER (ORDER BY Year ASC) AS First_City,
+  LAST_VALUE(City) OVER (
+    ORDER BY Year ASC
+    RANGE BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING
+  ) AS Last_City
+FROM Hosts
+ORDER BY Year ASC;</code></pre><ul><li><code>FIRST_VALUE(City)</code>: تعرض دائمًا أول مدينة في مجموعة البيانات بأكملها ('Athens').</li><li><code>LAST_VALUE(City)</code>: لعرض آخر قيمة بشكل صحيح، يجب تحديد إطار النافذة ليشمل كل الصفوف من البداية إلى النهاية باستخدام <code>RANGE BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</code>.</li></ul><h3>3. دوال الترتيب: ROW_NUMBER, RANK, و DENSE_RANK</h3><p>هذه الدوال أساسية لترتيب وتصنيف البيانات داخل مجموعات.</p><ul><li><strong>ROW_NUMBER():</strong> يعطي رقمًا تسلسليًا فريدًا لكل صف.</li><li><strong>RANK():</strong> يعطي نفس الترتيب للقيم المتساوية ثم يترك فجوة في الترقيم.</li><li><strong>DENSE_RANK():</strong> يعطي نفس الترتيب للقيم المتساوية ولكن بدون ترك فجوات.</li></ul><h4>مثال: تصنيف الدول حسب عدد المشاركات</h4><pre><code class='language-sql'>WITH Country_Games AS (
+  SELECT Country, COUNT(DISTINCT Year) AS Games
+  FROM Summer_Medals
+  WHERE Country IN ('GBR', 'DEN', 'FRA', 'ITA', 'AUT', 'BEL', 'NOR', 'POL', 'ESP')
+  GROUP BY Country
+)
+SELECT 
+  Country, Games,
+  ROW_NUMBER() OVER (ORDER BY Games DESC) AS Row_N,
+  RANK() OVER (ORDER BY Games DESC) AS Rank_N,
+  DENSE_RANK() OVER (ORDER BY Games DESC) AS Dense_Rank_N
+FROM Country_Games
+ORDER BY Games DESC, Country ASC;</code></pre><p>هذا المثال يوضح ببراعة الفروق الدقيقة بين دوال الترتيب الثلاث، خاصة عند التعامل مع قيم متساوية في عمود <code>Games</code>.</p><h3>4. دالة NTILE لتقسيم البيانات (Paging)</h3><p>تُستخدم لتقسيم مجموعة من الصفوف إلى عدد محدد من المجموعات المتساوية تقريبًا، وهي مفيدة جدًا في تصنيف البيانات (مثل تقسيم العملاء إلى شرائح).</p><h4>مثال: تقسيم الدول إلى ثلاث فئات حسب الميداليات</h4><pre><code class='language-sql'>WITH Country_Medals AS ( 
+  SELECT Country, COUNT(*) AS Medals 
+  FROM Summer_Medals 
+  GROUP BY Country
+)
+SELECT 
+  Country, Medals,
+  NTILE(3) OVER (ORDER BY Medals DESC) AS Third
+FROM Country_Medals;</code></pre><p>هنا، يتم تصنيف الدول إلى ثلاث فئات (أعلى ثلث، أوسط ثلث، وأقل ثلث) بناءً على إجمالي عدد الميداليات التي حصلت عليها.</p><hr><h2>خلاصة</h2><p>دالة <strong>OVER()</strong> هي مفتاح استخدام وظائف النوافذ التحليلية في SQL. هي تسمح بتطبيق دوال معقدة على "نافذة" محددة من البيانات دون الحاجة إلى تجميع الصفوف، مما يفتح الباب أمام تحليلات متقدمة داخل استعلام واحد.</p><p>قدراتها تشمل:</p><ul><li>ترتيب وتصنيف الصفوف (<code>ROW_NUMBER</code>, <code>RANK</code>).</li><li>الوصول إلى بيانات من صفوف أخرى (<code>LEAD</code>, <code>LAG</code>).</li><li>حساب القيم التراكمية (<code>SUM() OVER (...)</code>).</li><li>تقسيم البيانات إلى مجموعات متساوية (<code>NTILE</code>).</li></ul><p>هذه الأمثلة العملية توضح قوة ودقة وظائف النوافذ، وتعتبر مهارة لا غنى عنها في تحليلات قواعد البيانات المتقدمة.</p><h2>مقالات تانية</h2><ul><li><a href="/ar/blog/ecommerce-growth/">5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية</a></li><li><a href="/ar/blog/heart-disease-prediction/">شرح مبسط: كيف يعمل نموذج التنبؤ بأمراض القلب؟</a></li><li><a href="/ar/blog/python-humanize-package/">شرح مبسط: كيف تستخدم مكتبة Humanize في بايثون؟</a></li><li><a href="/ar/blog/mysql-query-mechanics/">دليل شامل لبناء استعلامات SQL في MySQL</a></li></ul>
+<div class="cta"><h2>عايز نظام يشتغل عنك؟</h2><p>احجز مكالمة تعارف 20 دقيقة ونتكلم عن شغلك وإيه اللي يستاهل يتأتمت.</p><a class="btn" href="/#contact">احجز مكالمة تعارف 20 دقيقة</a></div>
+</main>
+<footer>© 2026 عمر بدر — أتمتة · <a href="https://omarbuilds.tech/">omarbuilds.tech</a></footer>
+</body>
+</html>

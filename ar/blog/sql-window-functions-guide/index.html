@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل شامل حول SQL Window Functions | عمر بدر — أتمتة</title>
+<meta name="description" content="دليل متكامل يفصل كل ما تحتاج لمعرفته عن وظائف النوافذ (Window Functions) في SQL، من دوال الترتيب والتراكم إلى الحالات المتقدمة وأفضل الممارسات.">
+<link rel="canonical" href="https://omarbuilds.tech/ar/blog/sql-window-functions-guide/">
+<link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/blog/sql-window-functions-guide/">
+<link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/blog/sql-window-functions-guide/">
+<link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/ar/blog/sql-window-functions-guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omar Badr — Automation">
+<meta property="og:title" content="دليل شامل حول SQL Window Functions | عمر بدر — أتمتة">
+<meta property="og:description" content="دليل متكامل يفصل كل ما تحتاج لمعرفته عن وظائف النوافذ (Window Functions) في SQL، من دوال الترتيب والتراكم إلى الحالات المتقدمة وأفضل الممارسات.">
+<meta property="og:url" content="https://omarbuilds.tech/ar/blog/sql-window-functions-guide/">
+<meta property="og:image" content="https://omarbuilds.tech/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دليل شامل حول SQL Window Functions | عمر بدر — أتمتة">
+<meta name="twitter:description" content="دليل متكامل يفصل كل ما تحتاج لمعرفته عن وظائف النوافذ (Window Functions) في SQL، من دوال الترتيب والتراكم إلى الحالات المتقدمة وأفضل الممارسات.">
+<meta name="twitter:image" content="https://omarbuilds.tech/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Cairo,Rubik,system-ui,sans-serif;background:#0b1a2e;color:#e8eef5;line-height:1.9}
+a{color:#2dd4bf;text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 24px;background:#10243E;border-bottom:3px solid #0E9594}
+.logo{font-weight:900;color:#fff;font-size:20px}.logo b{color:#FF6B2C}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#cfe0ef;font-weight:700}
+main{max-width:860px;margin:0 auto;padding:36px 22px 60px}
+h1{font-size:34px;line-height:1.4;color:#fff}h2{color:#fff;margin-top:34px}h3{color:#e8eef5}
+.lead{font-size:19px;color:#b9cbdd}.meta{color:#8fa8bf;font-size:15px}
+.chip{display:inline-block;background:#14304f;color:#7fe3dc;border:1px solid #0E9594;border-radius:999px;padding:2px 12px;margin:2px;font-size:14px}
+.card{background:#10243E;border:1px solid #1d3d63;border-radius:14px;padding:20px;margin:16px 0}
+.card h2,.card h3{margin-top:0}.card p{color:#b9cbdd}
+.cta{background:linear-gradient(135deg,#10243E,#0d3b4c);border:1px solid #0E9594;border-radius:16px;padding:26px;margin-top:44px;text-align:center}
+.btn{display:inline-block;background:#FF6B2C;color:#fff;font-weight:800;border-radius:10px;padding:12px 26px;margin-top:10px}
+table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid #1d3d63;padding:8px 10px}
+code{background:#14304f;padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
+pre{background:#0a1626;padding:16px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left}
+footer{padding:24px;text-align:center;color:#8fa8bf;border-top:1px solid #1d3d63}
+img{max-width:100%;height:auto}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "دليل شامل حول SQL Window Functions", "description": "دليل متكامل يفصل كل ما تحتاج لمعرفته عن وظائف النوافذ (Window Functions) في SQL، من دوال الترتيب والتراكم إلى الحالات المتقدمة وأفضل الممارسات.", "url": "https://omarbuilds.tech/ar/blog/sql-window-functions-guide/", "inLanguage": "ar", "author": {"@type": "Person", "name": "Omar Badr", "url": "https://omarbuilds.tech/"}, "image": "https://omarbuilds.tech/assets/og-image.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://omarbuilds.tech/"}, {"@type": "ListItem", "position": 2, "name": "المدونة", "item": "https://omarbuilds.tech/ar/blog/"}, {"@type": "ListItem", "position": 3, "name": "دليل شامل حول SQL Window Functions"}]}]}</script>
+</head>
+<body>
+<header>
+<a class="logo" href="/">OMAR <b>BADR</b> · AUTOMATION</a>
+<nav>
+<a href="/">الرئيسية</a><a href="/ar/services/">الخدمات</a><a href="/ar/projects/">المشاريع</a><a href="/ar/blog/">المدونة</a><a href="/#contact">تواصل معي</a><a href="/en/blog/sql-window-functions-guide/">English</a>
+</nav>
+</header>
+<main>
+<h1>دليل شامل حول SQL Window Functions</h1><p class="meta">10 سبتمبر 2025 · 15 دقيقة</p><p><span class="chip">SQL</span><span class="chip">تحليل بيانات</span><span class="chip">شروحات تقنية</span></p><h2>مقدمة واضحة</h2><h3>تعريف SQL Window Functions</h3><p>وظائف النوافذ (Window Functions) في SQL هي مجموعة من الدوال التحليلية التي تعمل على مجموعة فرعية من الصفوف (تُسمى نافذة) ضمن نتائج استعلام دون دمج الصفوف معًا في نتيجة مجمعة واحدة. تمكن هذه الوظائف من إجراء حسابات تراكمية، إحصائيات ترتيبية، وغيرها من العمليات التحليلية بطريقة أكثر مرونة من دوال التجميع التقليدية.</p><h3>أهميتها ولماذا تُستخدم</h3><p>تُستخدم Window Functions بشكل واسع لأنها تسمح بإجراء تحليلات متقدمة ضمن نفس الاستعلام، مثل حساب المتوسط المتحرك، الترتيب داخل مجموعة معينة، ومقارنة كل صف مع الصفوف المجاورة له، كل ذلك دون الحاجة لاستعلامات فرعية معقدة.</p><h3>الفرق بين Window Functions والبدائل الأخرى</h3><table class="data-table"><thead><tr><th>الميزة</th><th>Window Function</th><th>Aggregate Function</th><th>Subquery / Join</th></tr></thead><tbody><tr><td><strong>المحافظة على الصفوف</strong></td><td><span class='check-mark'>✓</span> نعم، كل صف يبقى منفصلاً</td><td><span class='cross-mark'>✗</span> لا، تقوم بدمج الصفوف</td><td><span class='check-mark'>✓</span> نعم، لكنها قد تكرر الصفوف</td></tr><tr><td><strong>التحليل داخل مجموعة</strong></td><td><span class='check-mark'>✓</span> مصممة لهذا الغرض (مع PARTITION BY)</td><td><span class='cross-mark'>✗</span> تتطلب GROUP BY وتفقد التفاصيل</td><td><span class='cross-mark'>✗</span> ممكن، لكنه معقد ويتطلب استعلامات مترابطة</td></tr><tr><td><strong>الأداء</strong></td><td><span class='check-mark'>✓</span> عالي الكفاءة ومصمم للتحليلات</td><td><span class='check-mark'>✓</span> سريع للتجميع البسيط</td><td><span class='cross-mark'>✗</span> قد يكون بطيئًا جدًا في الحالات المعقدة</td></tr></tbody></table><hr><h2>الأنواع الأساسية لوظائف النوافذ</h2><h3>1. دوال الترتيب (Ranking Functions)</h3><ul><li><strong>ROW_NUMBER():</strong> تعطي رقمًا تسلسليًا فريدًا لكل صف.</li><li><strong>RANK():</strong> تعطي ترتيبًا مع ترك فجوات في حالة القيم المتساوية (1, 2, 2, 4).</li><li><strong>DENSE_RANK():</strong> تعطي ترتيبًا بدون فجوات في حالة القيم المتساوية (1, 2, 2, 3).</li><li><strong>NTILE(n):</strong> تقسم الصفوف إلى عدد (n) من المجموعات المتساوية تقريبًا.</li></ul><pre><code class='language-sql'>-- ترتيب الموظفين حسب الراتب داخل كل قسم
+SELECT EmployeeName, DepartmentID, Salary,
+       ROW_NUMBER() OVER (PARTITION BY DepartmentID ORDER BY Salary DESC) AS RowNum,
+       RANK() OVER (PARTITION BY DepartmentID ORDER BY Salary DESC) AS RankNum,
+       DENSE_RANK() OVER (PARTITION BY DepartmentID ORDER BY Salary DESC) AS DenseRankNum
+FROM Employees;</code></pre><h3>2. دوال التراكم (Aggregate Window Functions)</h3><p>استخدام دوال التجميع المعروفة (SUM, AVG, COUNT) مع جملة <code>OVER()</code> لتطبيقها على نافذة محددة.</p><pre><code class='language-sql'>-- حساب مجموع ومتوسط رواتب كل قسم مع الاحتفاظ ببيانات كل موظف
+SELECT EmployeeName, DepartmentID, Salary,
+       SUM(Salary) OVER (PARTITION BY DepartmentID) AS DepartmentTotalSalary,
+       AVG(Salary) OVER (PARTITION BY DepartmentID) AS DepartmentAvgSalary
+FROM Employees;</code></pre><h3>3. دوال القيمة النسبية (Value Functions)</h3><ul><li><strong>LAG():</strong> للحصول على قيمة من صف سابق.</li><li><strong>LEAD():</strong> للحصول على قيمة من صف لاحق.</li><li><strong>FIRST_VALUE():</strong> للحصول على أول قيمة في النافذة.</li><li><strong>LAST_VALUE():</strong> للحصول على آخر قيمة في النافذة.</li></ul><pre><code class='language-sql'>-- مقارنة مبيعات الشهر الحالي مع الشهر السابق
+SELECT SalesMonth, MonthlyRevenue,
+       LAG(MonthlyRevenue, 1, 0) OVER (ORDER BY SalesMonth) AS PreviousMonthRevenue
+FROM MonthlySales;</code></pre><hr><h2>أمثلة عملية مع الشرح</h2><h3>مثال 1: إيجاد أعلى 3 موظفين راتبًا في كل قسم</h3><pre><code class='language-sql'>WITH RankedEmployees AS (
+    SELECT EmployeeName, DepartmentID, Salary,
+           ROW_NUMBER() OVER (PARTITION BY DepartmentID ORDER BY Salary DESC) AS rn
+    FROM Employees
+)
+SELECT *
+FROM RankedEmployees
+WHERE rn <= 3;</code></pre><h3>مثال 2: حساب المجموع التراكمي للمبيعات (Running Total)</h3><pre><code class='language-sql'>SELECT OrderDate, TotalAmount,
+       SUM(TotalAmount) OVER (ORDER BY OrderDate) AS RunningTotalSales
+FROM Orders;</code></pre><h3>مثال 3: حساب النسبة المئوية لكل منتج من إجمالي المبيعات</h3><pre><code class='language-sql'>SELECT ProductName, ProductSales,
+       (ProductSales * 100.0 / SUM(ProductSales) OVER ()) AS PercentageOfTotal
+FROM ProductSalesSummary;</code></pre><hr><h2>أفضل الممارسات (Best Practices)</h2><h3>1. استخدم PARTITION BY بحكمة</h3><p>جملة <code>PARTITION BY</code> هي قلب وظائف النوافذ. استخدمها دائمًا لتقسيم تحليلاتك إلى مجموعات منطقية (مثل الأقسام، المدن، فئات المنتجات). هذا هو ما يمنحها قوتها الحقيقية.</p><h3>2. اجمعها مع CTEs للوضوح</h3><p>الاستعلامات التي تحتوي على وظائف النوافذ قد تصبح طويلة. استخدام Common Table Expressions (CTEs) لتقسيم الاستعلام إلى خطوات منطقية يجعل الكود أكثر تنظيمًا وسهولة في القراءة والصيانة.</p><pre><code class='language-sql'>WITH MonthlySales AS (
+    -- الخطوة الأولى: تجميع المبيعات الشهرية
+    SELECT ...
+)
+-- الخطوة الثانية: تطبيق وظائف النوافذ على النتائج المجمعة
+SELECT 
+    *,
+    LAG(MonthlyTotal) OVER (ORDER BY SalesMonth) AS PrevMonthSales
+FROM MonthlySales;</code></pre><h3>3. انتبه لإطار النافذة (Window Frame)</h3><p>في الحسابات التراكمية، كن دقيقًا في تحديد إطار النافذة. الجملة الافتراضية قد لا تعطيك النتيجة المرجوة دائمًا. استخدم <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> لضمان حساب المجموع التراكمي بشكل صحيح.</p><h3>4. استخدم الفهارس (Indexes)</h3><p>أداء وظائف النوافذ يعتمد بشكل كبير على سرعة ترتيب البيانات. تأكد من وجود فهارس (Indexes) على الأعمدة المستخدمة في جملة <code>PARTITION BY</code> و <code>ORDER BY</code> لتحقيق أفضل أداء.</p><hr><h2>الخاتمة</h2><p>وظائف النوافذ في SQL هي نقلة نوعية عن دوال التجميع التقليدية. هي تمنحك القدرة على إجراء تحليلات معقدة ومقارنات داخل مجموعات البيانات مع الحفاظ على تفاصيل كل صف. إتقان هذه الدوال، وخصوصًا عند دمجها مع CTEs، هو مهارة أساسية ومتقدمة تميز محلل البيانات المحترف وتفتح الباب أمام رؤى أعمق وأكثر دقة.</p><h2>مقالات تانية</h2><ul><li><a href="/ar/blog/ecommerce-growth/">5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية</a></li><li><a href="/ar/blog/heart-disease-prediction/">شرح مبسط: كيف يعمل نموذج التنبؤ بأمراض القلب؟</a></li><li><a href="/ar/blog/python-humanize-package/">شرح مبسط: كيف تستخدم مكتبة Humanize في بايثون؟</a></li><li><a href="/ar/blog/mysql-query-mechanics/">دليل شامل لبناء استعلامات SQL في MySQL</a></li></ul>
+<div class="cta"><h2>عايز نظام يشتغل عنك؟</h2><p>احجز مكالمة تعارف 20 دقيقة ونتكلم عن شغلك وإيه اللي يستاهل يتأتمت.</p><a class="btn" href="/#contact">احجز مكالمة تعارف 20 دقيقة</a></div>
+</main>
+<footer>© 2026 عمر بدر — أتمتة · <a href="https://omarbuilds.tech/">omarbuilds.tech</a></footer>
+</body>
+</html>

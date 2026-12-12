@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Comprehensive Guide to SQL Window Functions | Omar Badr — Automation</title>
+<meta name="description" content="A complete guide detailing everything you need to know about Window Functions in SQL, from ranking and aggregate functions to advanced use cases and best practices.">
+<link rel="canonical" href="https://omarbuilds.tech/en/blog/sql-window-functions-guide/">
+<link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/blog/sql-window-functions-guide/">
+<link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/blog/sql-window-functions-guide/">
+<link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/ar/blog/sql-window-functions-guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omar Badr — Automation">
+<meta property="og:title" content="A Comprehensive Guide to SQL Window Functions | Omar Badr — Automation">
+<meta property="og:description" content="A complete guide detailing everything you need to know about Window Functions in SQL, from ranking and aggregate functions to advanced use cases and best practices.">
+<meta property="og:url" content="https://omarbuilds.tech/en/blog/sql-window-functions-guide/">
+<meta property="og:image" content="https://omarbuilds.tech/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A Comprehensive Guide to SQL Window Functions | Omar Badr — Automation">
+<meta name="twitter:description" content="A complete guide detailing everything you need to know about Window Functions in SQL, from ranking and aggregate functions to advanced use cases and best practices.">
+<meta name="twitter:image" content="https://omarbuilds.tech/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Cairo,Rubik,system-ui,sans-serif;background:#0b1a2e;color:#e8eef5;line-height:1.9}
+a{color:#2dd4bf;text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 24px;background:#10243E;border-bottom:3px solid #0E9594}
+.logo{font-weight:900;color:#fff;font-size:20px}.logo b{color:#FF6B2C}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#cfe0ef;font-weight:700}
+main{max-width:860px;margin:0 auto;padding:36px 22px 60px}
+h1{font-size:34px;line-height:1.4;color:#fff}h2{color:#fff;margin-top:34px}h3{color:#e8eef5}
+.lead{font-size:19px;color:#b9cbdd}.meta{color:#8fa8bf;font-size:15px}
+.chip{display:inline-block;background:#14304f;color:#7fe3dc;border:1px solid #0E9594;border-radius:999px;padding:2px 12px;margin:2px;font-size:14px}
+.card{background:#10243E;border:1px solid #1d3d63;border-radius:14px;padding:20px;margin:16px 0}
+.card h2,.card h3{margin-top:0}.card p{color:#b9cbdd}
+.cta{background:linear-gradient(135deg,#10243E,#0d3b4c);border:1px solid #0E9594;border-radius:16px;padding:26px;margin-top:44px;text-align:center}
+.btn{display:inline-block;background:#FF6B2C;color:#fff;font-weight:800;border-radius:10px;padding:12px 26px;margin-top:10px}
+table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid #1d3d63;padding:8px 10px}
+code{background:#14304f;padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
+pre{background:#0a1626;padding:16px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left}
+footer{padding:24px;text-align:center;color:#8fa8bf;border-top:1px solid #1d3d63}
+img{max-width:100%;height:auto}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "A Comprehensive Guide to SQL Window Functions", "description": "A complete guide detailing everything you need to know about Window Functions in SQL, from ranking and aggregate functions to advanced use cases and best practices.", "url": "https://omarbuilds.tech/en/blog/sql-window-functions-guide/", "inLanguage": "en", "author": {"@type": "Person", "name": "Omar Badr", "url": "https://omarbuilds.tech/"}, "image": "https://omarbuilds.tech/assets/og-image.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omarbuilds.tech/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omarbuilds.tech/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "A Comprehensive Guide to SQL Window Functions"}]}]}</script>
+</head>
+<body>
+<header>
+<a class="logo" href="/">OMAR <b>BADR</b> · AUTOMATION</a>
+<nav>
+<a href="/">Home</a><a href="/en/services/">Services</a><a href="/en/projects/">Projects</a><a href="/en/blog/">Blog</a><a href="/#contact">Contact</a><a href="/ar/blog/sql-window-functions-guide/">العربية</a>
+</nav>
+</header>
+<main>
+<h1>A Comprehensive Guide to SQL Window Functions</h1><p class="meta">September 10, 2025 · 15 min read</p><p><span class="chip">SQL</span><span class="chip">Data Analysis</span><span class="chip">Technical Guides</span></p><h2>A Clear Introduction</h2><h3>What are SQL Window Functions?</h3><p>Window Functions in SQL are a powerful set of analytical functions that operate on a subset of rows (called a “window”) within a query's result set, without collapsing the rows into a single aggregated result. This allows for cumulative calculations, ranking, and other advanced analytical operations while preserving the detail of each row.</p><h3>Their Importance and Why They Are Used</h3><p>Window Functions are widely used because they enable sophisticated data analysis within a single query. Tasks like calculating moving averages, ranking items within categories, and comparing a row to its neighbors become straightforward, eliminating the need for complex self-joins or slow correlated subqueries.</p><h3>Window Functions vs. Alternatives</h3><table class="data-table"><thead><tr><th>Feature</th><th>Window Function</th><th>Aggregate Function</th><th>Subquery / Join</th></tr></thead><tbody><tr><td><strong>Row Preservation</strong></td><td><span class='check-mark'>✓</span> Yes, every row is preserved</td><td><span class='cross-mark'>✗</span> No, rows are collapsed</td><td><span class='check-mark'>✓</span> Yes, but can create duplicates</td></tr><tr><td><strong>Analysis Within Groups</strong></td><td><span class='check-mark'>✓</span> Designed for this (with PARTITION BY)</td><td><span class='cross-mark'>✗</span> Requires GROUP BY, losing detail</td><td><span class='cross-mark'>✗</span> Possible, but complex and often inefficient</td></tr><tr><td><strong>Performance</strong></td><td><span class='check-mark'>✓</span> Highly efficient and optimized for analytics</td><td><span class='check-mark'>✓</span> Fast for simple aggregation</td><td><span class='cross-mark'>✗</span> Can be very slow for complex cases</td></tr></tbody></table><hr><h2>Core Types of Window Functions</h2><h3>1. Ranking Functions</h3><ul><li><strong>ROW_NUMBER():</strong> Assigns a unique, sequential integer to each row.</li><li><strong>RANK():</strong> Assigns a rank with gaps for ties (e.g., 1, 2, 2, 4).</li><li><strong>DENSE_RANK():</strong> Assigns a rank with no gaps for ties (e.g., 1, 2, 2, 3).</li><li><strong>NTILE(n):</strong> Divides rows into 'n' approximately equal groups.</li></ul><pre><code class='language-sql'>-- Rank employees by salary within each department
+SELECT EmployeeName, DepartmentID, Salary,
+       ROW_NUMBER() OVER (PARTITION BY DepartmentID ORDER BY Salary DESC) AS RowNum,
+       RANK() OVER (PARTITION BY DepartmentID ORDER BY Salary DESC) AS RankNum,
+       DENSE_RANK() OVER (PARTITION BY DepartmentID ORDER BY Salary DESC) AS DenseRankNum
+FROM Employees;</code></pre><h3>2. Aggregate Window Functions</h3><p>Use familiar aggregate functions (SUM, AVG, COUNT) with an <code>OVER()</code> clause to apply them to a specific window.</p><pre><code class='language-sql'>-- Calculate total and average department salary while keeping each employee's data
+SELECT EmployeeName, DepartmentID, Salary,
+       SUM(Salary) OVER (PARTITION BY DepartmentID) AS DepartmentTotalSalary,
+       AVG(Salary) OVER (PARTITION BY DepartmentID) AS DepartmentAvgSalary
+FROM Employees;</code></pre><h3>3. Value Functions</h3><ul><li><strong>LAG():</strong> Access data from a previous row.</li><li><strong>LEAD():</strong> Access data from a subsequent row.</li><li><strong>FIRST_VALUE():</strong> Get the first value in an ordered partition.</li><li><strong>LAST_VALUE():</strong> Get the last value in an ordered partition.</li></ul><pre><code class='language-sql'>-- Compare current month's sales to the previous month's
+SELECT SalesMonth, MonthlyRevenue,
+       LAG(MonthlyRevenue, 1, 0) OVER (ORDER BY SalesMonth) AS PreviousMonthRevenue
+FROM MonthlySales;</code></pre><hr><h2>Practical Examples with Explanations</h2><h3>Example 1: Find the Top 3 Highest-Paid Employees in Each Department</h3><pre><code class='language-sql'>WITH RankedEmployees AS (
+    SELECT EmployeeName, DepartmentID, Salary,
+           ROW_NUMBER() OVER (PARTITION BY DepartmentID ORDER BY Salary DESC) AS rn
+    FROM Employees
+)
+SELECT *
+FROM RankedEmployees
+WHERE rn <= 3;</code></pre><h3>Example 2: Calculate a Running Total of Sales</h3><pre><code class='language-sql'>SELECT OrderDate, TotalAmount,
+       SUM(TotalAmount) OVER (ORDER BY OrderDate) AS RunningTotalSales
+FROM Orders;</code></pre><h3>Example 3: Calculate Each Product's Percentage of Total Sales</h3><pre><code class='language-sql'>SELECT ProductName, ProductSales,
+       (ProductSales * 100.0 / SUM(ProductSales) OVER ()) AS PercentageOfTotal
+FROM ProductSalesSummary;</code></pre><hr><h2>Best Practices</h2><h3>1. Use PARTITION BY Wisely</h3><p>The <code>PARTITION BY</code> clause is the heart of window functions. Always use it to segment your analysis into logical groups (e.g., departments, cities, product categories). This is what gives them their true power.</p><h3>2. Combine with CTEs for Clarity</h3><p>Queries with window functions can get long. Using Common Table Expressions (CTEs) to break the query into logical steps makes the code far more organized, readable, and maintainable.</p><pre><code class='language-sql'>WITH MonthlySales AS (
+    -- Step 1: Aggregate monthly sales
+    SELECT ...
+)
+-- Step 2: Apply window functions to the aggregated results
+SELECT 
+    *,
+    LAG(MonthlyTotal) OVER (ORDER BY SalesMonth) AS PrevMonthSales
+FROM MonthlySales;</code></pre><h3>3. Pay Attention to the Window Frame</h3><p>For cumulative calculations like running totals, be precise with your window frame definition. The default frame might not always give you the intended result. Explicitly use <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> to ensure the running total is calculated correctly.</p><h3>4. Use Indexes</h3><p>The performance of window functions depends heavily on the speed of sorting the data. Ensure that you have indexes on the columns used in your <code>PARTITION BY</code> and <code>ORDER BY</code> clauses to achieve the best performance.</p><hr><h2>Conclusion</h2><p>SQL Window Functions represent a paradigm shift from traditional aggregate functions. They grant you the ability to perform complex analyses and comparisons within datasets while preserving the detail of each row. Mastering these functions, especially when combined with CTEs, is an essential and advanced skill that distinguishes a professional data analyst and opens the door to deeper, more accurate insights.</p><h2>More articles</h2><ul><li><a href="/en/blog/ecommerce-growth/">5 Ways Data Analysis Can Boost E-commerce Profits</a></li><li><a href="/en/blog/heart-disease-prediction/">Simplified: How Does a Heart Disease Prediction Model Work?</a></li><li><a href="/en/blog/python-humanize-package/">Simplified: How to Use the Humanize Library in Python</a></li><li><a href="/en/blog/mysql-query-mechanics/">A Comprehensive Guide to Building SQL Queries in MySQL</a></li></ul>
+<div class="cta"><h2>Want a system that works for you?</h2><p>Book a 20-minute intro call and let's talk about your work and what is worth automating.</p><a class="btn" href="/#contact">Book a 20-minute intro call</a></div>
+</main>
+<footer>© 2026 Omar Badr — Automation · <a href="https://omarbuilds.tech/">omarbuilds.tech</a></footer>
+</body>
+</html>

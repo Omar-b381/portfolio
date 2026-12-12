@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simplified: How to Use the Humanize Library in Python | Omar Badr — Automation</title>
+<meta name="description" content="Discover how the Humanize library can transform technical data like numbers, dates, and file sizes into human-readable text.">
+<link rel="canonical" href="https://omarbuilds.tech/en/blog/python-humanize-package/">
+<link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/blog/python-humanize-package/">
+<link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/blog/python-humanize-package/">
+<link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/ar/blog/python-humanize-package/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omar Badr — Automation">
+<meta property="og:title" content="Simplified: How to Use the Humanize Library in Python | Omar Badr — Automation">
+<meta property="og:description" content="Discover how the Humanize library can transform technical data like numbers, dates, and file sizes into human-readable text.">
+<meta property="og:url" content="https://omarbuilds.tech/en/blog/python-humanize-package/">
+<meta property="og:image" content="https://omarbuilds.tech/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Simplified: How to Use the Humanize Library in Python | Omar Badr — Automation">
+<meta name="twitter:description" content="Discover how the Humanize library can transform technical data like numbers, dates, and file sizes into human-readable text.">
+<meta name="twitter:image" content="https://omarbuilds.tech/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Cairo,Rubik,system-ui,sans-serif;background:#0b1a2e;color:#e8eef5;line-height:1.9}
+a{color:#2dd4bf;text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 24px;background:#10243E;border-bottom:3px solid #0E9594}
+.logo{font-weight:900;color:#fff;font-size:20px}.logo b{color:#FF6B2C}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#cfe0ef;font-weight:700}
+main{max-width:860px;margin:0 auto;padding:36px 22px 60px}
+h1{font-size:34px;line-height:1.4;color:#fff}h2{color:#fff;margin-top:34px}h3{color:#e8eef5}
+.lead{font-size:19px;color:#b9cbdd}.meta{color:#8fa8bf;font-size:15px}
+.chip{display:inline-block;background:#14304f;color:#7fe3dc;border:1px solid #0E9594;border-radius:999px;padding:2px 12px;margin:2px;font-size:14px}
+.card{background:#10243E;border:1px solid #1d3d63;border-radius:14px;padding:20px;margin:16px 0}
+.card h2,.card h3{margin-top:0}.card p{color:#b9cbdd}
+.cta{background:linear-gradient(135deg,#10243E,#0d3b4c);border:1px solid #0E9594;border-radius:16px;padding:26px;margin-top:44px;text-align:center}
+.btn{display:inline-block;background:#FF6B2C;color:#fff;font-weight:800;border-radius:10px;padding:12px 26px;margin-top:10px}
+table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid #1d3d63;padding:8px 10px}
+code{background:#14304f;padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
+pre{background:#0a1626;padding:16px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left}
+footer{padding:24px;text-align:center;color:#8fa8bf;border-top:1px solid #1d3d63}
+img{max-width:100%;height:auto}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "Simplified: How to Use the Humanize Library in Python", "description": "Discover how the Humanize library can transform technical data like numbers, dates, and file sizes into human-readable text.", "url": "https://omarbuilds.tech/en/blog/python-humanize-package/", "inLanguage": "en", "author": {"@type": "Person", "name": "Omar Badr", "url": "https://omarbuilds.tech/"}, "image": "https://omarbuilds.tech/assets/og-image.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omarbuilds.tech/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omarbuilds.tech/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "Simplified: How to Use the Humanize Library in Python"}]}]}</script>
+</head>
+<body>
+<header>
+<a class="logo" href="/">OMAR <b>BADR</b> · AUTOMATION</a>
+<nav>
+<a href="/">Home</a><a href="/en/services/">Services</a><a href="/en/projects/">Projects</a><a href="/en/blog/">Blog</a><a href="/#contact">Contact</a><a href="/ar/blog/python-humanize-package/">العربية</a>
+</nav>
+</header>
+<main>
+<h1>Simplified: How to Use the Humanize Library in Python</h1><p class="meta">August 11, 2025 · 7 min read</p><p><span class="chip">Python</span><span class="chip">Explainers</span><span class="chip">Libraries</span></p><p>Often, as developers, we need to display data in a way that is natural and easy for users to understand. For example, instead of showing a file size as a large number like '15042934' bytes, it's better to display it as '14.3 MB'. This is where the <strong>Humanize</strong> library in Python comes in.</p><p>The Humanize library is a simple and effective tool for converting technical data (like numbers, dates, and sizes) into a human-readable format. In this article, we will review the most important functions of this library and how to use them.</p><h2>1. Installation</h2><p>Before you start, you must install the library. You can do this easily using 'pip':</p><pre><code class='language-bash'>pip install humanize</code></pre><h2>2. Formatting Large Numbers (intcomma)</h2><p>The <code>intcomma</code> function helps add thousand separators to large numbers, making them easier to read.</p><pre><code class='language-python'>import humanize
+
+number = 1234567
+
+# Without the library
+print(f'Original number: {number}')
+
+# Using humanize.intcomma
+print(f'Formatted number: {humanize.intcomma(number)}')</code></pre><p><strong>Output:</strong></p><pre><code>Original number: 1234567
+Formatted number: 1,234,567</code></pre><h2>3. Converting Numbers to Words (intword)</h2><p>The <code>intword</code> function converts very large numbers into a shortened format using words like 'million' or 'billion'.</p><pre><code class='language-python'>import humanize
+
+large_number = 1560000000
+small_number = 85000
+
+print(f'Large number: {humanize.intword(large_number)}')
+print(f'Small number: {humanize.intword(small_number)}')</code></pre><p><strong>Output:</strong></p><pre><code>Large number: 1.6 billion
+Small number: 85.0 thousand</code></pre><h2>4. Displaying Relative Dates (naturalday and naturaltime)</h2><p>This is one of the library's most powerful features. It allows you to display the time difference between a specific date and the current time naturally.</p><ul><li><code>naturalday</code>: Displays the day relative to the current day (e.g., today, yesterday, tomorrow).</li><li><code>naturaltime</code>: Displays the time difference precisely (e.g., 5 minutes ago, in 2 hours).</li></ul><pre><code class='language-python'>import humanize
+from datetime import datetime, timedelta
+
+now = datetime.now()
+yesterday = now - timedelta(days=1)
+five_minutes_ago = now - timedelta(minutes=5)
+
+print(f'Day display: {humanize.naturalday(yesterday)}')
+print(f'Time display: {humanize.naturaltime(five_minutes_ago)}')</code></pre><p><strong>Output (will vary based on runtime):</strong></p><pre><code>Day display: yesterday
+Time display: 5 minutes ago</code></pre><h2>5. Formatting File Sizes (naturalsize)</h2><p>This function is very useful when dealing with file sizes. It converts a byte count into an understandable format (KB, MB, GB).</p><pre><code class='language-python'>import humanize
+
+file_size_bytes = 14784512
+
+print(f'File size: {humanize.naturalsize(file_size_bytes)}')
+
+# You can control the format (e.g., use the binary system)
+print(f'File size (binary): {humanize.naturalsize(file_size_bytes, binary=True)}')</code></pre><p><strong>Output:</strong></p><pre><code>File size: 14.8 MB
+File size (binary): 14.1 MiB</code></pre><hr><h3>Conclusion</h3><p>The Humanize library is an indispensable tool for any Python developer who wants to improve the user experience of their applications. With just a few lines of code, you can transform complex data into simple, elegant text that makes your application more professional and user-friendly.</p><p><strong>Want to explore other useful Python libraries? <a href='/en/blog/'>Browse the other articles</a> on the blog.</strong></p><h2>More articles</h2><ul><li><a href="/en/blog/ecommerce-growth/">5 Ways Data Analysis Can Boost E-commerce Profits</a></li><li><a href="/en/blog/heart-disease-prediction/">Simplified: How Does a Heart Disease Prediction Model Work?</a></li><li><a href="/en/blog/mysql-query-mechanics/">A Comprehensive Guide to Building SQL Queries in MySQL</a></li><li><a href="/en/blog/professional-readme-prompt/">From Code to Compelling Story: Your Guide to a Professional README</a></li></ul>
+<div class="cta"><h2>Want a system that works for you?</h2><p>Book a 20-minute intro call and let's talk about your work and what is worth automating.</p><a class="btn" href="/#contact">Book a 20-minute intro call</a></div>
+</main>
+<footer>© 2026 Omar Badr — Automation · <a href="https://omarbuilds.tech/">omarbuilds.tech</a></footer>
+</body>
+</html>

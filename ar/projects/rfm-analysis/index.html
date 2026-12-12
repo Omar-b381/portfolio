@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-commerce Customer Analysis (RFM) | عمر بدر — أتمتة</title>
+<meta name="description" content="Analyzing customer behavior in an e-commerce store and segmenting them into strategic groups based on their purchasing transactions.">
+<link rel="canonical" href="https://omarbuilds.tech/ar/projects/rfm-analysis/">
+<link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/projects/rfm-analysis/">
+<link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/projects/rfm-analysis/">
+<link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/ar/projects/rfm-analysis/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Omar Badr — Automation">
+<meta property="og:title" content="E-commerce Customer Analysis (RFM) | عمر بدر — أتمتة">
+<meta property="og:description" content="Analyzing customer behavior in an e-commerce store and segmenting them into strategic groups based on their purchasing transactions.">
+<meta property="og:url" content="https://omarbuilds.tech/ar/projects/rfm-analysis/">
+<meta property="og:image" content="https://omarbuilds.tech/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="E-commerce Customer Analysis (RFM) | عمر بدر — أتمتة">
+<meta name="twitter:description" content="Analyzing customer behavior in an e-commerce store and segmenting them into strategic groups based on their purchasing transactions.">
+<meta name="twitter:image" content="https://omarbuilds.tech/assets/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box}body{margin:0;font-family:Cairo,Rubik,system-ui,sans-serif;background:#0b1a2e;color:#e8eef5;line-height:1.9}
+a{color:#2dd4bf;text-decoration:none}a:hover{text-decoration:underline}
+header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 24px;background:#10243E;border-bottom:3px solid #0E9594}
+.logo{font-weight:900;color:#fff;font-size:20px}.logo b{color:#FF6B2C}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#cfe0ef;font-weight:700}
+main{max-width:860px;margin:0 auto;padding:36px 22px 60px}
+h1{font-size:34px;line-height:1.4;color:#fff}h2{color:#fff;margin-top:34px}h3{color:#e8eef5}
+.lead{font-size:19px;color:#b9cbdd}.meta{color:#8fa8bf;font-size:15px}
+.chip{display:inline-block;background:#14304f;color:#7fe3dc;border:1px solid #0E9594;border-radius:999px;padding:2px 12px;margin:2px;font-size:14px}
+.card{background:#10243E;border:1px solid #1d3d63;border-radius:14px;padding:20px;margin:16px 0}
+.card h2,.card h3{margin-top:0}.card p{color:#b9cbdd}
+.cta{background:linear-gradient(135deg,#10243E,#0d3b4c);border:1px solid #0E9594;border-radius:16px;padding:26px;margin-top:44px;text-align:center}
+.btn{display:inline-block;background:#FF6B2C;color:#fff;font-weight:800;border-radius:10px;padding:12px 26px;margin-top:10px}
+table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid #1d3d63;padding:8px 10px}
+code{background:#14304f;padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
+pre{background:#0a1626;padding:16px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left}
+footer{padding:24px;text-align:center;color:#8fa8bf;border-top:1px solid #1d3d63}
+img{max-width:100%;height:auto}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "CreativeWork", "name": "E-commerce Customer Analysis (RFM)", "description": "Analyzing customer behavior in an e-commerce store and segmenting them into strategic groups based on their purchasing transactions.", "url": "https://omarbuilds.tech/ar/projects/rfm-analysis/", "author": {"@type": "Person", "name": "Omar Badr", "url": "https://omarbuilds.tech/"}}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "الرئيسية", "item": "https://omarbuilds.tech/"}, {"@type": "ListItem", "position": 2, "name": "المشاريع", "item": "https://omarbuilds.tech/ar/projects/"}, {"@type": "ListItem", "position": 3, "name": "E-commerce Customer Analysis (RFM)"}]}]}</script>
+</head>
+<body>
+<header>
+<a class="logo" href="/">OMAR <b>BADR</b> · AUTOMATION</a>
+<nav>
+<a href="/">الرئيسية</a><a href="/ar/services/">الخدمات</a><a href="/ar/projects/">المشاريع</a><a href="/ar/blog/">المدونة</a><a href="/#contact">تواصل معي</a><a href="/en/projects/rfm-analysis/">English</a>
+</nav>
+</header>
+<main>
+<h1>E-commerce Customer Analysis (RFM)</h1><p class="lead">دراسة حالة حول تطبيق نموذج RFM لتحديد شرائح العملاء الاستراتيجية وإطلاق حملات تسويقية موجهة.</p><p><span class="chip">Power BI</span><span class="chip">Python</span><span class="chip">RFM Analysis</span><span class="chip">Customer Segmentation</span></p><h2>🎯 الموقف (Situation)</h2>
+        <p>
+          أحد متاجر التجارة الإلكترونية كان يواجه تحدياً في فهم قاعدة عملائه المتنامية. كانت الحملات التسويقية عامة وغير موجهة، مما يؤدي إلى إهدار الميزانية وضعف العائد على الاستثمار. كانت الشركة بحاجة ماسة إلى طريقة علمية لتحديد عملائها الأكثر قيمة والعملاء الذين يحتاجون إلى اهتمام خاص.
+        </p>
+        
+        <h2>📝 المهمة (Task)</h2>
+        <p>
+          كان الهدف هو تطبيق نموذج RFM (Recency, Frequency, Monetary) لتحليل سلوك العملاء وتقسيمهم إلى شرائح استراتيجية. بناءً على هذا التقسيم، يمكن للشركة تصميم حملات تسويقية مخصصة لكل شريحة، مما يزيد من فعاليتها ويحسن من ولاء العملاء.
+        </p>
+
+        <h2>🛠️ الإجراء (Action)</h2>
+        <p>
+          لتحقيق هذا الهدف، قمت بالخطوات التالية:
+        </p>
+        <ol>
+          <li><strong>حساب مقاييس RFM:</strong> باستخدام DAX في Power BI، قمت بحساب ثلاثة مقاييس رئيسية لكل عميل:
+            <ul>
+              <li><strong>Recency (الحداثة):</strong> عدد الأيام منذ آخر عملية شراء.</li>
+              <li><strong>Frequency (التكرار):</strong> إجمالي عدد عمليات الشراء.</li>
+              <li><strong>Monetary (القيمة المالية):</strong> إجمالي المبلغ الذي أنفقه العميل.</li>
+            </ul>
+          </li>
+          <li><strong>تحديد درجات RFM:</strong> قمت بتقييم كل عميل في كل مقياس من 1 إلى 4 (أو 5) لإنشاء درجة RFM مجمعة.</li>
+          <li><strong>إنشاء شرائح العملاء:</strong> بناءً على درجات RFM، قمت بإنشاء 11 شريحة عملاء ديناميكية، مثل "Champions"، "Loyal Customers"، "At-Risk"، و "Hibernating".</li>
+          <li><strong>تصميم لوحة البيانات:</strong> قمت ببناء لوحة بيانات تفاعلية تعرض توزيع العملاء عبر هذه الشرائح، وتسمح للإدارة بتحليل خصائص كل شريحة على حدة.</li>
+        </ol>
+
+        <h2>📈 النتيجة (Result)</h2>
+        <p>
+          أتاح هذا التحليل رؤى استراتيجية قيمة وفوائد عملية مباشرة:
+        </p>
+        <ul>
+          <li><strong>تحديد أفضل العملاء (Champions):</strong> تم تحديد العملاء الأكثر قيمة، مما سمح للشركة بمكافأتهم ببرامج ولاء حصرية لضمان استمراريتهم.</li>
+          <li><strong>استهداف العملاء الواعدين (Potential Loyalists):</strong> تم تصميم حملات مخصصة لتشجيع هذه الشريحة على زيادة تكرار الشراء وتحويلهم إلى عملاء دائمين.</li>
+          <li><strong>إعادة تنشيط العملاء الخاملين (At-Risk Customers):</strong> كشف التحليل عن وجود شريحة كبيرة من العملاء المعرضين لخطر المغادرة، مما دفع الشركة لإطلاق حملات استباقية بعروض خاصة لإعادة جذبهم.</li>
+          <li><strong>تحسين العائد على الاستثمار التسويقي:</strong> من خلال إرسال الرسائل الصحيحة للعملاء المناسبين، تمكنت الشركة من تحسين فعالية حملاتها التسويقية بشكل كبير.</li>
+        </ul><h2>🧩 نسختا المشروع</h2><p>نُفّذ هذا المشروع بنسختين بنفس منهجية RFM: لوحة Power BI تفاعلية — وهي دراسة الحالة المعروضة هنا — وتحليل Python يبني النموذج ويحسب درجات العملاء، ليختار كل فريق الأداة التي تناسب طريقة عمله.</p><h2>مشاريع تانية</h2><ul><li><a href="/ar/projects/ai-sales-agent/">وكيل مبيعات ذكاء اصطناعي لماسنجر وإنستجرام</a></li><li><a href="/ar/projects/auto-publisher/">نظام نشر تلقائي لفيسبوك وإنستجرام</a></li><li><a href="/ar/projects/invoicing-app/">تطبيق الفواتير والمخزون</a></li><li><a href="/ar/projects/heart-disease-prediction/">Heart Disease Prediction (Machine Learning)</a></li></ul>
+<div class="cta"><h2>عايز نظام يشتغل عنك؟</h2><p>احجز مكالمة تعارف 20 دقيقة ونتكلم عن شغلك وإيه اللي يستاهل يتأتمت.</p><a class="btn" href="/#contact">احجز مكالمة تعارف 20 دقيقة</a></div>
+</main>
+<footer>© 2026 عمر بدر — أتمتة · <a href="https://omarbuilds.tech/">omarbuilds.tech</a></footer>
+</body>
+</html>
