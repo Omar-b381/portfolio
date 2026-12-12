@@ -80,7 +80,7 @@ UI = {
         "services_h": "خدمات عمر بدر", "services_d": "أتمتة ذكاء اصطناعي أولًا، وبعدها تحليل البيانات ولوحات Power BI ونماذج تعلم الآلة.",
         "more": "اقرأ المزيد", "related_p": "مشاريع تانية", "related_b": "مقالات تانية",
         "cta_h": "عايز نظام يشتغل عنك؟", "cta_p": "احجز مكالمة تعارف 20 دقيقة ونتكلم عن شغلك وإيه اللي يستاهل يتأتمت.",
-        "outcomes": "اللي هتستلمه", "brand": "عمر بدر — أتمتة"},
+        "outcomes": "اللي هتستلمه", "brand": "عمر بدر — أتمتة", "rooms": ["غرفة الأتمتة", "مكتب التحليل", "غرفة اللوحات", "مختبر النماذج"], "tagline": "ذكاء اصطناعي يشتغل عنك"},
  "en": {"dir": "ltr", "home": "Home", "projects": "Projects", "blog": "Blog", "services": "Services",
         "contact": "Contact", "cta": "Book a 20-minute intro call", "other": "العربية",
         "projects_h": "Omar Badr Projects", "projects_d": "AI automation, data analysis and machine learning projects — real running systems and full case studies.",
@@ -88,26 +88,42 @@ UI = {
         "services_h": "Omar Badr Services", "services_d": "AI automation first, then data analysis, Power BI dashboards and machine learning models.",
         "more": "Read more", "related_p": "More projects", "related_b": "More articles",
         "cta_h": "Want a system that works for you?", "cta_p": "Book a 20-minute intro call and let's talk about your work and what is worth automating.",
-        "outcomes": "What you get", "brand": "Omar Badr — Automation"},
+        "outcomes": "What you get", "brand": "Omar Badr — Automation", "rooms": ["Automation Room", "Analysis Office", "Dashboards Room", "Models Lab"], "tagline": "AI that works for you"},
 }
 
 CSS = """*{box-sizing:border-box}body{margin:0;font-family:Cairo,Rubik,system-ui,sans-serif;background:#0b1a2e;color:#e8eef5;line-height:1.9}
 a{color:#2dd4bf;text-decoration:none}a:hover{text-decoration:underline}
-header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:18px 24px;background:#10243E;border-bottom:3px solid #0E9594}
-.logo{font-weight:900;color:#fff;font-size:20px}.logo b{color:#FF6B2C}
-nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#cfe0ef;font-weight:700}
+header{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding:14px 24px;background:rgba(16,36,62,.94);backdrop-filter:blur(8px);border-bottom:3px solid #0E9594}
+.logo{font-weight:900;color:#fff;font-size:20px;letter-spacing:.5px}.logo b{color:#FF6B2C}
+.logo small{display:block;font-size:10px;letter-spacing:6px;color:#9fb3c8;font-weight:700}
+nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#cfe0ef;font-weight:700}nav a:hover{color:#FF6B2C;text-decoration:none}
+.hero{background:radial-gradient(900px 420px at 85% -10%,rgba(14,149,148,.35),transparent 60%),radial-gradient(700px 380px at 5% 110%,rgba(255,107,44,.22),transparent 60%),linear-gradient(180deg,#10243E,#0b1a2e);border-bottom:1px solid #1d3d63;padding:54px 22px 40px}
+.hero-in{max-width:860px;margin:0 auto}
+.kicker{display:inline-block;background:rgba(14,149,148,.16);color:#7fe3dc;border:1px solid #0E9594;border-radius:999px;padding:2px 16px;font-weight:800;font-size:14px}
+.hero h1{font-size:40px;line-height:1.35;color:#fff;margin:18px 0 10px}
+.hero .lead{font-size:19px;color:#b9cbdd;margin:0}
+.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:30px}
+.room{background:rgba(16,36,62,.75);border:1px solid #1d3d63;border-top:4px solid #0E9594;border-radius:10px;padding:12px;font-size:13px;color:#9fb3c8;text-align:center;font-weight:700}
+.room:nth-child(2){border-top-color:#FF6B2C}.room:nth-child(3){border-top-color:#2dd4bf}.room:nth-child(4){border-top-color:#f2a93c}
+.room i{display:block;width:12px;height:12px;border-radius:50%;background:#FF6B2C;margin:0 auto 8px;animation:pulse 2.2s infinite}
+.room:nth-child(2) i{background:#0E9594;animation-delay:.5s}.room:nth-child(3) i{background:#2dd4bf;animation-delay:1s}.room:nth-child(4) i{background:#f2a93c;animation-delay:1.5s}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.55}}
+@media (prefers-reduced-motion:reduce){.room i{animation:none}}
+@media (max-width:640px){.rooms{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:30px}}
 main{max-width:860px;margin:0 auto;padding:36px 22px 60px}
 h1{font-size:34px;line-height:1.4;color:#fff}h2{color:#fff;margin-top:34px}h3{color:#e8eef5}
 .lead{font-size:19px;color:#b9cbdd}.meta{color:#8fa8bf;font-size:15px}
 .chip{display:inline-block;background:#14304f;color:#7fe3dc;border:1px solid #0E9594;border-radius:999px;padding:2px 12px;margin:2px;font-size:14px}
-.card{background:#10243E;border:1px solid #1d3d63;border-radius:14px;padding:20px;margin:16px 0}
+.card{background:linear-gradient(180deg,#122a4a,#10243E);border:1px solid #1d3d63;border-radius:14px;padding:20px;margin:16px 0;transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:#0E9594}
 .card h2,.card h3{margin-top:0}.card p{color:#b9cbdd}
-.cta{background:linear-gradient(135deg,#10243E,#0d3b4c);border:1px solid #0E9594;border-radius:16px;padding:26px;margin-top:44px;text-align:center}
+.cta{background:radial-gradient(600px 260px at 50% -20%,rgba(255,107,44,.25),transparent 65%),linear-gradient(135deg,#10243E,#0d3b4c);border:1px solid #0E9594;border-radius:16px;padding:30px;margin-top:44px;text-align:center}
 .btn{display:inline-block;background:#FF6B2C;color:#fff;font-weight:800;border-radius:10px;padding:12px 26px;margin-top:10px}
+.btn:hover{background:#ff7d45;text-decoration:none}
 table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid #1d3d63;padding:8px 10px}
 code{background:#14304f;padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
 pre{background:#0a1626;padding:16px;border-radius:10px;overflow-x:auto;direction:ltr;text-align:left}
-footer{padding:24px;text-align:center;color:#8fa8bf;border-top:1px solid #1d3d63}
+footer{padding:28px 22px;text-align:center;color:#8fa8bf;border-top:1px solid #1d3d63;background:#10243E}
 img{max-width:100%;height:auto}"""
 
 urls = []  # (path, priority)
@@ -117,7 +133,7 @@ def clean(content):
     content = re.sub(r"<(script|iframe|style)[\s\S]*?</\1>", "", content or "", flags=re.I)
     return content
 
-def page(lang, path, title, desc, body, jsonld, priority="0.8"):
+def page(lang, path, title, desc, body, jsonld, priority="0.8", kicker=""):
     u = UI[lang]; other = "en" if lang == "ar" else "ar"
     alt_path = "/" + other + path[len(lang)+1:]
     url = BASE + path
@@ -150,11 +166,17 @@ def page(lang, path, title, desc, body, jsonld, priority="0.8"):
 </head>
 <body>
 <header>
-<a class="logo" href="/">OMAR <b>BADR</b> · AUTOMATION</a>
+<a class="logo" href="/">OMAR <b>BADR</b><small>AUTOMATION</small></a>
 <nav>
 <a href="/">{u['home']}</a><a href="/{lang}/services/">{u['services']}</a><a href="/{lang}/projects/">{u['projects']}</a><a href="/{lang}/blog/">{u['blog']}</a><a href="/#contact">{u['contact']}</a><a href="{alt_path}">{u['other']}</a>
 </nav>
 </header>
+<section class="hero"><div class="hero-in">
+<span class="kicker">{esc(kicker or u['tagline'])}</span>
+<h1>{esc(title)}</h1>
+<p class="lead">{esc(desc)}</p>
+<div class="rooms">{''.join(f'<div class="room"><i></i>{esc(r)}</div>' for r in u['rooms'])}</div>
+</div></section>
 <main>
 {body}
 <div class="cta"><h2>{u['cta_h']}</h2><p>{u['cta_p']}</p><a class="btn" href="/#contact">{u['cta']}</a></div>
@@ -181,15 +203,15 @@ for lang in ("ar", "en"):
     # listings
     cards = "".join(f'<div class="card"><h2><a href="/{lang}/projects/{p["id"]}/">{esc(p["title"][lang])}</a></h2><p>{esc(p["description"][lang])}</p>{chips(p["tags"][lang] if isinstance(p["tags"], dict) else p["tags"])}</div>' for p in projects)
     page(lang, f"/{lang}/projects/", u["projects_h"], u["projects_d"],
-         f'<h1>{u["projects_h"]}</h1><p class="lead">{u["projects_d"]}</p>{cards}',
+         cards,
          {"@context": "https://schema.org", "@type": "CollectionPage", "name": u["projects_h"], "url": f"{BASE}/{lang}/projects/"}, "0.9")
     cards = "".join(f'<div class="card"><h2><a href="/{lang}/blog/{p["id"]}/">{esc(p["title"][lang])}</a></h2><p class="meta">{esc(p["date"][lang])} · {esc(p["readTime"][lang])}</p><p>{esc(p["excerpt"][lang])}</p>{chips(p["tags"][lang])}</div>' for p in posts)
     page(lang, f"/{lang}/blog/", u["blog_h"], u["blog_d"],
-         f'<h1>{u["blog_h"]}</h1><p class="lead">{u["blog_d"]}</p>{cards}',
+         cards,
          {"@context": "https://schema.org", "@type": "Blog", "name": u["blog_h"], "url": f"{BASE}/{lang}/blog/"}, "0.9")
     cards = "".join(f'<div class="card"><h2><a href="/{lang}/services/{s["id"]}/">{esc(s["title"][lang])}</a></h2><p>{esc(s["desc"][lang])}</p></div>' for s in services)
     page(lang, f"/{lang}/services/", u["services_h"], u["services_d"],
-         f'<h1>{u["services_h"]}</h1><p class="lead">{u["services_d"]}</p>{cards}',
+         cards,
          {"@context": "https://schema.org", "@type": "CollectionPage", "name": u["services_h"], "url": f"{BASE}/{lang}/services/"}, "0.9")
     # project pages
     for p in projects:
@@ -197,7 +219,7 @@ for lang in ("ar", "en"):
         rel = "".join(f'<li><a href="/{lang}/projects/{q["id"]}/">{esc(q["title"][lang])}</a></li>' for q in projects if q["id"] != p["id"])[:0]
         rel_items = [q for q in projects if q["id"] != p["id"]][:4]
         rel = "".join(f'<li><a href="/{lang}/projects/{q["id"]}/">{esc(q["title"][lang])}</a></li>' for q in rel_items)
-        body = (f'<h1>{esc(p["title"][lang])}</h1><p class="lead">{esc(det.get("subtitle") or p["description"][lang])}</p>'
+        body = (f'<p class="lead">{esc(det.get("subtitle") or p["description"][lang])}</p>'
                 f'<p>{chips(p["tags"][lang] if isinstance(p["tags"], dict) else p["tags"])}</p>'
                 f'{clean(det.get("content",""))}'
                 f'<h2>{u["related_p"]}</h2><ul>{rel}</ul>')
@@ -205,12 +227,12 @@ for lang in ("ar", "en"):
              {"@context": "https://schema.org", "@graph": [
                  {"@type": "CreativeWork", "name": p["title"][lang], "description": p["description"][lang],
                   "url": f"{BASE}/{lang}/projects/{p['id']}/", "author": {"@type": "Person", "name": "Omar Badr", "url": BASE + "/"}},
-                 crumbs(lang, "projects", u["projects"], p["title"][lang])]})
+                 crumbs(lang, "projects", u["projects"], p["title"][lang])]}, kicker=u["projects"])
     # post pages
     for p in posts:
         rel_items = [q for q in posts if q["id"] != p["id"]][:4]
         rel = "".join(f'<li><a href="/{lang}/blog/{q["id"]}/">{esc(q["title"][lang])}</a></li>' for q in rel_items)
-        body = (f'<h1>{esc(p["title"][lang])}</h1><p class="meta">{esc(p["date"][lang])} · {esc(p["readTime"][lang])}</p>'
+        body = (f'<p class="meta">{esc(p["date"][lang])} · {esc(p["readTime"][lang])}</p>'
                 f'<p>{chips(p["tags"][lang])}</p>{clean(p["content"][lang])}'
                 f'<h2>{u["related_b"]}</h2><ul>{rel}</ul>')
         page(lang, f"/{lang}/blog/{p['id']}/", p["title"][lang], p["excerpt"][lang], body,
@@ -219,18 +241,18 @@ for lang in ("ar", "en"):
                   "url": f"{BASE}/{lang}/blog/{p['id']}/", "inLanguage": lang,
                   "author": {"@type": "Person", "name": "Omar Badr", "url": BASE + "/"},
                   "image": BASE + "/assets/og-image.png"},
-                 crumbs(lang, "blog", u["blog"], p["title"][lang])]})
+                 crumbs(lang, "blog", u["blog"], p["title"][lang])]}, kicker=u["blog"])
     # service pages
     for s in services:
         outs = "".join(f"<li>{esc(o)}</li>" for o in s["outcomes"][lang])
-        body = (f'<h1>{esc(s["title"][lang])}</h1><p class="lead">{esc(s["desc"][lang])}</p>'
+        body = (''
                 f'<h2>{u["outcomes"]}</h2><ul>{outs}</ul>')
         page(lang, f"/{lang}/services/{s['id']}/", s["title"][lang], s["desc"][lang], body,
              {"@context": "https://schema.org", "@graph": [
                  {"@type": "Service", "name": s["title"][lang], "description": s["desc"][lang],
                   "url": f"{BASE}/{lang}/services/{s['id']}/",
                   "provider": {"@type": "Person", "name": "Omar Badr", "url": BASE + "/"}},
-                 crumbs(lang, "services", u["services"], s["title"][lang])]}, "0.9")
+                 crumbs(lang, "services", u["services"], s["title"][lang])]}, "0.9", kicker=u["services"])
 
 # sitemap with hreflang alternates
 def alt_links(path):
