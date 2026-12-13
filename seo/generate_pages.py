@@ -149,9 +149,9 @@ img{max-width:100%;height:auto;border-radius:14px}
 
 # Analytics: set GA_ID to the GA4 Measurement ID (G-XXXXXXXXXX) to activate.
 # Until then nothing loads and click events are no-ops.
-GA_ID = ""
+GA_ID = "G-XYLL4DCWZ6"
 ANALYTICS = """<script>
-const GA_ID='""" + '""' + """';
+const GA_ID='""" + GA_ID + """';
 window.dataLayer=window.dataLayer||[];
 if(GA_ID){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
  function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config',GA_ID);}
