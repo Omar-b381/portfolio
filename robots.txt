@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /preview-chat/
 
 Sitemap: https://omarbuilds.tech/sitemap.xml
 
