@@ -72,7 +72,7 @@ img{max-width:100%;height:auto;border-radius:14px}
 <header><div class="wrap"><div class="nav">
 <a class="logo" href="/">Omar Badr<sup>®</sup></a>
 <nav>
-<a href="/en/services/">Services</a><a href="/en/projects/">Projects</a><a href="/en/blog/">Blog</a><a class="lang" href="/ar/blog/sql-window-functions-guide/">العربية</a><a class="btn sm" href="https://calendly.com/omar-work381/30min">Book a 20-minute intro call</a>
+<a href="/en/services/">Services</a><a href="/en/projects/">Projects</a><a href="/en/blog/">Blog</a><a class="lang" href="/ar/blog/sql-window-functions-guide/">العربية</a><a class="btn sm" href="https://calendly.com/omar-work381/30min">Book a discovery call</a>
 </nav>
 </div></div></header>
 <div class="wrap">
@@ -114,7 +114,7 @@ SELECT
     *,
     LAG(MonthlyTotal) OVER (ORDER BY SalesMonth) AS PrevMonthSales
 FROM MonthlySales;</code></pre><h3>3. Pay Attention to the Window Frame</h3><p>For cumulative calculations like running totals, be precise with your window frame definition. The default frame might not always give you the intended result. Explicitly use <code>ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW</code> to ensure the running total is calculated correctly.</p><h3>4. Use Indexes</h3><p>The performance of window functions depends heavily on the speed of sorting the data. Ensure that you have indexes on the columns used in your <code>PARTITION BY</code> and <code>ORDER BY</code> clauses to achieve the best performance.</p><hr><h2>Conclusion</h2><p>SQL Window Functions represent a paradigm shift from traditional aggregate functions. They grant you the ability to perform complex analyses and comparisons within datasets while preserving the detail of each row. Mastering these functions, especially when combined with CTEs, is an essential and advanced skill that distinguishes a professional data analyst and opens the door to deeper, more accurate insights.</p><h2>More articles</h2><ul><li><a href="/en/blog/ecommerce-growth/">5 Ways Data Analysis Can Boost E-commerce Profits</a></li><li><a href="/en/blog/heart-disease-prediction/">Simplified: How Does a Heart Disease Prediction Model Work?</a></li><li><a href="/en/blog/python-humanize-package/">Simplified: How to Use the Humanize Library in Python</a></li><li><a href="/en/blog/mysql-query-mechanics/">A Comprehensive Guide to Building SQL Queries in MySQL</a></li></ul></article>
-<div class="cta"><h2>Want a system that works for you?</h2><p>Book a 20-minute intro call and let's talk about your work and what is worth automating.</p><a class="btn" href="https://calendly.com/omar-work381/30min">Book a 20-minute intro call</a></div>
+<div class="cta"><h2>Want a system that works for you?</h2><p>Book a discovery call and let's talk about your work and what is worth automating.</p><a class="btn" href="https://calendly.com/omar-work381/30min">Book a discovery call</a></div>
 </main>
 <footer>© 2026 Omar Badr — Automation · <a href="https://omarbuilds.tech/">omarbuilds.tech</a></footer>
 </div>

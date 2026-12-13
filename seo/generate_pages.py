@@ -61,20 +61,20 @@ services = [AUTOMATION_SERVICE] + DATA["translations"]["services"]["items"]
 
 UI = {
  "ar": {"dir": "rtl", "home": "الرئيسية", "projects": "المشاريع", "blog": "المدونة", "services": "الخدمات",
-        "contact": "تواصل معي", "cta": "احجز مكالمة تعارف 20 دقيقة", "other": "English",
+        "contact": "تواصل معي", "cta": "احجز مكالمة اكتشاف", "other": "English",
         "projects_h": "مشاريع عمر بدر", "projects_d": "مشاريع أتمتة ذكاء اصطناعي وتحليل بيانات وتعلم آلة — أنظمة حقيقية شغالة ودراسات حالة كاملة.",
         "blog_h": "مدونة البيانات والذكاء الاصطناعي", "blog_d": "مقالات وشروحات تقنية مبسطة في تحليل البيانات وSQL وتعلم الآلة.",
         "services_h": "خدمات عمر بدر", "services_d": "أتمتة ذكاء اصطناعي أولًا، وبعدها تحليل البيانات ولوحات Power BI ونماذج تعلم الآلة.",
         "more": "اقرأ المزيد", "related_p": "مشاريع تانية", "related_b": "مقالات تانية",
-        "cta_h": "عايز نظام يشتغل عنك؟", "cta_p": "احجز مكالمة تعارف 20 دقيقة ونتكلم عن شغلك وإيه اللي يستاهل يتأتمت.",
+        "cta_h": "عايز نظام يشتغل عنك؟", "cta_p": "احجز مكالمة اكتشاف ونتكلم عن شغلك وإيه اللي يستاهل يتأتمت.",
         "outcomes": "اللي هتستلمه", "brand": "عمر بدر — أتمتة", "tagline": "ذكاء اصطناعي يشتغل عنك"},
  "en": {"dir": "ltr", "home": "Home", "projects": "Projects", "blog": "Blog", "services": "Services",
-        "contact": "Contact", "cta": "Book a 20-minute intro call", "other": "العربية",
+        "contact": "Contact", "cta": "Book a discovery call", "other": "العربية",
         "projects_h": "Omar Badr Projects", "projects_d": "AI automation, data analysis and machine learning projects — real running systems and full case studies.",
         "blog_h": "Data & AI Blog", "blog_d": "Practical articles and tutorials on data analysis, SQL and machine learning.",
         "services_h": "Omar Badr Services", "services_d": "AI automation first, then data analysis, Power BI dashboards and machine learning models.",
         "more": "Read more", "related_p": "More projects", "related_b": "More articles",
-        "cta_h": "Want a system that works for you?", "cta_p": "Book a 20-minute intro call and let's talk about your work and what is worth automating.",
+        "cta_h": "Want a system that works for you?", "cta_p": "Book a discovery call and let's talk about your work and what is worth automating.",
         "outcomes": "What you get", "brand": "Omar Badr — Automation", "tagline": "AI that works for you"},
 }
 

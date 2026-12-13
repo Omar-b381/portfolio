@@ -72,7 +72,7 @@ img{max-width:100%;height:auto;border-radius:14px}
 <header><div class="wrap"><div class="nav">
 <a class="logo" href="/">Omar Badr<sup>®</sup></a>
 <nav>
-<a href="/ar/services/">الخدمات</a><a href="/ar/projects/">المشاريع</a><a href="/ar/blog/">المدونة</a><a class="lang" href="/en/blog/postgresql-window-functions-deep-dive/">English</a><a class="btn sm" href="https://calendly.com/omar-work381/30min">احجز مكالمة تعارف 20 دقيقة</a>
+<a href="/ar/services/">الخدمات</a><a href="/ar/projects/">المشاريع</a><a href="/ar/blog/">المدونة</a><a class="lang" href="/en/blog/postgresql-window-functions-deep-dive/">English</a><a class="btn sm" href="https://calendly.com/omar-work381/30min">احجز مكالمة اكتشاف</a>
 </nav>
 </div></div></header>
 <div class="wrap">
@@ -131,7 +131,7 @@ SELECT
   AVG(Medals) OVER (ORDER BY Year ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS Moving_Avg,
   SUM(Medals) OVER (ORDER BY Year ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS Moving_Sum
 FROM US_Medals;</code></pre><p><strong>النتيجة:</strong></p><table class="data-table"><thead><tr><th>Year</th><th>Medals</th><th>Moving_Avg</th><th>Moving_Sum</th></tr></thead><tbody><tr><td>1984</td><td>168</td><td>168.00</td><td>168</td></tr><tr><td>1988</td><td>77</td><td>122.50</td><td>245</td></tr><tr><td>1992</td><td>89</td><td>111.33</td><td>334</td></tr><tr><td>1996</td><td>160</td><td>108.67</td><td>326</td></tr><tr><td>2000</td><td>130</td><td>126.33</td><td>379</td></tr><tr><td>2004</td><td>116</td><td>135.33</td><td>406</td></tr><tr><td>2008</td><td>125</td><td>123.67</td><td>371</td></tr><tr><td>2012</td><td>147</td><td>129.33</td><td>388</td></tr></tbody></table><hr><h2>5. الفرق بين ROWS و RANGE</h2><ul><li><code>ROWS BETWEEN</code>: يعتبر كل صف منفصل بغض النظر عن القيم المتكررة (أكثر استخدامًا ودقة).</li><li><code>RANGE BETWEEN</code>: يعامل الصفوف ذات القيم المكررة في عمود الترتيب ككيان واحد.</li></ul><hr><h2>خلاصة</h2><p>دوال النوافذ في PostgreSQL توفر طرقًا قوية ومرنة لتحليل البيانات ضمن مجموعات وصفوف ذات صلة، مما يسهل إجراء تحليلات معقدة مثل الترشيح التراكمي، التصنيف، وتحليل الاتجاهات بسهولة عالية. استخدام هذه الدوال يسمح لمحللي البيانات والمطورين بتحقيق استغلال متميز لبياناتهم.</p><h2>مقالات تانية</h2><ul><li><a href="/ar/blog/ecommerce-growth/">5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية</a></li><li><a href="/ar/blog/heart-disease-prediction/">شرح مبسط: كيف يعمل نموذج التنبؤ بأمراض القلب؟</a></li><li><a href="/ar/blog/python-humanize-package/">شرح مبسط: كيف تستخدم مكتبة Humanize في بايثون؟</a></li><li><a href="/ar/blog/mysql-query-mechanics/">دليل شامل لبناء استعلامات SQL في MySQL</a></li></ul></article>
-<div class="cta"><h2>عايز نظام يشتغل عنك؟</h2><p>احجز مكالمة تعارف 20 دقيقة ونتكلم عن شغلك وإيه اللي يستاهل يتأتمت.</p><a class="btn" href="https://calendly.com/omar-work381/30min">احجز مكالمة تعارف 20 دقيقة</a></div>
+<div class="cta"><h2>عايز نظام يشتغل عنك؟</h2><p>احجز مكالمة اكتشاف ونتكلم عن شغلك وإيه اللي يستاهل يتأتمت.</p><a class="btn" href="https://calendly.com/omar-work381/30min">احجز مكالمة اكتشاف</a></div>
 </main>
 <footer>© 2026 عمر بدر — أتمتة · <a href="https://omarbuilds.tech/">omarbuilds.tech</a></footer>
 </div>

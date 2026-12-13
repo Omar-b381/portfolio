@@ -72,7 +72,7 @@ img{max-width:100%;height:auto;border-radius:14px}
 <header><div class="wrap"><div class="nav">
 <a class="logo" href="/">Omar Badr<sup>®</sup></a>
 <nav>
-<a href="/en/services/">Services</a><a href="/en/projects/">Projects</a><a href="/en/blog/">Blog</a><a class="lang" href="/ar/blog/sql-over-clause-guide/">العربية</a><a class="btn sm" href="https://calendly.com/omar-work381/30min">Book a 20-minute intro call</a>
+<a href="/en/services/">Services</a><a href="/en/projects/">Projects</a><a href="/en/blog/">Blog</a><a class="lang" href="/ar/blog/sql-over-clause-guide/">العربية</a><a class="btn sm" href="https://calendly.com/omar-work381/30min">Book a discovery call</a>
 </nav>
 </div></div></header>
 <div class="wrap">
@@ -120,7 +120,7 @@ SELECT
   Country, Medals,
   NTILE(3) OVER (ORDER BY Medals DESC) AS Third
 FROM Country_Medals;</code></pre><p>Here, countries are classified into three tiers (top third, middle third, and bottom third) based on the total number of medals they have won.</p><hr><h2>Conclusion</h2><p>The <strong>OVER()</strong> clause is the key to unlocking analytical window functions in SQL. It allows you to apply complex functions to a specific "window" of data without needing to aggregate the rows, opening the door to advanced analytics within a single query.</p><p>Its capabilities include:</p><ul><li>Ranking and ordering rows (<code>ROW_NUMBER</code>, <code>RANK</code>).</li><li>Accessing data from other rows (<code>LEAD</code>, <code>LAG</code>).</li><li>Calculating cumulative and aggregate values (<code>SUM() OVER (...)</code>).</li><li>Dividing data into equal groups (<code>NTILE</code>).</li></ul><p>These practical examples demonstrate the power and precision of window functions, making them an indispensable skill for advanced database analysis.</p><h2>More articles</h2><ul><li><a href="/en/blog/ecommerce-growth/">5 Ways Data Analysis Can Boost E-commerce Profits</a></li><li><a href="/en/blog/heart-disease-prediction/">Simplified: How Does a Heart Disease Prediction Model Work?</a></li><li><a href="/en/blog/python-humanize-package/">Simplified: How to Use the Humanize Library in Python</a></li><li><a href="/en/blog/mysql-query-mechanics/">A Comprehensive Guide to Building SQL Queries in MySQL</a></li></ul></article>
-<div class="cta"><h2>Want a system that works for you?</h2><p>Book a 20-minute intro call and let's talk about your work and what is worth automating.</p><a class="btn" href="https://calendly.com/omar-work381/30min">Book a 20-minute intro call</a></div>
+<div class="cta"><h2>Want a system that works for you?</h2><p>Book a discovery call and let's talk about your work and what is worth automating.</p><a class="btn" href="https://calendly.com/omar-work381/30min">Book a discovery call</a></div>
 </main>
 <footer>© 2026 Omar Badr — Automation · <a href="https://omarbuilds.tech/">omarbuilds.tech</a></footer>
 </div>
