@@ -17,13 +17,13 @@ DATA = json.loads((ROOT / "seo" / "site-data.json").read_text(encoding="utf-8"))
 EXTRA_PROJECTS = [
     {"id": "ai-sales-agent",
      "title": {"ar": "وكيل مبيعات ذكاء اصطناعي لماسنجر وإنستجرام", "en": "AI Sales Agent for Messenger & Instagram"},
-     "description": {"ar": "وكيل مبيعات بيرد على عملاء ماسنجر وإنستجرام بالعربي المصري، بيأهل العميل، ومبيقولش أسعار غير معتمدة، وبيحوّل لإنسان وقت اللزوم — ورك فلو n8n من 59 عنصر شغال فعليًا.",
-                     "en": "A sales agent that replies to Messenger and Instagram customers in Egyptian Arabic, qualifies leads, never quotes unapproved prices, and hands off to a human when needed — a live 59-node n8n workflow."},
+     "description": {"ar": "وكيل مبيعات بيرد على عملاء ماسنجر وإنستجرام بالعربي المصري، بيأهل العميل، ومبيقولش أسعار غير معتمدة، وبيحوّل لإنسان وقت اللزوم — ورك فلو n8n من 56 عقدة شغال فعليًا.",
+                     "en": "A sales agent that replies to Messenger and Instagram customers in Egyptian Arabic, qualifies leads, never quotes unapproved prices, and hands off to a human when needed — a live 56-node n8n workflow."},
      "tags": {"ar": ["n8n", "شات بوت", "أتمتة مبيعات"], "en": ["n8n", "Chatbot", "Sales Automation"]},
      "details": {"ar": {"subtitle": "رد فوري وتأهيل عملاء على مدار الساعة، بحدود واضحة وتصعيد لإنسان.",
-                        "content": "<h2>المشكلة</h2><p>رسائل العملاء بتوصل في أي وقت، والرد المتأخر بيضيّع مبيعات. وفي نفس الوقت، بوت يقول سعر غلط أو يوعد بحاجة مش موجودة أخطر من التأخير.</p><h2>الحل</h2><p>ورك فلو n8n من 59 عنصر بيستقبل رسائل ماسنجر وإنستجرام، وبيرد بالعربي المصري من قاعدة معرفة معتمدة، وبيأهل العميل بأسئلة قصيرة، وبيسجل النتيجة، وبيبعت تنبيه تيليجرام. الأسعار غير المعتمدة ممنوعة في التعليمات، وأي طلب خصم أو حالة حساسة بتتصعّد لإنسان فورًا.</p><h2>النتيجة</h2><p>رد فوري وتأهيل منظم من غير ما العميل يحس إنه بيكلم روبوت، ومن غير وعود أو أسعار مخترعة.</p>"},
+                        "content": "<h2>المشكلة</h2><p>رسائل العملاء بتوصل في أي وقت، والرد المتأخر بيضيّع مبيعات. وفي نفس الوقت، بوت يقول سعر غلط أو يوعد بحاجة مش موجودة أخطر من التأخير.</p><h2>الحل</h2><p>ورك فلو n8n من 56 عقدة بيستقبل رسائل ماسنجر وإنستجرام، وبيرد بالعربي المصري من قاعدة معرفة معتمدة، وبيأهل العميل بأسئلة قصيرة، وبيسجل النتيجة، وبيبعت تنبيه تيليجرام. الأسعار غير المعتمدة ممنوعة في التعليمات، وأي طلب خصم أو حالة حساسة بتتصعّد لإنسان فورًا.</p><h2>النتيجة</h2><p>رد طبيعي بالمصري، ويحوّلك لما يلزم — من غير وعود أو أسعار مخترعة.</p>"},
                  "en": {"subtitle": "Instant replies and lead qualification around the clock, with clear limits and human handoff.",
-                        "content": "<h2>The problem</h2><p>Customer messages arrive at any hour, and slow replies lose sales. At the same time, a bot quoting a wrong price or promising something that does not exist is worse than a delay.</p><h2>The solution</h2><p>A 59-node n8n workflow receives Messenger and Instagram messages, replies in Egyptian Arabic from an approved knowledge base, qualifies the lead with short questions, logs the outcome, and sends a Telegram alert. Unapproved prices are banned in its instructions, and any discount request or sensitive case escalates to a human immediately.</p><h2>The result</h2><p>Instant replies and structured qualification, with no invented prices or promises.</p>"}}},
+                        "content": "<h2>The problem</h2><p>Customer messages arrive at any hour, and slow replies lose sales. At the same time, a bot quoting a wrong price or promising something that does not exist is worse than a delay.</p><h2>The solution</h2><p>A 56-node n8n workflow receives Messenger and Instagram messages, replies in Egyptian Arabic from an approved knowledge base, qualifies the lead with short questions, logs the outcome, and sends a Telegram alert. Unapproved prices are banned in its instructions, and any discount request or sensitive case escalates to a human immediately.</p><h2>The result</h2><p>Instant replies and structured qualification, with no invented prices or promises.</p>"}}},
     {"id": "auto-publisher",
      "title": {"ar": "نظام نشر تلقائي لفيسبوك وإنستجرام", "en": "Automated Publishing for Facebook & Instagram"},
      "description": {"ar": "جدول نشر في Google Sheets بيتنفذ لوحده: فحص كل 5 دقائق، إيميل موافقة فيه 10 دقائق لإيقاف أي بوست، نشر على فيسبوك وإنستجرام، وتنبيه تيليجرام — ورك فلو n8n من 49 عنصر شغال فعليًا.",
@@ -123,6 +123,22 @@ article p,article li{color:var(--muted)}article strong{color:#fff}
 figure.workflow{margin:26px 0;background:rgba(255,255,255,.96);border:1px solid rgba(45,212,191,.35);border-radius:18px;padding:14px}
 figure.workflow img{width:100%;border-radius:10px}
 figure.workflow figcaption{color:#33475f;font-size:14.5px;font-weight:700;text-align:center;padding-top:10px}
+figure.workflow a{display:block;cursor:zoom-in}
+figure.workflow .hint{color:#0E9594;font-size:13.5px}
+.flowstrip{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:22px 0 4px}
+.flowstrip .fpill{background:linear-gradient(160deg,rgba(45,212,191,.16),rgba(16,36,62,.7));border:1px solid rgba(45,212,191,.4);color:#fff;font-weight:800;font-size:15px;border-radius:999px;padding:6px 18px;backdrop-filter:blur(8px)}
+.flowstrip .farrow{color:var(--orange);font-weight:900;font-size:17px}
+.scopes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:26px 0 8px}
+.scope{background:linear-gradient(160deg,rgba(255,255,255,.05),var(--glass));border:1px solid var(--line);border-radius:20px;padding:26px;backdrop-filter:blur(10px);position:relative}
+.scope.core{border-color:rgba(45,212,191,.55);box-shadow:0 22px 50px rgba(0,0,0,.45),0 0 34px rgba(14,149,148,.18)}
+.scope .badge{position:absolute;top:-13px;inset-inline-start:22px;background:var(--teal);color:#fff;font-weight:800;font-size:13px;border-radius:999px;padding:2px 14px}
+.scope h3{margin:4px 0 8px;font-size:21px}
+.scope p{color:var(--muted);font-size:15.5px;margin:0 0 14px}
+.scope ul{margin:0;padding:0;list-style:none}
+.scope li{color:var(--muted);padding-inline-start:24px;position:relative;margin:8px 0;font-size:15.5px}
+.scope li::before{content:'✓';position:absolute;inset-inline-start:0;color:var(--teal-l);font-weight:900}
+.scope-cta{text-align:center;margin:26px 0 6px}
+@media (max-width:860px){.scopes{grid-template-columns:1fr}}
 table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid var(--line);padding:8px 10px;color:var(--muted)}
 code{background:rgba(14,149,148,.16);color:var(--teal-l);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
 pre{background:rgba(3,8,16,.8);border:1px solid var(--line);color:#dbe7f5;padding:16px;border-radius:12px;overflow-x:auto;direction:ltr;text-align:left}
@@ -143,6 +159,41 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-track]');
 </script>"""
 WA_LINKS = {"ar": "https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA", "en": "https://wa.me/201220224039?text=Hi%20Omar%2C%20I%27d%20like%20to%20know%20more%20about%20the%20AI%20sales%20agent"}
 WA_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg>'
+
+
+SCOPES = {
+ "ar": ("نطاقات الشغل", "النطاق الأساسي", [
+   ("رد على الرسائل", "رد فوري بالمصري على ماسنجر وإنستجرام.",
+    ["رد فوري بالمصري من قاعدة معرفة معتمدة", "حدود أسعار ووعود واضحة — مفيش اختراع", "تصعيد لإنسان في الحالات الحساسة"]),
+   ("رد وتأهيل", "كل اللي فات، زائد تأهيل وتسجيل.",
+    ["كل نطاق الرد على الرسائل", "أسئلة تأهيل قصيرة للعميل", "تسجيل النتيجة في شيت أو CRM", "تنبيهات فورية للحالات المهمة"]),
+   ("نظام كامل بالمتابعة", "النظام كامل، من أول رسالة لحد المتابعة.",
+    ["كل نطاق الرد والتأهيل", "متابعة تلقائية للعملاء اللي مردّوش", "تقارير دورية عن المحادثات والتحويل", "تحسين مستمر لقاعدة المعرفة والردود"])]),
+ "en": ("Engagement scopes", "Core scope", [
+   ("Reply to messages", "Instant replies in Egyptian Arabic on Messenger and Instagram.",
+    ["Instant Egyptian-Arabic replies from an approved knowledge base", "Clear price and promise limits — nothing invented", "Human escalation for sensitive cases"]),
+   ("Reply & qualify", "Everything above, plus qualification and logging.",
+    ["Everything in Reply to messages", "Short qualification questions for each lead", "Outcomes logged to a sheet or CRM", "Instant alerts for important cases"]),
+   ("Full system with follow-up", "The complete system, from first message to follow-up.",
+    ["Everything in Reply & qualify", "Automatic follow-up with leads who went quiet", "Regular reports on conversations and conversion", "Continuous improvement of the knowledge base and replies"])]),
+}
+
+def scopes_html(lang):
+    title, badge, cards = SCOPES[lang]
+    out = []
+    for i, (h, p, items) in enumerate(cards):
+        core = i == 1
+        lis = "".join(f"<li>{esc(x)}</li>" for x in items)
+        out.append(f'<div class="scope{" core" if core else ""}">'
+                   + (f'<span class="badge">{esc(badge)}</span>' if core else "")
+                   + f"<h3>{esc(h)}</h3><p>{esc(p)}</p><ul>{lis}</ul></div>")
+    u = UI[lang]
+    return (f"<h2>{esc(title)}</h2>"
+            f'<div class="scopes">{"".join(out)}</div>'
+            f'<div class="scope-cta"><a class="btn" data-track="book_call_click" '
+            f'href="https://calendly.com/omar-work381/30min">{u["cta"]}</a>'
+            f'<a class="btn wa" data-track="whatsapp_click" href="{WA_LINKS[lang]}" '
+            f'target="_blank" rel="noopener">{WA_ICON}{u["wa"]}</a></div>')
 
 urls = []  # (path, priority)
 
@@ -274,23 +325,23 @@ LISTING_PROJECTS = [
 LISTING_UI = {
  "ar": dict(eyebrow="البورتفوليو", h1='شغل حقيقي، <span class="grad">أنظمة شغالة.</span>',
    lead="11 مشروع بين أتمتة ذكاء اصطناعي وتحليل بيانات وتعلم آلة وجمع بيانات — أنظمة حقيقية شغالة فعليًا، ودراسات حالة كاملة لكل مشروع.",
-   proof=[("11","مشروع منشور وموثّق"),("59","عنصر في ورك فلو وكيل المبيعات"),("49","عنصر في ورك فلو الناشر التلقائي")],
-   featured="المشروع الرائد", case="دراسة الحالة", allwork="كل المشاريع", metric="عنصر n8n شغال فعليًا",
+   proof=[("11","مشروع منشور وموثّق"),("56","عقدة في ورك فلو وكيل المبيعات"),("49","عنصر في ورك فلو الناشر التلقائي")],
+   featured="المشروع الرائد", case="دراسة الحالة", allwork="كل المشاريع", metric="عقدة n8n شغالة فعليًا",
    cats=[("all","الكل"),("automation","أتمتة"),("data","تحليل بيانات"),("ml","تعلم آلة"),("scraping","جمع بيانات")],
    catlabel={"automation":"أتمتة ذكاء اصطناعي","data":"تحليل بيانات","ml":"تعلم آلة","scraping":"جمع بيانات"},
    psr=[("المشكلة","رسائل العملاء بتوصل في أي وقت، والرد المتأخر بيضيّع مبيعات — وبوت يقول سعر غلط أخطر من التأخير."),
-        ("النظام","ورك فلو n8n من 59 عنصر بيرد بالعربي المصري من قاعدة معرفة معتمدة وبيأهل العميل بأسئلة قصيرة."),
+        ("النظام","ورك فلو n8n من 56 عقدة بيرد بالعربي المصري من قاعدة معرفة معتمدة وبيأهل العميل بأسئلة قصيرة."),
         ("النتيجة","رد فوري وتأهيل منظم، من غير أسعار أو وعود مخترعة، وتصعيد لإنسان في الحالات الحساسة.")],
    layers=[("LAYER 01","Messenger + Instagram","رسائل العملاء بتوصل هنا"),("LAYER 02","وكيل مبيعات بالعربي المصري","بيرد، يأهل العميل، ومبيقولش أسعار غير معتمدة"),("LAYER 03","نقطة مراجعة بشرية","تصعيد لإنسان وقت اللزوم — إنت دايمًا في الصورة")],
    live="نظام شغال فعليًا — وكيل المبيعات"),
  "en": dict(eyebrow="Portfolio", h1='Real work. <span class="grad">Live systems.</span>',
    lead="11 projects across AI automation, data analysis, machine learning and web scraping — real systems running in production, each with a full case study.",
-   proof=[("11","published, documented projects"),("59","nodes in the sales-agent workflow"),("49","nodes in the auto-publisher workflow")],
+   proof=[("11","published, documented projects"),("56","nodes in the sales-agent workflow"),("49","nodes in the auto-publisher workflow")],
    featured="Flagship project", case="Case study", allwork="All projects", metric="live n8n nodes",
    cats=[("all","All"),("automation","Automation"),("data","Data Analysis"),("ml","Machine Learning"),("scraping","Scraping")],
    catlabel={"automation":"AI Automation","data":"Data Analysis","ml":"Machine Learning","scraping":"Web Scraping"},
    psr=[("The problem","Customer messages arrive at any hour and slow replies lose sales — while a bot quoting a wrong price is worse than a delay."),
-        ("The system","A 59-node n8n workflow replies in Egyptian Arabic from an approved knowledge base and qualifies leads with short questions."),
+        ("The system","A 56-node n8n workflow replies in Egyptian Arabic from an approved knowledge base and qualifies leads with short questions."),
         ("The result","Instant replies and structured qualification, no invented prices or promises, human escalation for sensitive cases.")],
    layers=[("LAYER 01","Messenger + Instagram","Customer messages land here"),("LAYER 02","Sales agent in Egyptian Arabic","Replies, qualifies, never quotes unapproved prices"),("LAYER 03","Human checkpoint","Escalates to a human when needed — you stay in the loop")],
    live="A live system — the sales agent"),
@@ -418,7 +469,7 @@ def projects_listing(lang):
             f'<div class="sec-label">{u["featured"]}</div>'
             f'<section class="flagship" data-cat="automation"><div>'
             f'<span class="cat">{u["catlabel"]["automation"]}</span><h2>{esc(ftitle)}</h2>'
-            f'<div class="metric"><b>59<i>.</i></b><span>{u["metric"]}</span></div>'
+            f'<div class="metric"><b>56<i>.</i></b><span>{u["metric"]}</span></div>'
             f'<ul class="psr">{psr}</ul>{listing_tags(flag[6])}'
             f'<a class="btn" href="/{lang}/projects/ai-sales-agent/">{u["case"]} <span class="arrow">→</span></a></div>'
             f'<div class="layers"><div class="live">{u["live"]}</div>{layers}</div></section>'
@@ -456,14 +507,22 @@ for lang in ("ar", "en"):
         rel_items = [q for q in projects if q["id"] != p["id"]][:4]
         rel = "".join(f'<li><a href="/{lang}/projects/{q["id"]}/">{esc(q["title"][lang])}</a></li>' for q in rel_items)
         wf = {"ai-sales-agent": ("/assets/ai-sales-agent-workflow.png",
-                                 "مخطط ورك فلو وكيل المبيعات الحقيقي في n8n — 59 عنصر" if lang == "ar" else "The real n8n workflow behind the sales agent — 59 nodes"),
+                                 "مخطط ورك فلو وكيل المبيعات الحقيقي في n8n — 56 عقدة" if lang == "ar" else "The real n8n workflow behind the sales agent — 56 nodes",
+                                 ["رسالة", "الوكيل يرد", "تسجيل", "تحويل لإنسان"] if lang == "ar" else ["Message", "Agent replies", "Logged", "Human handoff"]),
               "auto-publisher": ("/assets/auto-publisher-workflow.png",
-                                 "مخطط ورك فلو نظام النشر التلقائي الحقيقي في n8n — 49 عنصر" if lang == "ar" else "The real n8n workflow behind the auto-publisher — 49 nodes")}
+                                 "مخطط ورك فلو نظام النشر التلقائي الحقيقي في n8n — 49 عنصر" if lang == "ar" else "The real n8n workflow behind the auto-publisher — 49 nodes",
+                                 ["جدول", "فحص", "موافقة بشرية", "نشر"] if lang == "ar" else ["Sheet", "Check", "Human approval", "Publish"])}
         wf_html = ""
         if p["id"] in wf:
-            src, cap = wf[p["id"]]
-            wf_html = (f'<figure class="workflow"><img src="{src}" alt="{esc(cap)}" loading="lazy">'
-                       f'<figcaption>{esc(cap)}</figcaption></figure>')
+            src, cap, steps = wf[p["id"]]
+            arrow = "←" if lang == "ar" else "→"
+            strip = f'<span class="farrow" aria-hidden="true">{arrow}</span>'.join(
+                f'<span class="fpill">{esc(st)}</span>' for st in steps)
+            hint = "دوس على الصورة لعرضها بالحجم الكامل" if lang == "ar" else "Click to view full size"
+            wf_html = (f'<div class="flowstrip">{strip}</div>'
+                       f'<figure class="workflow"><a href="{src}" target="_blank" rel="noopener">'
+                       f'<img src="{src}" alt="{esc(cap)}" loading="lazy"></a>'
+                       f'<figcaption>{esc(cap)}<br><span class="hint">{hint}</span></figcaption></figure>')
         body = (f'<p class="lead">{esc(det.get("subtitle") or p["description"][lang])}</p>'
                 f'<p>{chips(p["tags"][lang] if isinstance(p["tags"], dict) else p["tags"])}</p>'
                 f'{wf_html}'
@@ -492,7 +551,8 @@ for lang in ("ar", "en"):
     for s in services:
         outs = "".join(f"<li>{esc(o)}</li>" for o in s["outcomes"][lang])
         body = (''
-                f'<h2>{u["outcomes"]}</h2><ul>{outs}</ul>')
+                f'<h2>{u["outcomes"]}</h2><ul>{outs}</ul>'
+                + (scopes_html(lang) if s["id"] == "ai-automation" else ""))
         page(lang, f"/{lang}/services/{s['id']}/", s["title"][lang], s["desc"][lang], body,
              {"@context": "https://schema.org", "@graph": [
                  {"@type": "Service", "name": s["title"][lang], "description": s["desc"][lang],

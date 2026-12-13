@@ -135,6 +135,20 @@ h2{font-size:clamp(30px,4vw,44px);font-weight:900;color:#fff;line-height:1.3}
 .step b.num{color:var(--orange);font-size:15px;font-weight:900}
 .step h3{font-size:20px;font-weight:800;margin:6px 0 8px;color:#fff}
 .step p{color:var(--muted);font-size:15px}
+
+/* scopes */
+.scopes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.scope{background:linear-gradient(155deg,rgba(32,64,102,.42),rgba(10,24,42,.6));border:1px solid var(--line);border-radius:20px;padding:32px 28px;position:relative;backdrop-filter:blur(10px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.scope:hover{transform:translateY(-4px);border-color:rgba(45,212,191,.5)}
+.scope.core{border-color:rgba(45,212,191,.6);box-shadow:0 24px 56px rgba(0,0,0,.45),0 0 38px rgba(14,149,148,.2)}
+.scope .badge{position:absolute;top:-14px;inset-inline-start:26px;background:var(--teal);color:#fff;font-weight:800;font-size:13.5px;border-radius:999px;padding:3px 16px;box-shadow:0 8px 22px rgba(14,149,148,.4)}
+.scope h3{font-size:23px;font-weight:900;color:#fff;margin-bottom:8px}
+.scope>p{color:var(--muted);margin-bottom:18px}
+.scope ul{list-style:none;display:grid;gap:10px}
+.scope li{color:var(--muted);padding-inline-start:26px;position:relative}
+.scope li::before{content:'✓';position:absolute;inset-inline-start:0;color:var(--teal-l);font-weight:900}
+.scope-cta{margin-top:36px;text-align:center}
+@media(max-width:900px){.scopes{grid-template-columns:1fr}}
 /* testimonials */
 .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .quote{background:linear-gradient(155deg,rgba(32,64,102,.42),rgba(10,24,42,.6));border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:18px;backdrop-filter:blur(10px)}
@@ -240,11 +254,11 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-track]');
     <div class="layer l2"><div><span class="num">LAYER 02</span><br><b data-i="sys_2t">Sales agent in Egyptian Arabic</b><small data-i="sys_2">Replies, qualifies, never quotes unapproved prices</small></div><span class="dot o"></span></div>
     <div class="layer l3"><div><span class="num">LAYER 03</span><br><b data-i="sys_3t">Human checkpoint</b><small data-i="sys_3">Escalates to a human when needed — you stay in the loop</small></div><span class="dot"></span></div>
    </div>
-   <p class="sysfoot" data-i="sys_foot">A 59-node n8n workflow, live on Messenger and Instagram.</p>
+   <p class="sysfoot" data-i="sys_foot">A 56-node n8n workflow, live on Messenger and Instagram.</p>
   </div>
  </div>
  <div class="proof">
-  <div><b>59<i>.</i></b><span data-i="proof_1">nodes in the sales-agent workflow</span></div>
+  <div><b>56<i>.</i></b><span data-i="proof_1">nodes in the sales-agent workflow</span></div>
   <div><b>49<i>.</i></b><span data-i="proof_2">nodes in the auto-publisher</span></div>
   <div><b>11<i>.</i></b><span data-i="proof_3">published, documented projects</span></div>
   <div><b>5<i>.</i></b><span data-i="proof_4">services: automation, dashboards, ML, scraping, analysis</span></div>
@@ -255,7 +269,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-track]');
  <div class="sechead reveal"><p class="kicker" data-i="work_kicker">SELECTED WORK</p><h2 data-i="work_h">Real systems, not promises</h2><p data-i="work_p">Every project below is built, running, and documented on its own page — problem, system, result.</p></div>
  <div class="work">
   <article class="case reveal"><span class="tag" data-i="c1_tag">AI AUTOMATION</span><h3 data-i="c1_h">Sales agent for Messenger &amp; Instagram</h3><p data-i="c1_p">An agent that replies in Egyptian Arabic, qualifies customers, and never invents prices.</p>
-   <div class="rows"><span><b data-i="lbl_problem">Problem:</b> <span data-i="c1_problem">Sales messages get lost outside working hours.</span></span><span><b data-i="lbl_system">System:</b> <span data-i="c1_system">A 59-node n8n workflow with clear limits and human escalation.</span></span><span><b data-i="lbl_result">Result:</b> <span data-i="c1_result">Instant replies and qualification before a human steps in.</span></span></div>
+   <div class="rows"><span><b data-i="lbl_problem">Problem:</b> <span data-i="c1_problem">Sales messages get lost outside working hours.</span></span><span><b data-i="lbl_system">System:</b> <span data-i="c1_system">A 56-node n8n workflow with clear limits and human escalation.</span></span><span><b data-i="lbl_result">Result:</b> <span data-i="c1_result">Instant replies and qualification before a human steps in.</span></span></div>
    <a class="more" href="https://omarbuilds.tech/en/projects/ai-sales-agent/" data-i="more">Read the case study →</a></article>
   <article class="case reveal"><span class="tag" data-i="c2_tag">PUBLISHING AUTOMATION</span><h3 data-i="c2_h">Auto-publisher for Facebook &amp; Instagram</h3><p data-i="c2_p">A Google Sheets schedule that publishes itself — and you keep the stop button.</p>
    <div class="rows"><span><b data-i="lbl_problem">Problem:</b> <span data-i="c2_problem">Daily manual posting eats time and gets forgotten.</span></span><span><b data-i="lbl_system">System:</b> <span data-i="c2_system">Checks every 5 minutes + a 10-minute approval email to stop any post + Telegram alerts.</span></span><span><b data-i="lbl_result">Result:</b> <span data-i="c2_result">Content goes out on time, with human review before publishing.</span></span></div>
@@ -289,6 +303,20 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-track]');
    <div class="step"><b class="num">03</b><h3 data-i="st3_h">Build &amp; test</h3><p data-i="st3_p">I build and test on real cases, with a human checkpoint before anything is sent or published.</p></div>
    <div class="step"><b class="num">04</b><h3 data-i="st4_h">Launch &amp; monitor</h3><p data-i="st4_p">The system runs, you get alerts, and every change is made on real data.</p></div>
   </div>
+ </div>
+</div></section>
+
+
+<section id="scopes" style="padding-top:0"><div class="wrap">
+ <div class="sechead reveal"><p class="kicker" data-i="sc_kicker">ENGAGEMENT SCOPES</p><h2 data-i="sc_h">Pick the scope that fits your business</h2><p data-i="sc_p">No ready-made packages and no published prices — the scope is set on the discovery call, based on your channels and volume.</p></div>
+ <div class="scopes">
+  <article class="scope reveal"><h3 data-i="sc1_h">Reply to messages</h3><p data-i="sc1_p">Instant replies in Egyptian Arabic on Messenger and Instagram.</p><ul><li data-i="sc1_a">Instant Egyptian-Arabic replies from an approved knowledge base</li><li data-i="sc1_b">Clear price and promise limits — nothing invented</li><li data-i="sc1_c">Human escalation for sensitive cases</li></ul></article>
+  <article class="scope core reveal"><span class="badge" data-i="sc_core">Core scope</span><h3 data-i="sc2_h">Reply & qualify</h3><p data-i="sc2_p">Everything above, plus qualification and logging.</p><ul><li data-i="sc2_a">Everything in Reply to messages</li><li data-i="sc2_b">Short qualification questions for each lead</li><li data-i="sc2_c">Outcomes logged to a sheet or CRM</li><li data-i="sc2_d">Instant alerts for important cases</li></ul></article>
+  <article class="scope reveal"><h3 data-i="sc3_h">Full system with follow-up</h3><p data-i="sc3_p">The complete system, from first message to follow-up.</p><ul><li data-i="sc3_a">Everything in Reply & qualify</li><li data-i="sc3_b">Automatic follow-up with leads who went quiet</li><li data-i="sc3_c">Regular reports on conversations and conversion</li><li data-i="sc3_d">Continuous improvement of the knowledge base and replies</li></ul></article>
+ </div>
+ <div class="ctas scope-cta reveal">
+  <a class="btn orange" data-track="book_call_click" href="https://calendly.com/omar-work381/30min" data-i="cta_call">Book a discovery call</a>
+  <a class="btn wa" data-track="whatsapp_click" href="https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" data-wa-ar="https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" data-wa-en="https://wa.me/201220224039?text=Hi%20Omar%2C%20I%27d%20like%20to%20know%20more%20about%20the%20AI%20sales%20agent" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg><span data-i="cta_wa">WhatsApp me</span></a>
  </div>
 </div></section>
 
@@ -346,12 +374,12 @@ ar:{nav_services:"الخدمات",nav_work:"المشاريع",nav_process:"طر�
 eyebrow:"عمر بدر — أتمتة ذكاء اصطناعي وتحليل بيانات",
 h1:"ذكاء اصطناعي<br><span class='hl'>يشتغل عنك.</span>",
 lead:"ببني أنظمة أتمتة ووكلاء ذكاء اصطناعي بيردّوا على عملائك، يأهّلوهم، وينشروا محتواك — بحدود واضحة، ونقطة مراجعة بشرية قبل أي خطوة حساسة.",
-sys_title:"نظام شغال فعليًا — وكيل المبيعات",sys_1:"رسائل العملاء بتوصل هنا",sys_2t:"وكيل مبيعات بالعربي المصري",sys_2:"بيرد، يأهّل العميل، ومبيقولش أسعار غير معتمدة",sys_3t:"نقطة مراجعة بشرية",sys_3:"تصعيد لإنسان وقت اللزوم — إنت دايمًا في الصورة",sys_foot:"ورك فلو n8n من 59 عنصر، شغال على ماسنجر وإنستجرام.",
-proof_1:"عنصر في ورك فلو وكيل المبيعات",proof_2:"عنصر في نظام النشر التلقائي",proof_3:"مشروع منشور وموثّق",proof_4:"خدمات: أتمتة، لوحات، تعلم آلة، جمع بيانات، تحليل",
+sys_title:"نظام شغال فعليًا — وكيل المبيعات",sys_1:"رسائل العملاء بتوصل هنا",sys_2t:"وكيل مبيعات بالعربي المصري",sys_2:"بيرد، يأهّل العميل، ومبيقولش أسعار غير معتمدة",sys_3t:"نقطة مراجعة بشرية",sys_3:"تصعيد لإنسان وقت اللزوم — إنت دايمًا في الصورة",sys_foot:"ورك فلو n8n من 56 عقدة، شغال على ماسنجر وإنستجرام.",
+proof_1:"عقدة في ورك فلو وكيل المبيعات",proof_2:"عنصر في نظام النشر التلقائي",proof_3:"مشروع منشور وموثّق",proof_4:"خدمات: أتمتة، لوحات، تعلم آلة، جمع بيانات، تحليل",
 work_kicker:"شغل مختار",work_h:"أنظمة حقيقية، مش وعود",work_p:"كل مشروع تحت ده مبني وشغال وموثّق بصفحة كاملة — المشكلة، النظام، والنتيجة.",
 lbl_problem:"المشكلة:",lbl_system:"النظام:",lbl_result:"النتيجة:",more:"اقرأ دراسة الحالة ←",all_projects:"كل المشاريع",
 c1_tag:"أتمتة ذكاء اصطناعي",c1_h:"وكيل مبيعات لماسنجر وإنستجرام",c1_p:"وكيل بيرد على العملاء بالعربي المصري، يأهّلهم، ومبيخترعش أسعار.",
-c1_problem:"رسائل بيع بتضيع بره ساعات الشغل.",c1_system:"ورك فلو n8n من 59 عنصر بحدود واضحة وتصعيد بشري.",c1_result:"رد فوري وتأهيل للعميل قبل ما الإنسان يتدخل.",
+c1_problem:"رسائل بيع بتضيع بره ساعات الشغل.",c1_system:"ورك فلو n8n من 56 عقدة بحدود واضحة وتصعيد بشري.",c1_result:"رد فوري وتأهيل للعميل قبل ما الإنسان يتدخل.",
 c2_tag:"أتمتة نشر",c2_h:"نظام نشر تلقائي لفيسبوك وإنستجرام",c2_p:"جدول نشر في Google Sheets بيتنفذ لوحده، وإنت عندك زر إيقاف.",
 c2_problem:"نشر يدوي يومي بياكل الوقت وبيتنسي.",c2_system:"فحص كل 5 دقائق + إيميل موافقة فيه 10 دقائق لإيقاف أي بوست + تنبيه تيليجرام.",c2_result:"محتوى بينشر في معاده، بمراجعة بشرية قبل النشر.",
 c3_tag:"أنظمة أعمال",c3_h:"تطبيق الفواتير والمخزون",c3_p:"تطبيق سطح مكتب لإدارة الفواتير والمخزون، مرتبط بقاعدة بيانات سحابية.",
@@ -368,7 +396,7 @@ st1_h:"مكالمة اكتشاف",st1_p:"بنفهم الشغل المتكرر ا
 st2_h:"رسم خريطة الورك فلو",st2_p:"بنرسم النظام على الورق: المدخلات، الحدود، وإمتى الإنسان يتدخل.",
 st3_h:"البناء والاختبار",st3_p:"ببني وبجرّب على حالات حقيقية، بنقطة مراجعة بشرية قبل أي إرسال أو نشر.",
 st4_h:"الإطلاق والمتابعة",st4_p:"النظام بيشتغل، وبيوصلك تنبيهات — وأي تعديل بيتم على بيانات حقيقية.",
-q_kicker:"آراء العملاء",q_h:"عملاء قالوا إيه",q_p:"آراء حقيقية من عملاء منصة مستقل، منقولة زي ما هي.",
+sc_kicker:"نطاقات الشغل",sc_h:"اختار النطاق اللي يناسب شغلك",sc_p:"مفيش باقات جاهزة ولا أسعار معلنة — النطاق بيتحدد في مكالمة الاكتشاف حسب قنواتك وحجم شغلك.",sc_core:"النطاق الأساسي",sc1_h:"رد على الرسائل",sc1_p:"رد فوري بالمصري على ماسنجر وإنستجرام.",sc1_a:"رد فوري بالمصري من قاعدة معرفة معتمدة",sc1_b:"حدود أسعار ووعود واضحة — مفيش اختراع",sc1_c:"تصعيد لإنسان في الحالات الحساسة",sc2_h:"رد وتأهيل",sc2_p:"كل اللي فات، زائد تأهيل وتسجيل.",sc2_a:"كل نطاق الرد على الرسائل",sc2_b:"أسئلة تأهيل قصيرة للعميل",sc2_c:"تسجيل النتيجة في شيت أو CRM",sc2_d:"تنبيهات فورية للحالات المهمة",sc3_h:"نظام كامل بالمتابعة",sc3_p:"النظام كامل، من أول رسالة لحد المتابعة.",sc3_a:"كل نطاق الرد والتأهيل",sc3_b:"متابعة تلقائية للعملاء اللي مردّوش",sc3_c:"تقارير دورية عن المحادثات والتحويل",sc3_d:"تحسين مستمر لقاعدة المعرفة والردود",q_kicker:"آراء العملاء",q_h:"عملاء قالوا إيه",q_p:"آراء حقيقية من عملاء منصة مستقل، منقولة زي ما هي.",
 q1_name:"عبد الملك",q2_name:"عماد",q3_name:"هشام",q_src:"عميل من مستقل",
 blog_kicker:"المدونة",blog_h:"من المدونة",blog_tag:"مقال",
 b1_h:"إزاي تبدأ أي مشروع تحليل بيانات صح؟",b1_p:"دليل عملي خطوة بخطوة، من فهم الهدف إلى تحويل البيانات لقرارات مؤثرة.",
@@ -387,12 +415,12 @@ en:{nav_services:"Services",nav_work:"Work",nav_process:"Process",nav_blog:"Blog
 eyebrow:"Omar Badr — AI automation & data analysis",
 h1:"AI that<br><span class='hl'>works for you.</span>",
 lead:"I build automation systems and AI agents that reply to your customers, qualify them, and publish your content — with clear limits and a human checkpoint before anything sensitive.",
-sys_title:"A LIVE SYSTEM — THE SALES AGENT",sys_1:"Customer messages land here",sys_2t:"Sales agent in Egyptian Arabic",sys_2:"Replies, qualifies, never quotes unapproved prices",sys_3t:"Human checkpoint",sys_3:"Escalates to a human when needed — you stay in the loop",sys_foot:"A 59-node n8n workflow, live on Messenger and Instagram.",
+sys_title:"A LIVE SYSTEM — THE SALES AGENT",sys_1:"Customer messages land here",sys_2t:"Sales agent in Egyptian Arabic",sys_2:"Replies, qualifies, never quotes unapproved prices",sys_3t:"Human checkpoint",sys_3:"Escalates to a human when needed — you stay in the loop",sys_foot:"A 56-node n8n workflow, live on Messenger and Instagram.",
 proof_1:"nodes in the sales-agent workflow",proof_2:"nodes in the auto-publisher",proof_3:"published, documented projects",proof_4:"services: automation, dashboards, ML, scraping, analysis",
 work_kicker:"SELECTED WORK",work_h:"Real systems, not promises",work_p:"Every project below is built, running, and documented on its own page — problem, system, result.",
 lbl_problem:"Problem:",lbl_system:"System:",lbl_result:"Result:",more:"Read the case study →",all_projects:"All projects",
 c1_tag:"AI AUTOMATION",c1_h:"Sales agent for Messenger & Instagram",c1_p:"An agent that replies in Egyptian Arabic, qualifies customers, and never invents prices.",
-c1_problem:"Sales messages get lost outside working hours.",c1_system:"A 59-node n8n workflow with clear limits and human escalation.",c1_result:"Instant replies and qualification before a human steps in.",
+c1_problem:"Sales messages get lost outside working hours.",c1_system:"A 56-node n8n workflow with clear limits and human escalation.",c1_result:"Instant replies and qualification before a human steps in.",
 c2_tag:"PUBLISHING AUTOMATION",c2_h:"Auto-publisher for Facebook & Instagram",c2_p:"A Google Sheets schedule that publishes itself — and you keep the stop button.",
 c2_problem:"Daily manual posting eats time and gets forgotten.",c2_system:"Checks every 5 minutes + a 10-minute approval email to stop any post + Telegram alerts.",c2_result:"Content goes out on time, with human review before publishing.",
 c3_tag:"BUSINESS SYSTEMS",c3_h:"Invoicing & inventory app",c3_p:"A desktop app for invoices and inventory, connected to a cloud database.",
@@ -409,7 +437,7 @@ st1_h:"Discovery call",st1_p:"We find the repetitive work eating your time and w
 st2_h:"Map the workflow",st2_p:"We draw the system first: inputs, limits, and exactly when a human steps in.",
 st3_h:"Build & test",st3_p:"I build and test on real cases, with a human checkpoint before anything is sent or published.",
 st4_h:"Launch & monitor",st4_p:"The system runs, you get alerts, and every change is made on real data.",
-q_kicker:"TESTIMONIALS",q_h:"What clients said",q_p:"Real reviews from Mostaql clients, quoted exactly as written (in Arabic).",
+sc_kicker:"ENGAGEMENT SCOPES",sc_h:"Pick the scope that fits your business",sc_p:"No ready-made packages and no published prices — the scope is set on the discovery call, based on your channels and volume.",sc_core:"Core scope",sc1_h:"Reply to messages",sc1_p:"Instant replies in Egyptian Arabic on Messenger and Instagram.",sc1_a:"Instant Egyptian-Arabic replies from an approved knowledge base",sc1_b:"Clear price and promise limits — nothing invented",sc1_c:"Human escalation for sensitive cases",sc2_h:"Reply & qualify",sc2_p:"Everything above, plus qualification and logging.",sc2_a:"Everything in Reply to messages",sc2_b:"Short qualification questions for each lead",sc2_c:"Outcomes logged to a sheet or CRM",sc2_d:"Instant alerts for important cases",sc3_h:"Full system with follow-up",sc3_p:"The complete system, from first message to follow-up.",sc3_a:"Everything in Reply & qualify",sc3_b:"Automatic follow-up with leads who went quiet",sc3_c:"Regular reports on conversations and conversion",sc3_d:"Continuous improvement of the knowledge base and replies",q_kicker:"TESTIMONIALS",q_h:"What clients said",q_p:"Real reviews from Mostaql clients, quoted exactly as written (in Arabic).",
 q1_name:"Abdel Malik",q2_name:"Emad",q3_name:"Hisham",q_src:"Client on Mostaql",
 blog_kicker:"BLOG",blog_h:"From the blog",blog_tag:"ARTICLE",
 b1_h:"How to start any data analysis project right",b1_p:"A step-by-step guide, from understanding the goal to decisions that matter.",
