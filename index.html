@@ -243,10 +243,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-track]');
 </div></section>
 
 <section style="padding-top:8px"><div class="wrap about">
- <div class="photo" id="photo" title="اسحب صورتك هنا">
-  <div class="ph"><div class="ini">ع</div><small>اسحب صورة عمر هنا<br>أو دوس للاختيار</small></div>
-  <input type="file" id="photofile" accept="image/*" hidden>
- </div>
+ <div class="photo"><img src="/assets/omar-badr.jpg" alt="عمر بدر — أتمتة ذكاء اصطناعي للبيزنس" width="800" height="1000" loading="lazy"></div>
  <div>
   <p class="kicker">مين عمر</p>
   <h2>أنا عمر بدر، ببني أنظمة أتمتة للبيزنس اللي بيغرق في الرسائل.</h2>
@@ -296,14 +293,6 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-track]');
   msgs.forEach(function(m,i){timers.push(setTimeout(function(){m.classList.add('show')},i*220))});
  }
  document.getElementById('replay').addEventListener('click',play);
- // photo drag-drop
- var photo=document.getElementById('photo'),file=document.getElementById('photofile');
- function show(f){if(!f||!f.type.match('image.*'))return;var r=new FileReader();r.onload=function(e){var img=document.createElement('img');img.src=e.target.result;img.alt='عمر بدر';photo.querySelector('.ph').remove();var old=photo.querySelector('img');if(old)old.remove();photo.appendChild(img)};r.readAsDataURL(f)}
- photo.addEventListener('click',function(){file.click()});
- file.addEventListener('change',function(){show(file.files[0])});
- ['dragenter','dragover'].forEach(function(ev){photo.addEventListener(ev,function(e){e.preventDefault();photo.classList.add('drag')})});
- ['dragleave','drop'].forEach(function(ev){photo.addEventListener(ev,function(e){e.preventDefault();photo.classList.remove('drag')})});
- photo.addEventListener('drop',function(e){show(e.dataTransfer.files[0])});
 })();
 </script>
 
