@@ -61,7 +61,7 @@ services = [AUTOMATION_SERVICE] + DATA["translations"]["services"]["items"]
 
 UI = {
  "ar": {"dir": "rtl", "home": "الرئيسية", "projects": "المشاريع", "blog": "المدونة", "services": "الخدمات",
-        "contact": "تواصل معي", "cta": "احجز مكالمة اكتشاف", "other": "English",
+        "contact": "تواصل معي", "cta": "احجز مكالمة اكتشاف", "wa": "كلّمني واتساب", "other": "English",
         "projects_h": "مشاريع عمر بدر", "projects_d": "مشاريع أتمتة ذكاء اصطناعي وتحليل بيانات وتعلم آلة — أنظمة حقيقية شغالة ودراسات حالة كاملة.",
         "blog_h": "مدونة البيانات والذكاء الاصطناعي", "blog_d": "مقالات وشروحات تقنية مبسطة في تحليل البيانات وSQL وتعلم الآلة.",
         "services_h": "خدمات عمر بدر", "services_d": "أتمتة ذكاء اصطناعي أولًا، وبعدها تحليل البيانات ولوحات Power BI ونماذج تعلم الآلة.",
@@ -69,7 +69,7 @@ UI = {
         "cta_h": "عايز نظام يشتغل عنك؟", "cta_p": "احجز مكالمة اكتشاف ونتكلم عن شغلك وإيه اللي يستاهل يتأتمت.",
         "outcomes": "اللي هتستلمه", "brand": "عمر بدر — أتمتة", "tagline": "ذكاء اصطناعي يشتغل عنك"},
  "en": {"dir": "ltr", "home": "Home", "projects": "Projects", "blog": "Blog", "services": "Services",
-        "contact": "Contact", "cta": "Book a discovery call", "other": "العربية",
+        "contact": "Contact", "cta": "Book a discovery call", "wa": "WhatsApp me", "other": "العربية",
         "projects_h": "Omar Badr Projects", "projects_d": "AI automation, data analysis and machine learning projects — real running systems and full case studies.",
         "blog_h": "Data & AI Blog", "blog_d": "Practical articles and tutorials on data analysis, SQL and machine learning.",
         "services_h": "Omar Badr Services", "services_d": "AI automation first, then data analysis, Power BI dashboards and machine learning models.",
@@ -78,11 +78,11 @@ UI = {
         "outcomes": "What you get", "brand": "Omar Badr — Automation", "tagline": "AI that works for you"},
 }
 
-CSS = """@font-face{font-family:'Cairo';src:url('/assets/fonts/Cairo.ttf') format('truetype');font-weight:200 1000;font-display:swap}
-@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-400.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-500.ttf') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-600.ttf') format('truetype');font-weight:600;font-display:swap}
-@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-700.ttf') format('truetype');font-weight:700;font-display:swap}
+CSS = """@font-face{font-family:'Cairo';src:url('/assets/fonts/Cairo.woff2') format('woff2');font-weight:200 1000;font-display:swap}
+@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-700.woff2') format('woff2');font-weight:700;font-display:swap}
 *{box-sizing:border-box}
 :root{--navy:#10243E;--bg:#060D18;--orange:#FF6B2C;--teal:#0E9594;--teal-l:#2DD4BF;--ink:#F2F6FB;--muted:#C7D2E0;--muted2:#8FA3B8;--line:rgba(148,197,255,.14);--glass:rgba(16,36,62,.55);--glass2:rgba(255,255,255,.045)}
 body{margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;position:relative;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -118,12 +118,31 @@ article,.prose{background:linear-gradient(160deg,rgba(255,255,255,.04),var(--gla
 article p,article li{color:var(--muted)}article strong{color:#fff}
 .cta{background:linear-gradient(160deg,rgba(255,107,44,.14),var(--glass) 55%);border:1px solid rgba(255,107,44,.35);border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.45);padding:38px 30px;margin:44px 0 54px;text-align:center}
 .cta h2{color:#fff;margin-top:0}.cta p{color:var(--muted)}.cta .btn{margin-top:12px}
+.btn.wa{background:#1DA851;border-color:#1DA851;box-shadow:0 8px 28px rgba(29,168,81,.28);display:inline-flex;align-items:center;gap:8px;margin-inline-start:10px}
+.btn.wa:hover{background:#22BC5C}
+figure.workflow{margin:26px 0;background:rgba(255,255,255,.96);border:1px solid rgba(45,212,191,.35);border-radius:18px;padding:14px}
+figure.workflow img{width:100%;border-radius:10px}
+figure.workflow figcaption{color:#33475f;font-size:14.5px;font-weight:700;text-align:center;padding-top:10px}
 table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid var(--line);padding:8px 10px;color:var(--muted)}
 code{background:rgba(14,149,148,.16);color:var(--teal-l);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
 pre{background:rgba(3,8,16,.8);border:1px solid var(--line);color:#dbe7f5;padding:16px;border-radius:12px;overflow-x:auto;direction:ltr;text-align:left}
 footer{border-top:1px solid var(--line);padding:28px 18px 42px;text-align:center;color:var(--muted2);font-weight:600}
 img{max-width:100%;height:auto;border-radius:14px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}"""
+
+# Analytics: set GA_ID to the GA4 Measurement ID (G-XXXXXXXXXX) to activate.
+# Until then nothing loads and click events are no-ops.
+GA_ID = ""
+ANALYTICS = """<script>
+const GA_ID='""" + '""' + """';
+window.dataLayer=window.dataLayer||[];
+if(GA_ID){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+ function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config',GA_ID);}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-track]');if(!el)return;
+ if(typeof window.gtag==='function')window.gtag('event',el.dataset.track,{event_category:'conversion'});});
+</script>"""
+WA_LINKS = {"ar": "https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA", "en": "https://wa.me/201220224039?text=Hi%20Omar%2C%20I%27d%20like%20to%20know%20more%20about%20the%20AI%20sales%20agent"}
+WA_ICON = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg>'
 
 urls = []  # (path, priority)
 
@@ -141,6 +160,7 @@ def page(lang, path, title, desc, body, jsonld, priority="0.8", kicker="", wrap=
         '<section class="hero">\n<span class="kicker">' + esc(kicker or u['tagline']) + '</span>\n'
         '<h1>' + esc(title) + '</h1>\n<p class="lead">' + esc(desc) + '</p>\n</section>')
     body_attr = f' class="{body_class}"' if body_class else ""
+    home_href = "/" if lang == "ar" else "/en/"
     footer_block = footer_html if footer_html is not None else (
         '<footer>© 2026 ' + u['brand'] + ' · <a href="' + BASE + '/">omarbuilds.tech</a></footer>')
     doc = f"""<!DOCTYPE html>
@@ -165,21 +185,23 @@ def page(lang, path, title, desc, body, jsonld, priority="0.8", kicker="", wrap=
 <meta name="twitter:description" content="{esc(desc[:300])}">
 <meta name="twitter:image" content="{BASE}/assets/og-image.png">
 <meta name="theme-color" content="#060D18">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+{ANALYTICS}
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
 <body{body_attr}>
 <header><div class="wrap"><div class="nav">
-<a class="logo" href="/">Omar Badr<sup>®</sup></a>
+<a class="logo" href="{home_href}">Omar Badr</a>
 <nav>
-<a href="/{lang}/services/">{u['services']}</a><a href="/{lang}/projects/">{u['projects']}</a><a href="/{lang}/blog/">{u['blog']}</a><a class="lang" href="{alt_path}">{u['other']}</a><a class="btn sm" href="https://calendly.com/omar-work381/30min">{u['cta']}</a>
+<a href="/{lang}/services/">{u['services']}</a><a href="/{lang}/projects/">{u['projects']}</a><a href="/{lang}/blog/">{u['blog']}</a><a class="lang" href="{alt_path}">{u['other']}</a><a class="btn sm" data-track="book_call_click" href="https://calendly.com/omar-work381/30min">{u['cta']}</a>
 </nav>
 </div></div></header>
 <div class="wrap">
 {hero_block}
 <main>
 {'<article>' if wrap else ''}{body}{'</article>' if wrap else ''}
-<div class="cta"><h2>{u['cta_h']}</h2><p>{u['cta_p']}</p><a class="btn" href="https://calendly.com/omar-work381/30min">{u['cta']}</a></div>
+<div class="cta"><h2>{u['cta_h']}</h2><p>{u['cta_p']}</p><a class="btn" data-track="book_call_click" href="https://calendly.com/omar-work381/30min">{u['cta']}</a><a class="btn wa" data-track="whatsapp_click" href="{WA_LINKS[lang]}" target="_blank" rel="noopener">{WA_ICON}{u['wa']}</a></div>
 </main>
 {footer_block}
 </div>
@@ -433,8 +455,18 @@ for lang in ("ar", "en"):
         rel = "".join(f'<li><a href="/{lang}/projects/{q["id"]}/">{esc(q["title"][lang])}</a></li>' for q in projects if q["id"] != p["id"])[:0]
         rel_items = [q for q in projects if q["id"] != p["id"]][:4]
         rel = "".join(f'<li><a href="/{lang}/projects/{q["id"]}/">{esc(q["title"][lang])}</a></li>' for q in rel_items)
+        wf = {"ai-sales-agent": ("/assets/ai-sales-agent-workflow.png",
+                                 "مخطط ورك فلو وكيل المبيعات الحقيقي في n8n — 59 عنصر" if lang == "ar" else "The real n8n workflow behind the sales agent — 59 nodes"),
+              "auto-publisher": ("/assets/auto-publisher-workflow.png",
+                                 "مخطط ورك فلو نظام النشر التلقائي الحقيقي في n8n — 49 عنصر" if lang == "ar" else "The real n8n workflow behind the auto-publisher — 49 nodes")}
+        wf_html = ""
+        if p["id"] in wf:
+            src, cap = wf[p["id"]]
+            wf_html = (f'<figure class="workflow"><img src="{src}" alt="{esc(cap)}" loading="lazy">'
+                       f'<figcaption>{esc(cap)}</figcaption></figure>')
         body = (f'<p class="lead">{esc(det.get("subtitle") or p["description"][lang])}</p>'
                 f'<p>{chips(p["tags"][lang] if isinstance(p["tags"], dict) else p["tags"])}</p>'
+                f'{wf_html}'
                 f'{clean(det.get("content",""))}'
                 f'<h2>{u["related_p"]}</h2><ul>{rel}</ul>')
         page(lang, f"/{lang}/projects/{p['id']}/", p["title"][lang], p["description"][lang], body,
@@ -475,7 +507,11 @@ def alt_links(path):
             f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}/en{rest}"/>'
             f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/ar{rest}"/>')
 
-entries = [f'  <url><loc>{BASE}/</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>']
+home_alt = (f'<xhtml:link rel="alternate" hreflang="ar" href="{BASE}/"/>'
+            f'<xhtml:link rel="alternate" hreflang="en" href="{BASE}/en/"/>'
+            f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}/"/>')
+entries = [f'  <url><loc>{BASE}/</loc>{home_alt}<lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>',
+           f'  <url><loc>{BASE}/en/</loc>{home_alt}<lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>']
 for path, pr in sorted(urls):
     entries.append(f'  <url><loc>{BASE}{path}</loc>{alt_links(path)}<lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>{pr}</priority></url>')
 sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'

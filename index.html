@@ -24,13 +24,16 @@
 <meta name="twitter:description" content="عمر بدر — أتمتة ذكاء اصطناعي للشركات في مصر: وكلاء n8n، شات بوت واتساب وماسنجر، تحليل بيانات ولوحات Power BI. احجز مكالمة اكتشاف." />
 <meta name="twitter:image" content="https://omarbuilds.tech/assets/og-image.png" />
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Omar Badr","alternateName":"عمر بدر","url":"https://omarbuilds.tech/","image":"https://omarbuilds.tech/assets/og-image.png","jobTitle":"Data Analyst and AI Automation Specialist","knowsAbout":["n8n","AI chatbots","Data Analysis","Power BI","Machine Learning"],"sameAs":["https://www.linkedin.com/in/omarbadrdata/","https://github.com/Omar-b381","https://www.youtube.com/@omarbadrautomation","https://www.facebook.com/OmarBadrAutomation"]}</script>
-<link rel="icon" href="data:," />
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
+<link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/" />
+<link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/" />
+<link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/" />
 <style>
-@font-face{font-family:'Cairo';src:url('assets/fonts/Cairo.ttf') format('truetype');font-weight:200 1000;font-display:swap}
-@font-face{font-family:'Rubik';src:url('assets/fonts/Rubik-400.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Rubik';src:url('assets/fonts/Rubik-500.ttf') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:'Rubik';src:url('assets/fonts/Rubik-600.ttf') format('truetype');font-weight:600;font-display:swap}
-@font-face{font-family:'Rubik';src:url('assets/fonts/Rubik-700.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Cairo';src:url('assets/fonts/Cairo.woff2') format('woff2');font-weight:200 1000;font-display:swap}
+@font-face{font-family:'Rubik';src:url('assets/fonts/Rubik-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Rubik';src:url('assets/fonts/Rubik-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Rubik';src:url('assets/fonts/Rubik-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Rubik';src:url('assets/fonts/Rubik-700.woff2') format('woff2');font-weight:700;font-display:swap}
 :root{--navy:#10243E;--bg:#060D18;--bg2:#0A1626;--orange:#FF6B2C;--teal:#0E9594;--teal-l:#2DD4BF;--ink:#F2F6FB;--muted:#C7D2E0;--muted2:#8FA3B8;--line:rgba(148,197,255,.14);--glass:rgba(16,36,62,.55);--glass2:rgba(255,255,255,.045)}
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -160,6 +163,17 @@ footer.site{padding:44px 0;border-top:1px solid var(--line);margin-top:88px}
 .socials a:hover{color:var(--orange)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.in{opacity:1;transform:none}
+.btn.wa{background:#1DA851;border-color:#1DA851;box-shadow:0 8px 28px rgba(29,168,81,.28)}
+.btn.wa:hover{background:#22BC5C;border-color:#22BC5C}
+.pain{font-size:19px;font-weight:800;color:#fff;margin:-14px 0 26px}
+.pain .hl2{color:var(--teal-l)}
+.faq{display:grid;gap:14px}
+.faq details{background:linear-gradient(160deg,rgba(255,255,255,.05),var(--glass));border:1px solid var(--line);border-radius:18px;padding:20px 24px}
+.faq summary{cursor:pointer;font-weight:800;color:#fff;font-size:18px;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';float:inline-end;color:var(--orange);font-weight:900}
+.faq details[open] summary::after{content:'–'}
+.faq p{color:var(--muted);margin-top:10px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.layer{animation:none}*{transition:none!important}}
 @media(max-width:900px){h1{font-size:36px}.eyebrow{font-size:13.5px}
  .navlinks,.navend .btn{display:none}.burger{display:flex}
@@ -175,23 +189,33 @@ footer.site{padding:44px 0;border-top:1px solid var(--line);margin-top:88px}
 }
 
 </style>
+<!-- Analytics: set GA_ID to the GA4 Measurement ID (G-XXXXXXXXXX) to activate.
+     Until then nothing loads and click events are no-ops. -->
+<script>
+const GA_ID='';
+window.dataLayer=window.dataLayer||[];
+if(GA_ID){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+ function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config',GA_ID);}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-track]');if(!el)return;
+ if(typeof window.gtag==='function')window.gtag('event',el.dataset.track,{event_category:'conversion'});});
+</script>
 </head>
 <body>
 <header>
  <div class="wrap nav">
-  <a class="logo" href="#">Omar Badr<sup>®</sup></a>
+  <a class="logo" href="#">Omar Badr</a>
   <nav class="navlinks" aria-label="main">
-   <a href="#services" data-i="nav_services"></a><a href="#work" data-i="nav_work"></a><a href="#process" data-i="nav_process"></a><a href="#blog" data-i="nav_blog"></a>
+   <a href="#services" data-i="nav_services">الخدمات</a><a href="#work" data-i="nav_work">المشاريع</a><a href="#process" data-i="nav_process">طريقة الشغل</a><a href="#blog" data-i="nav_blog">المدونة</a>
   </nav>
   <div class="navend">
-   <button class="langbtn" id="langToggle" aria-label="Switch language">EN</button>
-   <a class="btn sm" href="https://calendly.com/omar-work381/30min" data-i="cta_call"></a>
+   <a class="langbtn" id="langToggle" href="/en/" aria-label="English version">EN</a>
+   <a class="btn sm" data-track="book_call_click" href="https://calendly.com/omar-work381/30min" data-i="cta_call">احجز مكالمة اكتشاف</a>
    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
  </div>
  <nav class="mobilemenu" id="mobileMenu">
-  <a href="#services" data-i="nav_services"></a><a href="#work" data-i="nav_work"></a><a href="#process" data-i="nav_process"></a><a href="#blog" data-i="nav_blog"></a>
-  <a href="https://calendly.com/omar-work381/30min" data-i="cta_call" style="color:var(--orange)"></a>
+  <a href="#services" data-i="nav_services">الخدمات</a><a href="#work" data-i="nav_work">المشاريع</a><a href="#process" data-i="nav_process">طريقة الشغل</a><a href="#blog" data-i="nav_blog">المدونة</a>
+  <a href="https://calendly.com/omar-work381/30min" data-i="cta_call" style="color:var(--orange)">احجز مكالمة اكتشاف</a>
  </nav>
 </header>
 
@@ -199,102 +223,115 @@ footer.site{padding:44px 0;border-top:1px solid var(--line);margin-top:88px}
 <div class="wrap hero">
  <div class="herogrid">
   <div>
-   <p class="eyebrow" data-i="eyebrow"></p>
-   <h1 data-i-html="h1"></h1>
-   <p class="lead" data-i="lead"></p>
+   <p class="eyebrow" data-i="eyebrow">عمر بدر — أتمتة ذكاء اصطناعي وتحليل بيانات</p>
+   <h1 data-i-html="h1">ذكاء اصطناعي<br><span class='hl'>يشتغل عنك.</span></h1>
+   <p class="lead" data-i="lead">ببني أنظمة أتمتة ووكلاء ذكاء اصطناعي بيردّوا على عملائك، يأهّلوهم، وينشروا محتواك — بحدود واضحة، ونقطة مراجعة بشرية قبل أي خطوة حساسة.</p>
+   <p class="pain" data-i-html="pain">عميلك بعت الساعة 2 الصبح؟ <span class='hl2'>هيلاقي رد.</span></p>
    <div class="ctas">
-    <a class="btn" href="https://calendly.com/omar-work381/30min" data-i="cta_call"></a>
-    <a class="btn ghost" href="#work" data-i="cta_work"></a>
+    <a class="btn" data-track="book_call_click" href="https://calendly.com/omar-work381/30min" data-i="cta_call">احجز مكالمة اكتشاف</a>
+    <a class="btn wa" data-track="whatsapp_click" href="https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" data-wa-ar="https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" data-wa-en="https://wa.me/201220224039?text=Hi%20Omar%2C%20I%27d%20like%20to%20know%20more%20about%20the%20AI%20sales%20agent" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg><span data-i="cta_wa">كلّمني واتساب</span></a>
+    <a class="btn ghost" href="#work" data-i="cta_work">شوف الشغل</a>
    </div>
   </div>
   <div class="layers-wrap" id="tilt" aria-label="AI sales agent system layers">
-   <h3 data-i="sys_title"></h3>
+   <h3 data-i="sys_title">نظام شغال فعليًا — وكيل المبيعات</h3>
    <div class="layers" id="layers">
-    <div class="layer l1"><div><span class="num">LAYER 01</span><br><b>Messenger + Instagram</b><small data-i="sys_1"></small></div><span class="dot"></span></div>
-    <div class="layer l2"><div><span class="num">LAYER 02</span><br><b data-i="sys_2t"></b><small data-i="sys_2"></small></div><span class="dot o"></span></div>
-    <div class="layer l3"><div><span class="num">LAYER 03</span><br><b data-i="sys_3t"></b><small data-i="sys_3"></small></div><span class="dot"></span></div>
+    <div class="layer l1"><div><span class="num">LAYER 01</span><br><b>Messenger + Instagram</b><small data-i="sys_1">رسائل العملاء بتوصل هنا</small></div><span class="dot"></span></div>
+    <div class="layer l2"><div><span class="num">LAYER 02</span><br><b data-i="sys_2t">وكيل مبيعات بالعربي المصري</b><small data-i="sys_2">بيرد، يأهّل العميل، ومبيقولش أسعار غير معتمدة</small></div><span class="dot o"></span></div>
+    <div class="layer l3"><div><span class="num">LAYER 03</span><br><b data-i="sys_3t">نقطة مراجعة بشرية</b><small data-i="sys_3">تصعيد لإنسان وقت اللزوم — إنت دايمًا في الصورة</small></div><span class="dot"></span></div>
    </div>
-   <p class="sysfoot" data-i="sys_foot"></p>
+   <p class="sysfoot" data-i="sys_foot">ورك فلو n8n من 59 عنصر، شغال على ماسنجر وإنستجرام.</p>
   </div>
  </div>
  <div class="proof">
-  <div><b>59<i>.</i></b><span data-i="proof_1"></span></div>
-  <div><b>49<i>.</i></b><span data-i="proof_2"></span></div>
-  <div><b>11<i>.</i></b><span data-i="proof_3"></span></div>
-  <div><b>5<i>.</i></b><span data-i="proof_4"></span></div>
+  <div><b>59<i>.</i></b><span data-i="proof_1">عنصر في ورك فلو وكيل المبيعات</span></div>
+  <div><b>49<i>.</i></b><span data-i="proof_2">عنصر في نظام النشر التلقائي</span></div>
+  <div><b>11<i>.</i></b><span data-i="proof_3">مشروع منشور وموثّق</span></div>
+  <div><b>5<i>.</i></b><span data-i="proof_4">خدمات: أتمتة، لوحات، تعلم آلة، جمع بيانات، تحليل</span></div>
  </div>
 </div>
 
 <section id="work"><div class="wrap">
- <div class="sechead reveal"><p class="kicker" data-i="work_kicker"></p><h2 data-i="work_h"></h2><p data-i="work_p"></p></div>
+ <div class="sechead reveal"><p class="kicker" data-i="work_kicker">شغل مختار</p><h2 data-i="work_h">أنظمة حقيقية، مش وعود</h2><p data-i="work_p">كل مشروع تحت ده مبني وشغال وموثّق بصفحة كاملة — المشكلة، النظام، والنتيجة.</p></div>
  <div class="work">
-  <article class="case reveal"><span class="tag" data-i="c1_tag"></span><h3 data-i="c1_h"></h3><p data-i="c1_p"></p>
-   <div class="rows"><span><b data-i="lbl_problem"></b> <span data-i="c1_problem"></span></span><span><b data-i="lbl_system"></b> <span data-i="c1_system"></span></span><span><b data-i="lbl_result"></b> <span data-i="c1_result"></span></span></div>
-   <a class="more" data-link="projects/ai-sales-agent/" data-i="more"></a></article>
-  <article class="case reveal"><span class="tag" data-i="c2_tag"></span><h3 data-i="c2_h"></h3><p data-i="c2_p"></p>
-   <div class="rows"><span><b data-i="lbl_problem"></b> <span data-i="c2_problem"></span></span><span><b data-i="lbl_system"></b> <span data-i="c2_system"></span></span><span><b data-i="lbl_result"></b> <span data-i="c2_result"></span></span></div>
-   <a class="more" data-link="projects/auto-publisher/" data-i="more"></a></article>
-  <article class="case reveal"><span class="tag t" data-i="c3_tag"></span><h3 data-i="c3_h"></h3><p data-i="c3_p"></p>
-   <div class="rows"><span><b data-i="lbl_system"></b> <span data-i="c3_system"></span></span><span><b data-i="lbl_result"></b> <span data-i="c3_result"></span></span></div>
-   <a class="more" data-link="projects/invoicing-app/" data-i="more"></a></article>
-  <article class="case reveal"><span class="tag t" data-i="c4_tag"></span><h3 data-i="c4_h"></h3><p data-i="c4_p"></p>
-   <a class="more" data-link="projects/rfm-analysis/" data-i="more"></a></article>
+  <article class="case reveal"><span class="tag" data-i="c1_tag">أتمتة ذكاء اصطناعي</span><h3 data-i="c1_h">وكيل مبيعات لماسنجر وإنستجرام</h3><p data-i="c1_p">وكيل بيرد على العملاء بالعربي المصري، يأهّلهم، ومبيخترعش أسعار.</p>
+   <div class="rows"><span><b data-i="lbl_problem">المشكلة:</b> <span data-i="c1_problem">رسائل بيع بتضيع بره ساعات الشغل.</span></span><span><b data-i="lbl_system">النظام:</b> <span data-i="c1_system">ورك فلو n8n من 59 عنصر بحدود واضحة وتصعيد بشري.</span></span><span><b data-i="lbl_result">النتيجة:</b> <span data-i="c1_result">رد فوري وتأهيل للعميل قبل ما الإنسان يتدخل.</span></span></div>
+   <a class="more" href="https://omarbuilds.tech/ar/projects/ai-sales-agent/" data-i="more">اقرأ دراسة الحالة ←</a></article>
+  <article class="case reveal"><span class="tag" data-i="c2_tag">أتمتة نشر</span><h3 data-i="c2_h">نظام نشر تلقائي لفيسبوك وإنستجرام</h3><p data-i="c2_p">جدول نشر في Google Sheets بيتنفذ لوحده، وإنت عندك زر إيقاف.</p>
+   <div class="rows"><span><b data-i="lbl_problem">المشكلة:</b> <span data-i="c2_problem">نشر يدوي يومي بياكل الوقت وبيتنسي.</span></span><span><b data-i="lbl_system">النظام:</b> <span data-i="c2_system">فحص كل 5 دقائق + إيميل موافقة فيه 10 دقائق لإيقاف أي بوست + تنبيه تيليجرام.</span></span><span><b data-i="lbl_result">النتيجة:</b> <span data-i="c2_result">محتوى بينشر في معاده، بمراجعة بشرية قبل النشر.</span></span></div>
+   <a class="more" href="https://omarbuilds.tech/ar/projects/auto-publisher/" data-i="more">اقرأ دراسة الحالة ←</a></article>
+  <article class="case reveal"><span class="tag t" data-i="c3_tag">أنظمة أعمال</span><h3 data-i="c3_h">تطبيق الفواتير والمخزون</h3><p data-i="c3_p">تطبيق سطح مكتب لإدارة الفواتير والمخزون، مرتبط بقاعدة بيانات سحابية.</p>
+   <div class="rows"><span><b data-i="lbl_system">النظام:</b> <span data-i="c3_system">Python وCustomTkinter مع Supabase وبوت Telegram لتقارير المبيعات.</span></span><span><b data-i="lbl_result">النتيجة:</b> <span data-i="c3_result">فواتير ومخزون وتقارير في مكان واحد.</span></span></div>
+   <a class="more" href="https://omarbuilds.tech/ar/projects/invoicing-app/" data-i="more">اقرأ دراسة الحالة ←</a></article>
+  <article class="case reveal"><span class="tag t" data-i="c4_tag">تحليل بيانات</span><h3 data-i="c4_h">تحليل عملاء التجارة الإلكترونية (RFM)</h3><p data-i="c4_p">تقسيم العملاء لمجموعات استراتيجية بناءً على سلوكهم الشرائي.</p>
+   <a class="more" href="https://omarbuilds.tech/ar/projects/rfm-analysis/" data-i="more">اقرأ دراسة الحالة ←</a></article>
  </div>
- <div class="allwork"><a class="btn ghost" data-link="projects/" data-i="all_projects"></a></div>
+ <div class="allwork"><a class="btn ghost" href="https://omarbuilds.tech/ar/projects/" data-i="all_projects">كل المشاريع</a></div>
 </div></section>
 
 <section id="services" style="padding-top:0"><div class="wrap">
- <div class="sechead reveal"><p class="kicker" data-i="svc_kicker"></p><h2 data-i="svc_h"></h2></div>
+ <div class="sechead reveal"><p class="kicker" data-i="svc_kicker">الخدمات</p><h2 data-i="svc_h">إيه اللي أقدر أبنيهولك</h2><p data-i="svc_p">العرض الأساسي هو وكيل المبيعات بالذكاء الاصطناعي — وباقي الخدمات إضافات بتكمّل الصورة حسب احتياج شغلك.</p></div>
  <div class="svc reveal">
-  <a class="svcrow" data-link="services/ai-automation/"><span class="num">01</span><h3 data-i="s1_h"></h3><p data-i="s1_p"></p><span class="go">←</span></a>
-  <a class="svcrow" data-link="services/dashboards/"><span class="num">02</span><h3 data-i="s2_h"></h3><p data-i="s2_p"></p><span class="go">←</span></a>
-  <a class="svcrow" data-link="services/machine-learning/"><span class="num">03</span><h3 data-i="s3_h"></h3><p data-i="s3_p"></p><span class="go">←</span></a>
-  <a class="svcrow" data-link="services/scraping/"><span class="num">04</span><h3 data-i="s4_h"></h3><p data-i="s4_p"></p><span class="go">←</span></a>
-  <a class="svcrow" data-link="services/strategic-analysis/"><span class="num">05</span><h3 data-i="s5_h"></h3><p data-i="s5_p"></p><span class="go">←</span></a>
+  <a class="svcrow" href="https://omarbuilds.tech/ar/services/ai-automation/"><span class="num">01</span><h3 data-i="s1_h">أتمتة ذكاء اصطناعي</h3><p data-i="s1_p">أنظمة n8n بترد على عملائك وتنشر محتواك وتشغّل الشغل المتكرر لوحدها.</p><span class="go">←</span></a>
+  <a class="svcrow" href="https://omarbuilds.tech/ar/services/dashboards/"><span class="num">02</span><h3 data-i="s2_h">لوحات بيانات تفاعلية</h3><p data-i="s2_p">لوحات Power BI بتحوّل بياناتك لقصة بصرية سهلة لمتخذي القرار.</p><span class="go">←</span></a>
+  <a class="svcrow" href="https://omarbuilds.tech/ar/services/machine-learning/"><span class="num">03</span><h3 data-i="s3_h">نماذج تعلم الآلة</h3><p data-i="s3_p">نماذج تنبؤية لسلوك العملاء والمبيعات والمتغيرات الحيوية لعملك.</p><span class="go">←</span></a>
+  <a class="svcrow" href="https://omarbuilds.tech/ar/services/scraping/"><span class="num">04</span><h3 data-i="s4_h">جمع وكشط البيانات</h3><p data-i="s4_p">سكربتات مخصصة لجمع البيانات تلقائيًا بدل التجميع اليدوي الطويل.</p><span class="go">←</span></a>
+  <a class="svcrow" href="https://omarbuilds.tech/ar/services/strategic-analysis/"><span class="num">05</span><h3 data-i="s5_h">تحليل البيانات الاستراتيجي</h3><p data-i="s5_p">الغوص في بياناتك لكشف الفرص الخفية وتقديم توصيات تدفع النمو.</p><span class="go">←</span></a>
  </div>
 </div></section>
 
 <section id="process" style="padding-top:0"><div class="wrap">
  <div class="process reveal">
-  <div class="sechead"><p class="kicker" data-i="proc_kicker"></p><h2 data-i="proc_h"></h2><p data-i="proc_p"></p></div>
+  <div class="sechead"><p class="kicker" data-i="proc_kicker">طريقة الشغل</p><h2 data-i="proc_h">من أول مكالمة لحد التشغيل</h2><p data-i="proc_p">أربع خطوات واضحة — وإنت شايف كل خطوة قبل ما تحصل.</p></div>
   <div class="steps">
-   <div class="step"><b class="num">01</b><h3 data-i="st1_h"></h3><p data-i="st1_p"></p></div>
-   <div class="step"><b class="num">02</b><h3 data-i="st2_h"></h3><p data-i="st2_p"></p></div>
-   <div class="step"><b class="num">03</b><h3 data-i="st3_h"></h3><p data-i="st3_p"></p></div>
-   <div class="step"><b class="num">04</b><h3 data-i="st4_h"></h3><p data-i="st4_p"></p></div>
+   <div class="step"><b class="num">01</b><h3 data-i="st1_h">مكالمة اكتشاف</h3><p data-i="st1_p">بنفهم الشغل المتكرر اللي بياكل وقتك، ونشوف إيه اللي يستاهل أتمتة فعلًا.</p></div>
+   <div class="step"><b class="num">02</b><h3 data-i="st2_h">رسم خريطة الورك فلو</h3><p data-i="st2_p">بنرسم النظام على الورق: المدخلات، الحدود، وإمتى الإنسان يتدخل.</p></div>
+   <div class="step"><b class="num">03</b><h3 data-i="st3_h">البناء والاختبار</h3><p data-i="st3_p">ببني وبجرّب على حالات حقيقية، بنقطة مراجعة بشرية قبل أي إرسال أو نشر.</p></div>
+   <div class="step"><b class="num">04</b><h3 data-i="st4_h">الإطلاق والمتابعة</h3><p data-i="st4_p">النظام بيشتغل، وبيوصلك تنبيهات — وأي تعديل بيتم على بيانات حقيقية.</p></div>
   </div>
  </div>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
- <div class="sechead reveal"><p class="kicker" data-i="q_kicker"></p><h2 data-i="q_h"></h2><p data-i="q_p"></p></div>
+ <div class="sechead reveal"><p class="kicker" data-i="q_kicker">آراء العملاء</p><h2 data-i="q_h">عملاء قالوا إيه</h2><p data-i="q_p">آراء حقيقية من عملاء منصة مستقل، منقولة زي ما هي.</p></div>
  <div class="quotes">
-  <article class="quote reveal"><p dir="rtl" lang="ar">"والله محترم ومميز.. تأخرت عليه في التسليم ومع ذلك كان في غاية الاحترام والتعاون شاكر لك يا أ.عمر وبإذن الله ما يكون آخر تعامل"</p><footer><b data-i="q1_name"></b><span data-i="q_src"></span></footer></article>
-  <article class="quote reveal"><p dir="rtl" lang="ar">"عمر شخص محترف و سريع في العمل ومتعاون جدا انصح بالعمل معه شكراً عمر"</p><footer><b data-i="q2_name"></b><span data-i="q_src"></span></footer></article>
-  <article class="quote reveal"><p dir="rtl" lang="ar">"الاستاذ عمر شاكر ومقدر لكم التعاون معه جدا سلسل والاحترفية عالية بادارة البيانات وتحليلها"</p><footer><b data-i="q3_name"></b><span data-i="q_src"></span></footer></article>
+  <article class="quote reveal"><p dir="rtl" lang="ar">"عمر شخص محترف و سريع في العمل ومتعاون جدا انصح بالعمل معه شكراً عمر"</p><footer><b data-i="q2_name">عماد</b><span data-i="q_src">عميل من مستقل</span></footer></article>
+  <article class="quote reveal"><p dir="rtl" lang="ar">"الاستاذ عمر شاكر ومقدر لكم التعاون معه جدا سلسل والاحترفية عالية بادارة البيانات وتحليلها"</p><footer><b data-i="q3_name">هشام</b><span data-i="q_src">عميل من مستقل</span></footer></article>
+  <article class="quote reveal"><p dir="rtl" lang="ar">"والله محترم ومميز.. تأخرت عليه في التسليم ومع ذلك كان في غاية الاحترام والتعاون شاكر لك يا أ.عمر وبإذن الله ما يكون آخر تعامل"</p><footer><b data-i="q1_name">عبد الملك</b><span data-i="q_src">عميل من مستقل</span></footer></article>
  </div>
 </div></section>
 
 <section id="blog" style="padding-top:0"><div class="wrap">
- <div class="sechead reveal"><p class="kicker" data-i="blog_kicker"></p><h2 data-i="blog_h"></h2></div>
+ <div class="sechead reveal"><p class="kicker" data-i="blog_kicker">المدونة</p><h2 data-i="blog_h">من المدونة</h2></div>
  <div class="posts">
-  <a class="post reveal" data-link="blog/data-analysis-guide/"><small data-i="blog_tag"></small><h3 data-i="b1_h"></h3><p data-i="b1_p"></p></a>
-  <a class="post reveal" data-link="blog/ecommerce-growth/"><small data-i="blog_tag"></small><h3 data-i="b2_h"></h3><p data-i="b2_p"></p></a>
-  <a class="post reveal" data-link="blog/sql-window-functions-guide/"><small data-i="blog_tag"></small><h3 data-i="b3_h"></h3><p data-i="b3_p"></p></a>
+  <a class="post reveal" href="https://omarbuilds.tech/ar/blog/data-analysis-guide/"><small data-i="blog_tag">مقال</small><h3 data-i="b1_h">إزاي تبدأ أي مشروع تحليل بيانات صح؟</h3><p data-i="b1_p">دليل عملي خطوة بخطوة، من فهم الهدف إلى تحويل البيانات لقرارات مؤثرة.</p></a>
+  <a class="post reveal" href="https://omarbuilds.tech/ar/blog/ecommerce-growth/"><small data-i="blog_tag">مقال</small><h3 data-i="b2_h">5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية</h3><p data-i="b2_p">سلوك العملاء، تحسين الأسعار، وإدارة المخزون بذكاء.</p></a>
+  <a class="post reveal" href="https://omarbuilds.tech/ar/blog/sql-window-functions-guide/"><small data-i="blog_tag">مقال</small><h3 data-i="b3_h">دليل شامل لاستخدام SQL Window Functions</h3><p data-i="b3_p">دليل متكامل من الأساسيات إلى الحالات المتقدمة وأفضل الممارسات.</p></a>
  </div>
 </div></section>
 
-<div class="wrap"><div class="final reveal">
- <h2 data-i-html="final_h"></h2><p data-i="final_p"></p>
+<section id="faq" style="padding-top:0"><div class="wrap">
+ <div class="sechead reveal"><p class="kicker" data-i="faq_kicker">أسئلة شائعة</p><h2 data-i="faq_h">قبل ما تحجز، دي إجابات صريحة</h2></div>
+ <div class="faq">
+  <details class="reveal"><summary data-i="f1_q">التكلفة كام؟</summary><p data-i="f1_a">مفيش سعر ثابت، لأن كل نظام بيختلف حسب عدد القنوات وحجم قاعدة المعرفة والتكاملات. في مكالمة الاكتشاف بنرسم النطاق بالظبط وبعدها بيوصلك عرض واضح قبل أي التزام.</p></details>
+  <details class="reveal"><summary data-i="f2_q">التنفيذ بياخد وقت قد إيه؟</summary><p data-i="f2_a">بيتحدد بعد رسم خريطة الورك فلو في أول خطوة. بنبدأ بأصغر نظام بيحل المشكلة الأساسية، وبنختبره على حالات حقيقية قبل الإطلاق، وبعدين بنوسّع.</p></details>
+  <details class="reveal"><summary data-i="f3_q">بيانات عملائي في أمان؟</summary><p data-i="f3_a">النظام بيشتغل على حساباتك وأدواتك إنت، وقاعدة المعرفة من محتوى إنت معتمده. بيانات المحادثات بتتسجل في مكانك، ومفيش حاجة بتتنشر أو تتبعت بره حدود النظام المتفق عليها.</p></details>
+  <details class="reveal"><summary data-i="f4_q">لو البوت غلط أو قال حاجة غلط؟</summary><p data-i="f4_a">الوكيل ممنوع يقول أسعار أو وعود غير معتمدة، وأي حالة حساسة — خصم، شكوى، طلب خاص — بتتصعّد لإنسان فورًا بتنبيه. وإنت دايمًا شايف المحادثات وقادر توقف النظام في أي وقت.</p></details>
+ </div>
+</div></section>
+
+<div class="wrap"><div class="final reveal" id="contact">
+ <h2 data-i-html="final_h">عندك شغل متكرر؟<br>خلّي النظام يعمله.</h2><p data-i="final_p">احجز مكالمة اكتشاف وهنرسم مع بعض أول نظام يوفّر وقتك — من غير أي التزام.</p>
  <div class="ctas">
-  <a class="btn orange" href="https://calendly.com/omar-work381/30min" data-i="cta_call"></a>
-  <button class="btn mailpill" id="copyMail" type="button"><span data-i="mail_label"></span>&nbsp;<u>omar.work381@gmail.com</u></button>
+  <a class="btn orange" data-track="book_call_click" href="https://calendly.com/omar-work381/30min" data-i="cta_call">احجز مكالمة اكتشاف</a>
+  <a class="btn wa" data-track="whatsapp_click" href="https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" data-wa-ar="https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" data-wa-en="https://wa.me/201220224039?text=Hi%20Omar%2C%20I%27d%20like%20to%20know%20more%20about%20the%20AI%20sales%20agent" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg><span data-i="cta_wa">كلّمني واتساب</span></a>
+  <button class="btn mailpill" data-track="email_click" id="copyMail" type="button"><span data-i="mail_label">راسلني:</span>&nbsp;<u>omar.work381@gmail.com</u></button>
  </div>
 </div></div>
 </main>
 
 <footer class="site"><div class="wrap foot">
- <span>© 2026 Omar Badr — <span data-i="foot_tag"></span></span>
+ <span>© 2026 Omar Badr — <span data-i="foot_tag">ذكاء اصطناعي يشتغل عنك</span></span>
  <nav class="socials">
   <a href="https://www.linkedin.com/in/omarbadrdata/">LinkedIn</a>
   <a href="https://github.com/Omar-b381">GitHub</a>
@@ -338,6 +375,13 @@ b1_h:"إزاي تبدأ أي مشروع تحليل بيانات صح؟",b1_p:"د
 b2_h:"5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية",b2_p:"سلوك العملاء، تحسين الأسعار، وإدارة المخزون بذكاء.",
 b3_h:"دليل شامل لاستخدام SQL Window Functions",b3_p:"دليل متكامل من الأساسيات إلى الحالات المتقدمة وأفضل الممارسات.",
 final_h:"عندك شغل متكرر؟<br>خلّي النظام يعمله.",final_p:"احجز مكالمة اكتشاف وهنرسم مع بعض أول نظام يوفّر وقتك — من غير أي التزام.",
+pain:"عميلك بعت الساعة 2 الصبح؟ <span class='hl2'>هيلاقي رد.</span>",cta_wa:"كلّمني واتساب",
+svc_p:"العرض الأساسي هو وكيل المبيعات بالذكاء الاصطناعي — وباقي الخدمات إضافات بتكمّل الصورة حسب احتياج شغلك.",
+faq_kicker:"أسئلة شائعة",faq_h:"قبل ما تحجز، دي إجابات صريحة",
+f1_q:"التكلفة كام؟",f1_a:"مفيش سعر ثابت، لأن كل نظام بيختلف حسب عدد القنوات وحجم قاعدة المعرفة والتكاملات. في مكالمة الاكتشاف بنرسم النطاق بالظبط وبعدها بيوصلك عرض واضح قبل أي التزام.",
+f2_q:"التنفيذ بياخد وقت قد إيه؟",f2_a:"بيتحدد بعد رسم خريطة الورك فلو في أول خطوة. بنبدأ بأصغر نظام بيحل المشكلة الأساسية، وبنختبره على حالات حقيقية قبل الإطلاق، وبعدين بنوسّع.",
+f3_q:"بيانات عملائي في أمان؟",f3_a:"النظام بيشتغل على حساباتك وأدواتك إنت، وقاعدة المعرفة من محتوى إنت معتمده. بيانات المحادثات بتتسجل في مكانك، ومفيش حاجة بتتنشر أو تتبعت بره حدود النظام المتفق عليها.",
+f4_q:"لو البوت غلط أو قال حاجة غلط؟",f4_a:"الوكيل ممنوع يقول أسعار أو وعود غير معتمدة، وأي حالة حساسة — خصم، شكوى، طلب خاص — بتتصعّد لإنسان فورًا بتنبيه. وإنت دايمًا شايف المحادثات وقادر توقف النظام في أي وقت.",
 mail_label:"راسلني:",foot_tag:"ذكاء اصطناعي يشتغل عنك"},
 en:{nav_services:"Services",nav_work:"Work",nav_process:"Process",nav_blog:"Blog",cta_call:"Book a discovery call",cta_work:"See the work",
 eyebrow:"Omar Badr — AI automation & data analysis",
@@ -372,6 +416,13 @@ b1_h:"How to start any data analysis project right",b1_p:"A step-by-step guide, 
 b2_h:"5 ways data analysis grows e-commerce profits",b2_p:"Customer behaviour, smarter pricing, and intelligent inventory.",
 b3_h:"The complete guide to SQL Window Functions",b3_p:"From the fundamentals to advanced cases and best practices.",
 final_h:"Repetitive work?<br>Let a system do it.",final_p:"Book a discovery call and we will map the first system that saves your time — no commitment.",
+pain:"A customer messages at 2 AM? <span class='hl2'>They get a reply.</span>",cta_wa:"WhatsApp me",
+svc_p:"The core offer is the AI sales agent — the other services are add-ons that complete the picture as your business needs.",
+faq_kicker:"FAQ",faq_h:"Straight answers before you book",
+f1_q:"What does it cost?",f1_a:"There is no fixed price, because every system differs by channels, knowledge-base size, and integrations. On the discovery call we map the exact scope, then you get a clear proposal before any commitment.",
+f2_q:"How long does implementation take?",f2_a:"That is set after mapping the workflow in step one. We start with the smallest system that solves the core problem, test it on real cases before launch, then expand.",
+f3_q:"Is my customer data safe?",f3_a:"The system runs on your own accounts and tools, and the knowledge base comes from content you approve. Conversation data is logged in your space, and nothing is sent or published outside the agreed limits.",
+f4_q:"What if the bot makes a mistake?",f4_a:"The agent is banned from quoting unapproved prices or promises, and any sensitive case — a discount, a complaint, a special request — escalates to a human immediately with an alert. You always see the conversations and can stop the system anytime.",
 mail_label:"Reach me:",foot_tag:"AI that works for you"}};
 let lang='ar';
 function apply(l){lang=l;const d=T[l];
@@ -380,9 +431,9 @@ function apply(l){lang=l;const d=T[l];
  document.querySelectorAll('[data-i-html]').forEach(e=>{e.innerHTML=d[e.dataset.iHtml]||''});
  document.querySelectorAll('[data-link]').forEach(e=>{e.href='https://omarbuilds.tech/'+l+'/'+e.dataset.link});
  document.querySelectorAll('.svcrow .go').forEach(e=>e.textContent=(l==='ar'?'←':'→'));
- document.getElementById('langToggle').textContent=(l==='ar'?'EN':'عربي');
+ document.querySelectorAll('[data-wa-ar]').forEach(e=>e.href=(l==='ar'?e.dataset.waAr:e.dataset.waEn));
 }
-document.getElementById('langToggle').addEventListener('click',()=>apply(lang==='ar'?'en':'ar'));
+/* language switch is a real link: AR homepage <-> /en/ homepage (SEO) */
 const burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
 burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
 menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
@@ -399,7 +450,8 @@ if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matche
   layers.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`;});
  tilt.addEventListener('mouseleave',()=>layers.style.transform='');
 }
-apply(new URLSearchParams(location.search).get('lang')==='en'?'en':'ar');
+if(new URLSearchParams(location.search).get('lang')==='en'&&document.documentElement.lang==='ar')location.replace('/en/');
+apply(document.documentElement.lang==='en'?'en':'ar');
 </script>
 </body>
 </html>

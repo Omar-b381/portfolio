@@ -20,11 +20,20 @@
 <meta name="twitter:description" content="A Google Sheets publishing schedule that runs itself: checks every 5 minutes, a 10-minute approval email to stop any post, publishing to Facebook and Instagram, and a Telegram alert — a live 49-node n8n workflow.">
 <meta name="twitter:image" content="https://omarbuilds.tech/assets/og-image.png">
 <meta name="theme-color" content="#060D18">
-<style>@font-face{font-family:'Cairo';src:url('/assets/fonts/Cairo.ttf') format('truetype');font-weight:200 1000;font-display:swap}
-@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-400.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-500.ttf') format('truetype');font-weight:500;font-display:swap}
-@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-600.ttf') format('truetype');font-weight:600;font-display:swap}
-@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-700.ttf') format('truetype');font-weight:700;font-display:swap}
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<script>
+const GA_ID='""';
+window.dataLayer=window.dataLayer||[];
+if(GA_ID){const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.appendChild(s);
+ function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config',GA_ID);}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-track]');if(!el)return;
+ if(typeof window.gtag==='function')window.gtag('event',el.dataset.track,{event_category:'conversion'});});
+</script>
+<style>@font-face{font-family:'Cairo';src:url('/assets/fonts/Cairo.woff2') format('woff2');font-weight:200 1000;font-display:swap}
+@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-700.woff2') format('woff2');font-weight:700;font-display:swap}
 *{box-sizing:border-box}
 :root{--navy:#10243E;--bg:#060D18;--orange:#FF6B2C;--teal:#0E9594;--teal-l:#2DD4BF;--ink:#F2F6FB;--muted:#C7D2E0;--muted2:#8FA3B8;--line:rgba(148,197,255,.14);--glass:rgba(16,36,62,.55);--glass2:rgba(255,255,255,.045)}
 body{margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;position:relative;overflow-x:hidden;-webkit-font-smoothing:antialiased}
@@ -60,6 +69,11 @@ article,.prose{background:linear-gradient(160deg,rgba(255,255,255,.04),var(--gla
 article p,article li{color:var(--muted)}article strong{color:#fff}
 .cta{background:linear-gradient(160deg,rgba(255,107,44,.14),var(--glass) 55%);border:1px solid rgba(255,107,44,.35);border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.45);padding:38px 30px;margin:44px 0 54px;text-align:center}
 .cta h2{color:#fff;margin-top:0}.cta p{color:var(--muted)}.cta .btn{margin-top:12px}
+.btn.wa{background:#1DA851;border-color:#1DA851;box-shadow:0 8px 28px rgba(29,168,81,.28);display:inline-flex;align-items:center;gap:8px;margin-inline-start:10px}
+.btn.wa:hover{background:#22BC5C}
+figure.workflow{margin:26px 0;background:rgba(255,255,255,.96);border:1px solid rgba(45,212,191,.35);border-radius:18px;padding:14px}
+figure.workflow img{width:100%;border-radius:10px}
+figure.workflow figcaption{color:#33475f;font-size:14.5px;font-weight:700;text-align:center;padding-top:10px}
 table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid var(--line);padding:8px 10px;color:var(--muted)}
 code{background:rgba(14,149,148,.16);color:var(--teal-l);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
 pre{background:rgba(3,8,16,.8);border:1px solid var(--line);color:#dbe7f5;padding:16px;border-radius:12px;overflow-x:auto;direction:ltr;text-align:left}
@@ -70,9 +84,9 @@ img{max-width:100%;height:auto;border-radius:14px}
 </head>
 <body>
 <header><div class="wrap"><div class="nav">
-<a class="logo" href="/">Omar Badr<sup>®</sup></a>
+<a class="logo" href="/en/">Omar Badr</a>
 <nav>
-<a href="/en/services/">Services</a><a href="/en/projects/">Projects</a><a href="/en/blog/">Blog</a><a class="lang" href="/ar/projects/auto-publisher/">العربية</a><a class="btn sm" href="https://calendly.com/omar-work381/30min">Book a discovery call</a>
+<a href="/en/services/">Services</a><a href="/en/projects/">Projects</a><a href="/en/blog/">Blog</a><a class="lang" href="/ar/projects/auto-publisher/">العربية</a><a class="btn sm" data-track="book_call_click" href="https://calendly.com/omar-work381/30min">Book a discovery call</a>
 </nav>
 </div></div></header>
 <div class="wrap">
@@ -82,8 +96,8 @@ img{max-width:100%;height:auto;border-radius:14px}
 <p class="lead">A Google Sheets publishing schedule that runs itself: checks every 5 minutes, a 10-minute approval email to stop any post, publishing to Facebook and Instagram, and a Telegram alert — a live 49-node n8n workflow.</p>
 </section>
 <main>
-<article><p class="lead">A full month of content scheduled once and published automatically, with a last chance to stop it.</p><p><span class="chip">n8n</span><span class="chip">Auto Publishing</span><span class="chip">Social Media</span></p><h2>The problem</h2><p>Daily publishing across platforms eats time and gets forgotten, especially with content scheduled weeks ahead.</p><h2>The solution</h2><p>A 49-node n8n workflow checks the schedule sheet every 5 minutes, sends a pre-publish approval email with a 10-minute window to stop the post, then publishes to Facebook and Instagram and confirms on Telegram. It publishes a full month of December content on its own, with failure alerts.</p><h2>The result</h2><p>Schedule once, publish consistently with no daily presence, and keep human control before every post.</p><h2>More projects</h2><ul><li><a href="/en/projects/ai-sales-agent/">AI Sales Agent for Messenger &amp; Instagram</a></li><li><a href="/en/projects/invoicing-app/">Invoicing &amp; Inventory Desktop App</a></li><li><a href="/en/projects/heart-disease-prediction/">Heart Disease Prediction (Machine Learning)</a></li><li><a href="/en/projects/cancer-prediction/">Breast Cancer Prediction (Machine Learning)</a></li></ul></article>
-<div class="cta"><h2>Want a system that works for you?</h2><p>Book a discovery call and let's talk about your work and what is worth automating.</p><a class="btn" href="https://calendly.com/omar-work381/30min">Book a discovery call</a></div>
+<article><p class="lead">A full month of content scheduled once and published automatically, with a last chance to stop it.</p><p><span class="chip">n8n</span><span class="chip">Auto Publishing</span><span class="chip">Social Media</span></p><figure class="workflow"><img src="/assets/auto-publisher-workflow.png" alt="The real n8n workflow behind the auto-publisher — 49 nodes" loading="lazy"><figcaption>The real n8n workflow behind the auto-publisher — 49 nodes</figcaption></figure><h2>The problem</h2><p>Daily publishing across platforms eats time and gets forgotten, especially with content scheduled weeks ahead.</p><h2>The solution</h2><p>A 49-node n8n workflow checks the schedule sheet every 5 minutes, sends a pre-publish approval email with a 10-minute window to stop the post, then publishes to Facebook and Instagram and confirms on Telegram. It publishes a full month of December content on its own, with failure alerts.</p><h2>The result</h2><p>Schedule once, publish consistently with no daily presence, and keep human control before every post.</p><h2>More projects</h2><ul><li><a href="/en/projects/ai-sales-agent/">AI Sales Agent for Messenger &amp; Instagram</a></li><li><a href="/en/projects/invoicing-app/">Invoicing &amp; Inventory Desktop App</a></li><li><a href="/en/projects/heart-disease-prediction/">Heart Disease Prediction (Machine Learning)</a></li><li><a href="/en/projects/cancer-prediction/">Breast Cancer Prediction (Machine Learning)</a></li></ul></article>
+<div class="cta"><h2>Want a system that works for you?</h2><p>Book a discovery call and let's talk about your work and what is worth automating.</p><a class="btn" data-track="book_call_click" href="https://calendly.com/omar-work381/30min">Book a discovery call</a><a class="btn wa" data-track="whatsapp_click" href="https://wa.me/201220224039?text=Hi%20Omar%2C%20I%27d%20like%20to%20know%20more%20about%20the%20AI%20sales%20agent" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg>WhatsApp me</a></div>
 </main>
 <footer>© 2026 Omar Badr — Automation · <a href="https://omarbuilds.tech/">omarbuilds.tech</a></footer>
 </div>

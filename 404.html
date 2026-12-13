@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <title>الصفحة غير موجودة | Omar Badr — Automation</title>
   <script type="text/javascript">
     // Legacy paths redirect to the matching section; anything else stays a
@@ -11,14 +12,14 @@
       var parts = window.location.pathname.split("/").filter(Boolean);
       if (parts[0] === "ar" || parts[0] === "en") parts = parts.slice(1);
       var section = {
-        "about": "aboutHeroTitle", "services": "services",
-        "portfolio": "projects", "projects": "projects",
+        "about": "", "services": "services",
+        "portfolio": "work", "projects": "work",
         "blog": "blog", "contact": "contact"
       }[parts[0]];
       if (parts.length === 0) {
         window.location.replace(window.location.origin + "/");
-      } else if (section) {
-        window.location.replace(window.location.origin + "/#" + section);
+      } else if (section !== undefined) {
+        window.location.replace(window.location.origin + "/" + (section ? "#" + section : ""));
       }
     })();
   </script>
@@ -26,6 +27,6 @@
 <body style="font-family:sans-serif;text-align:center;margin-top:15%;color:#10243E">
   <h1>الصفحة دي مش موجودة</h1>
   <p>الرابط اللي وصلت منه قديم أو مكتوب غلط.</p>
-  <p><a href="/">الصفحة الرئيسية</a> · <a href="/#projects">المشاريع</a> · <a href="/#blog">المدونة</a> · <a href="/#contact">تواصل معي</a></p>
+  <p><a href="/">الصفحة الرئيسية</a> · <a href="/ar/projects/">المشاريع</a> · <a href="/ar/blog/">المدونة</a> · <a href="/#contact">تواصل معي</a></p>
 </body>
 </html>

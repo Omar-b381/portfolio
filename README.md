@@ -1,63 +1,47 @@
-# Omar Badr - Personal Portfolio Website (SPA Edition)
+# omarbuilds.tech — Omar Badr, AI Automation
 
-[![Website Status](https://img.shields.io/website?url=https%3A%2F%2Fwww.omarbadrdata.foo%2F&label=Live%20Site&style=for-the-badge)](https://www.omarbadrdata.foo/)
-[![Languages](https://img.shields.io/github/languages/count/Omar-b381/portfolio?style=for-the-badge)](https://github.com/Omar-b381/portfolio)
-[![Architecture](https://img.shields.io/badge/Architecture-Vanilla_JS_SPA-blue?style=for-the-badge)](#)
+Personal portfolio and lead-generation site for Omar Badr (AI automation, data
+analysis, Power BI), live at **https://omarbuilds.tech/**. Arabic-first (RTL)
+with a full English version. Design: "Strata" dark-glass identity (near-black
+navy, translucent teal glass layers, orange CTA), proof-led copy, no prices —
+the single conversion goal is a discovery call (Calendly) or a WhatsApp message.
 
-هذا المستودع يحتوي على الكود المصدري الجديد لموقعي الشخصي (Portfolio) كمحلل بيانات وخبير تعلم آلة. تم إعادة بناء الموقع بالكامل ليصبح **تطبيق صفحة واحدة (Single Page Application - SPA)** فائق السرعة، خالٍ تمامًا من تكرار الأكواد، وبثنائية لغة متكاملة وفورية.
+## Structure
 
----
+- `index.html` — Arabic homepage. Copy is baked into the HTML (full page
+  without JavaScript); the language button links to `/en/`.
+- `en/index.html` — English homepage (same design, English copy baked in).
+  The two homepages cross-link with `hreflang` ar/en/x-default.
+- `ar/`, `en/` — 62 generated static pages: projects (flagship + filterable
+  portfolio listing and case studies), services, and blog, each with canonical,
+  hreflang alternates, OG/Twitter tags, and JSON-LD.
+- `seo/generate_pages.py` — the generator for all 62 subpages plus
+  `sitemap.xml` (64 URLs). Content data lives in `seo/site-data.json` and in
+  the generator itself (flagship projects, listing data, UI strings).
+  **Edit the generator, then re-run it — never hand-edit generated pages.**
+- `assets/` — self-hosted WOFF2 fonts (Cairo, Rubik), OG image, favicon,
+  workflow diagram images used on case-study pages.
+- `404.html` — real 404 (no soft-404 blanket redirect); legacy paths
+  (`/about`, `/projects`, `/contact`, …) redirect to the matching section.
+- `CNAME`, `robots.txt`, `sitemap.xml` — domain + SEO plumbing. The Google
+  Search Console verification meta tag lives in the homepage head; do not
+  remove it.
 
-## 🎯 الهوية والتصميم الجديد
+## Develop / deploy
 
-تم تصميم الموقع ليكون بطاقة مهنية تفاعلية تعكس مهارات تحليل البيانات والذكاء الاصطناعي، باستخدام جماليات متطورة:
-* **نظام تصميم هجين (Dark/Light Modes):** وضع داكن افتراضي فاخر (Deep Space Blue) مع إمكانية التبديل للوضع الفاتح بلمسة واحدة.
-* **تأثيرات زجاجية (Glassmorphism):** استخدام شفافية متناغمة ومرشحات ضبابية (`backdrop-filter`) على شريط التنقل والبطاقات.
-* **تفاعل البيانات الحي (Data Analyst Sandbox):** لوحة تحليلات مصغرة وتفاعلية على الصفحة الرئيسية تتيح للزوار فلترة البيانات ورؤية الرسوم البيانية تتحدث أمامهم في الوقت الفعلي.
-* **معالج بدء المشاريع (Project Wizard):** معالج متعدد الخطوات يسهل على العملاء تحديد نطاق مشاريعهم وإرسالها لك مباشرة.
-
----
-
-## 🛠️ التقنيات المعمارية الحديثة
-
-تم بناء النظام بدون أي إطارات عمل خارجية ثقيلة (مثل React أو Vue) للحفاظ على سرعة تحميل قصوى (Zero-bundle overhead):
-
-* **Vanilla JS ES Modules:** استخدام وحدات جافا سكريبت الأصلية (`import/export`) لتقسيم الكود البرمجي بشكل نظيف ومهني.
-* **Hash-Based Router:** راوتر مخصص في المتصفح (`js/router.js`) يقرأ الروابط ديناميكيًا ويقوم بتبديل الصفحات وتحديث الـ SEO (العناوين والوصف) فوريًا دون الحاجة لخادم أو تحديث الصفحة.
-* **بنية بيانات موحدة (Unified Database):** يتم تخزين جميع المقالات والمشاريع والترجمات في ملف `js/data.js` واحد ثنائي اللغة. إضافة محتوى جديد لا تتطلب تعديل أي ملف HTML.
-* **تتبع ديناميكي (Dynamic Google Analytics):** إرسال أحداث تتبع الزيارات (Page Views) تلقائيًا عند التنقل بين صفحات الـ SPA لضمان دقة التحليلات.
-* **توجيه ذكي 404 (Intelligent Redirect):** ملف `404.html` مخصص يقوم بتحويل الزوار ومحركات البحث القادمين من روابط قديمة (مثل `/ar/about/`) تلقائيًا إلى هيكل الـ SPA الجديد (مثل `/#/ar/about`) لمنع الروابط المكسورة والحفاظ على الأرشفة.
-
----
-
-## 🗂️ هيكل المجلدات الجديد
-
-```text
-portfolio/
-├── index.html              # الحاضن الوحيد للتطبيق (Layout, Meta)
-├── 404.html                # محرك تحويل الروابط القديمة
-├── style.css               # نظام التنسيق والتصميم الموحد
-├── CNAME                   # النطاق المخصص لـ GitHub Pages
-├── assets/                 # مجلد الصور والملفات
-└── js/                     # الأكواد البرمجية للموقع
-    ├── app.js              # نقطة البدء وتهيئة النظام
-    ├── data.js             # قاعدة بيانات المشاريع والمقالات والترجمات
-    ├── router.js           # محرك التنقل الديناميكي
-    ├── components.js       # العناصر المشتركة (Navbar, Footer, Sandbox Chart)
-    └── views/              # صفحات التطبيق الفرعية الديناميكية
-        ├── home.js         # الرئيسية مع Dashboard مصغر
-        ├── about.js        # صفحة عني والمقارنة والجدول الزمني
-        ├── services.js     # صفحة الخدمات بأسلوب Bento
-        ├── portfolio.js    # معرض المشاريع وتفاصيل دراسات الحالة
-        ├── blog.js         # المدونة وتفاصيل المقالات
-        ├── startProject.js # معالج المشاريع التفاعلي
-        └── contact.js      # صفحة تواصل معي
+```bash
+python3 seo/generate_pages.py   # regenerate subpages + sitemap after content/template edits
+git add -A && git commit -m "..." && git push   # GitHub Pages deploys main automatically
 ```
 
----
+There is no build step for the homepages — they are hand-maintained HTML.
+When homepage copy changes, update both `index.html` and `en/index.html`
+(the in-page `T` dictionary mirrors the baked copy).
 
-## 🚀 النشر والصيانة
+## Analytics
 
-الموقع جاهز تمامًا للنشر المباشر على **GitHub Pages**:
-* لا يتطلب أي خطوات بناء أو تجميع (No build step).
-* لإضافة مشروع أو مقال جديد، قم فقط بتعديل الكود في ملف `js/data.js` وسيتم تحديث الموقع فورًا بعد الرفع للمستودع.
+A GA4 loader snippet is present on the homepage and in the generator template
+but **inactive**: set `GA_ID` to the GA4 Measurement ID (`G-XXXXXXXXXX`) in
+`index.html`, `en/index.html`, and `seo/generate_pages.py` (then regenerate)
+to activate. Click events already wired via `data-track`:
+`book_call_click`, `whatsapp_click`, `email_click`.
