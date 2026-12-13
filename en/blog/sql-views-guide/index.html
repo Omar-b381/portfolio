@@ -19,65 +19,67 @@
 <meta name="twitter:title" content="SQL Views: A Comprehensive and Specialized Guide | Omar Badr — Automation">
 <meta name="twitter:description" content="A complete guide detailing everything you need to know about SQL Views, from simplifying complex queries and managing security to comparing them with CTEs and performance best practices.">
 <meta name="twitter:image" content="https://omarbuilds.tech/assets/og-image.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Rubik:wght@400;700;900&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box}
-:root{--ink:#10243E;--paper:#FBF6EC;--card:#fff;--green:#0E9594;--green-deep:#0B6E6A;--gold:#FF6B2C;--gold-soft:#FFE3D3;--coral:#FF8A5C;--sky:#D9E5F1;--mint:#CFEAE6;--butter:#FFE9D2;--peach:#FFDCC4;--muted:#4c5a70;--shadow:6px 6px 0 var(--ink);--shadow-sm:4px 4px 0 var(--ink)}
-body{margin:0;font-family:Cairo,Rubik,system-ui,sans-serif;color:var(--ink);line-height:1.9;background-color:var(--paper);background-image:radial-gradient(rgba(16,36,62,.14) 1.2px,transparent 1.3px);background-size:22px 22px}
-a{color:var(--green-deep);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:980px;margin:0 auto;padding:0 18px}
-header{position:sticky;top:10px;z-index:10;margin-top:14px}
-.nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#e8eef5,#fdeadd);border:2.5px solid var(--ink);border-radius:999px;padding:8px 18px;box-shadow:var(--shadow-sm)}
-.logo{font-weight:900;color:var(--ink);font-size:17px}.logo b{color:var(--gold)}
-.logo small{font-size:10px;letter-spacing:3px;color:var(--muted);font-weight:800}
-nav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-nav a{color:var(--ink);font-weight:800;font-size:15px;padding:4px 12px;border-radius:999px}
-nav a:hover{background:var(--gold);color:#fff;text-decoration:none}
-nav a.lang{border:2px solid var(--ink);background:#fff}
-.hero{margin-top:26px;background:var(--ink);border:2.5px solid var(--ink);border-radius:22px;box-shadow:var(--shadow);padding:34px 30px;color:#eef3fb}
-.kicker{display:inline-block;background:var(--gold);color:#fff;border:2px solid #fff;border-radius:999px;padding:1px 16px;font-weight:900;font-size:14px}
-.hero h1{font-size:38px;line-height:1.35;color:#fff;margin:16px 0 8px}
-.hero .lead{font-size:18px;color:#C7D5E8;margin:0}
-.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
-.room{border:2.5px solid var(--ink);border-radius:16px;box-shadow:var(--shadow-sm);padding:14px 8px;text-align:center;font-weight:900;color:var(--ink);background:var(--mint)}
-.room:nth-child(2){background:var(--sky)}.room:nth-child(3){background:var(--butter)}.room:nth-child(4){background:var(--peach)}
-.room i{display:block;width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid var(--ink);margin:0 auto 6px;animation:pulse 2.2s infinite}
-.room:nth-child(2) i{background:var(--green);animation-delay:.5s}.room:nth-child(3) i{background:var(--coral);animation-delay:1s}.room:nth-child(4) i{background:#f2a93c;animation-delay:1.5s}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.45)}}
-@media (prefers-reduced-motion:reduce){.room i{animation:none}}
-@media (max-width:640px){.rooms{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:28px}.nav{border-radius:22px}}
-main{padding:30px 0 10px}
-h2{color:var(--ink);margin-top:34px}h3{color:var(--ink)}
-.lead{font-size:18px;color:var(--muted)}.meta{color:var(--muted);font-size:15px;font-weight:700}
-.chip{display:inline-block;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:1px 14px;margin:2px;font-size:14px;font-weight:800}
-.card{background:var(--card);border:2.5px solid var(--ink);border-radius:18px;box-shadow:var(--shadow-sm);padding:20px 22px;margin:18px 0;transition:transform .15s}
-.card:hover{transform:translate(-2px,-2px)}
-.card h2,.card h3{margin-top:0}.card h2 a{color:var(--ink)}.card p{color:var(--muted)}
-article,.prose{background:var(--card);border:2.5px solid var(--ink);border-radius:18px;box-shadow:var(--shadow);padding:26px 28px;margin:22px 0}
-.cta{background:var(--ink);border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--shadow);padding:30px;margin:40px 0 50px;text-align:center;color:#eef3fb}
-.cta h2{color:#fff;margin-top:0}.cta p{color:#C7D5E8}
-.btn{display:inline-block;background:var(--gold);color:#fff;font-weight:900;border:2.5px solid #fff;border-radius:999px;padding:11px 28px;margin-top:10px}
-.btn:hover{background:var(--coral);text-decoration:none}
-table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1.5px solid var(--ink);padding:8px 10px}
-code{background:var(--mint);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
-pre{background:var(--ink);color:#eef3fb;padding:16px;border-radius:12px;overflow-x:auto;direction:ltr;text-align:left}
-footer{padding:26px 18px 40px;text-align:center;color:var(--muted);font-weight:700}
-img{max-width:100%;height:auto}</style>
+<meta name="theme-color" content="#060D18">
+<style>@font-face{font-family:'Cairo';src:url('/assets/fonts/Cairo.ttf') format('truetype');font-weight:200 1000;font-display:swap}
+@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-400.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-500.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-600.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Rubik';src:url('/assets/fonts/Rubik-700.ttf') format('truetype');font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+:root{--navy:#10243E;--bg:#060D18;--orange:#FF6B2C;--teal:#0E9594;--teal-l:#2DD4BF;--ink:#F2F6FB;--muted:#C7D2E0;--muted2:#8FA3B8;--line:rgba(148,197,255,.14);--glass:rgba(16,36,62,.55);--glass2:rgba(255,255,255,.045)}
+body{margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;position:relative;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html[lang=en] body{font-family:'Rubik','Cairo',sans-serif}
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(900px 520px at 85% -5%,rgba(14,149,148,.28),transparent 60%),radial-gradient(800px 500px at 5% 18%,rgba(16,60,110,.45),transparent 60%),radial-gradient(700px 600px at 95% 75%,rgba(14,149,148,.14),transparent 60%),linear-gradient(180deg,#081426 0%,var(--bg) 40%,#050B14 100%)}
+body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;background-image:linear-gradient(rgba(148,197,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(148,197,255,.045) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
+a{color:var(--teal-l);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:50;background:rgba(6,13,24,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:68px;gap:16px;flex-wrap:wrap;padding:8px 0}
+.logo{font-weight:900;font-size:22px;color:#fff;letter-spacing:-.02em;white-space:nowrap}.logo:hover{text-decoration:none}
+.logo sup{color:var(--orange);font-size:13px}
+nav{display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+nav a{color:var(--muted);font-weight:600;font-size:16px}nav a:hover{color:#fff;text-decoration:none}
+nav a.lang{border:1px solid var(--line);background:var(--glass2);border-radius:999px;padding:5px 14px;font-weight:700;color:#fff}
+.btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;padding:11px 26px;border-radius:999px;font-size:16px;border:1px solid var(--orange);box-shadow:0 8px 28px rgba(255,107,44,.28);transition:all .2s}
+.btn:hover{background:#FF7E45;text-decoration:none;transform:translateY(-1px)}
+.btn.sm{padding:9px 20px;font-size:15px}
+.hero{margin-top:44px;background:linear-gradient(160deg,rgba(45,212,191,.10),var(--glass) 45%,rgba(6,13,24,.65));border:1px solid rgba(45,212,191,.28);border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);padding:44px 40px;position:relative}
+.kicker{display:inline-flex;align-items:center;gap:10px;background:rgba(14,149,148,.1);color:var(--teal-l);border:1px solid rgba(45,212,191,.3);border-radius:999px;padding:5px 16px;font-weight:700;font-size:15px}
+.kicker::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal-l);box-shadow:0 0 12px var(--teal-l)}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.25;color:#fff;margin:20px 0 12px;font-weight:900}
+.hero .lead{font-size:19px;color:var(--muted);margin:0;max-width:46em}
+@media (max-width:640px){.hero{padding:30px 22px;margin-top:28px}nav{gap:16px}.nav{justify-content:center;text-align:center}}
+main{padding:34px 0 10px}
+h2{color:#fff;margin-top:36px;line-height:1.4}h3{color:#fff}
+.lead{font-size:18px;color:var(--muted)}.meta{color:var(--muted2);font-size:15px;font-weight:700}
+.chip{display:inline-block;background:rgba(14,149,148,.12);color:var(--teal-l);border:1px solid rgba(45,212,191,.3);border-radius:999px;padding:1px 14px;margin:2px;font-size:14px;font-weight:700}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.05),var(--glass));border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 44px rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:24px 26px;margin:18px 0;transition:all .2s}
+.card:hover{border-color:rgba(45,212,191,.45);transform:translateY(-2px)}
+.card h2,.card h3{margin-top:0}.card h2 a{color:#fff}.card h2 a:hover{color:var(--teal-l);text-decoration:none}.card p{color:var(--muted)}
+article,.prose{background:linear-gradient(160deg,rgba(255,255,255,.04),var(--glass));border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.4);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:32px 34px;margin:22px 0;color:var(--muted)}
+article p,article li{color:var(--muted)}article strong{color:#fff}
+.cta{background:linear-gradient(160deg,rgba(255,107,44,.14),var(--glass) 55%);border:1px solid rgba(255,107,44,.35);border-radius:24px;box-shadow:0 30px 70px rgba(0,0,0,.45);padding:38px 30px;margin:44px 0 54px;text-align:center}
+.cta h2{color:#fff;margin-top:0}.cta p{color:var(--muted)}.cta .btn{margin-top:12px}
+table{border-collapse:collapse;width:100%;overflow-x:auto;display:block}td,th{border:1px solid var(--line);padding:8px 10px;color:var(--muted)}
+code{background:rgba(14,149,148,.16);color:var(--teal-l);padding:1px 6px;border-radius:6px;direction:ltr;unicode-bidi:embed}
+pre{background:rgba(3,8,16,.8);border:1px solid var(--line);color:#dbe7f5;padding:16px;border-radius:12px;overflow-x:auto;direction:ltr;text-align:left}
+footer{border-top:1px solid var(--line);padding:28px 18px 42px;text-align:center;color:var(--muted2);font-weight:600}
+img{max-width:100%;height:auto;border-radius:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "SQL Views: A Comprehensive and Specialized Guide", "description": "A complete guide detailing everything you need to know about SQL Views, from simplifying complex queries and managing security to comparing them with CTEs and performance best practices.", "url": "https://omarbuilds.tech/en/blog/sql-views-guide/", "inLanguage": "en", "author": {"@type": "Person", "name": "Omar Badr", "url": "https://omarbuilds.tech/"}, "image": "https://omarbuilds.tech/assets/og-image.png"}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://omarbuilds.tech/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://omarbuilds.tech/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "SQL Views: A Comprehensive and Specialized Guide"}]}]}</script>
 </head>
 <body>
-<div class="wrap">
-<header><div class="nav">
-<a class="logo" href="/">Omar Badr <small>— AUTOMATION</small></a>
+<header><div class="wrap"><div class="nav">
+<a class="logo" href="/">Omar Badr<sup>®</sup></a>
 <nav>
-<a href="/">Home</a><a href="/en/services/">Services</a><a href="/en/projects/">Projects</a><a href="/en/blog/">Blog</a><a href="/#contact">Contact</a><a class="lang" href="/ar/blog/sql-views-guide/">العربية</a>
+<a href="/en/services/">Services</a><a href="/en/projects/">Projects</a><a href="/en/blog/">Blog</a><a class="lang" href="/ar/blog/sql-views-guide/">العربية</a><a class="btn sm" href="https://calendly.com/omar-work381/30min">Book a 20-minute intro call</a>
 </nav>
-</div></header>
+</div></div></header>
+<div class="wrap">
 <section class="hero">
 <span class="kicker">Blog</span>
 <h1>SQL Views: A Comprehensive and Specialized Guide</h1>
 <p class="lead">A complete guide detailing everything you need to know about SQL Views, from simplifying complex queries and managing security to comparing them with CTEs and performance best practices.</p>
-<div class="rooms"><div class="room"><i></i>Automation Room</div><div class="room"><i></i>Analysis Office</div><div class="room"><i></i>Dashboards Room</div><div class="room"><i></i>Models Lab</div></div>
 </section>
 <main>
 <article><p class="meta">August 30, 2025 · 18 min read</p><p><span class="chip">SQL</span><span class="chip">Databases</span><span class="chip">Technical Guides</span><span class="chip">Database Design</span></p><h2>Introduction</h2><h3>What is a View in SQL?</h3><p>A View in SQL is a virtual table created based on a stored SQL query, acting as a window to display data from one or more tables. Unlike regular tables, a View does not physically store data; it dynamically retrieves data from the base tables each time it is queried.</p><p>A View can be treated just like a regular table for SELECT operations, and in some cases, for INSERT, UPDATE, and DELETE operations as well, subject to certain conditions.</p><h3>Why We Use Views: Simplifying Queries and Hiding Complexity</h3><p>Using Views in SQL provides several important benefits:</p><ul><li><strong>Simplify Complex Queries</strong>: Complex JOINs and subqueries can be hidden behind a simple View that is easy to reuse repeatedly.</li><li><strong>Abstract Database Complexity</strong>: It provides a layer of abstraction between users and the actual table structure, allowing the database schema to be changed without affecting applications.</li><li><strong>Enhance Security</strong>: Views can be used to grant users access to specific parts of the data only, without giving them direct permissions on the base tables.</li><li><strong>Ensure Reusability and Consistency</strong>: It guarantees that the same query logic is used across different applications, reducing redundancy and improving maintenance.</li></ul><h3>Difference Between a View and a Standard Table</h3><table class="data-table"><thead><tr><th>Property</th><th>View</th><th>Table</th></tr></thead><tbody><tr><td><strong>Physical Storage</strong></td><td>Does not physically store data</td><td>Physically stores data</td></tr><tr><td><strong>Space Consumption</strong></td><td>Only stores the query definition</td><td>Consumes storage space for data</td></tr><tr><td><strong>Performance</strong></td><td>The query is executed every time it is called</td><td>Direct access to stored data</td></tr><tr><td><strong>Updates</strong></td><td>Automatically reflects changes in base tables</td><td>Requires direct updates</td></tr><tr><td><strong>Indexing</strong></td><td>Cannot be indexed (except for Materialized Views)</td><td>Can have indexes created on it</td></tr></tbody></table><hr><h2>Types of Views</h2><h3>Simple vs. Complex Views</h3><h4>Simple View</h4><p>A Simple View is based on only one table and does not contain aggregate functions, GROUP BY, or JOINs.</p><pre><code class='language-sql'>-- Create a Simple View for employees in a specific department
@@ -184,7 +186,7 @@ SELECT
     PerformanceRating
 FROM Employee_Records
 WHERE ManagerID = CURRENT_USER(); -- Syntax depends on the database system</code></pre><h3>Reusing Queries in an Organized Way</h3><p>You can create a library of base Views (e.g., active customers, valid orders) and then use them to build more complex analytical Views on top of them.</p><hr><h2>View vs. Table vs. CTE</h2><table class="data-table"><thead><tr><th>Property</th><th>View</th><th>Table</th><th>CTE</th></tr></thead><tbody><tr><td><strong>Type</strong></td><td>Virtual database object</td><td>Physical database object</td><td>Temporary expression in a query</td></tr><tr><td><strong>Lifecycle</strong></td><td>Permanent until dropped</td><td>Permanent until dropped</td><td>Exists only for the query's duration</td></tr><tr><td><strong>Reusability</strong></td><td>Across multiple queries</td><td>Across multiple queries</td><td>Only within the same query</td></tr></tbody></table><h3>When to use a View instead of a CTE</h3><p>Use a <strong>View</strong> when you need to reuse the same logic across multiple queries or want to apply a security layer. Use a <strong>CTE</strong> for breaking down a complex, single-use query or for handling recursive queries.</p><hr><h2>Best Practices</h2><ul><li><strong>Use Descriptive Names:</strong> Start your View name with a prefix like `vw_` or `v_` to distinguish it.</li><li><strong>Select Only Required Columns:</strong> Avoid using `SELECT *` in your View definition to improve performance.</li><li><strong>Avoid Excessive Nesting:</strong> Don't build Views on top of other Views for more than 2-3 levels to prevent performance issues.</li><li><strong>Index the Base Tables:</strong> The performance of a View directly depends on the performance of its underlying query, so ensure proper indexes are in place.</li></ul><h2>Conclusion</h2><p>SQL Views are a strategic tool for building maintainable, scalable, and secure database systems. Mastery comes with practice, a deep understanding of project requirements, and choosing the right type of View for each use case.</p><h2>More articles</h2><ul><li><a href="/en/blog/ecommerce-growth/">5 Ways Data Analysis Can Boost E-commerce Profits</a></li><li><a href="/en/blog/heart-disease-prediction/">Simplified: How Does a Heart Disease Prediction Model Work?</a></li><li><a href="/en/blog/python-humanize-package/">Simplified: How to Use the Humanize Library in Python</a></li><li><a href="/en/blog/mysql-query-mechanics/">A Comprehensive Guide to Building SQL Queries in MySQL</a></li></ul></article>
-<div class="cta"><h2>Want a system that works for you?</h2><p>Book a 20-minute intro call and let's talk about your work and what is worth automating.</p><a class="btn" href="/#contact">Book a 20-minute intro call</a></div>
+<div class="cta"><h2>Want a system that works for you?</h2><p>Book a 20-minute intro call and let's talk about your work and what is worth automating.</p><a class="btn" href="https://calendly.com/omar-work381/30min">Book a 20-minute intro call</a></div>
 </main>
 <footer>© 2026 Omar Badr — Automation · <a href="https://omarbuilds.tech/">omarbuilds.tech</a></footer>
 </div>
