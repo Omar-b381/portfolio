@@ -132,11 +132,17 @@ def clean(content):
     content = re.sub(r"<(script|iframe|style)[\s\S]*?</\1>", "", content or "", flags=re.I)
     return content
 
-def page(lang, path, title, desc, body, jsonld, priority="0.8", kicker="", wrap=True):
+def page(lang, path, title, desc, body, jsonld, priority="0.8", kicker="", wrap=True, hero_html=None, footer_html=None, body_class=""):
     u = UI[lang]; other = "en" if lang == "ar" else "ar"
     alt_path = "/" + other + path[len(lang)+1:]
     url = BASE + path
     full_title = f"{title} | {u['brand']}"
+    hero_block = hero_html if hero_html is not None else (
+        '<section class="hero">\n<span class="kicker">' + esc(kicker or u['tagline']) + '</span>\n'
+        '<h1>' + esc(title) + '</h1>\n<p class="lead">' + esc(desc) + '</p>\n</section>')
+    body_attr = f' class="{body_class}"' if body_class else ""
+    footer_block = footer_html if footer_html is not None else (
+        '<footer>© 2026 ' + u['brand'] + ' · <a href="' + BASE + '/">omarbuilds.tech</a></footer>')
     doc = f"""<!DOCTYPE html>
 <html lang="{lang}" dir="{u['dir']}">
 <head>
@@ -162,7 +168,7 @@ def page(lang, path, title, desc, body, jsonld, priority="0.8", kicker="", wrap=
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 </head>
-<body>
+<body{body_attr}>
 <header><div class="wrap"><div class="nav">
 <a class="logo" href="/">Omar Badr<sup>®</sup></a>
 <nav>
@@ -170,16 +176,12 @@ def page(lang, path, title, desc, body, jsonld, priority="0.8", kicker="", wrap=
 </nav>
 </div></div></header>
 <div class="wrap">
-<section class="hero">
-<span class="kicker">{esc(kicker or u['tagline'])}</span>
-<h1>{esc(title)}</h1>
-<p class="lead">{esc(desc)}</p>
-</section>
+{hero_block}
 <main>
 {'<article>' if wrap else ''}{body}{'</article>' if wrap else ''}
 <div class="cta"><h2>{u['cta_h']}</h2><p>{u['cta_p']}</p><a class="btn" href="https://calendly.com/omar-work381/30min">{u['cta']}</a></div>
 </main>
-<footer>© 2026 {u['brand']} · <a href="{BASE}/">omarbuilds.tech</a></footer>
+{footer_block}
 </div>
 </body>
 </html>
@@ -197,13 +199,226 @@ def crumbs(lang, section, section_label, title):
 
 def chips(tags): return "".join(f'<span class="chip">{esc(t)}</span>' for t in tags)
 
+
+# --- Projects portfolio listing (approved preview omarbuilds-projects-v2, 13 Dec 2026) ---
+# id, category, title ar/en, outcome ar/en, tags, github
+LISTING_PROJECTS = [
+ ("ai-sales-agent","automation","وكيل مبيعات ذكاء اصطناعي لماسنجر وإنستجرام","AI Sales Agent for Messenger & Instagram",
+  "بيرد على العملاء بالعربي المصري، بيأهلهم، ومبيقولش أسعار غير معتمدة — وبيحوّل لإنسان وقت اللزوم.",
+  "Replies in Egyptian Arabic, qualifies leads, never quotes unapproved prices — hands off to a human when needed.",
+  ["n8n","Groq","Messenger","Instagram"],""),
+ ("auto-publisher","automation","نظام نشر تلقائي لفيسبوك وإنستجرام","Automated Publishing for Facebook & Instagram",
+  "جدول Google Sheets بيتنفذ لوحده: فحص كل 5 دقائق، موافقة بشرية قبل النشر، وتنبيه تيليجرام.",
+  "A Google Sheets schedule that runs itself: 5-minute checks, human approval before posting, Telegram alerts.",
+  ["n8n","Google Sheets","Facebook","Instagram"],""),
+ ("invoicing-app","automation","تطبيق الفواتير والمخزون","Invoicing & Inventory Desktop App",
+  "فواتير ومخزون وتقارير مبيعات في نظام واحد، مع بوت تيليجرام مرافق.",
+  "Invoicing, inventory and sales reports in one system, with a companion Telegram bot.",
+  ["Python","CustomTkinter","Supabase","Telegram"],""),
+ ("rfm-analysis","data","تحليل عملاء التجارة الإلكترونية (RFM)","RFM Customer Segmentation",
+  "تقسيم عملاء متجر إلكتروني لشرائح استراتيجية حسب سلوك الشراء وتحديد الأعلى قيمة.",
+  "Segmenting e-commerce customers by purchasing behaviour to identify the highest-value groups.",
+  ["Power BI","Python","RFM"],""),
+ ("adidas-sales","data","تحليل مبيعات أديداس","Adidas Sales Analysis",
+  "تحليل شامل لبيانات المبيعات وتقارير متكاملة تدعم قرارات البيع.",
+  "A comprehensive sales-data analysis with integrated reports that support selling decisions.",
+  ["Power BI","EDA","Sales Analysis"],""),
+ ("saudi-records","data","تحليل السجلات التجارية السعودية","Saudi Commercial Records Analysis",
+  "قياس نمو المنشآت الجديدة وتوزيعها الجغرافي والقطاعي لتقييم مستويات الاستثمار.",
+  "Tracking new-business growth, geographic distribution and sector diversity to gauge investment.",
+  ["Power BI","KPI","Performance Analysis"],""),
+ ("hendawe-analysis","data","تحليل بيانات مكتبة هنداوي","Hindawi Library Data Analysis",
+  "جمع وتحليل بيانات أكثر من 3,444 كتاب مجاني وقانوني بـ Python.",
+  "Scraping and analysing data from over 3,444 free, legal books with Python.",
+  ["Python","Web Scraping","Data Analysis"],""),
+ ("heart-disease-prediction","ml","التنبؤ بأمراض القلب (تعلم آلة)","Heart Disease Prediction (Machine Learning)",
+  "مشروع متكامل لبناء وتدريب نموذج يتنبأ باحتمالية الإصابة بأمراض القلب.",
+  "An end-to-end model that predicts the probability of heart disease.",
+  ["Machine Learning","Python","Scikit-learn"],"https://github.com/Omar-b381/End-to-End-Machine-Learning-Predicting-Heart-Disease"),
+ ("cancer-prediction","ml","التنبؤ بسرطان الثدي (تعلم آلة)","Breast Cancer Prediction (Machine Learning)",
+  "تصنيف أورام الثدي حميد أو خبيث بدقة 98% بخوارزميات تعلم الآلة.",
+  "Classifying breast tumours as malignant or benign with 98% accuracy.",
+  ["Machine Learning","Python","SVM"],"https://github.com/Omar-b381/Cancer-Prediction-with-Python"),
+ ("dubizzle-scraper","scraping","أداة جمع بيانات دوبيزل","Dubizzle Data Scraping Tool",
+  "أداة Python وSelenium بتجمع بيانات إعلانات السيارات من دوبيزل تلقائيًا.",
+  "A Python + Selenium tool that automatically collects car-listing data from Dubizzle.",
+  ["Web Scraping","Python","Selenium"],"https://github.com/Omar-b381/dubizzle-scraper"),
+ ("amazon-scraper","scraping","أداة جمع بيانات أمازون","Amazon Data Scraping Tool",
+  "أداة تستخرج عنوان المنتج وسعره وتقييمه من صفحات نتائج بحث أمازون.",
+  "Extracts product title, price and rating from Amazon search-result pages.",
+  ["Web Scraping","Python","BeautifulSoup"],"https://github.com/Omar-b381/Extract_data_from_amazon"),
+]
+
+LISTING_UI = {
+ "ar": dict(eyebrow="البورتفوليو", h1='شغل حقيقي، <span class="grad">أنظمة شغالة.</span>',
+   lead="11 مشروع بين أتمتة ذكاء اصطناعي وتحليل بيانات وتعلم آلة وجمع بيانات — أنظمة حقيقية شغالة فعليًا، ودراسات حالة كاملة لكل مشروع.",
+   proof=[("11","مشروع منشور وموثّق"),("59","عنصر في ورك فلو وكيل المبيعات"),("49","عنصر في ورك فلو الناشر التلقائي")],
+   featured="المشروع الرائد", case="دراسة الحالة", allwork="كل المشاريع", metric="عنصر n8n شغال فعليًا",
+   cats=[("all","الكل"),("automation","أتمتة"),("data","تحليل بيانات"),("ml","تعلم آلة"),("scraping","جمع بيانات")],
+   catlabel={"automation":"أتمتة ذكاء اصطناعي","data":"تحليل بيانات","ml":"تعلم آلة","scraping":"جمع بيانات"},
+   psr=[("المشكلة","رسائل العملاء بتوصل في أي وقت، والرد المتأخر بيضيّع مبيعات — وبوت يقول سعر غلط أخطر من التأخير."),
+        ("النظام","ورك فلو n8n من 59 عنصر بيرد بالعربي المصري من قاعدة معرفة معتمدة وبيأهل العميل بأسئلة قصيرة."),
+        ("النتيجة","رد فوري وتأهيل منظم، من غير أسعار أو وعود مخترعة، وتصعيد لإنسان في الحالات الحساسة.")],
+   layers=[("LAYER 01","Messenger + Instagram","رسائل العملاء بتوصل هنا"),("LAYER 02","وكيل مبيعات بالعربي المصري","بيرد، يأهل العميل، ومبيقولش أسعار غير معتمدة"),("LAYER 03","نقطة مراجعة بشرية","تصعيد لإنسان وقت اللزوم — إنت دايمًا في الصورة")],
+   live="نظام شغال فعليًا — وكيل المبيعات"),
+ "en": dict(eyebrow="Portfolio", h1='Real work. <span class="grad">Live systems.</span>',
+   lead="11 projects across AI automation, data analysis, machine learning and web scraping — real systems running in production, each with a full case study.",
+   proof=[("11","published, documented projects"),("59","nodes in the sales-agent workflow"),("49","nodes in the auto-publisher workflow")],
+   featured="Flagship project", case="Case study", allwork="All projects", metric="live n8n nodes",
+   cats=[("all","All"),("automation","Automation"),("data","Data Analysis"),("ml","Machine Learning"),("scraping","Scraping")],
+   catlabel={"automation":"AI Automation","data":"Data Analysis","ml":"Machine Learning","scraping":"Web Scraping"},
+   psr=[("The problem","Customer messages arrive at any hour and slow replies lose sales — while a bot quoting a wrong price is worse than a delay."),
+        ("The system","A 59-node n8n workflow replies in Egyptian Arabic from an approved knowledge base and qualifies leads with short questions."),
+        ("The result","Instant replies and structured qualification, no invented prices or promises, human escalation for sensitive cases.")],
+   layers=[("LAYER 01","Messenger + Instagram","Customer messages land here"),("LAYER 02","Sales agent in Egyptian Arabic","Replies, qualifies, never quotes unapproved prices"),("LAYER 03","Human checkpoint","Escalates to a human when needed — you stay in the loop")],
+   live="A live system — the sales agent"),
+}
+
+PROJECTS_CSS = """
+body.projects .wrap{max-width:1140px}
+body.projects .hero{margin-top:0;background:none;border:none;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:72px 0 8px;text-align:center}
+body.projects .hero h1{font-size:clamp(42px,7vw,76px);line-height:1.2;margin:24px 0 14px;letter-spacing:-.01em}
+body.projects .hero .lead{margin:0 auto;max-width:44em}
+.grad{background:linear-gradient(92deg,#FF8A50,var(--orange));-webkit-background-clip:text;background-clip:text;color:transparent}
+html[dir=rtl] .proof b{text-align:right}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);margin:44px 0 10px;background:linear-gradient(160deg,rgba(255,255,255,.05),var(--glass));border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(10px);overflow:hidden}
+.proof div{padding:22px 26px;text-align:start}
+.proof div+div{border-inline-start:1px solid var(--line)}
+.proof b{direction:ltr;unicode-bidi:isolate;display:block;font-size:38px;line-height:1.15;color:#fff;font-weight:900}
+.proof b i{color:var(--orange);font-style:normal}
+.proof span{color:var(--muted2);font-weight:600;font-size:15px}
+.sec-label{display:flex;align-items:center;gap:14px;margin:52px 0 20px;color:var(--teal-l);font-weight:800;font-size:16px;letter-spacing:.02em}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--line)}
+.flagship{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;background:linear-gradient(160deg,rgba(45,212,191,.12),var(--glass) 48%,rgba(6,13,24,.7));border:1px solid rgba(45,212,191,.32);border-radius:26px;box-shadow:0 34px 80px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(12px);padding:42px}
+.flagship h2{font-size:clamp(28px,3.6vw,40px);line-height:1.35;color:#fff;margin:10px 0 18px;font-weight:900}
+.cat{color:var(--teal-l);font-weight:800;font-size:14px;letter-spacing:.04em}
+.psr{margin:0 0 20px;padding:0;list-style:none}
+.psr li{color:var(--muted);margin:10px 0;padding-inline-start:18px;border-inline-start:2px solid rgba(45,212,191,.4)}
+.psr b{color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 24px}
+.tag{background:rgba(14,149,148,.12);color:var(--teal-l);border:1px solid rgba(45,212,191,.3);border-radius:999px;padding:2px 14px;font-size:14px;font-weight:700}
+.metric{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+.metric b{direction:ltr;unicode-bidi:embed;font-size:64px;line-height:1;color:#fff;font-weight:900}
+.metric b i{color:var(--orange);font-style:normal}
+.metric span{color:var(--muted2);font-weight:700}
+.layers{perspective:900px}
+.layers .live{color:var(--teal-l);font-weight:800;font-size:14px;margin-bottom:16px;text-align:center;letter-spacing:.05em}
+.layer{background:linear-gradient(160deg,rgba(45,212,191,.14),rgba(16,36,62,.75));border:1px solid rgba(45,212,191,.35);border-radius:16px;padding:16px 20px;margin:14px 0;transform:rotateX(8deg) rotateY(-6deg);box-shadow:0 22px 44px rgba(0,0,0,.45);position:relative}
+html[dir=rtl] .layer{transform:rotateX(8deg) rotateY(6deg)}
+.layer:nth-child(3){margin-inline-start:26px}.layer:nth-child(4){margin-inline-start:52px}
+.layer small{display:block;color:var(--teal-l);font-weight:800;letter-spacing:.14em;font-size:11px}
+.layer b{color:#fff;font-size:18px}
+.layer p{margin:2px 0 0;color:var(--muted2);font-size:14.5px;line-height:1.6}
+.layer .dot{position:absolute;inset-inline-end:18px;top:22px;width:10px;height:10px;border-radius:50%;background:var(--teal-l);box-shadow:0 0 14px var(--teal-l)}
+.layer.hot .dot{background:var(--orange);box-shadow:0 0 14px var(--orange)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 26px}
+.fchip{font:inherit;font-weight:700;font-size:15px;color:var(--muted);background:var(--glass2);border:1px solid var(--line);border-radius:999px;padding:8px 20px;cursor:pointer;transition:all .2s}
+.fchip:hover{color:#fff;border-color:rgba(45,212,191,.5)}
+.fchip[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff;box-shadow:0 8px 24px rgba(14,149,148,.35)}
+.fchip .n{opacity:.75;font-size:13px;margin-inline-start:6px}
+.fchip:focus-visible{outline:2px solid var(--teal-l);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+body.projects .card{display:flex;flex-direction:column;margin:0;padding:26px;transition:all .25s}
+body.projects .card:hover{transform:translateY(-4px);box-shadow:0 26px 54px rgba(0,0,0,.45)}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.card .idx{color:var(--muted2);font-weight:900;font-size:15px;letter-spacing:.08em}
+body.projects .card h3{margin:0 0 10px;font-size:21px;line-height:1.45}
+.card h3 a{color:#fff}.card h3 a:hover{color:var(--teal-l);text-decoration:none}
+body.projects .card p{margin:0;font-size:15.5px;flex:1}
+body.projects .card .tags{margin:18px 0 20px}
+.card .links{display:flex;gap:18px;align-items:center;border-top:1px solid var(--line);padding-top:16px;font-weight:800}
+.card .links a{color:#fff}.card .links a:hover{color:var(--teal-l);text-decoration:none}
+.card .links a.gh{color:var(--muted2);font-weight:700}
+.arrow{display:inline-block;transition:transform .2s}
+html[dir=rtl] .arrow{transform:scaleX(-1)}
+.card:hover .arrow{transform:translateX(4px)}html[dir=rtl] .card:hover .arrow{transform:scaleX(-1) translateX(4px)}
+[hidden]{display:none!important}
+.fadein{animation:fade .45s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}.flagship{grid-template-columns:1fr;padding:32px 26px}}
+@media (max-width:640px){.grid,.duo,.proof{grid-template-columns:1fr}.proof div+div{border-inline-start:none;border-top:1px solid var(--line)}
+ .filters{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.fchip{white-space:nowrap}
+ body.projects .wrap{padding:0 16px}body.projects .nav{flex-wrap:nowrap;justify-content:space-between;min-height:60px;padding:6px 0;gap:8px}
+ body.projects .logo{font-size:18px}body.projects nav{gap:8px;flex-wrap:nowrap}
+ body.projects nav a:not(.lang):not(.btn){display:none}
+ body.projects nav a.lang{padding:5px 10px;font-size:13.5px}
+ body.projects .btn.sm{padding:8px 13px;font-size:13.5px;white-space:nowrap}
+ body.projects .hero{padding-top:44px}.layer:nth-child(3){margin-inline-start:14px}.layer:nth-child(4){margin-inline-start:28px}}
+"""
+
+PROJECTS_JS = """
+const chips=[...document.querySelectorAll('.fchip')];
+const items=[...document.querySelectorAll('[data-cat]')];
+chips.forEach(c=>c.addEventListener('click',()=>{
+  chips.forEach(x=>x.setAttribute('aria-pressed',x===c?'true':'false'));
+  const f=c.dataset.filter;
+  items.forEach(el=>{
+    const show=f==='all'||el.dataset.cat===f;
+    el.hidden=!show;
+    if(show){el.classList.remove('fadein');void el.offsetWidth;el.classList.add('fadein');}
+  });
+}));
+"""
+
+def listing_tags(tags):
+    return '<div class="tags">' + "".join(f'<span class="tag">{esc(t)}</span>' for t in tags) + "</div>"
+
+def listing_card(lang, i, p):
+    u = LISTING_UI[lang]
+    title = p[2] if lang == "ar" else p[3]
+    out = p[4] if lang == "ar" else p[5]
+    gh = f'<a class="gh" href="{p[7]}" target="_blank" rel="noopener">GitHub ↗</a>' if p[7] else ""
+    return (f'<div class="card" data-cat="{p[1]}">'
+            f'<div class="top"><span class="cat">{u["catlabel"][p[1]]}</span><span class="idx">{i:02d}</span></div>'
+            f'<h3><a href="/{lang}/projects/{p[0]}/">{esc(title)}</a></h3><p>{esc(out)}</p>'
+            f'{listing_tags(p[6])}'
+            f'<div class="links"><a href="/{lang}/projects/{p[0]}/">{u["case"]} <span class="arrow">→</span></a>{gh}</div></div>')
+
+def projects_listing(lang):
+    u = LISTING_UI[lang]
+    counts = {c: sum(1 for p in LISTING_PROJECTS if p[1] == c) for c, _ in u["cats"]}
+    counts["all"] = len(LISTING_PROJECTS)
+    chips = "".join(
+        f'<button class="fchip" data-filter="{c}" aria-pressed="{"true" if c == "all" else "false"}">{label}<span class="n">{counts[c]}</span></button>'
+        for c, label in u["cats"])
+    proof = "".join(f'<div><b>{n}<i>.</i></b><span>{esc(s)}</span></div>' for n, s in u["proof"])
+    psr = "".join(f'<li><b>{esc(h)}:</b> {esc(t)}</li>' for h, t in u["psr"])
+    layers = "".join(
+        f'<div class="layer{" hot" if i == 1 else ""}"><span class="dot"></span><small>{a}</small><b>{esc(b)}</b><p>{esc(c)}</p></div>'
+        for i, (a, b, c) in enumerate(u["layers"]))
+    flag = LISTING_PROJECTS[0]
+    ftitle = flag[2] if lang == "ar" else flag[3]
+    hero = (f'<section class="hero"><span class="kicker">{u["eyebrow"]}</span>'
+            f'<h1>{u["h1"]}</h1><p class="lead">{esc(u["lead"])}</p>'
+            f'<div class="proof">{proof}</div></section>')
+    body = (f'<style>{PROJECTS_CSS}</style>'
+            f'<div class="sec-label">{u["featured"]}</div>'
+            f'<section class="flagship" data-cat="automation"><div>'
+            f'<span class="cat">{u["catlabel"]["automation"]}</span><h2>{esc(ftitle)}</h2>'
+            f'<div class="metric"><b>59<i>.</i></b><span>{u["metric"]}</span></div>'
+            f'<ul class="psr">{psr}</ul>{listing_tags(flag[6])}'
+            f'<a class="btn" href="/{lang}/projects/ai-sales-agent/">{u["case"]} <span class="arrow">→</span></a></div>'
+            f'<div class="layers"><div class="live">{u["live"]}</div>{layers}</div></section>'
+            f'<div class="duo">{"".join(listing_card(lang, i + 1, LISTING_PROJECTS[i]) for i in (1, 2))}</div>'
+            f'<div class="sec-label">{u["allwork"]}</div>'
+            f'<div class="filters" role="group" aria-label="filter">{chips}</div>'
+            f'<section class="grid">{"".join(listing_card(lang, i + 1, p) for i, p in enumerate(LISTING_PROJECTS))}</section>'
+            f'<script>{PROJECTS_JS}</script>')
+    g = UI[lang]
+    footer = (f'<footer>© 2026 {g["brand"]} · <a href="{BASE}/">omarbuilds.tech</a> · '
+              f'<a href="/{lang}/services/">{g["services"]}</a> · <a href="/{lang}/projects/">{g["projects"]}</a> · '
+              f'<a href="/{lang}/blog/">{g["blog"]}</a></footer>')
+    return hero, body, footer
+
 for lang in ("ar", "en"):
     u = UI[lang]
     # listings
-    cards = "".join(f'<div class="card"><h2><a href="/{lang}/projects/{p["id"]}/">{esc(p["title"][lang])}</a></h2><p>{esc(p["description"][lang])}</p>{chips(p["tags"][lang] if isinstance(p["tags"], dict) else p["tags"])}</div>' for p in projects)
+    _hero, _body, _footer = projects_listing(lang)
     page(lang, f"/{lang}/projects/", u["projects_h"], u["projects_d"],
-         cards,
-         {"@context": "https://schema.org", "@type": "CollectionPage", "name": u["projects_h"], "url": f"{BASE}/{lang}/projects/"}, "0.9", wrap=False)
+         _body,
+         {"@context": "https://schema.org", "@type": "CollectionPage", "name": u["projects_h"], "url": f"{BASE}/{lang}/projects/"}, "0.9", wrap=False,
+         hero_html=_hero, footer_html=_footer, body_class="projects")
     cards = "".join(f'<div class="card"><h2><a href="/{lang}/blog/{p["id"]}/">{esc(p["title"][lang])}</a></h2><p class="meta">{esc(p["date"][lang])} · {esc(p["readTime"][lang])}</p><p>{esc(p["excerpt"][lang])}</p>{chips(p["tags"][lang])}</div>' for p in posts)
     page(lang, f"/{lang}/blog/", u["blog_h"], u["blog_d"],
          cards,
