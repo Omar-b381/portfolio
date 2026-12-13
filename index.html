@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="theme-color" content="#060D18">
+<meta name="theme-color" content="#FAF8F4">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Omar Badr — Automation | عمر بدر — أتمتة وتحليل بيانات</title>
 <meta name="description" content="عمر بدر — أتمتة ذكاء اصطناعي للشركات في مصر: وكلاء n8n، شات بوت واتساب وماسنجر، تحليل بيانات ولوحات Power BI. احجز مكالمة اكتشاف." />
@@ -29,179 +29,135 @@
 <link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/" />
 <link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/" />
 <style>
-@font-face{font-family:'Cairo';src:url('assets/fonts/Cairo.woff2') format('woff2');font-weight:200 1000;font-display:swap}
-@font-face{font-family:'Rubik';src:url('assets/fonts/Rubik-400.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Rubik';src:url('assets/fonts/Rubik-500.woff2') format('woff2');font-weight:500;font-display:swap}
-@font-face{font-family:'Rubik';src:url('assets/fonts/Rubik-600.woff2') format('woff2');font-weight:600;font-display:swap}
-@font-face{font-family:'Rubik';src:url('assets/fonts/Rubik-700.woff2') format('woff2');font-weight:700;font-display:swap}
-:root{--navy:#10243E;--bg:#060D18;--bg2:#0A1626;--orange:#FF6B2C;--teal:#0E9594;--teal-l:#2DD4BF;--ink:#F2F6FB;--muted:#C7D2E0;--muted2:#8FA3B8;--line:rgba(148,197,255,.14);--glass:rgba(16,36,62,.55);--glass2:rgba(255,255,255,.045)}
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{overflow-x:hidden;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased;position:relative}
-body::before{content:'';position:fixed;inset:0;z-index:-2;background:
- radial-gradient(900px 520px at 85% -5%,rgba(14,149,148,.28),transparent 60%),
- radial-gradient(800px 500px at 5% 18%,rgba(16,60,110,.45),transparent 60%),
- radial-gradient(700px 600px at 95% 75%,rgba(14,149,148,.14),transparent 60%),
- linear-gradient(180deg,#081426 0%,var(--bg) 40%,#050B14 100%)}
-body::after{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
- background-image:linear-gradient(rgba(148,197,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(148,197,255,.045) 1px,transparent 1px);
- background-size:72px 72px;mask-image:radial-gradient(ellipse 90% 60% at 50% 0%,#000 30%,transparent 75%)}
-html[lang=en] body{font-family:'Rubik','Cairo',sans-serif}
+@font-face{font-family:Cairo;src:url(/assets/fonts/Cairo.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+:root{--blue:#1457D9;--blue-d:#0E44AD;--ink:#16202E;--muted:#5B6B7E;--bg:#FAF8F4;--card:#FFFFFF;--line:#E6E1D8;--wa:#1FA855;--bubble-c:#EEF1F5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow-x:hidden;font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.75}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
-header{position:sticky;top:0;z-index:50;background:rgba(6,13,24,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:20px}
-.logo{font-weight:900;font-size:22px;color:#fff;letter-spacing:-.02em;white-space:nowrap}
-.logo sup{color:var(--orange);font-size:13px}
-.navlinks{display:flex;gap:32px;font-weight:600;font-size:16px}
-.navlinks a{color:var(--muted);transition:color .2s}.navlinks a:hover{color:#fff}
-.navend{display:flex;align-items:center;gap:14px}
-.langbtn{border:1px solid var(--line);background:var(--glass2);border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer;color:#fff}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font-weight:700;padding:12px 26px;border-radius:999px;font-size:16px;transition:all .2s;border:1px solid var(--orange);cursor:pointer;font-family:inherit;box-shadow:0 8px 28px rgba(255,107,44,.28)}
-.btn:hover{background:#FF7E45;border-color:#FF7E45;transform:translateY(-1px)}
-.btn.ghost{background:rgba(255,255,255,.05);color:#fff;border-color:rgba(148,197,255,.3);backdrop-filter:blur(8px);box-shadow:none}
-.btn.ghost:hover{background:rgba(14,149,148,.18);border-color:var(--teal)}
-.btn.sm{padding:9px 20px;font-size:15px}
-.burger{display:none;background:none;border:0;cursor:pointer;flex-direction:column;gap:5px;padding:8px}
-.burger span{display:block;width:24px;height:2px;background:#fff}
-.mobilemenu{display:none;border-top:1px solid var(--line);padding:16px 24px 22px;flex-direction:column;gap:14px;font-weight:700;font-size:18px;background:rgba(6,13,24,.95)}
-.mobilemenu.open{display:flex}
-/* HERO */
-.hero{padding-top:92px;padding-bottom:70px}
-.herogrid{display:grid;grid-template-columns:1.08fr .92fr;gap:60px;align-items:center}
-.eyebrow{display:inline-flex;flex-wrap:wrap;max-width:100%;align-items:center;gap:10px;font-weight:700;color:var(--teal-l);font-size:15px;margin-bottom:20px;padding:6px 14px;border:1px solid rgba(45,212,191,.3);border-radius:999px;background:rgba(14,149,148,.1)}
-.eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--teal-l);box-shadow:0 0 12px var(--teal-l)}
-h1{font-size:clamp(44px,6.2vw,76px);line-height:1.18;font-weight:900;color:#fff;letter-spacing:-.01em}
-h1 .hl{background:linear-gradient(90deg,var(--orange),#FF9A3C);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:clamp(18px,2.2vw,21px);color:var(--muted);margin:24px 0 34px;max-width:34em}
-.ctas{display:flex;gap:14px;flex-wrap:wrap}
-/* glass layers signature */
-.layers-wrap{perspective:1100px;padding:10px 6px 26px}
-.layers-wrap h3{font-size:14px;font-weight:800;color:var(--teal-l);letter-spacing:.06em;margin-bottom:26px;text-align:center}
-.layers{position:relative;transform-style:preserve-3d;transition:transform .35s ease-out;will-change:transform}
-.layers::before{content:'';position:absolute;inset:6% -4% -4% 6%;border-radius:24px;background:linear-gradient(145deg,rgba(14,149,148,.22),rgba(16,36,62,.1));border:1px solid rgba(45,212,191,.22);transform:translateZ(-70px) rotate(-2deg)}
-.layers::after{content:'';position:absolute;inset:-3% 5% 8% -3%;border-radius:24px;background:rgba(255,255,255,.025);border:1px solid rgba(148,197,255,.16);transform:translateZ(-140px) rotate(1.6deg)}
-.layer{position:relative;z-index:2;background:linear-gradient(150deg,rgba(32,64,102,.72),rgba(10,24,42,.82));border:1px solid rgba(94,234,212,.32);border-radius:18px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 22px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(0,0,0,.2);animation:floaty 7s ease-in-out infinite}
-.layer+.layer{margin-top:16px}
-.layer.l1{transform:translateX(14px) rotateX(7deg) rotateY(-5deg)}
-html[dir=rtl] .layer.l1{transform:translateX(-14px) rotateX(7deg) rotateY(5deg)}
-.layer.l2{border-color:rgba(255,154,60,.45);animation-delay:-2.3s;margin-inline-start:22px}
-.layer.l3{transform:translateX(14px) rotateX(-5deg) rotateY(-5deg);animation-delay:-4.6s}
-html[dir=rtl] .layer.l3{transform:translateX(-14px) rotateX(-5deg) rotateY(5deg)}
-@keyframes floaty{0%,100%{translate:0 0}50%{translate:0 -7px}}
-.layer b{font-size:17px;color:#fff}.layer small{color:var(--muted);font-size:13.5px;display:block;line-height:1.55}
-.layer .num{font-weight:900;color:var(--teal-l);font-size:13px;letter-spacing:.08em}
-.dot{width:10px;height:10px;border-radius:50%;background:var(--teal-l);box-shadow:0 0 14px var(--teal-l);flex:none}
-.dot.o{background:var(--orange);box-shadow:0 0 14px var(--orange)}
-.sysfoot{margin-top:26px;font-size:14.5px;color:var(--muted);text-align:center;position:relative;z-index:2}
-/* proof glass band */
-.proof{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:linear-gradient(150deg,rgba(32,64,102,.5),rgba(10,24,42,.65));border:1px solid var(--line);border-radius:20px;padding:28px 10px;backdrop-filter:blur(12px);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)}
-.proof>div{padding:0 22px;border-inline-start:1px solid var(--line)}
-.proof>div:first-child{border-inline-start:0}
-.proof b{display:block;direction:ltr;text-align:right;font-size:34px;font-weight:900;color:#fff;line-height:1.2}
-html[dir=ltr] .proof b{text-align:left}
-.proof b i{font-style:normal;color:var(--orange)}
-.proof span{color:var(--muted);font-size:14.5px;font-weight:600}
-/* sections */
-section{padding:88px 0}
-.sechead{max-width:640px;margin-bottom:46px}
-.kicker{color:var(--orange);font-weight:800;font-size:15px;margin-bottom:8px;letter-spacing:.04em}
-h2{font-size:clamp(30px,4vw,44px);font-weight:900;color:#fff;line-height:1.3}
-.sechead p{color:var(--muted);margin-top:12px;font-size:18px}
-.work{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.case{background:linear-gradient(155deg,rgba(32,64,102,.42),rgba(10,24,42,.6));border:1px solid var(--line);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:14px;transition:transform .25s,border-color .25s,box-shadow .25s;backdrop-filter:blur(10px)}
-.case:hover{transform:translateY(-4px);border-color:rgba(45,212,191,.5);box-shadow:0 22px 50px rgba(0,0,0,.4),0 0 34px rgba(14,149,148,.16)}
-.case .tag{align-self:flex-start;background:rgba(255,107,44,.14);color:#FFAB7A;font-weight:800;font-size:13px;padding:3px 12px;border-radius:999px;border:1px solid rgba(255,107,44,.3)}
-.case .tag.t{background:rgba(14,149,148,.14);color:var(--teal-l);border-color:rgba(45,212,191,.3)}
-.case h3{font-size:24px;font-weight:800;color:#fff;line-height:1.4}
-.case p{color:var(--muted)}
-.case .rows{border-top:1px solid var(--line);padding-top:14px;display:grid;gap:8px;font-size:15px;color:var(--muted)}
-.case .rows b{color:#fff}
-.case .more{margin-top:auto;font-weight:800;color:var(--orange)}
-.allwork{margin-top:30px;text-align:center}
-/* services */
-.svc{border-top:1px solid var(--line)}
-.svcrow{display:grid;grid-template-columns:70px 1fr 1.2fr auto;gap:24px;align-items:center;padding:26px 14px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s;border-radius:4px}
-.svcrow:hover{background:rgba(255,255,255,.04)}
-.svcrow .num{font-weight:900;color:rgba(45,212,191,.55);font-size:20px}
-.svcrow h3{font-size:22px;font-weight:800;color:#fff}
-.svcrow p{color:var(--muted)}
-.svcrow .go{color:var(--orange);font-weight:900;font-size:20px}
-/* process */
-.process{background:linear-gradient(155deg,rgba(16,48,84,.65),rgba(8,20,38,.8));border:1px solid rgba(45,212,191,.25);color:#fff;border-radius:28px;padding:64px 48px;backdrop-filter:blur(12px);box-shadow:0 30px 70px rgba(0,0,0,.4)}
-.process .sechead p{color:var(--muted)}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
-.step{border-top:2px solid rgba(45,212,191,.3);padding-top:18px}
-.step b.num{color:var(--orange);font-size:15px;font-weight:900}
-.step h3{font-size:20px;font-weight:800;margin:6px 0 8px;color:#fff}
+header{position:sticky;top:0;background:rgba(250,248,244,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
+.nav{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:800;font-size:20px}.logo i{color:var(--blue);font-style:normal}
+.nav nav{display:flex;gap:22px;color:var(--muted);font-weight:600;font-size:15px;margin-inline-start:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--blue);color:#fff;font-weight:700;padding:12px 24px;border-radius:999px;border:1px solid var(--blue);font-size:16px;transition:background .15s}
+.btn:hover{background:var(--blue-d)}
+.btn.wa{background:#fff;color:var(--wa);border-color:#BFE6CF}
+.btn.wa:hover{background:#F0FAF3}
+.btn.small{padding:9px 18px;font-size:15px}
+.hero{padding-top:64px;padding-bottom:72px}
+.herogrid>*{min-width:0}.herogrid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.kicker{color:var(--blue);font-weight:800;font-size:14px;letter-spacing:.02em;margin-bottom:14px}
+h1{font-size:clamp(36px,4.6vw,56px);line-height:1.25;font-weight:800}
+h1 .hl{color:var(--blue)}
+.lead{color:var(--muted);font-size:19px;margin:20px 0 28px;max-width:34em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.proofline{margin-top:26px;color:var(--muted);font-size:14.5px;font-weight:600;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.proofline .dot{width:7px;height:7px;border-radius:50%;background:var(--wa);display:inline-block}
+/* chat */
+.chatwrap{position:relative}
+.chatlabel{display:inline-block;background:#FFF3D6;color:#8A6400;border:1px solid #F0DFA8;font-size:13px;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:12px}
+.chat{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 44px rgba(22,32,46,.09);overflow:hidden}
+.chathead{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.avatar{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.chathead b{display:block;line-height:1.3}
+.chathead small{color:var(--wa);font-weight:700;font-size:13px}
+.replay{margin-inline-start:auto;background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-family:inherit;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer}
+.replay:hover{color:var(--blue);border-color:var(--blue)}
+.chatbody{padding:20px 18px 8px;display:flex;flex-direction:column;gap:10px;min-height:330px}
+.timediv{align-self:center;color:var(--muted);font-size:12.5px;font-weight:700;background:var(--bubble-c);padding:2px 12px;border-radius:999px}
+.msg{max-width:82%;padding:10px 15px;border-radius:18px;font-size:15.5px;line-height:1.65;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.msg.show{opacity:1;transform:none}
+.msg.cust{align-self:flex-start;background:var(--bubble-c);border-bottom-right-radius:6px}
+.msg.agent{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-left-radius:6px}
+.syschip{align-self:center;background:#EAF7EE;color:#146C38;border:1px solid #BFE6CF;font-weight:800;font-size:13.5px;padding:5px 16px;border-radius:999px;opacity:0;transition:opacity .3s}
+.syschip.show{opacity:1}
+.typing{align-self:flex-end;background:var(--blue);border-radius:18px;border-bottom-left-radius:6px;padding:13px 16px;display:none;gap:5px}
+.typing.on{display:flex}
+.typing span{width:7px;height:7px;border-radius:50%;background:#fff;opacity:.5;animation:tp 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes tp{0%,100%{opacity:.35}50%{opacity:1}}
+.chatnote{padding:10px 18px 16px;color:var(--muted);font-size:13.5px;font-weight:600;border-top:1px dashed var(--line);margin-top:10px}
+section{padding:64px 0}
+.sechead{max-width:640px;margin-bottom:36px}
+.sechead h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;line-height:1.35}
+.sechead p{color:var(--muted);margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+.step .n{width:38px;height:38px;border-radius:50%;background:#EAF0FD;color:var(--blue);font-weight:800;display:grid;place-items:center;margin-bottom:14px}
+.step h3{font-size:19px;margin-bottom:6px}
 .step p{color:var(--muted);font-size:15px}
-
-/* scopes */
-.scopes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.scope{background:linear-gradient(155deg,rgba(32,64,102,.42),rgba(10,24,42,.6));border:1px solid var(--line);border-radius:20px;padding:32px 28px;position:relative;backdrop-filter:blur(10px);transition:transform .25s,border-color .25s,box-shadow .25s}
-.scope:hover{transform:translateY(-4px);border-color:rgba(45,212,191,.5)}
-.scope.core{border-color:rgba(45,212,191,.6);box-shadow:0 24px 56px rgba(0,0,0,.45),0 0 38px rgba(14,149,148,.2)}
-.scope .badge{position:absolute;top:-14px;inset-inline-start:26px;background:var(--teal);color:#fff;font-weight:800;font-size:13.5px;border-radius:999px;padding:3px 16px;box-shadow:0 8px 22px rgba(14,149,148,.4)}
-.scope h3{font-size:23px;font-weight:900;color:#fff;margin-bottom:8px}
-.scope>p{color:var(--muted);margin-bottom:18px}
-.scope ul{list-style:none;display:grid;gap:10px}
-.scope li{color:var(--muted);padding-inline-start:26px;position:relative}
-.scope li::before{content:'✓';position:absolute;inset-inline-start:0;color:var(--teal-l);font-weight:900}
-.scope-cta{margin-top:36px;text-align:center}
-@media(max-width:900px){.scopes{grid-template-columns:1fr}}
-/* testimonials */
-.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.quote{background:linear-gradient(155deg,rgba(32,64,102,.42),rgba(10,24,42,.6));border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:18px;backdrop-filter:blur(10px)}
-.quote p{font-size:18px;font-weight:600;color:#fff;line-height:1.85}
-.quote footer{margin-top:auto;color:var(--muted2);font-size:15px}
-.quote footer b{color:var(--teal-l);display:block;font-size:16px}
-/* blog */
-.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.post{border:1px solid var(--line);background:linear-gradient(155deg,rgba(32,64,102,.38),rgba(10,24,42,.55));border-radius:20px;padding:28px;transition:transform .25s,border-color .25s;backdrop-filter:blur(10px)}
-.post:hover{transform:translateY(-4px);border-color:rgba(45,212,191,.5)}
-.post small{color:var(--teal-l);font-weight:800}
-.post h3{font-size:20px;font-weight:800;color:#fff;line-height:1.55;margin:8px 0}
-.post p{color:var(--muted);font-size:15px}
-/* final cta */
-.final{position:relative;overflow:hidden;background:linear-gradient(150deg,rgba(14,60,90,.75),rgba(8,20,38,.9));border:1px solid rgba(45,212,191,.35);color:#fff;text-align:center;border-radius:28px;padding:84px 32px;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 60px rgba(14,149,148,.15)}
-.final::before{content:'';position:absolute;inset:auto -10% -55% -10%;height:70%;background:radial-gradient(ellipse at center,rgba(14,149,148,.4),transparent 65%);pointer-events:none}
-.final h2{color:#fff;font-size:clamp(34px,5vw,56px);position:relative}
-.final p{color:var(--muted);font-size:19px;margin:16px auto 34px;max-width:36em;position:relative}
-.final .ctas{justify-content:center;position:relative}
-.btn.orange{background:var(--orange);border-color:var(--orange)}
-.mailpill{background:rgba(255,255,255,.05);border:1px solid rgba(148,197,255,.35);color:#fff;box-shadow:none;backdrop-filter:blur(8px)}
-.mailpill:hover{background:rgba(14,149,148,.2);border-color:var(--teal)}
-footer.site{padding:44px 0;border-top:1px solid var(--line);margin-top:88px}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;color:var(--muted2);font-size:15px}
-.socials{display:flex;gap:22px;font-weight:700;color:var(--muted)}
-.socials a:hover{color:var(--orange)}
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
-.reveal.in{opacity:1;transform:none}
-.btn.wa{background:#1DA851;border-color:#1DA851;box-shadow:0 8px 28px rgba(29,168,81,.28)}
-.btn.wa:hover{background:#22BC5C;border-color:#22BC5C}
-.pain{font-size:19px;font-weight:800;color:#fff;margin:-14px 0 26px}
-.pain .hl2{color:var(--teal-l)}
-.faq{display:grid;gap:14px}
-.faq details{background:linear-gradient(160deg,rgba(255,255,255,.05),var(--glass));border:1px solid var(--line);border-radius:18px;padding:20px 24px}
-.faq summary{cursor:pointer;font-weight:800;color:#fff;font-size:18px;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';float:inline-end;color:var(--orange);font-weight:900}
-.faq details[open] summary::after{content:'–'}
-.faq p{color:var(--muted);margin-top:10px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.layer{animation:none}*{transition:none!important}}
-@media(max-width:900px){h1{font-size:36px}.eyebrow{font-size:13.5px}
- .navlinks,.navend .btn{display:none}.burger{display:flex}
- .herogrid{grid-template-columns:1fr;gap:48px}
- .proof{grid-template-columns:1fr 1fr;gap:22px 0;padding:24px 6px}
- .proof>div:nth-child(3){border-inline-start:0}
- .work,.quotes,.posts{grid-template-columns:1fr}
- .steps{grid-template-columns:1fr 1fr}
- .svcrow{grid-template-columns:44px 1fr auto}.svcrow p{display:none}
- .process{padding:44px 26px}section{padding:62px 0}.hero{padding-top:54px;padding-bottom:48px}
- .layer.l1,.layer.l3,html[dir=rtl] .layer.l1,html[dir=rtl] .layer.l3{transform:none}
- .layer.l2{margin-inline-start:12px}
+.flowstrip{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:26px;font-weight:800}
+.flowstrip .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 18px}
+.flowstrip .arr{color:var(--blue)}
+.scopes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.scope{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;position:relative}
+.scope.core{border:2px solid var(--blue)}
+.scope .badge{position:absolute;top:-14px;inset-inline-start:22px;background:var(--blue);color:#fff;font-size:13px;font-weight:800;padding:2px 14px;border-radius:999px}
+.scope h3{font-size:20px;margin-bottom:6px}
+.scope>p{color:var(--muted);font-size:15px;margin-bottom:14px}
+.scope ul{list-style:none}
+.scope li{padding:5px 0 5px 0;font-size:15px;color:var(--ink)}
+.scope li::before{content:"✓";color:var(--blue);font-weight:800;margin-inline-end:9px}
+.quotes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.quote{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;display:flex;flex-direction:column;gap:16px}
+.quote p{font-size:16.5px}
+.quote footer{margin-top:auto}
+.quote b{display:block}
+.quote span{color:var(--muted);font-size:13.5px;font-weight:600}
+.about{display:grid;grid-template-columns:300px 1fr;gap:44px;align-items:center}
+.photo{aspect-ratio:4/5;border:2px dashed #C9D4E6;border-radius:20px;background:#F1F5FC;display:grid;place-items:center;text-align:center;color:var(--muted);cursor:pointer;overflow:hidden;position:relative}
+.photo.drag{border-color:var(--blue);background:#EAF0FD}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo .ph{padding:20px}
+.photo .ini{width:76px;height:76px;border-radius:50%;background:var(--blue);color:#fff;font-size:30px;font-weight:800;display:grid;place-items:center;margin:0 auto 12px}
+.photo small{font-weight:700}
+.about h2{font-size:32px;font-weight:800;margin-bottom:12px}
+.about p{color:var(--muted);font-size:17px;max-width:38em}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:800;cursor:pointer;font-size:17px}
+.faq p{color:var(--muted);margin-top:8px}
+.final{background:var(--blue);color:#fff;border-radius:24px;padding:52px 40px;text-align:center}
+.final h2{font-size:clamp(26px,3.4vw,38px);font-weight:800}
+.final p{opacity:.88;margin:12px auto 26px;max-width:36em}
+.final .btn{background:#fff;color:var(--blue);border-color:#fff}
+.final .btn.wa{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.final .ctas{justify-content:center}
+footer.site{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:14.5px}
+footer.site .wrap{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+footer.site nav{display:flex;gap:18px;margin-inline-start:auto;font-weight:600;flex-wrap:wrap}
+@media(max-width:860px){
+ .nav{height:54px}
+ .hero{padding-top:22px;padding-bottom:40px}
+ .kicker{font-size:12.5px;margin-bottom:8px}
+ h1{font-size:29px;line-height:1.3}
+ .lead{font-size:15.5px;margin:12px 0 16px;line-height:1.65}
+ .ctas{gap:8px;flex-wrap:nowrap}
+ .ctas .btn{flex:1;justify-content:center;padding:11px 8px;font-size:14.5px;white-space:nowrap}
+ .proofline{margin-top:14px}
+ .herogrid{gap:20px}
+ .chatlabel{margin-bottom:8px;font-size:12px}
+ .chathead{padding:10px 14px}
+ .chatbody{padding:14px 14px 4px;min-height:0}
+ .msg{font-size:14.5px}
+ .lead{font-size:17px}
+ .proofline{font-size:13.5px}
+ .herogrid{grid-template-columns:1fr;gap:36px}
+ .steps,.scopes,.quotes{grid-template-columns:1fr}
+ .about{grid-template-columns:1fr}
+ .photo{max-width:300px}
+ .nav nav{display:none}
+ .nav{gap:12px}.logo{font-size:17px}.btn.small{padding:8px 14px;font-size:13.5px}
+ section{padding:44px 0}
 }
+@media(prefers-reduced-motion:reduce){.msg,.syschip{transition:none}.typing span{animation:none}}
 
+@font-face{font-family:Rubik;src:url(/assets/fonts/Rubik-400.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Rubik;src:url(/assets/fonts/Rubik-600.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:Rubik;src:url(/assets/fonts/Rubik-700.woff2) format('woff2');font-weight:700;font-display:swap}
+html[lang=en] body{font-family:Rubik,Cairo,system-ui,sans-serif}
+.langlink{font-weight:700;color:var(--muted);border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.langlink:hover{color:var(--blue);border-color:var(--blue)}
+@media(max-width:860px){.langlink{padding:5px 10px;font-size:13px}}
 </style>
 <!-- Analytics: set GA_ID to the GA4 Measurement ID (G-XXXXXXXXXX) to activate.
      Until then nothing loads and click events are no-ops. -->
@@ -215,271 +171,141 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-track]');
 </script>
 </head>
 <body>
-<header>
- <div class="wrap nav">
-  <a class="logo" href="#">Omar Badr</a>
-  <nav class="navlinks" aria-label="main">
-   <a href="#services" data-i="nav_services">الخدمات</a><a href="#work" data-i="nav_work">المشاريع</a><a href="#process" data-i="nav_process">طريقة الشغل</a><a href="#blog" data-i="nav_blog">المدونة</a>
-  </nav>
-  <div class="navend">
-   <a class="langbtn" id="langToggle" href="/en/" aria-label="English version">EN</a>
-   <a class="btn sm" data-track="book_call_click" href="https://calendly.com/omar-work381/30min" data-i="cta_call">احجز مكالمة اكتشاف</a>
-   <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-  </div>
- </div>
- <nav class="mobilemenu" id="mobileMenu">
-  <a href="#services" data-i="nav_services">الخدمات</a><a href="#work" data-i="nav_work">المشاريع</a><a href="#process" data-i="nav_process">طريقة الشغل</a><a href="#blog" data-i="nav_blog">المدونة</a>
-  <a href="https://calendly.com/omar-work381/30min" data-i="cta_call" style="color:var(--orange)">احجز مكالمة اكتشاف</a>
+<header><div class="wrap nav">
+ <a class="logo" href="/" dir="ltr">Omar Badr<i>.</i></a>
+ <nav>
+  <a href="#how">إزاي بيشتغل</a>
+  <a href="#scopes">نطاقات الشغل</a>
+  <a href="/ar/projects/">المشاريع</a>
+  <a href="#faq">أسئلة شائعة</a>
  </nav>
-</header>
+ <a class="langlink" href="/en/">English</a>
+ <a class="btn small" data-track="book_call_click" href="https://calendly.com/omar-work381/30min">احجز مكالمة اكتشاف</a>
+</div></header>
 
-<main>
-<div class="wrap hero">
- <div class="herogrid">
-  <div>
-   <p class="eyebrow" data-i="eyebrow">عمر بدر — أتمتة ذكاء اصطناعي وتحليل بيانات</p>
-   <h1 data-i-html="h1">ذكاء اصطناعي<br><span class='hl'>يشتغل عنك.</span></h1>
-   <p class="lead" data-i="lead">ببني أنظمة أتمتة ووكلاء ذكاء اصطناعي بيردّوا على عملائك، يأهّلوهم، وينشروا محتواك — بحدود واضحة، ونقطة مراجعة بشرية قبل أي خطوة حساسة.</p>
-   <p class="pain" data-i-html="pain">عميلك بعت الساعة 2 الصبح؟ <span class='hl2'>هيلاقي رد.</span></p>
-   <div class="ctas">
-    <a class="btn" data-track="book_call_click" href="https://calendly.com/omar-work381/30min" data-i="cta_call">احجز مكالمة اكتشاف</a>
-    <a class="btn wa" data-track="whatsapp_click" href="https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" data-wa-ar="https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" data-wa-en="https://wa.me/201220224039?text=Hi%20Omar%2C%20I%27d%20like%20to%20know%20more%20about%20the%20AI%20sales%20agent" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg><span data-i="cta_wa">كلّمني واتساب</span></a>
-    <a class="btn ghost" href="#work" data-i="cta_work">شوف الشغل</a>
+<div class="wrap hero"><div class="herogrid">
+ <div>
+  <p class="kicker">وكيل مبيعات ذكاء اصطناعي لماسنجر وإنستجرام</p>
+  <h1>عميلك بعت الساعة 2 الصبح؟ <span class="hl">هيلاقي رد.</span></h1>
+  <p class="lead">وكيل مبيعات بالمصري يرد ويأهّل العميل، ويحوّلك الحالات المهمة — وانت نايم، أو مشغول، أو بره الشغل.</p>
+  <div class="ctas">
+   <a class="btn" data-track="book_call_click" href="https://calendly.com/omar-work381/30min">احجز مكالمة اكتشاف</a>
+   <a class="btn wa" data-track="whatsapp_click" href="https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" target="_blank" rel="noopener">كلّمني واتساب</a>
+  </div>
+  <p class="proofline"><span class="dot"></span> نظام شغال فعليًا على ماسنجر وإنستجرام · 56 عقدة n8n · مراجعة بشرية</p>
+ </div>
+ <div class="chatwrap">
+  <span class="chatlabel">مثال توضيحي — محادثة تجريبية لبيزنس وهمي</span>
+  <div class="chat">
+   <div class="chathead">
+    <div class="avatar">د</div>
+    <div><b>مطعم دار الشام</b><small>نشط الآن</small></div>
+    <button class="replay" id="replay" type="button">↻ إعادة</button>
    </div>
-  </div>
-  <div class="layers-wrap" id="tilt" aria-label="AI sales agent system layers">
-   <h3 data-i="sys_title">نظام شغال فعليًا — وكيل المبيعات</h3>
-   <div class="layers" id="layers">
-    <div class="layer l1"><div><span class="num">LAYER 01</span><br><b>Messenger + Instagram</b><small data-i="sys_1">رسائل العملاء بتوصل هنا</small></div><span class="dot"></span></div>
-    <div class="layer l2"><div><span class="num">LAYER 02</span><br><b data-i="sys_2t">وكيل مبيعات بالعربي المصري</b><small data-i="sys_2">بيرد، يأهّل العميل، ومبيقولش أسعار غير معتمدة</small></div><span class="dot o"></span></div>
-    <div class="layer l3"><div><span class="num">LAYER 03</span><br><b data-i="sys_3t">نقطة مراجعة بشرية</b><small data-i="sys_3">تصعيد لإنسان وقت اللزوم — إنت دايمًا في الصورة</small></div><span class="dot"></span></div>
+   <div class="chatbody" id="chatbody">
+    <span class="timediv">2:03 صباحًا</span>
+    <div class="msg cust show">سلام عليكم، عايز أحجز ترابيزة بكرة بالليل لست أفراد. متاح؟</div>
+    <div class="msg agent show">وعليكم السلام 🌙 أهلًا بيك. الحجز متاح بكرة، وفيه صالة عائلية. تحب الساعة كام؟ وباسم مين الحجز؟</div>
+    <div class="msg cust show">الساعة 8، باسم أحمد. ولو إحنا ستة، فيه خصم على المجموعة؟</div>
+    <div class="msg agent show">تمام، سجلت طلب الحجز بكرة الساعة 8 لست أفراد باسم أحمد. الخصم قرار صاحب المكان — هبعت طلبك لصاحب المكان، وهيرد عليك أول ما يشوفه.</div>
+    <span class="syschip show">تم إرسال طلبك لصاحب المكان ✓</span>
    </div>
-   <p class="sysfoot" data-i="sys_foot">ورك فلو n8n من 56 عقدة، شغال على ماسنجر وإنستجرام.</p>
+   <p class="chatnote">الوكيل مبيقولش أسعار أو خصومات غير معتمدة — الحالات دي بتتحول لإنسان.</p>
   </div>
- </div>
- <div class="proof">
-  <div><b>56<i>.</i></b><span data-i="proof_1">عقدة في ورك فلو وكيل المبيعات</span></div>
-  <div><b>49<i>.</i></b><span data-i="proof_2">عنصر في نظام النشر التلقائي</span></div>
-  <div><b>11<i>.</i></b><span data-i="proof_3">مشروع منشور وموثّق</span></div>
-  <div><b>5<i>.</i></b><span data-i="proof_4">خدمات: أتمتة، لوحات، تعلم آلة، جمع بيانات، تحليل</span></div>
- </div>
-</div>
-
-<section id="work"><div class="wrap">
- <div class="sechead reveal"><p class="kicker" data-i="work_kicker">شغل مختار</p><h2 data-i="work_h">أنظمة حقيقية، مش وعود</h2><p data-i="work_p">كل مشروع تحت ده مبني وشغال وموثّق بصفحة كاملة — المشكلة، النظام، والنتيجة.</p></div>
- <div class="work">
-  <article class="case reveal"><span class="tag" data-i="c1_tag">أتمتة ذكاء اصطناعي</span><h3 data-i="c1_h">وكيل مبيعات لماسنجر وإنستجرام</h3><p data-i="c1_p">وكيل بيرد على العملاء بالعربي المصري، يأهّلهم، ومبيخترعش أسعار.</p>
-   <div class="rows"><span><b data-i="lbl_problem">المشكلة:</b> <span data-i="c1_problem">رسائل بيع بتضيع بره ساعات الشغل.</span></span><span><b data-i="lbl_system">النظام:</b> <span data-i="c1_system">ورك فلو n8n من 56 عقدة بحدود واضحة وتصعيد بشري.</span></span><span><b data-i="lbl_result">النتيجة:</b> <span data-i="c1_result">رد فوري وتأهيل للعميل قبل ما الإنسان يتدخل.</span></span></div>
-   <a class="more" href="https://omarbuilds.tech/ar/projects/ai-sales-agent/" data-i="more">اقرأ دراسة الحالة ←</a></article>
-  <article class="case reveal"><span class="tag" data-i="c2_tag">أتمتة نشر</span><h3 data-i="c2_h">نظام نشر تلقائي لفيسبوك وإنستجرام</h3><p data-i="c2_p">جدول نشر في Google Sheets بيتنفذ لوحده، وإنت عندك زر إيقاف.</p>
-   <div class="rows"><span><b data-i="lbl_problem">المشكلة:</b> <span data-i="c2_problem">نشر يدوي يومي بياكل الوقت وبيتنسي.</span></span><span><b data-i="lbl_system">النظام:</b> <span data-i="c2_system">فحص كل 5 دقائق + إيميل موافقة فيه 10 دقائق لإيقاف أي بوست + تنبيه تيليجرام.</span></span><span><b data-i="lbl_result">النتيجة:</b> <span data-i="c2_result">محتوى بينشر في معاده، بمراجعة بشرية قبل النشر.</span></span></div>
-   <a class="more" href="https://omarbuilds.tech/ar/projects/auto-publisher/" data-i="more">اقرأ دراسة الحالة ←</a></article>
-  <article class="case reveal"><span class="tag t" data-i="c3_tag">أنظمة أعمال</span><h3 data-i="c3_h">تطبيق الفواتير والمخزون</h3><p data-i="c3_p">تطبيق سطح مكتب لإدارة الفواتير والمخزون، مرتبط بقاعدة بيانات سحابية.</p>
-   <div class="rows"><span><b data-i="lbl_system">النظام:</b> <span data-i="c3_system">Python وCustomTkinter مع Supabase وبوت Telegram لتقارير المبيعات.</span></span><span><b data-i="lbl_result">النتيجة:</b> <span data-i="c3_result">فواتير ومخزون وتقارير في مكان واحد.</span></span></div>
-   <a class="more" href="https://omarbuilds.tech/ar/projects/invoicing-app/" data-i="more">اقرأ دراسة الحالة ←</a></article>
-  <article class="case reveal"><span class="tag t" data-i="c4_tag">تحليل بيانات</span><h3 data-i="c4_h">تحليل عملاء التجارة الإلكترونية (RFM)</h3><p data-i="c4_p">تقسيم العملاء لمجموعات استراتيجية بناءً على سلوكهم الشرائي.</p>
-   <a class="more" href="https://omarbuilds.tech/ar/projects/rfm-analysis/" data-i="more">اقرأ دراسة الحالة ←</a></article>
- </div>
- <div class="allwork"><a class="btn ghost" href="https://omarbuilds.tech/ar/projects/" data-i="all_projects">كل المشاريع</a></div>
-</div></section>
-
-<section id="services" style="padding-top:0"><div class="wrap">
- <div class="sechead reveal"><p class="kicker" data-i="svc_kicker">الخدمات</p><h2 data-i="svc_h">إيه اللي أقدر أبنيهولك</h2><p data-i="svc_p">العرض الأساسي هو وكيل المبيعات بالذكاء الاصطناعي — وباقي الخدمات إضافات بتكمّل الصورة حسب احتياج شغلك.</p></div>
- <div class="svc reveal">
-  <a class="svcrow" href="https://omarbuilds.tech/ar/services/ai-automation/"><span class="num">01</span><h3 data-i="s1_h">أتمتة ذكاء اصطناعي</h3><p data-i="s1_p">أنظمة n8n بترد على عملائك وتنشر محتواك وتشغّل الشغل المتكرر لوحدها.</p><span class="go">←</span></a>
-  <a class="svcrow" href="https://omarbuilds.tech/ar/services/dashboards/"><span class="num">02</span><h3 data-i="s2_h">لوحات بيانات تفاعلية</h3><p data-i="s2_p">لوحات Power BI بتحوّل بياناتك لقصة بصرية سهلة لمتخذي القرار.</p><span class="go">←</span></a>
-  <a class="svcrow" href="https://omarbuilds.tech/ar/services/machine-learning/"><span class="num">03</span><h3 data-i="s3_h">نماذج تعلم الآلة</h3><p data-i="s3_p">نماذج تنبؤية لسلوك العملاء والمبيعات والمتغيرات الحيوية لعملك.</p><span class="go">←</span></a>
-  <a class="svcrow" href="https://omarbuilds.tech/ar/services/scraping/"><span class="num">04</span><h3 data-i="s4_h">جمع وكشط البيانات</h3><p data-i="s4_p">سكربتات مخصصة لجمع البيانات تلقائيًا بدل التجميع اليدوي الطويل.</p><span class="go">←</span></a>
-  <a class="svcrow" href="https://omarbuilds.tech/ar/services/strategic-analysis/"><span class="num">05</span><h3 data-i="s5_h">تحليل البيانات الاستراتيجي</h3><p data-i="s5_p">الغوص في بياناتك لكشف الفرص الخفية وتقديم توصيات تدفع النمو.</p><span class="go">←</span></a>
- </div>
-</div></section>
-
-<section id="process" style="padding-top:0"><div class="wrap">
- <div class="process reveal">
-  <div class="sechead"><p class="kicker" data-i="proc_kicker">طريقة الشغل</p><h2 data-i="proc_h">من أول مكالمة لحد التشغيل</h2><p data-i="proc_p">أربع خطوات واضحة — وإنت شايف كل خطوة قبل ما تحصل.</p></div>
-  <div class="steps">
-   <div class="step"><b class="num">01</b><h3 data-i="st1_h">مكالمة اكتشاف</h3><p data-i="st1_p">بنفهم الشغل المتكرر اللي بياكل وقتك، ونشوف إيه اللي يستاهل أتمتة فعلًا.</p></div>
-   <div class="step"><b class="num">02</b><h3 data-i="st2_h">رسم خريطة الورك فلو</h3><p data-i="st2_p">بنرسم النظام على الورق: المدخلات، الحدود، وإمتى الإنسان يتدخل.</p></div>
-   <div class="step"><b class="num">03</b><h3 data-i="st3_h">البناء والاختبار</h3><p data-i="st3_p">ببني وبجرّب على حالات حقيقية، بنقطة مراجعة بشرية قبل أي إرسال أو نشر.</p></div>
-   <div class="step"><b class="num">04</b><h3 data-i="st4_h">الإطلاق والمتابعة</h3><p data-i="st4_p">النظام بيشتغل، وبيوصلك تنبيهات — وأي تعديل بيتم على بيانات حقيقية.</p></div>
-  </div>
- </div>
-</div></section>
-
-
-<section id="scopes" style="padding-top:0"><div class="wrap">
- <div class="sechead reveal"><p class="kicker" data-i="sc_kicker">نطاقات الشغل</p><h2 data-i="sc_h">اختار النطاق اللي يناسب شغلك</h2><p data-i="sc_p">مفيش باقات جاهزة ولا أسعار معلنة — النطاق بيتحدد في مكالمة الاكتشاف حسب قنواتك وحجم شغلك.</p></div>
- <div class="scopes">
-  <article class="scope reveal"><h3 data-i="sc1_h">رد على الرسائل</h3><p data-i="sc1_p">رد فوري بالمصري على ماسنجر وإنستجرام.</p><ul><li data-i="sc1_a">رد فوري بالمصري من قاعدة معرفة معتمدة</li><li data-i="sc1_b">حدود أسعار ووعود واضحة — مفيش اختراع</li><li data-i="sc1_c">تصعيد لإنسان في الحالات الحساسة</li></ul></article>
-  <article class="scope core reveal"><span class="badge" data-i="sc_core">النطاق الأساسي</span><h3 data-i="sc2_h">رد وتأهيل</h3><p data-i="sc2_p">كل اللي فات، زائد تأهيل وتسجيل.</p><ul><li data-i="sc2_a">كل نطاق الرد على الرسائل</li><li data-i="sc2_b">أسئلة تأهيل قصيرة للعميل</li><li data-i="sc2_c">تسجيل النتيجة في شيت أو CRM</li><li data-i="sc2_d">تنبيهات فورية للحالات المهمة</li></ul></article>
-  <article class="scope reveal"><h3 data-i="sc3_h">نظام كامل بالمتابعة</h3><p data-i="sc3_p">النظام كامل، من أول رسالة لحد المتابعة.</p><ul><li data-i="sc3_a">كل نطاق الرد والتأهيل</li><li data-i="sc3_b">متابعة تلقائية للعملاء اللي مردّوش</li><li data-i="sc3_c">تقارير دورية عن المحادثات والتحويل</li><li data-i="sc3_d">تحسين مستمر لقاعدة المعرفة والردود</li></ul></article>
- </div>
- <div class="ctas scope-cta reveal">
-  <a class="btn orange" data-track="book_call_click" href="https://calendly.com/omar-work381/30min" data-i="cta_call">احجز مكالمة اكتشاف</a>
-  <a class="btn wa" data-track="whatsapp_click" href="https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" data-wa-ar="https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" data-wa-en="https://wa.me/201220224039?text=Hi%20Omar%2C%20I%27d%20like%20to%20know%20more%20about%20the%20AI%20sales%20agent" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg><span data-i="cta_wa">كلّمني واتساب</span></a>
- </div>
-</div></section>
-
-<section style="padding-top:0"><div class="wrap">
- <div class="sechead reveal"><p class="kicker" data-i="q_kicker">آراء العملاء</p><h2 data-i="q_h">عملاء قالوا إيه</h2><p data-i="q_p">آراء حقيقية من عملاء منصة مستقل، منقولة زي ما هي.</p></div>
- <div class="quotes">
-  <article class="quote reveal"><p dir="rtl" lang="ar">"عمر شخص محترف و سريع في العمل ومتعاون جدا انصح بالعمل معه شكراً عمر"</p><footer><b data-i="q2_name">عماد</b><span data-i="q_src">عميل من مستقل</span></footer></article>
-  <article class="quote reveal"><p dir="rtl" lang="ar">"الاستاذ عمر شاكر ومقدر لكم التعاون معه جدا سلسل والاحترفية عالية بادارة البيانات وتحليلها"</p><footer><b data-i="q3_name">هشام</b><span data-i="q_src">عميل من مستقل</span></footer></article>
-  <article class="quote reveal"><p dir="rtl" lang="ar">"والله محترم ومميز.. تأخرت عليه في التسليم ومع ذلك كان في غاية الاحترام والتعاون شاكر لك يا أ.عمر وبإذن الله ما يكون آخر تعامل"</p><footer><b data-i="q1_name">عبد الملك</b><span data-i="q_src">عميل من مستقل</span></footer></article>
- </div>
-</div></section>
-
-<section id="blog" style="padding-top:0"><div class="wrap">
- <div class="sechead reveal"><p class="kicker" data-i="blog_kicker">المدونة</p><h2 data-i="blog_h">من المدونة</h2></div>
- <div class="posts">
-  <a class="post reveal" href="https://omarbuilds.tech/ar/blog/data-analysis-guide/"><small data-i="blog_tag">مقال</small><h3 data-i="b1_h">إزاي تبدأ أي مشروع تحليل بيانات صح؟</h3><p data-i="b1_p">دليل عملي خطوة بخطوة، من فهم الهدف إلى تحويل البيانات لقرارات مؤثرة.</p></a>
-  <a class="post reveal" href="https://omarbuilds.tech/ar/blog/ecommerce-growth/"><small data-i="blog_tag">مقال</small><h3 data-i="b2_h">5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية</h3><p data-i="b2_p">سلوك العملاء، تحسين الأسعار، وإدارة المخزون بذكاء.</p></a>
-  <a class="post reveal" href="https://omarbuilds.tech/ar/blog/sql-window-functions-guide/"><small data-i="blog_tag">مقال</small><h3 data-i="b3_h">دليل شامل لاستخدام SQL Window Functions</h3><p data-i="b3_p">دليل متكامل من الأساسيات إلى الحالات المتقدمة وأفضل الممارسات.</p></a>
- </div>
-</div></section>
-
-<section id="faq" style="padding-top:0"><div class="wrap">
- <div class="sechead reveal"><p class="kicker" data-i="faq_kicker">أسئلة شائعة</p><h2 data-i="faq_h">قبل ما تحجز، دي إجابات صريحة</h2></div>
- <div class="faq">
-  <details class="reveal"><summary data-i="f1_q">التكلفة كام؟</summary><p data-i="f1_a">مفيش سعر ثابت، لأن كل نظام بيختلف حسب عدد القنوات وحجم قاعدة المعرفة والتكاملات. في مكالمة الاكتشاف بنرسم النطاق بالظبط وبعدها بيوصلك عرض واضح قبل أي التزام.</p></details>
-  <details class="reveal"><summary data-i="f2_q">التنفيذ بياخد وقت قد إيه؟</summary><p data-i="f2_a">بيتحدد بعد رسم خريطة الورك فلو في أول خطوة. بنبدأ بأصغر نظام بيحل المشكلة الأساسية، وبنختبره على حالات حقيقية قبل الإطلاق، وبعدين بنوسّع.</p></details>
-  <details class="reveal"><summary data-i="f3_q">بيانات عملائي في أمان؟</summary><p data-i="f3_a">النظام بيشتغل على حساباتك وأدواتك إنت، وقاعدة المعرفة من محتوى إنت معتمده. بيانات المحادثات بتتسجل في مكانك، ومفيش حاجة بتتنشر أو تتبعت بره حدود النظام المتفق عليها.</p></details>
-  <details class="reveal"><summary data-i="f4_q">لو البوت غلط أو قال حاجة غلط؟</summary><p data-i="f4_a">الوكيل ممنوع يقول أسعار أو وعود غير معتمدة، وأي حالة حساسة — خصم، شكوى، طلب خاص — بتتصعّد لإنسان فورًا بتنبيه. وإنت دايمًا شايف المحادثات وقادر توقف النظام في أي وقت.</p></details>
- </div>
-</div></section>
-
-<div class="wrap"><div class="final reveal" id="contact">
- <h2 data-i-html="final_h">عندك شغل متكرر؟<br>خلّي النظام يعمله.</h2><p data-i="final_p">احجز مكالمة اكتشاف وهنرسم مع بعض أول نظام يوفّر وقتك — من غير أي التزام.</p>
- <div class="ctas">
-  <a class="btn orange" data-track="book_call_click" href="https://calendly.com/omar-work381/30min" data-i="cta_call">احجز مكالمة اكتشاف</a>
-  <a class="btn wa" data-track="whatsapp_click" href="https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" data-wa-ar="https://wa.me/201220224039?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%20%D8%B9%D9%85%D8%B1%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B9%D8%B1%D9%81%20%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84%20%D9%88%D9%83%D9%8A%D9%84%20%D8%A7%D9%84%D9%85%D8%A8%D9%8A%D8%B9%D8%A7%D8%AA" data-wa-en="https://wa.me/201220224039?text=Hi%20Omar%2C%20I%27d%20like%20to%20know%20more%20about%20the%20AI%20sales%20agent" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.4M12 21.8a9.8 9.8 0 0 1-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4a9.8 9.8 0 1 1 8.3 4.6m0-21.6C5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.3-1.6A11.8 11.8 0 0 0 12 23.8c6.5 0 11.8-5.3 11.8-11.8S18.5.2 12 .2"/></svg><span data-i="cta_wa">كلّمني واتساب</span></a>
-  <button class="btn mailpill" data-track="email_click" id="copyMail" type="button"><span data-i="mail_label">راسلني:</span>&nbsp;<u>omar.work381@gmail.com</u></button>
  </div>
 </div></div>
-</main>
 
-<footer class="site"><div class="wrap foot">
- <span>© 2026 Omar Badr — <span data-i="foot_tag">ذكاء اصطناعي يشتغل عنك</span></span>
- <nav class="socials">
-  <a href="https://www.linkedin.com/in/omarbadrdata/">LinkedIn</a>
-  <a href="https://github.com/Omar-b381">GitHub</a>
-  <a href="https://www.facebook.com/OmarBadrAutomation">Facebook</a>
-  <a href="https://www.youtube.com/@omarbadrautomation">YouTube</a>
+<section id="how" style="padding-top:8px"><div class="wrap">
+ <div class="sechead"><p class="kicker">إزاي بيشتغل</p><h2>تلات خطوات، وانت في الصورة دايمًا</h2></div>
+ <div class="steps">
+  <div class="step"><div class="n">1</div><h3>رسالة توصل في أي وقت</h3><p>على ماسنجر أو إنستجرام، بالليل أو في عز الشغل — مفيش رسالة بتستنى.</p></div>
+  <div class="step"><div class="n">2</div><h3>الوكيل يرد ويأهّل</h3><p>رد طبيعي بالمصري من قاعدة معرفة إنت معتمدها، وأسئلة قصيرة تعرف العميل عايز إيه بالظبط.</p></div>
+  <div class="step"><div class="n">3</div><h3>الحالات المهمة تتحول ليك</h3><p>خصم، شكوى، طلب خاص — تنبيه فوري وتحويل لإنسان، وكل حاجة متسجلة.</p></div>
+ </div>
+ <div class="flowstrip"><span class="pill">رسالة</span><span class="arr">←</span><span class="pill">الوكيل يرد</span><span class="arr">←</span><span class="pill">تسجيل</span><span class="arr">←</span><span class="pill">تحويل لإنسان</span></div>
+</div></section>
+
+<section id="scopes" style="padding-top:8px"><div class="wrap">
+ <div class="sechead"><p class="kicker">نطاقات الشغل</p><h2>ابدأ باللي بيوجعك، وكبّر بعدين</h2><p>النطاق بيتحدد في مكالمة الاكتشاف حسب حجم رسايلك وقنواتك.</p></div>
+ <div class="scopes">
+  <article class="scope"><h3>رد على الرسائل</h3><p>مفيش عميل يستنى رد تاني.</p><ul><li>رد فوري بالمصري على ماسنجر وإنستجرام</li><li>قاعدة معرفة معتمدة منك</li><li>حدود واضحة: مفيش أسعار غير معتمدة</li></ul></article>
+  <article class="scope core"><span class="badge">النطاق الأساسي</span><h3>رد وتأهيل</h3><p>الرد، ومعاه معرفة مين العميل الجاد.</p><ul><li>كل نطاق الرد على الرسائل</li><li>أسئلة تأهيل قصيرة للعميل</li><li>تسجيل النتيجة في شيت أو CRM</li><li>تنبيهات فورية للحالات المهمة</li></ul></article>
+  <article class="scope"><h3>نظام كامل بالمتابعة</h3><p>النظام كامل، من أول رسالة لحد المتابعة.</p><ul><li>كل نطاق الرد والتأهيل</li><li>متابعة تلقائية للعملاء اللي مردّوش</li><li>تقارير دورية عن المحادثات والتحويل</li><li>تحسين مستمر لقاعدة المعرفة والردود</li></ul></article>
+ </div>
+</div></section>
+
+<section style="padding-top:8px"><div class="wrap">
+ <div class="sechead"><p class="kicker">آراء العملاء</p><h2>عملاء قالوا إيه</h2><p>آراء حقيقية من عملاء منصة مستقل، منقولة زي ما هي.</p></div>
+ <div class="quotes">
+  <article class="quote"><p>"عمر شخص محترف و سريع في العمل ومتعاون جدا انصح بالعمل معه شكراً عمر"</p><footer><b>عماد</b><span>عميل من مستقل</span></footer></article>
+  <article class="quote"><p>"الاستاذ عمر شاكر ومقدر لكم التعاون معه جدا سلسل والاحترفية عالية بادارة البيانات وتحليلها"</p><footer><b>هشام</b><span>عميل من مستقل</span></footer></article>
+ </div>
+</div></section>
+
+<section style="padding-top:8px"><div class="wrap about">
+ <div class="photo" id="photo" title="اسحب صورتك هنا">
+  <div class="ph"><div class="ini">ع</div><small>اسحب صورة عمر هنا<br>أو دوس للاختيار</small></div>
+  <input type="file" id="photofile" accept="image/*" hidden>
+ </div>
+ <div>
+  <p class="kicker">مين عمر</p>
+  <h2>أنا عمر بدر، ببني أنظمة أتمتة للبيزنس اللي بيغرق في الرسائل.</h2>
+  <p>خلفيتي تحليل بيانات وتعلم آلة، وشغلي دلوقتي وكيل مبيعات بيرد على عملائك بالمصري وبيحوّلك الحالات اللي تستاهل وقتك. لو رسايلك بتضيع بره ساعات الشغل، دي المشكلة اللي بحلها.</p>
+ </div>
+</div></section>
+
+<section id="faq" style="padding-top:8px"><div class="wrap">
+ <div class="sechead"><p class="kicker">أسئلة شائعة</p><h2>قبل ما تحجز، دي إجابات صريحة</h2></div>
+ <div class="faq">
+  <details><summary>التكلفة كام؟</summary><p>مفيش سعر ثابت، لأن كل نظام بيختلف حسب عدد القنوات وحجم قاعدة المعرفة والتكاملات. في مكالمة الاكتشاف بنرسم النطاق بالظبط وبعدها بيوصلك عرض واضح قبل أي التزام.</p></details>
+  <details><summary>التنفيذ بياخد وقت قد إيه؟</summary><p>بيتحدد بعد رسم خريطة الورك فلو في أول خطوة. بنبدأ بأصغر نظام بيحل المشكلة الأساسية، وبنختبره على حالات حقيقية قبل الإطلاق، وبعدين بنوسّع.</p></details>
+  <details><summary>بيانات عملائي في أمان؟</summary><p>النظام بيشتغل على حساباتك وأدواتك إنت، وقاعدة المعرفة من محتوى إنت معتمده. بيانات المحادثات بتتسجل في مكانك، ومفيش حاجة بتتنشر أو تتبعت بره حدود النظام المتفق عليها.</p></details>
+  <details><summary>لو البوت غلط أو قال حاجة غلط؟</summary><p>الوكيل ممنوع يقول أسعار أو وعود غير معتمدة، وأي حالة حساسة — خصم، شكوى، طلب خاص — بتتصعّد لإنسان فورًا بتنبيه. وإنت دايمًا شايف المحادثات وقادر توقف النظام في أي وقت.</p></details>
+ </div>
+</div></section>
+
+<div class="wrap" style="padding-bottom:72px"><div class="final" id="contact">
+ <h2>رسايل عملائك بتضيع بالليل؟</h2>
+ <p>احجز مكالمة اكتشاف وهنرسم مع بعض أول نظام يرد عنك — من غير أي التزام.</p>
+ <div class="ctas">
+  <a class="btn" data-track="book_call_click" href="https://calendly.com/omar-work381/30min">احجز مكالمة اكتشاف</a>
+  <a class="btn wa" data-track="whatsapp_click" href="https://wa.me/201220224039" target="_blank" rel="noopener">كلّمني واتساب</a>
+ </div>
+</div></div>
+
+<footer class="site"><div class="wrap">
+ <span><b dir="ltr">Omar Badr.</b> — أتمتة ذكاء اصطناعي للبيزنس</span>
+ <nav>
+  <a href="/ar/projects/">المشاريع</a>
+  <a href="/ar/services/">الخدمات</a>
+  <a href="/ar/blog/">المدونة</a>
+  <a data-track="email_click" href="mailto:omar.work381@gmail.com">omar.work381@gmail.com</a>
  </nav>
 </div></footer>
 
 <script>
-const T={
-ar:{nav_services:"الخدمات",nav_work:"المشاريع",nav_process:"طريقة الشغل",nav_blog:"المدونة",cta_call:"احجز مكالمة اكتشاف",cta_work:"شوف الشغل",
-eyebrow:"عمر بدر — أتمتة ذكاء اصطناعي وتحليل بيانات",
-h1:"ذكاء اصطناعي<br><span class='hl'>يشتغل عنك.</span>",
-lead:"ببني أنظمة أتمتة ووكلاء ذكاء اصطناعي بيردّوا على عملائك، يأهّلوهم، وينشروا محتواك — بحدود واضحة، ونقطة مراجعة بشرية قبل أي خطوة حساسة.",
-sys_title:"نظام شغال فعليًا — وكيل المبيعات",sys_1:"رسائل العملاء بتوصل هنا",sys_2t:"وكيل مبيعات بالعربي المصري",sys_2:"بيرد، يأهّل العميل، ومبيقولش أسعار غير معتمدة",sys_3t:"نقطة مراجعة بشرية",sys_3:"تصعيد لإنسان وقت اللزوم — إنت دايمًا في الصورة",sys_foot:"ورك فلو n8n من 56 عقدة، شغال على ماسنجر وإنستجرام.",
-proof_1:"عقدة في ورك فلو وكيل المبيعات",proof_2:"عنصر في نظام النشر التلقائي",proof_3:"مشروع منشور وموثّق",proof_4:"خدمات: أتمتة، لوحات، تعلم آلة، جمع بيانات، تحليل",
-work_kicker:"شغل مختار",work_h:"أنظمة حقيقية، مش وعود",work_p:"كل مشروع تحت ده مبني وشغال وموثّق بصفحة كاملة — المشكلة، النظام، والنتيجة.",
-lbl_problem:"المشكلة:",lbl_system:"النظام:",lbl_result:"النتيجة:",more:"اقرأ دراسة الحالة ←",all_projects:"كل المشاريع",
-c1_tag:"أتمتة ذكاء اصطناعي",c1_h:"وكيل مبيعات لماسنجر وإنستجرام",c1_p:"وكيل بيرد على العملاء بالعربي المصري، يأهّلهم، ومبيخترعش أسعار.",
-c1_problem:"رسائل بيع بتضيع بره ساعات الشغل.",c1_system:"ورك فلو n8n من 56 عقدة بحدود واضحة وتصعيد بشري.",c1_result:"رد فوري وتأهيل للعميل قبل ما الإنسان يتدخل.",
-c2_tag:"أتمتة نشر",c2_h:"نظام نشر تلقائي لفيسبوك وإنستجرام",c2_p:"جدول نشر في Google Sheets بيتنفذ لوحده، وإنت عندك زر إيقاف.",
-c2_problem:"نشر يدوي يومي بياكل الوقت وبيتنسي.",c2_system:"فحص كل 5 دقائق + إيميل موافقة فيه 10 دقائق لإيقاف أي بوست + تنبيه تيليجرام.",c2_result:"محتوى بينشر في معاده، بمراجعة بشرية قبل النشر.",
-c3_tag:"أنظمة أعمال",c3_h:"تطبيق الفواتير والمخزون",c3_p:"تطبيق سطح مكتب لإدارة الفواتير والمخزون، مرتبط بقاعدة بيانات سحابية.",
-c3_system:"Python وCustomTkinter مع Supabase وبوت Telegram لتقارير المبيعات.",c3_result:"فواتير ومخزون وتقارير في مكان واحد.",
-c4_tag:"تحليل بيانات",c4_h:"تحليل عملاء التجارة الإلكترونية (RFM)",c4_p:"تقسيم العملاء لمجموعات استراتيجية بناءً على سلوكهم الشرائي.",
-svc_kicker:"الخدمات",svc_h:"إيه اللي أقدر أبنيهولك",
-s1_h:"أتمتة ذكاء اصطناعي",s1_p:"أنظمة n8n بترد على عملائك وتنشر محتواك وتشغّل الشغل المتكرر لوحدها.",
-s2_h:"لوحات بيانات تفاعلية",s2_p:"لوحات Power BI بتحوّل بياناتك لقصة بصرية سهلة لمتخذي القرار.",
-s3_h:"نماذج تعلم الآلة",s3_p:"نماذج تنبؤية لسلوك العملاء والمبيعات والمتغيرات الحيوية لعملك.",
-s4_h:"جمع وكشط البيانات",s4_p:"سكربتات مخصصة لجمع البيانات تلقائيًا بدل التجميع اليدوي الطويل.",
-s5_h:"تحليل البيانات الاستراتيجي",s5_p:"الغوص في بياناتك لكشف الفرص الخفية وتقديم توصيات تدفع النمو.",
-proc_kicker:"طريقة الشغل",proc_h:"من أول مكالمة لحد التشغيل",proc_p:"أربع خطوات واضحة — وإنت شايف كل خطوة قبل ما تحصل.",
-st1_h:"مكالمة اكتشاف",st1_p:"بنفهم الشغل المتكرر اللي بياكل وقتك، ونشوف إيه اللي يستاهل أتمتة فعلًا.",
-st2_h:"رسم خريطة الورك فلو",st2_p:"بنرسم النظام على الورق: المدخلات، الحدود، وإمتى الإنسان يتدخل.",
-st3_h:"البناء والاختبار",st3_p:"ببني وبجرّب على حالات حقيقية، بنقطة مراجعة بشرية قبل أي إرسال أو نشر.",
-st4_h:"الإطلاق والمتابعة",st4_p:"النظام بيشتغل، وبيوصلك تنبيهات — وأي تعديل بيتم على بيانات حقيقية.",
-sc_kicker:"نطاقات الشغل",sc_h:"اختار النطاق اللي يناسب شغلك",sc_p:"مفيش باقات جاهزة ولا أسعار معلنة — النطاق بيتحدد في مكالمة الاكتشاف حسب قنواتك وحجم شغلك.",sc_core:"النطاق الأساسي",sc1_h:"رد على الرسائل",sc1_p:"رد فوري بالمصري على ماسنجر وإنستجرام.",sc1_a:"رد فوري بالمصري من قاعدة معرفة معتمدة",sc1_b:"حدود أسعار ووعود واضحة — مفيش اختراع",sc1_c:"تصعيد لإنسان في الحالات الحساسة",sc2_h:"رد وتأهيل",sc2_p:"كل اللي فات، زائد تأهيل وتسجيل.",sc2_a:"كل نطاق الرد على الرسائل",sc2_b:"أسئلة تأهيل قصيرة للعميل",sc2_c:"تسجيل النتيجة في شيت أو CRM",sc2_d:"تنبيهات فورية للحالات المهمة",sc3_h:"نظام كامل بالمتابعة",sc3_p:"النظام كامل، من أول رسالة لحد المتابعة.",sc3_a:"كل نطاق الرد والتأهيل",sc3_b:"متابعة تلقائية للعملاء اللي مردّوش",sc3_c:"تقارير دورية عن المحادثات والتحويل",sc3_d:"تحسين مستمر لقاعدة المعرفة والردود",q_kicker:"آراء العملاء",q_h:"عملاء قالوا إيه",q_p:"آراء حقيقية من عملاء منصة مستقل، منقولة زي ما هي.",
-q1_name:"عبد الملك",q2_name:"عماد",q3_name:"هشام",q_src:"عميل من مستقل",
-blog_kicker:"المدونة",blog_h:"من المدونة",blog_tag:"مقال",
-b1_h:"إزاي تبدأ أي مشروع تحليل بيانات صح؟",b1_p:"دليل عملي خطوة بخطوة، من فهم الهدف إلى تحويل البيانات لقرارات مؤثرة.",
-b2_h:"5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية",b2_p:"سلوك العملاء، تحسين الأسعار، وإدارة المخزون بذكاء.",
-b3_h:"دليل شامل لاستخدام SQL Window Functions",b3_p:"دليل متكامل من الأساسيات إلى الحالات المتقدمة وأفضل الممارسات.",
-final_h:"عندك شغل متكرر؟<br>خلّي النظام يعمله.",final_p:"احجز مكالمة اكتشاف وهنرسم مع بعض أول نظام يوفّر وقتك — من غير أي التزام.",
-pain:"عميلك بعت الساعة 2 الصبح؟ <span class='hl2'>هيلاقي رد.</span>",cta_wa:"كلّمني واتساب",
-svc_p:"العرض الأساسي هو وكيل المبيعات بالذكاء الاصطناعي — وباقي الخدمات إضافات بتكمّل الصورة حسب احتياج شغلك.",
-faq_kicker:"أسئلة شائعة",faq_h:"قبل ما تحجز، دي إجابات صريحة",
-f1_q:"التكلفة كام؟",f1_a:"مفيش سعر ثابت، لأن كل نظام بيختلف حسب عدد القنوات وحجم قاعدة المعرفة والتكاملات. في مكالمة الاكتشاف بنرسم النطاق بالظبط وبعدها بيوصلك عرض واضح قبل أي التزام.",
-f2_q:"التنفيذ بياخد وقت قد إيه؟",f2_a:"بيتحدد بعد رسم خريطة الورك فلو في أول خطوة. بنبدأ بأصغر نظام بيحل المشكلة الأساسية، وبنختبره على حالات حقيقية قبل الإطلاق، وبعدين بنوسّع.",
-f3_q:"بيانات عملائي في أمان؟",f3_a:"النظام بيشتغل على حساباتك وأدواتك إنت، وقاعدة المعرفة من محتوى إنت معتمده. بيانات المحادثات بتتسجل في مكانك، ومفيش حاجة بتتنشر أو تتبعت بره حدود النظام المتفق عليها.",
-f4_q:"لو البوت غلط أو قال حاجة غلط؟",f4_a:"الوكيل ممنوع يقول أسعار أو وعود غير معتمدة، وأي حالة حساسة — خصم، شكوى، طلب خاص — بتتصعّد لإنسان فورًا بتنبيه. وإنت دايمًا شايف المحادثات وقادر توقف النظام في أي وقت.",
-mail_label:"راسلني:",foot_tag:"ذكاء اصطناعي يشتغل عنك"},
-en:{nav_services:"Services",nav_work:"Work",nav_process:"Process",nav_blog:"Blog",cta_call:"Book a discovery call",cta_work:"See the work",
-eyebrow:"Omar Badr — AI automation & data analysis",
-h1:"AI that<br><span class='hl'>works for you.</span>",
-lead:"I build automation systems and AI agents that reply to your customers, qualify them, and publish your content — with clear limits and a human checkpoint before anything sensitive.",
-sys_title:"A LIVE SYSTEM — THE SALES AGENT",sys_1:"Customer messages land here",sys_2t:"Sales agent in Egyptian Arabic",sys_2:"Replies, qualifies, never quotes unapproved prices",sys_3t:"Human checkpoint",sys_3:"Escalates to a human when needed — you stay in the loop",sys_foot:"A 56-node n8n workflow, live on Messenger and Instagram.",
-proof_1:"nodes in the sales-agent workflow",proof_2:"nodes in the auto-publisher",proof_3:"published, documented projects",proof_4:"services: automation, dashboards, ML, scraping, analysis",
-work_kicker:"SELECTED WORK",work_h:"Real systems, not promises",work_p:"Every project below is built, running, and documented on its own page — problem, system, result.",
-lbl_problem:"Problem:",lbl_system:"System:",lbl_result:"Result:",more:"Read the case study →",all_projects:"All projects",
-c1_tag:"AI AUTOMATION",c1_h:"Sales agent for Messenger & Instagram",c1_p:"An agent that replies in Egyptian Arabic, qualifies customers, and never invents prices.",
-c1_problem:"Sales messages get lost outside working hours.",c1_system:"A 56-node n8n workflow with clear limits and human escalation.",c1_result:"Instant replies and qualification before a human steps in.",
-c2_tag:"PUBLISHING AUTOMATION",c2_h:"Auto-publisher for Facebook & Instagram",c2_p:"A Google Sheets schedule that publishes itself — and you keep the stop button.",
-c2_problem:"Daily manual posting eats time and gets forgotten.",c2_system:"Checks every 5 minutes + a 10-minute approval email to stop any post + Telegram alerts.",c2_result:"Content goes out on time, with human review before publishing.",
-c3_tag:"BUSINESS SYSTEMS",c3_h:"Invoicing & inventory app",c3_p:"A desktop app for invoices and inventory, connected to a cloud database.",
-c3_system:"Python + CustomTkinter with Supabase and a Telegram bot for sales reports.",c3_result:"Invoices, inventory, and reports in one place.",
-c4_tag:"DATA ANALYSIS",c4_h:"E-commerce customer analysis (RFM)",c4_p:"Segmenting customers into strategic groups from their purchasing behaviour.",
-svc_kicker:"SERVICES",svc_h:"What I can build for you",
-s1_h:"AI automation",s1_p:"n8n systems that reply to customers, publish content, and run repetitive work on their own.",
-s2_h:"Interactive dashboards",s2_p:"Power BI dashboards that turn your data into a clear visual story for decision-makers.",
-s3_h:"Machine learning models",s3_p:"Predictive models for customer behaviour, sales, and the variables that matter to your business.",
-s4_h:"Data scraping & collection",s4_p:"Custom scripts that collect data automatically instead of long manual gathering.",
-s5_h:"Strategic data analysis",s5_p:"Digging into your data to surface hidden opportunities and growth recommendations.",
-proc_kicker:"PROCESS",proc_h:"From first call to live system",proc_p:"Four clear steps — and you see each one before it happens.",
-st1_h:"Discovery call",st1_p:"We find the repetitive work eating your time and what is actually worth automating.",
-st2_h:"Map the workflow",st2_p:"We draw the system first: inputs, limits, and exactly when a human steps in.",
-st3_h:"Build & test",st3_p:"I build and test on real cases, with a human checkpoint before anything is sent or published.",
-st4_h:"Launch & monitor",st4_p:"The system runs, you get alerts, and every change is made on real data.",
-sc_kicker:"ENGAGEMENT SCOPES",sc_h:"Pick the scope that fits your business",sc_p:"No ready-made packages and no published prices — the scope is set on the discovery call, based on your channels and volume.",sc_core:"Core scope",sc1_h:"Reply to messages",sc1_p:"Instant replies in Egyptian Arabic on Messenger and Instagram.",sc1_a:"Instant Egyptian-Arabic replies from an approved knowledge base",sc1_b:"Clear price and promise limits — nothing invented",sc1_c:"Human escalation for sensitive cases",sc2_h:"Reply & qualify",sc2_p:"Everything above, plus qualification and logging.",sc2_a:"Everything in Reply to messages",sc2_b:"Short qualification questions for each lead",sc2_c:"Outcomes logged to a sheet or CRM",sc2_d:"Instant alerts for important cases",sc3_h:"Full system with follow-up",sc3_p:"The complete system, from first message to follow-up.",sc3_a:"Everything in Reply & qualify",sc3_b:"Automatic follow-up with leads who went quiet",sc3_c:"Regular reports on conversations and conversion",sc3_d:"Continuous improvement of the knowledge base and replies",q_kicker:"TESTIMONIALS",q_h:"What clients said",q_p:"Real reviews from Mostaql clients, quoted exactly as written (in Arabic).",
-q1_name:"Abdel Malik",q2_name:"Emad",q3_name:"Hisham",q_src:"Client on Mostaql",
-blog_kicker:"BLOG",blog_h:"From the blog",blog_tag:"ARTICLE",
-b1_h:"How to start any data analysis project right",b1_p:"A step-by-step guide, from understanding the goal to decisions that matter.",
-b2_h:"5 ways data analysis grows e-commerce profits",b2_p:"Customer behaviour, smarter pricing, and intelligent inventory.",
-b3_h:"The complete guide to SQL Window Functions",b3_p:"From the fundamentals to advanced cases and best practices.",
-final_h:"Repetitive work?<br>Let a system do it.",final_p:"Book a discovery call and we will map the first system that saves your time — no commitment.",
-pain:"A customer messages at 2 AM? <span class='hl2'>They get a reply.</span>",cta_wa:"WhatsApp me",
-svc_p:"The core offer is the AI sales agent — the other services are add-ons that complete the picture as your business needs.",
-faq_kicker:"FAQ",faq_h:"Straight answers before you book",
-f1_q:"What does it cost?",f1_a:"There is no fixed price, because every system differs by channels, knowledge-base size, and integrations. On the discovery call we map the exact scope, then you get a clear proposal before any commitment.",
-f2_q:"How long does implementation take?",f2_a:"That is set after mapping the workflow in step one. We start with the smallest system that solves the core problem, test it on real cases before launch, then expand.",
-f3_q:"Is my customer data safe?",f3_a:"The system runs on your own accounts and tools, and the knowledge base comes from content you approve. Conversation data is logged in your space, and nothing is sent or published outside the agreed limits.",
-f4_q:"What if the bot makes a mistake?",f4_a:"The agent is banned from quoting unapproved prices or promises, and any sensitive case — a discount, a complaint, a special request — escalates to a human immediately with an alert. You always see the conversations and can stop the system anytime.",
-mail_label:"Reach me:",foot_tag:"AI that works for you"}};
-let lang='ar';
-function apply(l){lang=l;const d=T[l];
- document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');
- document.querySelectorAll('[data-i]').forEach(e=>{e.textContent=d[e.dataset.i]||''});
- document.querySelectorAll('[data-i-html]').forEach(e=>{e.innerHTML=d[e.dataset.iHtml]||''});
- document.querySelectorAll('[data-link]').forEach(e=>{e.href='https://omarbuilds.tech/'+l+'/'+e.dataset.link});
- document.querySelectorAll('.svcrow .go').forEach(e=>e.textContent=(l==='ar'?'←':'→'));
- document.querySelectorAll('[data-wa-ar]').forEach(e=>e.href=(l==='ar'?e.dataset.waAr:e.dataset.waEn));
-}
-/* language switch is a real link: AR homepage <-> /en/ homepage (SEO) */
-const burger=document.getElementById('burger'),menu=document.getElementById('mobileMenu');
-burger.addEventListener('click',()=>{const o=menu.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
-menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
-document.getElementById('copyMail').addEventListener('click',async e=>{
- try{await navigator.clipboard.writeText('omar.work381@gmail.com');
-  const s=e.currentTarget.querySelector('span'),old=s.textContent;s.textContent=(lang==='ar'?'اتنسخ ✓':'Copied ✓');
-  setTimeout(()=>s.textContent=old,1800);}catch(_){location.href='mailto:omar.work381@gmail.com';}});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
-const tilt=document.getElementById('tilt'),layers=document.getElementById('layers');
-if(matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
- tilt.addEventListener('mousemove',e=>{const r=tilt.getBoundingClientRect();
-  const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-  layers.style.transform=`rotateY(${x*10}deg) rotateX(${-y*8}deg)`;});
- tilt.addEventListener('mouseleave',()=>layers.style.transform='');
-}
-if(new URLSearchParams(location.search).get('lang')==='en'&&document.documentElement.lang==='ar')location.replace('/en/');
-apply(document.documentElement.lang==='en'?'en':'ar');
+(function(){
+ var msgs=[].slice.call(document.querySelectorAll('#chatbody .msg, #chatbody .syschip'));
+ var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var timers=[];
+ // Conversation is complete immediately on load (show class in HTML).
+ function play(){
+  timers.forEach(clearTimeout);timers=[];
+  if(reduced){msgs.forEach(function(m){m.classList.add('show')});return}
+  msgs.forEach(function(m){m.classList.remove('show')});
+  msgs.forEach(function(m,i){timers.push(setTimeout(function(){m.classList.add('show')},i*220))});
+ }
+ document.getElementById('replay').addEventListener('click',play);
+ // photo drag-drop
+ var photo=document.getElementById('photo'),file=document.getElementById('photofile');
+ function show(f){if(!f||!f.type.match('image.*'))return;var r=new FileReader();r.onload=function(e){var img=document.createElement('img');img.src=e.target.result;img.alt='عمر بدر';photo.querySelector('.ph').remove();var old=photo.querySelector('img');if(old)old.remove();photo.appendChild(img)};r.readAsDataURL(f)}
+ photo.addEventListener('click',function(){file.click()});
+ file.addEventListener('change',function(){show(file.files[0])});
+ ['dragenter','dragover'].forEach(function(ev){photo.addEventListener(ev,function(e){e.preventDefault();photo.classList.add('drag')})});
+ ['dragleave','drop'].forEach(function(ev){photo.addEventListener(ev,function(e){e.preventDefault();photo.classList.remove('drag')})});
+ photo.addEventListener('drop',function(e){show(e.dataTransfer.files[0])});
+})();
 </script>
+
 </body>
 </html>
