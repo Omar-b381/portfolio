@@ -435,7 +435,7 @@ html[lang="ar"] .selection-readout .sel-chip{margin:0 0 6px 4px}
 
 /* cross-filter states: amber = "this is what you selected" */
 [data-service]{position:relative;transition:opacity .3s,filter .3s,box-shadow .3s,border-color .3s}
-.xf-dim{opacity:.36;filter:saturate(.3)}
+.xf-dim{opacity:.7;filter:saturate(.25)}
 .xf-match{border-color:var(--amber) !important;box-shadow:0 0 0 2.5px var(--amber),var(--card-shadow)}
 .xf-match::after{
   content:var(--xf-badge);position:absolute;top:-13px;inset-inline-end:16px;z-index:2;
@@ -661,7 +661,7 @@ html[lang="ar"] .hero h1{line-height:1.4;max-width:12em}
 }
 .theme-toggle:hover{background:var(--ink);color:var(--on-ink)}
 .header-in{gap:18px}
-:root[data-theme="dark"] .xf-dim{opacity:.45}
+:root[data-theme="dark"] .xf-dim{opacity:.6}
 :root[data-theme="dark"] .g-media img{filter:brightness(.94)}
 :root[data-theme="dark"] .proj-hero img{filter:brightness(.96)}
 @media (max-width:600px){.theme-toggle{padding:5px 12px;font-size:13px}}
@@ -773,3 +773,6 @@ html[dir="rtl"] .article-body blockquote{border-radius:var(--radius) 0 0 var(--r
 .blog-main .report-kicker{display:table}
 .article-body pre code{direction:ltr;text-align:left;unicode-bidi:isolate;display:block}
 .article-body pre{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Arabic letter-spacing guard: negative tracking breaks letter joining */
+html[lang="ar"] body *{letter-spacing:0}

@@ -42,6 +42,7 @@
     items.forEach(function (item) {
       if (!active) {
         item.classList.remove("xf-match", "xf-dim");
+        item.inert = false;
         return;
       }
       var svc = (item.dataset.service || "").split(/\s+/);
@@ -50,6 +51,7 @@
                (!state.sector || sec.indexOf(state.sector) !== -1);
       item.classList.toggle("xf-match", ok);
       item.classList.toggle("xf-dim", !ok);
+      item.inert = !ok;
       if (ok) matched++;
     });
 

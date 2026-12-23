@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <title>شرح مبسط: كيف تستخدم مكتبة Humanize في بايثون؟ | عمر بدر — محلل بيانات ومطوّر Power BI</title>
 <meta name="description" content="اكتشف كيف يمكن لمكتبة Humanize تحويل البيانات التقنية مثل الأرقام، التواريخ، وحجم الملفات إلى نصوص سهلة القراءة والفهم للبشر.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,11 +21,14 @@
 <meta property="og:description" content="اكتشف كيف يمكن لمكتبة Humanize تحويل البيانات التقنية مثل الأرقام، التواريخ، وحجم الملفات إلى نصوص سهلة القراءة والفهم للبشر.">
 <meta property="og:url" content="https://omarbuilds.tech/ar/blog/python-humanize-package/">
 <meta property="og:site_name" content="Omar Badr">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://omarbuilds.tech/assets/og-image.png">
+<meta name="twitter:image" content="https://omarbuilds.tech/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XYLL4DCWZ6"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYLL4DCWZ6');</script>
 </head>
 <body class="report">
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="site">
   <div class="wrap header-in">
     <a class="brand" href="../../index.html">عمر بدر<span class="brand-sep" aria-hidden="true">·</span><span class="brand-role">محلل بيانات ومطوّر Power BI</span></a>
@@ -34,7 +38,7 @@
     <a class="btn header-cta" href="../../index.html#contact">ابدأ مشروعًا</a>
   </div>
 </header>
-<main class="blog-main article-main">
+<main id="main" tabindex="-1" class="blog-main article-main">
   <div class="wrap">
     <a class="back-link" href="../index.html">كل المقالات ←</a>
     <p class="report-kicker">المدونة</p>
@@ -72,7 +76,7 @@ print(f'حجم الملف: {humanize.naturalsize(file_size_bytes)}')
 
 # يمكنك التحكم في التنسيق (مثلاً، استخدام النظام الثنائي)
 print(f'حجم الملف (ثنائي): {humanize.naturalsize(file_size_bytes, binary=True)}')</code></pre><p><strong>الناتج:</strong></p><pre><code>حجم الملف: 14.8 ميجابايت
-حجم الملف (ثنائي): 14.1 ميبيبايت</code></pre><hr><h3>الخلاصة</h3><p>مكتبة Humanize هي أداة لا غنى عنها لأي مطور بايثون يرغب في تحسين تجربة المستخدم في تطبيقاته. من خلال بضعة أسطر من الكود، يمكنك تحويل البيانات المعقدة إلى نصوص بسيطة وأنيقة تجعل تطبيقك أكثر احترافية وسهولة في الاستخدام.</p><p><strong>هل ترغب في استكشاف مكتبات بايثون أخرى مفيدة؟ <a href='https://omarbuilds.tech/#blog'>تصفح بقية المقالات</a> في المدونة.</strong></p><h2>مقالات تانية</h2><ul><li><a href="/ar/blog/ecommerce-growth/">5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية</a></li><li><a href="/ar/blog/heart-disease-prediction/">شرح مبسط: كيف يعمل نموذج التنبؤ بأمراض القلب؟</a></li><li><a href="/ar/blog/mysql-query-mechanics/">دليل شامل لبناء استعلامات SQL في MySQL</a></li><li><a href="/ar/blog/professional-readme-prompt/">من مجرد كود إلى قصة متكاملة: دليلك لكتابة README احترافي</a></li></ul></article>
+حجم الملف (ثنائي): 14.1 ميبيبايت</code></pre><hr><h3>الخلاصة</h3><p>مكتبة Humanize هي أداة لا غنى عنها لأي مطور بايثون يرغب في تحسين تجربة المستخدم في تطبيقاته. من خلال بضعة أسطر من الكود، يمكنك تحويل البيانات المعقدة إلى نصوص بسيطة وأنيقة تجعل تطبيقك أكثر احترافية وسهولة في الاستخدام.</p><p><strong>هل ترغب في استكشاف مكتبات بايثون أخرى مفيدة؟ <a href='https://omarbuilds.tech/ar/blog/'>تصفح بقية المقالات</a> في المدونة.</strong></p><h2>مقالات تانية</h2><ul><li><a href="/ar/blog/ecommerce-growth/">5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية</a></li><li><a href="/ar/blog/heart-disease-prediction/">شرح مبسط: كيف يعمل نموذج التنبؤ بأمراض القلب؟</a></li><li><a href="/ar/blog/mysql-query-mechanics/">دليل شامل لبناء استعلامات SQL في MySQL</a></li><li><a href="/ar/blog/professional-readme-prompt/">من مجرد كود إلى قصة متكاملة: دليلك لكتابة README احترافي</a></li></ul></article>
     <div class="article-foot"><a class="back-link" href="../index.html">كل المقالات ←</a><p>عندك سؤال عن المقال أو بيانات مش بتجاوب؟ <a href="mailto:omar.work381@gmail.com">omar.work381@gmail.com</a></p></div>
   </div>
 </main>
