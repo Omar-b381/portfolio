@@ -776,3 +776,22 @@ html[dir="rtl"] .article-body blockquote{border-radius:var(--radius) 0 0 var(--r
 
 /* Arabic letter-spacing guard: negative tracking breaks letter joining */
 html[lang="ar"] body *{letter-spacing:0}
+
+/* UI/UX test fixes 2026-12-23: tabs fit mobile, hero before filters, touch targets */
+@media (max-width:600px){
+  .page-tabs{padding:0 4px;overflow-x:visible}
+  .page-tab{flex:1 1 0;padding:12px 1px 14px;font-size:clamp(11px,3.4vw,13.5px);text-align:center;white-space:normal;line-height:1.25}
+}
+@media (max-width:900px){
+  .report-shell{display:flex;flex-direction:column}
+  .canvas{display:contents}
+  .canvas .hero{order:-1}
+  .slicer-list{mask-image:linear-gradient(to left,transparent,#000 18px);-webkit-mask-image:linear-gradient(to left,transparent,#000 18px)}
+  html[dir="rtl"] .slicer-list{mask-image:linear-gradient(to right,transparent,#000 18px);-webkit-mask-image:linear-gradient(to right,transparent,#000 18px)}
+}
+footer.site a{display:inline-block;padding-block:6px}
+.article-body li a{display:inline-block;padding-block:4px}
+@media (max-width:900px){
+  .report-shell>*{min-width:0;max-width:100%}
+  .canvas section,.canvas .hero{width:100%}
+}
