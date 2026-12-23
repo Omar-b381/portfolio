@@ -1,6 +1,104 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>
-<link rel="canonical" href="https://omarbuilds.tech/ar/">
-<meta http-equiv="refresh" content="0; url=/ar/">
-<script>location.replace('/ar/');</script>
-</head><body><p>This page has moved to <a href="/ar/">https://omarbuilds.tech/ar/</a>.</p></body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دوال النوافذ في PostgreSQL: شرح تفصيلي وأمثلة عملية | عمر بدر — محلل بيانات ومطوّر Power BI</title>
+<meta name="description" content="دليل متقدم يشرح بالتفصيل كيفية استخدام دوال النوافذ في PostgreSQL، من الحسابات التراكمية و PARTITION BY إلى المتوسطات المتحركة والفرق بين ROWS و RANGE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../styles.css">
+<script>(function(){try{var t=localStorage.getItem("omar-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
+<meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
+<link rel="canonical" href="https://omarbuilds.tech/ar/blog/postgresql-window-functions-deep-dive/">
+<link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/blog/postgresql-window-functions-deep-dive/">
+<link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/blog/postgresql-window-functions-deep-dive/">
+<link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/en/blog/postgresql-window-functions-deep-dive/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="دوال النوافذ في PostgreSQL: شرح تفصيلي وأمثلة عملية | عمر بدر — محلل بيانات ومطوّر Power BI">
+<meta property="og:description" content="دليل متقدم يشرح بالتفصيل كيفية استخدام دوال النوافذ في PostgreSQL، من الحسابات التراكمية و PARTITION BY إلى المتوسطات المتحركة والفرق بين ROWS و RANGE.">
+<meta property="og:url" content="https://omarbuilds.tech/ar/blog/postgresql-window-functions-deep-dive/">
+<meta property="og:site_name" content="Omar Badr">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XYLL4DCWZ6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYLL4DCWZ6');</script>
+</head>
+<body class="report">
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="../../index.html">عمر بدر<span class="brand-sep" aria-hidden="true">·</span><span class="brand-role">محلل بيانات ومطوّر Power BI</span></a>
+    <button class="theme-toggle" type="button" aria-pressed="false">داكن</button>
+    <a class="nav-blog active" href="../index.html" aria-current="page">المدونة</a>
+    <a class="lang-switch" href="../../../en/blog/postgresql-window-functions-deep-dive/index.html" hreflang="en" lang="en">English</a>
+    <a class="btn header-cta" href="../../index.html#contact">ابدأ مشروعًا</a>
+  </div>
+</header>
+<main class="blog-main article-main">
+  <div class="wrap">
+    <a class="back-link" href="../index.html">كل المقالات ←</a>
+    <p class="report-kicker">المدونة</p>
+    <h1 class="blog-title article-title">دوال النوافذ في PostgreSQL: شرح تفصيلي وأمثلة عملية</h1>
+    <article class="article-body"><p class="meta">20 سبتمبر 2025 · 11 دقيقة</p><p><span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">Data Analysis</span><span class="chip">شروحات تقنية</span></p><h2>مقدمة</h2><p>دوال النوافذ (Window Functions) هي أدوات قوية في SQL تتيح إجراء عمليات تحليلية متقدمة على مجموعات معينة من الصفوف المرتبطة بكل صف في نتيجة الاستعلام، دون الحاجة لتجميع البيانات بشكل دائم. توفر هذه الدوال إمكانات متقدمة لتحليل المتغيرات الإحصائية، التصنيف، الترتيب، والحسابات التراكمية بطريقة مرنة وفعالة.</p><hr><h2>1. دوال التجميع التراكمية (Aggregate Window Functions)</h2><p>تُستخدم هذه الدوال لحساب قيم تراكمية أو تحليلية عبر نافذة محددة من الصفوف، مثل:</p><ul><li><strong>MAX():</strong> تعطي أكبر قيمة في النافذة.</li><li><strong>SUM():</strong> تعطي مجموع القيم.</li><li><strong>AVG():</strong> المتوسط الحسابي.</li><li><strong>COUNT():</strong> عدد الصفوف.</li></ul><h3>مثال عملي: حساب الميداليات الذهبية للبرازيل عبر السنوات</h3><pre><code class='language-sql'>WITH Brazil_Medals AS (
+  SELECT Year, COUNT(*) AS Medals
+  FROM Summer_Medals
+  WHERE Country = 'BRA' AND Medal = 'Gold' AND Year >= 1992
+  GROUP BY Year
+  ORDER BY Year
+)
+SELECT 
+  Year, 
+  Medals,
+  MAX(Medals) OVER (ORDER BY Year) AS Max_Medals,
+  SUM(Medals) OVER (ORDER BY Year) AS Cumulative_Medals
+FROM Brazil_Medals;</code></pre><p><strong>النتيجة:</strong></p><div class="table-wrap"><table class="data-table"><thead><tr><th>Year</th><th>Medals</th><th>Max_Medals</th><th>Cumulative_Medals</th></tr></thead><tbody><tr><td>1992</td><td>13</td><td>13</td><td>13</td></tr><tr><td>1996</td><td>5</td><td>13</td><td>18</td></tr><tr><td>2004</td><td>18</td><td>18</td><td>36</td></tr><tr><td>2008</td><td>14</td><td>18</td><td>50</td></tr><tr><td>2012</td><td>14</td><td>18</td><td>64</td></tr></tbody></table></div><hr><h2>2. تقسيم البيانات باستخدام PARTITION BY</h2><p>يمكن تقسيم البيانات إلى مجموعات مستقلة عن بعضها عبر <strong>PARTITION BY</strong> داخل دالة النوافذ، مما يسمح بحساب القيم بشكل منفصل لكل مجموعة.</p><h3>مثال: تجميع الميداليات حسب الدولة والسنوات</h3><pre><code class='language-sql'>WITH Medals AS (
+  SELECT Year, Country, COUNT(*) AS Medals
+  FROM Summer_Medals
+  WHERE Medal = 'Gold'
+  GROUP BY Year, Country
+)
+SELECT
+  Year,
+  Country,
+  Medals,
+  SUM(Medals) OVER (PARTITION BY Country ORDER BY Year) AS Country_Cumulative_Medals
+FROM Medals
+ORDER BY Country, Year;</code></pre><p><strong>النتيجة:</strong></p><div class="table-wrap"><table class="data-table"><thead><tr><th>Year</th><th>Country</th><th>Medals</th><th>Country_Cumulative_Medals</th></tr></thead><tbody><tr><td>2004</td><td>BRA</td><td>18</td><td>18</td></tr><tr><td>2008</td><td>BRA</td><td>14</td><td>32</td></tr><tr><td>2012</td><td>BRA</td><td>14</td><td>46</td></tr><tr><td>2004</td><td>CUB</td><td>31</td><td>31</td></tr><tr><td>2008</td><td>CUB</td><td>2</td><td>33</td></tr><tr><td>2012</td><td>CUB</td><td>5</td><td>38</td></tr></tbody></table></div><hr><h2>3. إطارات الصفوف (Frames): التحكم في نطاق العمليات</h2><p>يتم التحكم في نطاق الصفوف التي تؤثر على الحسابات باستخدام جملة محددة داخل OVER مثل <code>ROWS BETWEEN X PRECEDING AND Y FOLLOWING</code>.</p><h3>مثال: MAX مع إطار صفوف محدود</h3><pre><code class='language-sql'>WITH Russia_Medals AS (
+  SELECT Year, COUNT(*) AS Medals
+  FROM Summer_Medals
+  WHERE Country = 'RUS' AND Medal = 'Gold'
+  GROUP BY Year
+  ORDER BY Year
+)
+SELECT
+  Year,
+  Medals,
+  MAX(Medals) OVER (ORDER BY Year) AS Max_Overall,
+  MAX(Medals) OVER (ORDER BY Year ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS Max_Last2
+FROM Russia_Medals;</code></pre><p><strong>النتيجة:</strong></p><div class="table-wrap"><table class="data-table"><thead><tr><th>Year</th><th>Medals</th><th>Max_Overall</th><th>Max_Last2</th></tr></thead><tbody><tr><td>1996</td><td>36</td><td>36</td><td>36</td></tr><tr><td>2000</td><td>66</td><td>66</td><td>66</td></tr><tr><td>2004</td><td>47</td><td>66</td><td>66</td></tr><tr><td>2008</td><td>43</td><td>66</td><td>47</td></tr><tr><td>2012</td><td>47</td><td>66</td><td>47</td></tr></tbody></table></div><hr><h2>4. المتوسطات والمجاميع المتحركة (Moving Averages and Totals)</h2><p>تُستخدم هذه لتحديد الاتجاهات عبر فترة زمنية معينة، مثل حساب المتوسط أو المجموع لعدد معين من الصفوف قبل أو بعد الصف الحالي.</p><h3>مثال: المتوسط المتحرك لعدد الميداليات خلال 3 دورات أولمبية</h3><pre><code class='language-sql'>WITH US_Medals AS (
+  SELECT Year, COUNT(*) AS Medals
+  FROM Summer_Medals
+  WHERE Country = 'USA' AND Medal = 'Gold' AND Year >= 1980
+  GROUP BY Year
+  ORDER BY Year
+)
+SELECT 
+  Year,
+  Medals,
+  AVG(Medals) OVER (ORDER BY Year ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS Moving_Avg,
+  SUM(Medals) OVER (ORDER BY Year ROWS BETWEEN 2 PRECEDING AND CURRENT ROW) AS Moving_Sum
+FROM US_Medals;</code></pre><p><strong>النتيجة:</strong></p><div class="table-wrap"><table class="data-table"><thead><tr><th>Year</th><th>Medals</th><th>Moving_Avg</th><th>Moving_Sum</th></tr></thead><tbody><tr><td>1984</td><td>168</td><td>168.00</td><td>168</td></tr><tr><td>1988</td><td>77</td><td>122.50</td><td>245</td></tr><tr><td>1992</td><td>89</td><td>111.33</td><td>334</td></tr><tr><td>1996</td><td>160</td><td>108.67</td><td>326</td></tr><tr><td>2000</td><td>130</td><td>126.33</td><td>379</td></tr><tr><td>2004</td><td>116</td><td>135.33</td><td>406</td></tr><tr><td>2008</td><td>125</td><td>123.67</td><td>371</td></tr><tr><td>2012</td><td>147</td><td>129.33</td><td>388</td></tr></tbody></table></div><hr><h2>5. الفرق بين ROWS و RANGE</h2><ul><li><code>ROWS BETWEEN</code>: يعتبر كل صف منفصل بغض النظر عن القيم المتكررة (أكثر استخدامًا ودقة).</li><li><code>RANGE BETWEEN</code>: يعامل الصفوف ذات القيم المكررة في عمود الترتيب ككيان واحد.</li></ul><hr><h2>خلاصة</h2><p>دوال النوافذ في PostgreSQL توفر طرقًا قوية ومرنة لتحليل البيانات ضمن مجموعات وصفوف ذات صلة، مما يسهل إجراء تحليلات معقدة مثل الترشيح التراكمي، التصنيف، وتحليل الاتجاهات بسهولة عالية. استخدام هذه الدوال يسمح لمحللي البيانات والمطورين بتحقيق استغلال متميز لبياناتهم.</p><h2>مقالات تانية</h2><ul><li><a href="/ar/blog/ecommerce-growth/">5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية</a></li><li><a href="/ar/blog/heart-disease-prediction/">شرح مبسط: كيف يعمل نموذج التنبؤ بأمراض القلب؟</a></li><li><a href="/ar/blog/python-humanize-package/">شرح مبسط: كيف تستخدم مكتبة Humanize في بايثون؟</a></li><li><a href="/ar/blog/mysql-query-mechanics/">دليل شامل لبناء استعلامات SQL في MySQL</a></li></ul></article>
+    <div class="article-foot"><a class="back-link" href="../index.html">كل المقالات ←</a><p>عندك سؤال عن المقال أو بيانات مش بتجاوب؟ <a href="mailto:omar.work381@gmail.com">omar.work381@gmail.com</a></p></div>
+  </div>
+</main>
+<nav class="page-tabs" aria-label="صفحات التقرير"><a class="page-tab" href="../../index.html#overview" data-tab="overview">نظرة عامة</a><a class="page-tab" href="../../index.html#work" data-tab="work">الأعمال</a><a class="page-tab" href="../../index.html#services" data-tab="services">الخدمات</a><a class="page-tab" href="../../index.html#proof" data-tab="proof">الدليل</a><a class="page-tab active" href="../index.html">المدونة</a><a class="page-tab" href="../../index.html#contact" data-tab="contact">تواصل</a></nav>
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> عمر بدر</span>
+    <span>محلل بيانات ومطوّر Power BI</span>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../../../theme.js"></script>
+</body>
+</html>

@@ -1,6 +1,274 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>
-<link rel="canonical" href="https://omarbuilds.tech/ar/">
-<meta http-equiv="refresh" content="0; url=/ar/">
-<script>location.replace('/ar/');</script>
-</head><body><p>This page has moved to <a href="/ar/">https://omarbuilds.tech/ar/</a>.</p></body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الاستعلامات الفرعية (Subquery) في SQL: دليل شامل ومفصل | عمر بدر — محلل بيانات ومطوّر Power BI</title>
+<meta name="description" content="دليل متكامل يفصل كل ما تحتاج لمعرفته عن الاستعلامات الفرعية في SQL، من الأنواع المختلفة وأماكن الاستخدام إلى أفضل الممارسات لتحسين الأداء.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../styles.css">
+<script>(function(){try{var t=localStorage.getItem("omar-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
+<meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
+<link rel="canonical" href="https://omarbuilds.tech/ar/blog/sql-subqueries-guide/">
+<link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/blog/sql-subqueries-guide/">
+<link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/blog/sql-subqueries-guide/">
+<link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/en/blog/sql-subqueries-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="الاستعلامات الفرعية (Subquery) في SQL: دليل شامل ومفصل | عمر بدر — محلل بيانات ومطوّر Power BI">
+<meta property="og:description" content="دليل متكامل يفصل كل ما تحتاج لمعرفته عن الاستعلامات الفرعية في SQL، من الأنواع المختلفة وأماكن الاستخدام إلى أفضل الممارسات لتحسين الأداء.">
+<meta property="og:url" content="https://omarbuilds.tech/ar/blog/sql-subqueries-guide/">
+<meta property="og:site_name" content="Omar Badr">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XYLL4DCWZ6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYLL4DCWZ6');</script>
+</head>
+<body class="report">
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="../../index.html">عمر بدر<span class="brand-sep" aria-hidden="true">·</span><span class="brand-role">محلل بيانات ومطوّر Power BI</span></a>
+    <button class="theme-toggle" type="button" aria-pressed="false">داكن</button>
+    <a class="nav-blog active" href="../index.html" aria-current="page">المدونة</a>
+    <a class="lang-switch" href="../../../en/blog/sql-subqueries-guide/index.html" hreflang="en" lang="en">English</a>
+    <a class="btn header-cta" href="../../index.html#contact">ابدأ مشروعًا</a>
+  </div>
+</header>
+<main class="blog-main article-main">
+  <div class="wrap">
+    <a class="back-link" href="../index.html">كل المقالات ←</a>
+    <p class="report-kicker">المدونة</p>
+    <h1 class="blog-title article-title">الاستعلامات الفرعية (Subquery) في SQL: دليل شامل ومفصل</h1>
+    <article class="article-body"><p class="meta">28 أغسطس 2025 · 15 دقيقة</p><p><span class="chip">SQL</span><span class="chip">قواعد البيانات</span><span class="chip">شروحات تقنية</span></p><h2>مقدمة تعريفية</h2><h3>تعريف الـ Subquery ولماذا نستخدمه</h3><p>الاستعلام الفرعي (Subquery) هو استعلام SQL مدمج داخل استعلام آخر. يُعرف أيضاً بالاستعلام الداخلي (Inner Query) أو الاستعلام المتداخل (Nested Query)، بينما يُطلق على الاستعلام الذي يحتويه اسم الاستعلام الخارجي (Outer Query).</p><p>يمكن استخدام الاستعلامات الفرعية في بيانات SELECT، INSERT، UPDATE، وDELETE، وهي تُنفذ قبل الاستعلام الخارجي وتمرر نتائجها لإكمال العملية.</p><h3>أهميته في كتابة استعلامات متقدمة</h3><p>الاستعلامات الفرعية توفر عدة فوائد مهمة في كتابة استعلامات SQL متقدمة:</p><ul><li><strong>تجنب تكرار الكود:</strong> تساعد في تجنب تكرار المنطق المعقد في أماكن متعددة.</li><li><strong>تحسين قابلية القراءة:</strong> تقسم الاستعلامات المعقدة إلى كتل قابلة للفهم والإدارة.</li><li><strong>المرونة في التصفية:</strong> تسمح بتصفية البيانات ديناميكياً بناءً على نتائج استعلامات أخرى.</li><li><strong>العمليات المعقدة:</strong> تُمكن من إجراء حسابات أو تحليلات معقدة عبر تقسيم العمل إلى خطوات.</li></ul><hr><h2>أنواع Subquery مع الشرح المفصل والأمثلة</h2><h3>Single-row subquery</h3><p>هذا النوع يعيد صفاً واحداً فقط كنتيجة، ويُستخدم عادة مع عوامل المقارنة مثل <code>=</code>, <code>&gt;</code>, <code>&lt;</code>.</p><pre><code class='language-sql'>-- البحث عن الموظف الذي يحصل على أعلى راتب
+SELECT * FROM Employees
+WHERE Salary = (SELECT MAX(Salary) FROM Employees);
+
+-- البحث عن الموظفين الذين رواتبهم أكبر من متوسط الرواتب
+SELECT EmployeeName, Salary FROM Employees 
+WHERE Salary > (SELECT AVG(Salary) FROM Employees);</code></pre><h3>Multiple-row subquery</h3><p>يعيد هذا النوع عدة صفوف كنتيجة، ويتطلب استخدام عوامل يمكنها التعامل مع قيم متعددة مثل <code>IN</code>, <code>ANY</code>, <code>ALL</code>.</p><pre><code class='language-sql'>-- باستخدام IN: البحث عن الموظفين في أقسام محددة
+SELECT * FROM Employees
+WHERE DepartmentID IN (SELECT DepartmentID FROM Departments 
+                      WHERE Location = 'New York');
+
+-- باستخدام ANY: البحث عن المنتجات الأغلى من أي منتج في فئة معينة
+SELECT ProductName, Price FROM Products
+WHERE Price > ANY (SELECT Price FROM Products WHERE Category = 'Electronics');
+
+-- باستخدام ALL: البحث عن المنتجات الأغلى من جميع المنتجات في فئة معينة
+SELECT ProductName, Price FROM Products
+WHERE Price > ALL (SELECT Price FROM Products WHERE Category = 'Books');</code></pre><h3>Multiple-column subquery</h3><p>هذا النوع يسترجع أكثر من عمود واحد، مما يُمكن من مقارنة قيم متعددة في نفس الوقت.</p><pre><code class='language-sql'>-- البحث عن الطلبات التي تطابق أقل سعر لكل منتج
+SELECT OrderID, ProductID, UnitPrice FROM OrderDetails
+WHERE (ProductID, UnitPrice) IN 
+    (SELECT ProductID, MIN(UnitPrice) FROM OrderDetails 
+     GROUP BY ProductID);
+
+-- البحث عن الموظفين الذين يعملون في نفس القسم ولديهم نفس المسمى الوظيفي
+SELECT * FROM Employees E1
+WHERE (DepartmentID, JobTitle) IN 
+    (SELECT DepartmentID, JobTitle FROM Employees E2 
+     WHERE E1.EmployeeID != E2.EmployeeID);</code></pre><h3>Correlated subquery مقابل Non-correlated subquery</h3><h4>Non-correlated subquery</h4><p>الاستعلام الفرعي غير المترابط يُنفذ بشكل مستقل عن الاستعلام الخارجي ولا يعتمد على قيم من الاستعلام الخارجي.</p><pre><code class='language-sql'>-- استعلام غير مترابط - يُنفذ مرة واحدة فقط
+SELECT EmployeeID, EmployeeName, Salary
+FROM Employees
+WHERE Salary > (SELECT AVG(Salary) FROM Employees);</code></pre><h4>Correlated subquery</h4><p>الاستعلام الفرعي المترابط يعتمد على قيم من الاستعلام الخارجي ويُنفذ مرة واحدة لكل صف في الاستعلام الخارجي.</p><pre><code class='language-sql'>-- استعلام مترابط - يُنفذ لكل موظف على حدة
+SELECT e.EmployeeName, e.Salary, e.DepartmentID
+FROM Employees e
+WHERE e.Salary > (SELECT AVG(Salary) 
+                  FROM Employees 
+                  WHERE DepartmentID = e.DepartmentID);
+
+-- مثال آخر: البحث عن العملاء الذين لديهم أكثر من طلب واحد
+SELECT CustomerName FROM Customers C
+WHERE EXISTS (SELECT 1 FROM Orders O 
+              WHERE O.CustomerID = C.CustomerID 
+              HAVING COUNT(*) > 1);</code></pre><h3>Nested subqueries (Subquery داخل Subquery)</h3><p>يمكن أن تحتوي الاستعلامات الفرعية على استعلامات فرعية أخرى، مما يُمكن من إنشاء منطق معقد.</p><pre><code class='language-sql'>-- البحث عن المنتجات التي كميتها أكبر من منتج معين
+SELECT ProductName, Quantity FROM Products 
+WHERE ProductID IN 
+    (SELECT ProductID FROM OrderDetails 
+     WHERE Quantity > 
+        (SELECT Quantity FROM OrderDetails 
+         WHERE OrderDetailID = 10));
+
+-- مثال أكثر تعقيداً: البحث عن الموظفين في الأقسام التي متوسط رواتبها أعلى من متوسط عام
+SELECT * FROM Employees
+WHERE DepartmentID IN 
+    (SELECT DepartmentID FROM Employees
+     GROUP BY DepartmentID
+     HAVING AVG(Salary) > 
+        (SELECT AVG(Salary) FROM Employees));</code></pre><hr><h2>أماكن استخدام Subquery</h2><h3>في جملة SELECT</h3><p>يُستخدم الاستعلام الفرعي في جملة SELECT لإنشاء أعمدة محسوبة ديناميكياً.</p><pre><code class='language-sql'>-- إضافة عمود يحتوي على عدد الطلبات لكل عميل
+SELECT CustomerID, CustomerName,
+       (SELECT COUNT(*) FROM Orders O 
+        WHERE O.CustomerID = C.CustomerID) AS TotalOrders
+FROM Customers C;
+
+-- إضافة عمود يحتوي على أعلى سعر في نفس الفئة
+SELECT ProductName, Price, Category,
+       (SELECT MAX(Price) FROM Products P2 
+        WHERE P2.Category = P1.Category) AS MaxPriceInCategory
+FROM Products P1;</code></pre><h3>في جملة FROM كجدول وهمي</h3><p>يمكن استخدام الاستعلام الفرعي في جملة FROM لإنشاء جدول مؤقت.</p><pre><code class='language-sql'>-- حساب متوسط المشتريات لكل عميل
+SELECT CustomerID, CustomerName, AvgPurchase
+FROM (
+    SELECT C.CustomerID, C.CustomerName,
+           ROUND(SUM(O.TotalAmount) / COUNT(O.OrderID), 2) AS AvgPurchase
+    FROM Customers C
+    INNER JOIN Orders O ON C.CustomerID = O.CustomerID
+    GROUP BY C.CustomerID, C.CustomerName
+) AS CustomerStats
+WHERE AvgPurchase > 500;
+
+-- إنشاء تقرير مبيعات شهري
+SELECT Month, TotalSales, AvgOrderValue
+FROM (
+    SELECT MONTH(OrderDate) AS Month,
+           SUM(TotalAmount) AS TotalSales,
+           AVG(TotalAmount) AS AvgOrderValue
+    FROM Orders
+    WHERE YEAR(OrderDate) = 2024
+    GROUP BY MONTH(OrderDate)
+) AS MonthlySales
+ORDER BY Month;</code></pre><h3>في جملة WHERE للفلاتر</h3><p>هذا أكثر الاستخدامات شيوعاً للاستعلامات الفرعية.</p><pre><code class='language-sql'>-- البحث عن العملاء الذين لم يقوموا بأي طلبات
+SELECT CustomerName FROM Customers
+WHERE CustomerID NOT IN (SELECT DISTINCT CustomerID FROM Orders 
+                        WHERE CustomerID IS NOT NULL);
+
+-- البحث عن المنتجات التي لم يتم طلبها مطلقاً
+SELECT ProductName FROM Products
+WHERE ProductID NOT EXISTS (SELECT 1 FROM OrderDetails 
+                           WHERE ProductID = Products.ProductID);
+
+-- البحث عن الطلبات الأكبر من متوسط قيمة الطلبات في نفس الشهر
+SELECT OrderID, OrderDate, TotalAmount
+FROM Orders O1
+WHERE TotalAmount > (SELECT AVG(TotalAmount) FROM Orders O2
+                    WHERE MONTH(O1.OrderDate) = MONTH(O2.OrderDate)
+                    AND YEAR(O1.OrderDate) = YEAR(O2.OrderDate));</code></pre><h3>في جملة HAVING مع Group By</h3><p>يُستخدم مع التجميع لتصفية المجموعات بناءً على شروط معقدة.</p><pre><code class='language-sql'>-- البحث عن الأقسام التي متوسط رواتبها أعلى من المتوسط العام
+SELECT DepartmentID, AVG(Salary) AS AvgSalary
+FROM Employees
+GROUP BY DepartmentID
+HAVING AVG(Salary) > (SELECT AVG(Salary) FROM Employees);
+
+-- البحث عن العملاء الذين إجمالي مشترياتهم أعلى من متوسط المشتريات
+SELECT CustomerID, SUM(TotalAmount) AS TotalPurchases
+FROM Orders
+GROUP BY CustomerID
+HAVING SUM(TotalAmount) > (SELECT AVG(CustomerTotal) 
+                          FROM (SELECT SUM(TotalAmount) AS CustomerTotal 
+                               FROM Orders GROUP BY CustomerID) AS AvgCalc);</code></pre><h3>في جملة UPDATE / DELETE</h3><p>الاستعلامات الفرعية مفيدة جداً في عمليات التحديث والحذف المشروطة.</p><h4>أمثلة عملية للـ UPDATE:</h4><pre><code class='language-sql'>-- تحديث رواتب الموظفين بناءً على متوسط القسم
+UPDATE Employees 
+SET Salary = Salary * 1.1
+WHERE DepartmentID IN (SELECT DepartmentID FROM Departments 
+                      WHERE Budget > 100000);
+
+-- تحديث حالة الطلبات بناءً على التاريخ
+UPDATE Orders 
+SET Status = 'Expired'
+WHERE OrderDate < (SELECT DATE_SUB(CURDATE(), INTERVAL 30 DAY))
+AND Status = 'Pending';
+
+-- تحديث أسعار المنتجات بناءً على الفئة
+UPDATE Products 
+SET Price = Price * 0.9
+WHERE CategoryID IN (SELECT CategoryID FROM Categories 
+                    WHERE CategoryName = 'Clearance');</code></pre><h4>أمثلة عملية للـ DELETE:</h4><pre><code class='language-sql'>-- حذف الطلبات القديمة التي تم تسليمها
+DELETE FROM Orders 
+WHERE OrderDate < (SELECT DATE_SUB(CURDATE(), INTERVAL 365 DAY))
+AND Status = 'Delivered';
+
+-- حذف العملاء الذين لم يقوموا بأي طلبات
+DELETE FROM Customers 
+WHERE CustomerID NOT IN (SELECT DISTINCT CustomerID FROM Orders 
+                        WHERE CustomerID IS NOT NULL);
+
+-- حذف المنتجات غير المبيعة
+DELETE FROM Products 
+WHERE ProductID NOT EXISTS (SELECT 1 FROM OrderDetails 
+                           WHERE ProductID = Products.ProductID);</code></pre><hr><h2>مقارنة بين Subquery و JOIN</h2><h3>متى نستخدم Subquery ومتى نستخدم JOIN</h3><h4>استخدام JOIN عندما:</h4><ul><li>نحتاج لدمج بيانات من جداول متعددة في النتيجة النهائية.</li><li> نريد أداءً أفضل مع مجموعات البيانات الكبيرة.</li><li> العلاقة بين الجداول واضحة ومحددة.</li></ul><h4>استخدام Subquery عندما:</h4><ul><li>نحتاج لتصفية البيانات بناءً على معايير معقدة.</li><li> نريد كتابة كود أكثر قابلية للقراءة للاستعلامات المعقدة.</li><li> نحتاج لحسابات متدرجة أو معايير ديناميكية.</li></ul><h3>أمثلة عملية توضح الفروق</h3><pre><code class='language-sql'>-- مثال 1: نفس النتيجة بطريقتين
+
+-- باستخدام Subquery
+SELECT CustomerName FROM Customers
+WHERE CustomerID IN (SELECT CustomerID FROM Orders 
+                    WHERE OrderDate >= '2024-01-01');
+
+-- باستخدام JOIN (عادة أسرع)
+SELECT DISTINCT C.CustomerName 
+FROM Customers C
+INNER JOIN Orders O ON C.CustomerID = O.CustomerID
+WHERE O.OrderDate >= '2024-01-01';</code></pre><pre><code class='language-sql'>-- مثال 2: حالة يفضل فيها Subquery
+
+-- البحث عن المنتجات الأغلى من متوسط سعر فئتها (أوضح وأسهل فهماً)
+SELECT ProductName, Price, Category
+FROM Products P1
+WHERE Price > (SELECT AVG(Price) FROM Products P2 
+              WHERE P2.Category = P1.Category);
+
+-- بـ JOIN (أكثر تعقيداً وأقل وضوحاً)
+SELECT P1.ProductName, P1.Price, P1.Category
+FROM Products P1
+INNER JOIN (SELECT Category, AVG(Price) AS AvgPrice 
+           FROM Products GROUP BY Category) P2
+ON P1.Category = P2.Category
+WHERE P1.Price > P2.AvgPrice;</code></pre><pre><code class='language-sql'>-- مثال 3: حالة يفضل فيها JOIN
+
+-- إظهار تفاصيل الطلبات مع معلومات العميل (الطريقة المثلى)
+SELECT O.OrderID, O.OrderDate, C.CustomerName, C.City
+FROM Orders O
+INNER JOIN Customers C ON O.CustomerID = C.CustomerID;
+
+-- بـ Subquery (غير عملي هنا)
+SELECT OrderID, OrderDate,
+       (SELECT CustomerName FROM Customers 
+        WHERE CustomerID = Orders.CustomerID) AS CustomerName,
+       (SELECT City FROM Customers 
+        WHERE CustomerID = Orders.CustomerID) AS City
+FROM Orders;</code></pre><hr><h2>أفضل الممارسات (Best Practices)</h2><h3>تحسين الأداء</h3><h4>استخدام EXISTS بدلاً من IN</h4><pre><code class='language-sql'>-- أفضل للأداء
+SELECT CustomerName FROM Customers C
+WHERE EXISTS (SELECT 1 FROM Orders O 
+              WHERE O.CustomerID = C.CustomerID);
+
+-- أبطأ مع البيانات الكبيرة
+SELECT CustomerName FROM Customers
+WHERE CustomerID IN (SELECT CustomerID FROM Orders);</code></pre><h4>تجنب الاستعلامات المترابطة عند الإمكان</h4><pre><code class='language-sql'>-- بطيء: استعلام مترابط
+SELECT ProductName FROM Products P
+WHERE Price > (SELECT AVG(Price) FROM Products 
+              WHERE Category = P.Category);
+
+-- أسرع: استعلام غير مترابط مع JOIN
+SELECT P.ProductName 
+FROM Products P
+INNER JOIN (SELECT Category, AVG(Price) AS AvgPrice 
+           FROM Products GROUP BY Category) Avg
+ON P.Category = Avg.Category
+WHERE P.Price > Avg.AvgPrice;</code></pre><h3>تقليل التعقيد</h3><h4>استخدام CTEs للاستعلامات المعقدة</h4><pre><code class='language-sql'>-- بدلاً من استعلامات متداخلة معقدة
+WITH HighValueCustomers AS (
+    SELECT CustomerID, SUM(TotalAmount) AS TotalSpent
+    FROM Orders
+    GROUP BY CustomerID
+    HAVING SUM(TotalAmount) > 10000
+),
+CustomerOrders AS (
+    SELECT CustomerID, COUNT(*) AS OrderCount
+    FROM Orders
+    GROUP BY CustomerID
+)
+SELECT C.CustomerName, H.TotalSpent, O.OrderCount
+FROM Customers C
+INNER JOIN HighValueCustomers H ON C.CustomerID = H.CustomerID
+INNER JOIN CustomerOrders O ON C.CustomerID = O.CustomerID;</code></pre><h3>ملاحظات عن الـ Indexing وتأثيره</h3><h4>إنشاء فهارس على الأعمدة المستخدمة في الاستعلامات الفرعية</h4><pre><code class='language-sql'>-- إنشاء فهارس لتحسين أداء الاستعلامات الفرعية
+CREATE INDEX idx_orders_customerid ON Orders(CustomerID);
+CREATE INDEX idx_employees_departmentid ON Employees(DepartmentID);</code></pre><h4>مراقبة خطط التنفيذ</h4><pre><code class='language-sql'>-- استخدام EXPLAIN لفهم كيفية تنفيذ الاستعلام
+EXPLAIN SELECT CustomerName FROM Customers
+WHERE CustomerID IN (SELECT CustomerID FROM Orders 
+                    WHERE OrderDate >= '2024-01-01');</code></pre><hr><h2>خاتمة</h2><h3>ملخص لأهمية Subquery</h3><p>الاستعلامات الفرعية تُعد أداة قوية ومرنة في SQL تُمكن المطورين من كتابة استعلامات معقدة بطريقة منظمة وقابلة للفهم. رغم أن الـ JOINs قد تكون أسرع في كثير من الحالات، إلا أن الاستعلامات الفرعية توفر وضوحاً في المنطق وسهولة في الصيانة.</p><h3>نصائح للطلاب والمطورين الجدد</h3><ul><li><strong>ابدأ بالأساسيات:</strong> تعلم الاستعلامات الفرعية البسيطة قبل الانتقال للمعقدة.</li><li><strong>فهم الفرق بين الأنواع:</strong> اعرف متى تستخدم correlated vs non-correlated subqueries.</li><li><strong>اختبر الأداء:</strong> قارن دائماً بين الـ subquery والـ JOIN واختر الأنسب.</li><li><strong>استخدم الفهارس:</strong> تأكد من وجود فهارس مناسبة على الأعمدة المستخدمة.</li><li><strong>تجنب التعقيد المفرط:</strong> استخدم CTEs أو قسم الاستعلام إلى خطوات عند الحاجة.</li><li><strong>استخدم EXPLAIN:</strong> لفهم كيفية تنفيذ قاعدة البيانات لاستعلاماتك.</li></ul><p>الممارسة العملية هي أفضل طريقة لإتقان الاستعلامات الفرعية.</p><h2>مقالات تانية</h2><ul><li><a href="/ar/blog/ecommerce-growth/">5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية</a></li><li><a href="/ar/blog/heart-disease-prediction/">شرح مبسط: كيف يعمل نموذج التنبؤ بأمراض القلب؟</a></li><li><a href="/ar/blog/python-humanize-package/">شرح مبسط: كيف تستخدم مكتبة Humanize في بايثون؟</a></li><li><a href="/ar/blog/mysql-query-mechanics/">دليل شامل لبناء استعلامات SQL في MySQL</a></li></ul></article>
+    <div class="article-foot"><a class="back-link" href="../index.html">كل المقالات ←</a><p>عندك سؤال عن المقال أو بيانات مش بتجاوب؟ <a href="mailto:omar.work381@gmail.com">omar.work381@gmail.com</a></p></div>
+  </div>
+</main>
+<nav class="page-tabs" aria-label="صفحات التقرير"><a class="page-tab" href="../../index.html#overview" data-tab="overview">نظرة عامة</a><a class="page-tab" href="../../index.html#work" data-tab="work">الأعمال</a><a class="page-tab" href="../../index.html#services" data-tab="services">الخدمات</a><a class="page-tab" href="../../index.html#proof" data-tab="proof">الدليل</a><a class="page-tab active" href="../index.html">المدونة</a><a class="page-tab" href="../../index.html#contact" data-tab="contact">تواصل</a></nav>
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> عمر بدر</span>
+    <span>محلل بيانات ومطوّر Power BI</span>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../../../theme.js"></script>
+</body>
+</html>

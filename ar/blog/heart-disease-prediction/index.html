@@ -1,6 +1,56 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>
-<link rel="canonical" href="https://omarbuilds.tech/ar/projects/heart-disease-prediction.html">
-<meta http-equiv="refresh" content="0; url=/ar/projects/heart-disease-prediction.html">
-<script>location.replace('/ar/projects/heart-disease-prediction.html');</script>
-</head><body><p>This page has moved to <a href="/ar/projects/heart-disease-prediction.html">https://omarbuilds.tech/ar/projects/heart-disease-prediction.html</a>.</p></body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح مبسط: كيف يعمل نموذج التنبؤ بأمراض القلب؟ | عمر بدر — محلل بيانات ومطوّر Power BI</title>
+<meta name="description" content="نظرة من الداخل على كيفية استخدام الخوارزميات لتحليل العوامل الطبية والتنبؤ بالمخاطر الصحية، بدون مصطلحات معقدة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../styles.css">
+<script>(function(){try{var t=localStorage.getItem("omar-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
+<meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
+<link rel="canonical" href="https://omarbuilds.tech/ar/blog/heart-disease-prediction/">
+<link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/blog/heart-disease-prediction/">
+<link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/blog/heart-disease-prediction/">
+<link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/en/blog/heart-disease-prediction/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="شرح مبسط: كيف يعمل نموذج التنبؤ بأمراض القلب؟ | عمر بدر — محلل بيانات ومطوّر Power BI">
+<meta property="og:description" content="نظرة من الداخل على كيفية استخدام الخوارزميات لتحليل العوامل الطبية والتنبؤ بالمخاطر الصحية، بدون مصطلحات معقدة.">
+<meta property="og:url" content="https://omarbuilds.tech/ar/blog/heart-disease-prediction/">
+<meta property="og:site_name" content="Omar Badr">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XYLL4DCWZ6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYLL4DCWZ6');</script>
+</head>
+<body class="report">
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="../../index.html">عمر بدر<span class="brand-sep" aria-hidden="true">·</span><span class="brand-role">محلل بيانات ومطوّر Power BI</span></a>
+    <button class="theme-toggle" type="button" aria-pressed="false">داكن</button>
+    <a class="nav-blog active" href="../index.html" aria-current="page">المدونة</a>
+    <a class="lang-switch" href="../../../en/blog/heart-disease-prediction/index.html" hreflang="en" lang="en">English</a>
+    <a class="btn header-cta" href="../../index.html#contact">ابدأ مشروعًا</a>
+  </div>
+</header>
+<main class="blog-main article-main">
+  <div class="wrap">
+    <a class="back-link" href="../index.html">كل المقالات ←</a>
+    <p class="report-kicker">المدونة</p>
+    <h1 class="blog-title article-title">شرح مبسط: كيف يعمل نموذج التنبؤ بأمراض القلب؟</h1>
+    <article class="article-body"><p class="meta">11 2025 أغسطس · 5 دقائق</p><p><span class="chip">تعلم الآلة</span><span class="chip">شروحات</span></p><p>في عالم الطب الحديث، أصبح الذكاء الاصطناعي وتحليل البيانات يلعبان دوراً محورياً في تحسين الرعاية الصحية. أحد أهم التطبيقات هو نماذج التنبؤ بأمراض القلب، التي تساعد الأطباء على اكتشاف المرض قبل حدوثه. في هذا المقال، سأشرح لك بطريقة مبسطة كيف يعمل نموذج التنبؤ بأمراض القلب.</p><h2>1. جمع البيانات الطبية</h2><p>الخطوة الأولى هي جمع بيانات المرضى من مصادر متعددة مثل:</p><ul><li>تحاليل الدم ومستوى الكوليسترول.</li><li>ضغط الدم ومعدل ضربات القلب.</li><li>العمر، الجنس، والتاريخ العائلي للأمراض القلبية.</li><li>نمط الحياة (التدخين، النشاط البدني، النظام الغذائي).</li></ul><h2>2. معالجة وتنظيف البيانات</h2><p>البيانات الطبية غالباً ما تحتوي على معلومات ناقصة أو غير دقيقة. يقوم محللو البيانات بتنظيف هذه البيانات، وإزالة القيم الشاذة، وتحويلها إلى صيغة قابلة للاستخدام في النماذج الإحصائية أو خوارزميات التعلم الآلي.</p><h2>3. اختيار الخوارزمية المناسبة</h2><p>هناك عدة خوارزميات يمكن استخدامها، مثل:</p><ul><li>Logistic Regression (الانحدار اللوجستي).</li><li>Decision Trees (أشجار القرار).</li><li>Random Forest أو Gradient Boosting.</li><li>الشبكات العصبية الاصطناعية (Neural Networks) في الحالات الأكثر تعقيداً.</li></ul><h2>4. تدريب النموذج</h2><p>يتم تقسيم البيانات إلى مجموعتين: بيانات التدريب وبيانات الاختبار. يتعلم النموذج من بيانات التدريب العلاقة بين العوامل الصحية واحتمالية الإصابة بأمراض القلب.</p><h2>5. التنبؤ وتقييم الأداء</h2><p>بعد التدريب، يُستخدم النموذج للتنبؤ على بيانات جديدة. ثم يتم تقييم دقته باستخدام مقاييس مثل:</p><ul><li>الدقة (Accuracy).</li><li>المعامل F1 (F1-Score).</li><li>منحنى ROC و AUC.</li></ul><hr><h3>الخلاصة</h3><p>نموذج التنبؤ بأمراض القلب هو أداة قوية تساعد على الوقاية المبكرة وتحسين فرص العلاج. يعتمد نجاحه على جودة البيانات ودقة تصميمه. استخدام هذه النماذج يمكن أن ينقذ الأرواح ويقلل من تكلفة الرعاية الصحية.</p><p><strong>هل ترغب في معرفة كيف يمكننا بناء نموذج مخصص لك أو لمؤسستك الطبية؟ <a href='https://omarbuilds.tech/#contact'>تواصل معي</a> لنبدأ العمل.</strong></p><h2>مقالات تانية</h2><ul><li><a href="/ar/blog/ecommerce-growth/">5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية</a></li><li><a href="/ar/blog/python-humanize-package/">شرح مبسط: كيف تستخدم مكتبة Humanize في بايثون؟</a></li><li><a href="/ar/blog/mysql-query-mechanics/">دليل شامل لبناء استعلامات SQL في MySQL</a></li><li><a href="/ar/blog/professional-readme-prompt/">من مجرد كود إلى قصة متكاملة: دليلك لكتابة README احترافي</a></li></ul></article>
+    <div class="article-foot"><a class="back-link" href="../index.html">كل المقالات ←</a><p>عندك سؤال عن المقال أو بيانات مش بتجاوب؟ <a href="mailto:omar.work381@gmail.com">omar.work381@gmail.com</a></p></div>
+  </div>
+</main>
+<nav class="page-tabs" aria-label="صفحات التقرير"><a class="page-tab" href="../../index.html#overview" data-tab="overview">نظرة عامة</a><a class="page-tab" href="../../index.html#work" data-tab="work">الأعمال</a><a class="page-tab" href="../../index.html#services" data-tab="services">الخدمات</a><a class="page-tab" href="../../index.html#proof" data-tab="proof">الدليل</a><a class="page-tab active" href="../index.html">المدونة</a><a class="page-tab" href="../../index.html#contact" data-tab="contact">تواصل</a></nav>
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> عمر بدر</span>
+    <span>محلل بيانات ومطوّر Power BI</span>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../../../theme.js"></script>
+</body>
+</html>

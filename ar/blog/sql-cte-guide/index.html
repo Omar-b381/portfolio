@@ -1,6 +1,119 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>
-<link rel="canonical" href="https://omarbuilds.tech/ar/">
-<meta http-equiv="refresh" content="0; url=/ar/">
-<script>location.replace('/ar/');</script>
-</head><body><p>This page has moved to <a href="/ar/">https://omarbuilds.tech/ar/</a>.</p></body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل شامل حول الـ Common Table Expressions (CTEs) في SQL | عمر بدر — محلل بيانات ومطوّر Power BI</title>
+<meta name="description" content="دليل متكامل يفصل كل ما تحتاج لمعرفته عن الـ Common Table Expressions (CTEs) في SQL، من البناء الأساسي والاستخدامات العملية إلى المقارنة مع الأدوات الأخرى.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../styles.css">
+<script>(function(){try{var t=localStorage.getItem("omar-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
+<meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
+<link rel="canonical" href="https://omarbuilds.tech/ar/blog/sql-cte-guide/">
+<link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/blog/sql-cte-guide/">
+<link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/blog/sql-cte-guide/">
+<link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/en/blog/sql-cte-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="دليل شامل حول الـ Common Table Expressions (CTEs) في SQL | عمر بدر — محلل بيانات ومطوّر Power BI">
+<meta property="og:description" content="دليل متكامل يفصل كل ما تحتاج لمعرفته عن الـ Common Table Expressions (CTEs) في SQL، من البناء الأساسي والاستخدامات العملية إلى المقارنة مع الأدوات الأخرى.">
+<meta property="og:url" content="https://omarbuilds.tech/ar/blog/sql-cte-guide/">
+<meta property="og:site_name" content="Omar Badr">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XYLL4DCWZ6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYLL4DCWZ6');</script>
+</head>
+<body class="report">
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="../../index.html">عمر بدر<span class="brand-sep" aria-hidden="true">·</span><span class="brand-role">محلل بيانات ومطوّر Power BI</span></a>
+    <button class="theme-toggle" type="button" aria-pressed="false">داكن</button>
+    <a class="nav-blog active" href="../index.html" aria-current="page">المدونة</a>
+    <a class="lang-switch" href="../../../en/blog/sql-cte-guide/index.html" hreflang="en" lang="en">English</a>
+    <a class="btn header-cta" href="../../index.html#contact">ابدأ مشروعًا</a>
+  </div>
+</header>
+<main class="blog-main article-main">
+  <div class="wrap">
+    <a class="back-link" href="../index.html">كل المقالات ←</a>
+    <p class="report-kicker">المدونة</p>
+    <h1 class="blog-title article-title">دليل شامل حول الـ Common Table Expressions (CTEs) في SQL</h1>
+    <article class="article-body"><p class="meta">05 سبتمبر 2025 · 12 دقيقة</p><p><span class="chip">SQL</span><span class="chip">قواعد البيانات</span><span class="chip">شروحات تقنية</span><span class="chip">CTE</span></p><h2>مقدمة: تعريف الـ CTE وأهميته</h2><p>الـ Common Table Expression (CTE) هو تعبير عن مجموعة بيانات مؤقتة (نتيجة استعلام)، يُعرف باسم داخل جملة WITH، ويعمل داخل مدى (scope) استعلام واحد فقط. يشبه الـ CTE <em>جدولاً افتراضياً مؤقتاً</em> يمكن الرجوع إليه بواسطة الاستعلام الرئيسي، ما يؤدي إلى كتابة استعلامات نظيفة وأكثر وضوحاً وسهولة عند إدارة عمليات معقدة.</p><h3>الفرق بين CTE وSubquery وView</h3><ul><li><strong>Subquery:</strong> استعلام فرعي يُكتب داخل استعلام أكبر، غالباً يجلب بيانات مؤقتة ولا يسمح بسهولة بإعادة الاستخدام أو البناء المنظم للمنطق.</li><li><strong>View:</strong> عبارة عن استعلام محفوظ في قاعدة البيانات، صالح للاستخدام عبر عدة استعلامات، لكنه ثابت في هيكله ويحتاج صلاحيات لإنشائه.</li><li><strong>CTE:</strong> مؤقت، يُعرف ضمن مدى استعلام واحد بجملة WITH، يُمكّن من تقسيم الاستعلامات الكبيرة إلى مراحل واضحة وقابلة للفهم، ويُستخدم مرة واحدة فقط في التنفيذ.</li></ul><h3>لماذا نستخدم CTE؟</h3><ul><li>تسهيل قراءة الاستعلامات المعقدة.</li><li>تقسيم العمليات إلى خطوات واضحة.</li><li>استخدامه داخل عمليات JOIN وAggregate بدون تكرار الكود.</li><li>إمكانية إنشاء CTEs متكررة (recursive) للتعامل مع التركيبات الهرمية أو الحسابات المتكررة.</li></ul><hr><h2>البناء الأساسي (Syntax)</h2><h3>جملة WITH</h3><p>الشكل الأساسي لجملة CTE كالتالي:</p><pre><code class='language-sql'>WITH cte_name [ (column_1, column_2, ...) ] AS (
+    -- Select statement يعطي نتيجة مؤقتة
+    SELECT ...
+)
+SELECT ... FROM cte_name;</code></pre><h3>مثال مبسط على CTE مع SELECT</h3><pre><code class='language-sql'>WITH CustomersInCairo AS (
+    SELECT CustomerID, CustomerName
+    FROM Customers
+    WHERE City = 'Cairo'
+)
+SELECT * FROM CustomersInCairo;</code></pre><p>هنا يتم تعريف مجموعة بيانات مؤقتة باسم CustomersInCairo، ثم استخدمها في الاستعلام الرئيسي.</p><hr><h2>أنواع CTE</h2><h3>Non-recursive CTE</h3><p>وهو النوع الأساسي، عبارة عن نتيجة استعلام مؤقتة استخدمها مباشرة مرة واحدة في الاستعلام.</p><pre><code class='language-sql'>WITH HighSalaryEmployees AS (
+    SELECT EmployeeID, EmployeeName, Salary
+    FROM Employees
+    WHERE Salary > 7000
+)
+SELECT * FROM HighSalaryEmployees;</code></pre><h3>Recursive CTE (النوع المتكرر)</h3><p>يتيح استخدام الـ CTE بشكل متكرر مع نفسه داخلياً، عادة لأغراض بناء تسلسل أو هرمية.</p><h4>تركيبة Recursive:</h4><ul><li><em>Recursive Anchor Member</em>: الجزء الأول الأساسي من البيانات.</li><li><em>Recursive Member</em>: عملية تربط النتائج السابقة بالخطوة الجديدة.</li></ul><pre><code class='language-sql'>-- مثال: حساب تسلسل الأرقام 1 إلى 10
+WITH NumbersCTE (n) AS (
+    SELECT 1  -- Anchor
+    UNION ALL
+    SELECT n + 1 FROM NumbersCTE WHERE n < 10  -- Recursive member
+)
+SELECT * FROM NumbersCTE;</code></pre><hr><h2>استخدامات عملية للـ CTE</h2><h3>تبسيط الاستعلامات المعقدة</h3><p>بدلاً من استخدام Subqueries متداخلة، يمكن تعريف أكثر من CTE لتحقيق خطوات متتابعة تسمح بفهم منطقي للاستعلام.</p><pre><code class='language-sql'>WITH Sales2024 AS (
+    SELECT OrderID, CustomerID, TotalAmount
+    FROM Orders
+    WHERE YEAR(OrderDate) = 2024
+),
+TopCustomers AS (
+    SELECT CustomerID, SUM(TotalAmount) AS TotalPurchase
+    FROM Sales2024
+    GROUP BY CustomerID
+    HAVING SUM(TotalAmount) > 10000
+)
+SELECT * FROM TopCustomers;</code></pre><h3>استخدام CTE مع JOIN</h3><pre><code class='language-sql'>WITH RecentOrders AS (
+    SELECT OrderID, CustomerID, OrderDate
+    FROM Orders
+    WHERE OrderDate > DATEADD(MONTH, -1, GETDATE())
+)
+SELECT C.CustomerName, R.OrderDate
+FROM Customers C
+JOIN RecentOrders R ON C.CustomerID = R.CustomerID;</code></pre><h3>استخدام CTE في INSERT / UPDATE / DELETE</h3><h4>INSERT:</h4><pre><code class='language-sql'>WITH NewCustomers AS (
+    SELECT CustomerID, CustomerName
+    FROM ImportCustomers
+    WHERE IsVerified = 1
+)
+INSERT INTO Customers (CustomerID, CustomerName)
+SELECT CustomerID, CustomerName FROM NewCustomers;</code></pre><h4>UPDATE:</h4><pre><code class='language-sql'>WITH UnderstockedProducts AS (
+    SELECT ProductID FROM Products WHERE StockQuantity < 5
+)
+UPDATE Products
+SET IsActive = 0
+WHERE ProductID IN (SELECT ProductID FROM UnderstockedProducts);</code></pre><h4>DELETE:</h4><pre><code class='language-sql'>WITH ExpiredOrders AS (
+    SELECT OrderID FROM Orders WHERE Status = 'Expired'
+)
+DELETE FROM Orders
+WHERE OrderID IN (SELECT OrderID FROM ExpiredOrders);</code></pre><hr><h2>Recursive CTE بالتفصيل</h2><h3>مثال على بيانات هرمية (شجرة الموظفين والمديرين):</h3><pre><code class='language-sql'>WITH EmployeeHierarchy AS (
+    SELECT EmployeeID, ManagerID, EmployeeName, 1 AS Level
+    FROM Employees
+    WHERE ManagerID IS NULL  -- المدراء الأعلى
+    UNION ALL
+    SELECT e.EmployeeID, e.ManagerID, e.EmployeeName, eh.Level + 1
+    FROM Employees e
+    INNER JOIN EmployeeHierarchy eh ON e.ManagerID = eh.EmployeeID
+)
+SELECT * FROM EmployeeHierarchy
+ORDER BY Level, EmployeeID;</code></pre><hr><h2>المقارنة: CTE مقابل Subquery مقابل View</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>الميزة</th><th>CTE</th><th>Subquery</th><th>View</th></tr></thead><tbody><tr><td><strong>التخزين</strong></td><td>مؤقت، داخل الاستعلام</td><td>مؤقت، داخل الاستعلام</td><td>دائم في قاعدة البيانات</td></tr><tr><td><strong>إعادة الاستخدام</strong></td><td>لا</td><td>لا</td><td>نعم</td></tr><tr><td><strong>التعقيد</strong></td><td>يقسم الاستعلامات</td><td>متداخل وأحياناً غير واضح</td><td>واضح للاستخدام المتكرر</td></tr><tr><td><strong>دعم Recursion</strong></td><td>نعم</td><td>لا</td><td>لا</td></tr></tbody></table></div><h3>متى تستخدم؟</h3><ul><li><strong>CTE:</strong> لتحسين وضوح الاستعلام المعقد مرة واحدة، أو عندما تحتاج عمليات تكرارية (تسلسل/شجرة).</li><li><strong>Subquery:</strong> للحالات البسيطة أو عندما تحتاج استعلام داخلي مباشر.</li><li><strong>View:</strong> للاستخدامات المتكررة أو إخفاء التعقيد عن المستخدم النهائي.</li></ul><hr><h2>أفضل الممارسات (Best Practices)</h2><ul><li><strong>استخدم أسماء واضحة للـ CTE:</strong> اختر أسماء تصف محتوى ودور الـ CTE بوضوح.</li><li><strong>تجنب التداخل المفرط للـ CTE:</strong> استخدم من 1-3 مستويات كحد أقصى في الاستعلام.</li><li><strong>اهتم بالأداء في Recursive CTE:</strong> أضف شرط إيقاف واضح لمنع التكرار اللانهائي.</li></ul><hr><h2>خاتمة</h2><p>الـ CTE في SQL هو أداة متقدمة تساعد المطورين على كتابة استعلامات أكثر تنظيماً ووضوحاً، خصوصاً في حالات المنطق المعقد أو التركيبات الهرمية. عند استخدامها وفق أفضل الممارسات، يصبح التحليل والتطوير أسرع وأقل عرضة للأخطاء.</p><p><strong>نصيحتي للمطورين:</strong> استخدم الـ CTE كأداة لتوضيح المنطق وتقسيم الحلول، وتذكر أنها من أقوى أسلحتك لبناء استعلامات SQL تسهل عليك التطوير وتبقي شيفرتك منظمة وقوية.</p><h2>مقالات تانية</h2><ul><li><a href="/ar/blog/ecommerce-growth/">5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية</a></li><li><a href="/ar/blog/heart-disease-prediction/">شرح مبسط: كيف يعمل نموذج التنبؤ بأمراض القلب؟</a></li><li><a href="/ar/blog/python-humanize-package/">شرح مبسط: كيف تستخدم مكتبة Humanize في بايثون؟</a></li><li><a href="/ar/blog/mysql-query-mechanics/">دليل شامل لبناء استعلامات SQL في MySQL</a></li></ul></article>
+    <div class="article-foot"><a class="back-link" href="../index.html">كل المقالات ←</a><p>عندك سؤال عن المقال أو بيانات مش بتجاوب؟ <a href="mailto:omar.work381@gmail.com">omar.work381@gmail.com</a></p></div>
+  </div>
+</main>
+<nav class="page-tabs" aria-label="صفحات التقرير"><a class="page-tab" href="../../index.html#overview" data-tab="overview">نظرة عامة</a><a class="page-tab" href="../../index.html#work" data-tab="work">الأعمال</a><a class="page-tab" href="../../index.html#services" data-tab="services">الخدمات</a><a class="page-tab" href="../../index.html#proof" data-tab="proof">الدليل</a><a class="page-tab active" href="../index.html">المدونة</a><a class="page-tab" href="../../index.html#contact" data-tab="contact">تواصل</a></nav>
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> عمر بدر</span>
+    <span>محلل بيانات ومطوّر Power BI</span>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../../../theme.js"></script>
+</body>
+</html>

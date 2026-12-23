@@ -1,6 +1,159 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>
-<link rel="canonical" href="https://omarbuilds.tech/ar/">
-<meta http-equiv="refresh" content="0; url=/ar/">
-<script>location.replace('/ar/');</script>
-</head><body><p>This page has moved to <a href="/ar/">https://omarbuilds.tech/ar/</a>.</p></body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>العروض (Views) في SQL: دليل شامل ومتخصص | عمر بدر — محلل بيانات ومطوّر Power BI</title>
+<meta name="description" content="دليل متكامل يفصل كل ما تحتاج لمعرفته عن العروض (Views) في SQL، من تبسيط الاستعلامات المعقدة وإدارة الأمان، إلى مقارنتها مع CTEs وأفضل ممارسات الأداء.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../styles.css">
+<script>(function(){try{var t=localStorage.getItem("omar-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
+<meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
+<link rel="canonical" href="https://omarbuilds.tech/ar/blog/sql-views-guide/">
+<link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/blog/sql-views-guide/">
+<link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/blog/sql-views-guide/">
+<link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/en/blog/sql-views-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="العروض (Views) في SQL: دليل شامل ومتخصص | عمر بدر — محلل بيانات ومطوّر Power BI">
+<meta property="og:description" content="دليل متكامل يفصل كل ما تحتاج لمعرفته عن العروض (Views) في SQL، من تبسيط الاستعلامات المعقدة وإدارة الأمان، إلى مقارنتها مع CTEs وأفضل ممارسات الأداء.">
+<meta property="og:url" content="https://omarbuilds.tech/ar/blog/sql-views-guide/">
+<meta property="og:site_name" content="Omar Badr">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XYLL4DCWZ6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYLL4DCWZ6');</script>
+</head>
+<body class="report">
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="../../index.html">عمر بدر<span class="brand-sep" aria-hidden="true">·</span><span class="brand-role">محلل بيانات ومطوّر Power BI</span></a>
+    <button class="theme-toggle" type="button" aria-pressed="false">داكن</button>
+    <a class="nav-blog active" href="../index.html" aria-current="page">المدونة</a>
+    <a class="lang-switch" href="../../../en/blog/sql-views-guide/index.html" hreflang="en" lang="en">English</a>
+    <a class="btn header-cta" href="../../index.html#contact">ابدأ مشروعًا</a>
+  </div>
+</header>
+<main class="blog-main article-main">
+  <div class="wrap">
+    <a class="back-link" href="../index.html">كل المقالات ←</a>
+    <p class="report-kicker">المدونة</p>
+    <h1 class="blog-title article-title">العروض (Views) في SQL: دليل شامل ومتخصص</h1>
+    <article class="article-body"><p class="meta">30 أغسطس 2025 · 18 دقيقة</p><p><span class="chip">SQL</span><span class="chip">قواعد البيانات</span><span class="chip">شروحات تقنية</span><span class="chip">Database Design</span></p><h2>مقدمة تعريفية</h2><h3>ما هو الـ View في SQL</h3><p>العرض (View) في SQL هو جدول افتراضي يُنشأ بناءً على استعلام SQL محفوظ، ويعمل كنافذة لعرض البيانات من جدول واحد أو أكثر. على عكس الجداول العادية، فإن الـ View لا يحتوي على بيانات فعلية مخزنة فيزيائياً، بل يستعيد البيانات ديناميكياً من الجداول الأساسية عند كل استعلام.</p><p>يمكن التعامل مع الـ View تماماً مثل الجدول العادي في عمليات SELECT، وفي بعض الحالات في عمليات INSERT وUPDATE وDELETE أيضاً، وفقاً لشروط معينة.</p><h3>لماذا نستخدمه، وفائدته في تبسيط الاستعلامات وإخفاء التعقيد</h3><p>استخدام Views في SQL يوفر عدة فوائد مهمة:</p><ul><li><strong>تبسيط الاستعلامات المعقدة</strong>: يمكن إخفاء JOIN المعقدة والاستعلامات الفرعية خلف View بسيط يسهل استخدامه مراراً وتكراراً.</li><li><strong>إخفاء تعقيد هيكل قاعدة البيانات</strong>: يوفر طبقة تجريد بين المستخدمين وهيكل الجداول الفعلي، مما يسمح بتغيير هيكل قاعدة البيانات دون تأثير على التطبيقات.</li><li><strong>تحسين الأمان</strong>: يمكن استخدام Views لإعطاء المستخدمين صلاحية الوصول لأجزاء محددة من البيانات فقط، دون إعطائهم صلاحيات مباشرة على الجداول.</li><li><strong>إعادة الاستخدام والثبات</strong>: يضمن استخدام نفس منطق الاستعلام عبر التطبيقات المختلفة، مما يقلل من التكرار ويحسن الصيانة.</li></ul><h3>الفرق بين الـ View والـ Table العادي</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>الخاصية</th><th>View</th><th>Table</th></tr></thead><tbody><tr><td><strong>التخزين الفيزيائي</strong></td><td>لا يحتوي على بيانات مخزنة فيزيائياً</td><td>يحتوي على بيانات مخزنة فيزيائياً</td></tr><tr><td><strong>استهلاك المساحة</strong></td><td>يحفظ تعريف الاستعلام فقط</td><td>يستهلك مساحة تخزين للبيانات</td></tr><tr><td><strong>الأداء</strong></td><td>يُنفذ الاستعلام في كل مرة يُستدعى فيها</td><td>وصول مباشر للبيانات المخزنة</td></tr><tr><td><strong>التحديث</strong></td><td>يعكس التغييرات في الجداول الأساسية تلقائياً</td><td>يتطلب تحديث مباشر</td></tr><tr><td><strong>الفهرسة</strong></td><td>لا يمكن فهرسته (باستثناء Materialized Views)</td><td>يمكن إنشاء فهارس عليه</td></tr></tbody></table></div><hr><h2>أنواع Views</h2><h3>Simple View مقابل Complex View</h3><h4>Simple View</h4><p>الـ Simple View يعتمد على جدول واحد فقط ولا يحتوي على دوال تجميع، GROUP BY، أو JOIN.</p><pre><code class='language-sql'>-- إنشاء Simple View للموظفين في قسم محدد
+CREATE VIEW IT_Employees AS
+SELECT EmployeeID, EmployeeName, Salary, HireDate
+FROM Employees
+WHERE DepartmentID = 1;
+
+-- استخدام الـ View
+SELECT * FROM IT_Employees
+WHERE Salary > 50000;</code></pre><h4>Complex View</h4><p>الـ Complex View يمكن أن يعتمد على جداول متعددة ويحتوي على JOIN، دوال تجميع، أو تجميع البيانات.</p><pre><code class='language-sql'>-- إنشاء Complex View يجمع معلومات من عدة جداول
+CREATE VIEW Employee_Department_Summary AS
+SELECT 
+    D.DepartmentName,
+    COUNT(E.EmployeeID) AS EmployeeCount,
+    AVG(E.Salary) AS AverageSalary
+FROM Departments D
+LEFT JOIN Employees E ON D.DepartmentID = E.DepartmentID
+GROUP BY D.DepartmentID, D.DepartmentName;
+
+-- استخدام الـ View
+SELECT * FROM Employee_Department_Summary
+WHERE EmployeeCount > 5;</code></pre><h3>Read-only View مقابل Updatable View</h3><h4>Read-only View</h4><p>هذا النوع من Views لا يسمح بعمليات INSERT، UPDATE، أو DELETE. ويحدث ذلك عند احتوائه على دوال تجميع, DISTINCT, GROUP BY, أو JOINs.</p><pre><code class='language-sql'>-- Read-only View بسبب وجود دوال التجميع
+CREATE VIEW Sales_Summary AS
+SELECT 
+    ProductCategory,
+    COUNT(*) AS TotalSales,
+    SUM(SaleAmount) AS TotalRevenue
+FROM Sales
+GROUP BY ProductCategory;
+
+-- هذا الـ View للقراءة فقط
+-- INSERT INTO Sales_Summary VALUES(...); -- سيفشل</code></pre><h4>Updatable View</h4><p>Views قابلة للتحديث تسمح بعمليات INSERT، UPDATE، وDELETE. يجب أن تعتمد على جدول واحد ولا تحتوي على دوال تجميع أو DISTINCT.</p><pre><code class='language-sql'>-- إنشاء Updatable View للمنتجات النشطة
+CREATE VIEW Active_Products AS
+SELECT ProductID, ProductName, Price, CategoryID
+FROM Products
+WHERE IsActive = 1;
+
+-- يمكن الآن تحديث البيانات من خلاله
+UPDATE Active_Products 
+SET Price = 899.99 
+WHERE ProductID = 1;</code></pre><h3>Materialized View</h3><p>الـ Materialized View يختلف جوهرياً عن الـ View العادي، حيث يحفظ نتائج الاستعلام فيزيائياً في قاعدة البيانات، مما يوفر أداءً أسرع للاستعلامات المعقدة ولكنه يتطلب تحديثًا دوريًا.</p><div class="table-wrap"><table class="data-table"><thead><tr><th>الخاصية</th><th>View العادي</th><th>Materialized View</th></tr></thead><tbody><tr><td><strong>التخزين</strong></td><td>يحفظ تعريف الاستعلام فقط</td><td>يحفظ نتائج الاستعلام فيزيائياً</td></tr><tr><td><strong>الأداء</strong></td><td>يُنفذ الاستعلام في كل استدعاء</td><td>وصول سريع للبيانات المحفوظة</td></tr><tr><td><strong>التحديث</strong></td><td>يعكس التغييرات فوراً</td><td>يتطلب Refresh دوري أو يدوي</td></tr></tbody></table></div><pre><code class='language-sql'>-- إنشاء Materialized View (PostgreSQL syntax)
+CREATE MATERIALIZED VIEW Monthly_Sales_Report AS
+SELECT 
+    EXTRACT(YEAR FROM OrderDate) AS Year,
+    EXTRACT(MONTH FROM OrderDate) AS Month,
+    COUNT(*) AS OrderCount,
+    SUM(TotalAmount) AS TotalRevenue
+FROM Orders
+GROUP BY 1, 2;
+
+-- يجب تحديثه يدويًا
+REFRESH MATERIALIZED VIEW Monthly_Sales_Report;</code></pre><hr><h2>كيفية إنشاء View</h2><h3>شرح CREATE VIEW مع أمثلة عملية</h3><pre><code class='language-sql'>-- إنشاء View للعملاء النشطين
+CREATE VIEW Active_Customers AS
+SELECT CustomerID, CustomerName, Email, City
+FROM Customers
+WHERE IsActive = 1;
+
+-- View معقد مع JOIN وإحصائيات
+CREATE VIEW Customer_Order_Summary AS
+SELECT 
+    C.CustomerID,
+    C.CustomerName,
+    COUNT(O.OrderID) AS TotalOrders,
+    COALESCE(SUM(O.TotalAmount), 0) AS TotalSpent
+FROM Customers C
+LEFT JOIN Orders O ON C.CustomerID = O.CustomerID
+WHERE C.IsActive = 1
+GROUP BY C.CustomerID, C.CustomerName;</code></pre><h3>استخدام WITH CHECK OPTION</h3><p>الـ WITH CHECK OPTION يضمن أن أي عملية INSERT أو UPDATE عبر الـ View تتوافق مع شروط الـ View، مما يمنع إدخال بيانات غير صالحة.</p><pre><code class='language-sql'>CREATE VIEW High_Value_Customers_Safe AS
+SELECT CustomerID, CustomerName, CreditLimit
+FROM Customers
+WHERE CreditLimit >= 10000
+WITH CHECK OPTION;
+
+-- محاولة إدراج عميل بحد ائتمان أقل من 10000 ستفشل
+-- INSERT INTO High_Value_Customers_Safe VALUES (5, 'New Customer', 5000);
+-- Error: WITH CHECK OPTION constraint violated</code></pre><h3>تحديث الـ View باستخدام CREATE OR REPLACE VIEW</h3><p>هذا الأمر يسمح بتعديل تعريف View موجود دون حذفه أولاً.</p><pre><code class='language-sql'>CREATE OR REPLACE VIEW Product_Summary AS
+SELECT 
+    ProductID, 
+    ProductName, 
+    Price,
+    CategoryID
+FROM Products
+WHERE IsActive = 1;</code></pre><hr><h2>استخدامات Views</h2><h3>في تقليل التعقيد (إخفاء جمل JOIN أو Subquery)</h3><p>بدلاً من كتابة استعلام JOIN معقد في كل مرة، يمكنك إنشاء View لتبسيط الأمر.</p><pre><code class='language-sql'>CREATE VIEW Complete_Order_Details AS
+SELECT 
+    O.OrderID,
+    C.CustomerName,
+    P.ProductName,
+    OD.Quantity,
+    OD.UnitPrice
+FROM Customers C
+INNER JOIN Orders O ON C.CustomerID = O.CustomerID
+INNER JOIN OrderDetails OD ON O.OrderID = OD.OrderID
+INNER JOIN Products P ON OD.ProductID = P.ProductID;
+
+-- الآن الاستخدام أصبح بسيطاً
+SELECT * FROM Complete_Order_Details
+WHERE CustomerName = 'ABC Company';</code></pre><h3>في إدارة الصلاحيات (إعطاء المستخدمين صلاحية الوصول لجزء من البيانات فقط)</h3><p>يمكنك إنشاء View يعرض فقط الأعمدة غير الحساسة أو الصفوف التي ينتمي إليها مستخدم معين، ثم منح الصلاحية على الـ View بدلاً من الجدول الأساسي.</p><pre><code class='language-sql'>-- View للمديرين - يرون موظفيهم فقط دون البيانات الحساسة
+CREATE VIEW Manager_Employee_View AS
+SELECT 
+    EmployeeID,
+    EmployeeName,
+    Position,
+    PerformanceRating
+FROM Employee_Records
+WHERE ManagerID = CURRENT_USER(); -- يعتمد على نظام قاعدة البيانات</code></pre><h3>في إعادة استخدام الاستعلامات بشكل منظم</h3><p>يمكنك إنشاء مكتبة من Views الأساسية (مثل العملاء النشطين، الطلبات الصالحة) ثم استخدامها لبناء Views تحليلية أكثر تعقيدًا فوقها.</p><hr><h2>الفرق بين View و Table و CTE</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>الخاصية</th><th>View</th><th>Table</th><th>CTE</th></tr></thead><tbody><tr><td><strong>النوع</strong></td><td>كائن قاعدة بيانات افتراضي</td><td>كائن قاعدة بيانات فيزيائي</td><td>تعبير مؤقت في الاستعلام</td></tr><tr><td><strong>دورة الحياة</strong></td><td>دائم حتى يُحذف</td><td>دائم حتى يُحذف</td><td>يزول بانتهاء الاستعلام</td></tr><tr><td><strong>إعادة الاستخدام</strong></td><td>عبر استعلامات متعددة</td><td>عبر استعلامات متعددة</td><td>فقط داخل الاستعلام نفسه</td></tr></tbody></table></div><h3>متى نستخدم View بدل CTE</h3><p>استخدم <strong>View</strong> عندما تحتاج لإعادة استخدام نفس المنطق في استعلامات متعددة أو لتطبيق طبقة أمان. استخدم <strong>CTE</strong> لتقسيم استعلام معقد لمرة واحدة أو للتعامل مع الاستعلامات التكرارية (Recursive).</p><hr><h2>أفضل الممارسات (Best Practices)</h2><ul><li><strong>استخدم أسماء وصفية:</strong> ابدأ اسم الـ View بـ `vw_` أو `v_` لتمييزه.</li><li><strong>اختر الأعمدة المطلوبة فقط:</strong> تجنب استخدام `SELECT *` في تعريف الـ View لتحسين الأداء.</li><li><strong>تجنب التداخل المفرط:</strong> لا تبني Views فوق Views أخرى لأكثر من 2-3 مستويات لتجنب مشاكل الأداء.</li><li><strong>استخدم الفهارس على الجداول الأساسية:</strong> أداء الـ View يعتمد بشكل مباشر على أداء الاستعلام الأساسي، لذا تأكد من وجود فهارس مناسبة.</li></ul><h2>خاتمة</h2><p>الـ Views في SQL هي أداة استراتيجية لبناء أنظمة قواعد بيانات قابلة للصيانة، التطوير، والأمان. إتقانها يأتي مع الممارسة والفهم العميق لمتطلبات كل مشروع، واختيار النوع المناسب من Views لكل حالة استخدام.</p><h2>مقالات تانية</h2><ul><li><a href="/ar/blog/ecommerce-growth/">5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية</a></li><li><a href="/ar/blog/heart-disease-prediction/">شرح مبسط: كيف يعمل نموذج التنبؤ بأمراض القلب؟</a></li><li><a href="/ar/blog/python-humanize-package/">شرح مبسط: كيف تستخدم مكتبة Humanize في بايثون؟</a></li><li><a href="/ar/blog/mysql-query-mechanics/">دليل شامل لبناء استعلامات SQL في MySQL</a></li></ul></article>
+    <div class="article-foot"><a class="back-link" href="../index.html">كل المقالات ←</a><p>عندك سؤال عن المقال أو بيانات مش بتجاوب؟ <a href="mailto:omar.work381@gmail.com">omar.work381@gmail.com</a></p></div>
+  </div>
+</main>
+<nav class="page-tabs" aria-label="صفحات التقرير"><a class="page-tab" href="../../index.html#overview" data-tab="overview">نظرة عامة</a><a class="page-tab" href="../../index.html#work" data-tab="work">الأعمال</a><a class="page-tab" href="../../index.html#services" data-tab="services">الخدمات</a><a class="page-tab" href="../../index.html#proof" data-tab="proof">الدليل</a><a class="page-tab active" href="../index.html">المدونة</a><a class="page-tab" href="../../index.html#contact" data-tab="contact">تواصل</a></nav>
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> عمر بدر</span>
+    <span>محلل بيانات ومطوّر Power BI</span>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../../../theme.js"></script>
+</body>
+</html>

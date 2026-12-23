@@ -1,6 +1,119 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>
-<link rel="canonical" href="https://omarbuilds.tech/">
-<meta http-equiv="refresh" content="0; url=/">
-<script>location.replace('/');</script>
-</head><body><p>This page has moved to <a href="/">https://omarbuilds.tech/</a>.</p></body></html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Comprehensive Guide to Common Table Expressions (CTEs) in SQL | Omar Badr — Data Analyst &amp; Power BI Developer</title>
+<meta name="description" content="A complete guide detailing everything you need to know about Common Table Expressions (CTEs) in SQL, from basic syntax and practical uses to comparisons with other tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../styles.css">
+<script>(function(){try{var t=localStorage.getItem("omar-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
+<meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
+<link rel="canonical" href="https://omarbuilds.tech/en/blog/sql-cte-guide/">
+<link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/blog/sql-cte-guide/">
+<link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/blog/sql-cte-guide/">
+<link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/en/blog/sql-cte-guide/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A Comprehensive Guide to Common Table Expressions (CTEs) in SQL | Omar Badr — Data Analyst &amp; Power BI Developer">
+<meta property="og:description" content="A complete guide detailing everything you need to know about Common Table Expressions (CTEs) in SQL, from basic syntax and practical uses to comparisons with other tools.">
+<meta property="og:url" content="https://omarbuilds.tech/en/blog/sql-cte-guide/">
+<meta property="og:site_name" content="Omar Badr">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XYLL4DCWZ6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYLL4DCWZ6');</script>
+</head>
+<body class="report">
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="../../../index.html">Omar Badr<span class="brand-sep" aria-hidden="true">·</span><span class="brand-role">Data Analyst &amp; Power BI Developer</span></a>
+    <button class="theme-toggle" type="button" aria-pressed="false">داكن</button>
+    <a class="nav-blog active" href="../index.html" aria-current="page">Blog</a>
+    <a class="lang-switch" href="../../../ar/blog/sql-cte-guide/index.html" hreflang="ar" lang="ar">العربية</a>
+    <a class="btn header-cta" href="../../../index.html#contact">Start a project</a>
+  </div>
+</header>
+<main class="blog-main article-main">
+  <div class="wrap">
+    <a class="back-link" href="../index.html">← All articles</a>
+    <p class="report-kicker">Blog</p>
+    <h1 class="blog-title article-title">A Comprehensive Guide to Common Table Expressions (CTEs) in SQL</h1>
+    <article class="article-body"><p class="meta">September 05, 2025 · 12 min read</p><p><span class="chip">SQL</span><span class="chip">Databases</span><span class="chip">Technical Guides</span><span class="chip">CTE</span></p><h2>Introduction: What is a CTE and Why is it Important?</h2><p>A Common Table Expression (CTE) is a temporary result set, defined with a name within a WITH clause, that exists only within the scope of a single query. A CTE is like a temporary, virtual table that can be referenced by the main query, leading to cleaner, more readable, and more manageable queries for complex operations.</p><h3>Difference Between CTE, Subquery, and View</h3><ul><li><strong>Subquery:</strong> A query written inside a larger query, often fetching temporary data. It doesn't allow for easy reuse or a structured logical flow.</li><li><strong>View:</strong> A query stored in the database, usable across multiple queries. However, it has a fixed structure and requires privileges to create.</li><li><strong>CTE:</strong> Temporary, defined within a single query's scope using a WITH clause. It enables breaking down large queries into clear, understandable steps and is executed only once within that scope.</li></ul><h3>Why Use a CTE?</h3><ul><li>To improve the readability of complex queries.</li><li>To break down operations into clear, logical steps.</li><li>To be used within JOIN and Aggregate operations without repeating code.</li><li>To create recursive CTEs for handling hierarchical structures or iterative calculations.</li></ul><hr><h2>Basic Syntax</h2><h3>The WITH Clause</h3><p>The basic syntax for a CTE is as follows:</p><pre><code class='language-sql'>WITH cte_name [ (column_1, column_2, ...) ] AS (
+    -- A SELECT statement that returns a temporary result set
+    SELECT ...
+)
+SELECT ... FROM cte_name;</code></pre><h3>Simple Example of a CTE with SELECT</h3><pre><code class='language-sql'>WITH CustomersInCairo AS (
+    SELECT CustomerID, CustomerName
+    FROM Customers
+    WHERE City = 'Cairo'
+)
+SELECT * FROM CustomersInCairo;</code></pre><p>Here, a temporary result set named CustomersInCairo is defined and then used in the main query.</p><hr><h2>Types of CTEs</h2><h3>Non-recursive CTE</h3><p>This is the basic type, a temporary query result that is used directly once in the query.</p><pre><code class='language-sql'>WITH HighSalaryEmployees AS (
+    SELECT EmployeeID, EmployeeName, Salary
+    FROM Employees
+    WHERE Salary > 7000
+)
+SELECT * FROM HighSalaryEmployees;</code></pre><h3>Recursive CTE</h3><p>A recursive CTE allows the CTE to reference itself internally, typically for building sequences or hierarchies.</p><h4>Recursive Structure:</h4><ul><li><em>Anchor Member</em>: The initial base set of data.</li><li><em>Recursive Member</em>: An operation that joins the previous results with the next step.</li></ul><pre><code class='language-sql'>-- Example: Calculate a sequence of numbers from 1 to 10
+WITH NumbersCTE (n) AS (
+    SELECT 1  -- Anchor
+    UNION ALL
+    SELECT n + 1 FROM NumbersCTE WHERE n < 10  -- Recursive member
+)
+SELECT * FROM NumbersCTE;</code></pre><hr><h2>Practical Uses for CTEs</h2><h3>Simplifying Complex Queries</h3><p>Instead of using nested subqueries, you can define multiple CTEs to create sequential steps, making the query's logic easier to understand.</p><pre><code class='language-sql'>WITH Sales2024 AS (
+    SELECT OrderID, CustomerID, TotalAmount
+    FROM Orders
+    WHERE YEAR(OrderDate) = 2024
+),
+TopCustomers AS (
+    SELECT CustomerID, SUM(TotalAmount) AS TotalPurchase
+    FROM Sales2024
+    GROUP BY CustomerID
+    HAVING SUM(TotalAmount) > 10000
+)
+SELECT * FROM TopCustomers;</code></pre><h3>Using a CTE with a JOIN</h3><pre><code class='language-sql'>WITH RecentOrders AS (
+    SELECT OrderID, CustomerID, OrderDate
+    FROM Orders
+    WHERE OrderDate > DATEADD(MONTH, -1, GETDATE())
+)
+SELECT C.CustomerName, R.OrderDate
+FROM Customers C
+JOIN RecentOrders R ON C.CustomerID = R.CustomerID;</code></pre><h3>Using a CTE in INSERT / UPDATE / DELETE</h3><h4>INSERT:</h4><pre><code class='language-sql'>WITH NewCustomers AS (
+    SELECT CustomerID, CustomerName
+    FROM ImportCustomers
+    WHERE IsVerified = 1
+)
+INSERT INTO Customers (CustomerID, CustomerName)
+SELECT CustomerID, CustomerName FROM NewCustomers;</code></pre><h4>UPDATE:</h4><pre><code class='language-sql'>WITH UnderstockedProducts AS (
+    SELECT ProductID FROM Products WHERE StockQuantity < 5
+)
+UPDATE Products
+SET IsActive = 0
+WHERE ProductID IN (SELECT ProductID FROM UnderstockedProducts);</code></pre><h4>DELETE:</h4><pre><code class='language-sql'>WITH ExpiredOrders AS (
+    SELECT OrderID FROM Orders WHERE Status = 'Expired'
+)
+DELETE FROM Orders
+WHERE OrderID IN (SELECT OrderID FROM ExpiredOrders);</code></pre><hr><h2>Recursive CTEs in Detail</h2><h3>Example of Hierarchical Data (Employee-Manager Tree):</h3><pre><code class='language-sql'>WITH EmployeeHierarchy AS (
+    SELECT EmployeeID, ManagerID, EmployeeName, 1 AS Level
+    FROM Employees
+    WHERE ManagerID IS NULL  -- Top-level managers
+    UNION ALL
+    SELECT e.EmployeeID, e.ManagerID, e.EmployeeName, eh.Level + 1
+    FROM Employees e
+    INNER JOIN EmployeeHierarchy eh ON e.ManagerID = eh.EmployeeID
+)
+SELECT * FROM EmployeeHierarchy
+ORDER BY Level, EmployeeID;</code></pre><hr><h2>Comparison: CTE vs. Subquery vs. View</h2><div class="table-wrap"><table class="data-table"><thead><tr><th>Feature</th><th>CTE</th><th>Subquery</th><th>View</th></tr></thead><tbody><tr><td><strong>Storage</strong></td><td>Temporary, within a query</td><td>Temporary, within a query</td><td>Permanent in the database</td></tr><tr><td><strong>Reusability</strong></td><td>No</td><td>No</td><td>Yes</td></tr><tr><td><strong>Complexity</strong></td><td>Breaks down queries</td><td>Nested and sometimes unclear</td><td>Clear for repeated use</td></tr><tr><td><strong>Recursion Support</strong></td><td>Yes</td><td>No</td><td>No</td></tr></tbody></table></div><h3>When to Use Each?</h3><ul><li><strong>CTE:</strong> To improve the clarity of a complex, single-use query, or when you need recursion (sequences/hierarchies).</li><li><strong>Subquery:</strong> For simple cases or when you need a direct inner query.</li><li><strong>View:</strong> For repeated use cases or to abstract complexity from the end-user.</li></ul><hr><h2>Best Practices</h2><ul><li><strong>Use Clear Names for CTEs:</strong> Choose names that describe the content and role of the CTE clearly.</li><li><strong>Avoid Excessive Nesting of CTEs:</strong> Use 1-3 levels at most and avoid defining multiple nested CTEs without a clear purpose.</li><li><strong>Pay Attention to Performance in Recursive CTEs:</strong> Add a clear termination condition to prevent infinite loops.</li></ul><hr><h2>Conclusion</h2><p>CTEs in SQL are an advanced tool that helps developers write more organized and readable queries, especially for complex logic or hierarchical structures. When used according to best practices, analysis and development become faster and less error-prone.</p><p><strong>My advice to developers:</strong> Use CTEs as a tool to clarify logic and break down solutions. Remember that they are one of your most powerful weapons for building SQL queries that are easy to develop and maintain.</p><h2>More articles</h2><ul><li><a href="/en/blog/ecommerce-growth/">5 Ways Data Analysis Can Boost E-commerce Profits</a></li><li><a href="/en/blog/heart-disease-prediction/">Simplified: How Does a Heart Disease Prediction Model Work?</a></li><li><a href="/en/blog/python-humanize-package/">Simplified: How to Use the Humanize Library in Python</a></li><li><a href="/en/blog/mysql-query-mechanics/">A Comprehensive Guide to Building SQL Queries in MySQL</a></li></ul></article>
+    <div class="article-foot"><a class="back-link" href="../index.html">← All articles</a><p>Question about this article, or data that is not answering? <a href="mailto:omar.work381@gmail.com">omar.work381@gmail.com</a></p></div>
+  </div>
+</main>
+<nav class="page-tabs" aria-label="Report pages"><a class="page-tab" href="../../../index.html#overview" data-tab="overview">Overview</a><a class="page-tab" href="../../../index.html#work" data-tab="work">Work</a><a class="page-tab" href="../../../index.html#services" data-tab="services">Services</a><a class="page-tab" href="../../../index.html#proof" data-tab="proof">Proof</a><a class="page-tab active" href="../index.html">Blog</a><a class="page-tab" href="../../../index.html#contact" data-tab="contact">Contact</a></nav>
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Omar Badr</span>
+    <span>Data Analyst &amp; Power BI Developer</span>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../../../theme.js"></script>
+</body>
+</html>

@@ -1,6 +1,89 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Redirecting…</title>
-<link rel="canonical" href="https://omarbuilds.tech/ar/">
-<meta http-equiv="refresh" content="0; url=/ar/">
-<script>location.replace('/ar/');</script>
-</head><body><p>This page has moved to <a href="/ar/">https://omarbuilds.tech/ar/</a>.</p></body></html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح مبسط: كيف تستخدم مكتبة Humanize في بايثون؟ | عمر بدر — محلل بيانات ومطوّر Power BI</title>
+<meta name="description" content="اكتشف كيف يمكن لمكتبة Humanize تحويل البيانات التقنية مثل الأرقام، التواريخ، وحجم الملفات إلى نصوص سهلة القراءة والفهم للبشر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../styles.css">
+<script>(function(){try{var t=localStorage.getItem("omar-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
+<meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
+<link rel="canonical" href="https://omarbuilds.tech/ar/blog/python-humanize-package/">
+<link rel="alternate" hreflang="en" href="https://omarbuilds.tech/en/blog/python-humanize-package/">
+<link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/blog/python-humanize-package/">
+<link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/en/blog/python-humanize-package/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="شرح مبسط: كيف تستخدم مكتبة Humanize في بايثون؟ | عمر بدر — محلل بيانات ومطوّر Power BI">
+<meta property="og:description" content="اكتشف كيف يمكن لمكتبة Humanize تحويل البيانات التقنية مثل الأرقام، التواريخ، وحجم الملفات إلى نصوص سهلة القراءة والفهم للبشر.">
+<meta property="og:url" content="https://omarbuilds.tech/ar/blog/python-humanize-package/">
+<meta property="og:site_name" content="Omar Badr">
+<meta name="twitter:card" content="summary">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XYLL4DCWZ6"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYLL4DCWZ6');</script>
+</head>
+<body class="report">
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="../../index.html">عمر بدر<span class="brand-sep" aria-hidden="true">·</span><span class="brand-role">محلل بيانات ومطوّر Power BI</span></a>
+    <button class="theme-toggle" type="button" aria-pressed="false">داكن</button>
+    <a class="nav-blog active" href="../index.html" aria-current="page">المدونة</a>
+    <a class="lang-switch" href="../../../en/blog/python-humanize-package/index.html" hreflang="en" lang="en">English</a>
+    <a class="btn header-cta" href="../../index.html#contact">ابدأ مشروعًا</a>
+  </div>
+</header>
+<main class="blog-main article-main">
+  <div class="wrap">
+    <a class="back-link" href="../index.html">كل المقالات ←</a>
+    <p class="report-kicker">المدونة</p>
+    <h1 class="blog-title article-title">شرح مبسط: كيف تستخدم مكتبة Humanize في بايثون؟</h1>
+    <article class="article-body"><p class="meta">11 أغسطس 2025 · 7 دقائق</p><p><span class="chip">بايثون</span><span class="chip">شروحات</span><span class="chip">مكتبات</span></p><p>في كثير من الأحيان، نحتاج كمطورين إلى عرض البيانات بطريقة تكون طبيعية وسهلة الفهم للمستخدمين. على سبيل المثال، بدلاً من عرض حجم ملف كرقم كبير مثل '15042934' بايت، من الأفضل عرضه كنص مثل '14.3 ميجابايت'. هنا يأتي دور مكتبة <strong>Humanize</strong> في بايثون.</p><p>مكتبة Humanize هي أداة بسيطة وفعالة لتحويل البيانات التقنية (مثل الأرقام، التواريخ، والأحجام) إلى صيغة يمكن للبشر قراءتها بسهولة. في هذا المقال، سنستعرض أهم وظائف هذه المكتبة وكيفية استخدامها.</p><h2>1. التثبيت (Installation)</h2><p>قبل البدء، يجب عليك تثبيت المكتبة. يمكنك فعل ذلك بسهولة باستخدام 'pip':</p><pre><code class='language-bash'>pip install humanize</code></pre><h2>2. تحويل الأرقام الكبيرة (intcomma)</h2><p>تساعد دالة <code>intcomma</code> على إضافة فواصل لآلاف في الأرقام الكبيرة، مما يجعلها أسهل في القراءة.</p><pre><code class='language-python'>import humanize
+
+number = 1234567
+
+# بدون استخدام المكتبة
+print(f'الرقم الأصلي: {number}')
+
+# باستخدام humanize.intcomma
+print(f'الرقم المنسق: {humanize.intcomma(number)}')</code></pre><p><strong>الناتج:</strong></p><pre><code>الرقم الأصلي: 1234567
+الرقم المنسق: 1,234,567</code></pre><h2>3. تحويل الأرقام إلى كلمات (intword)</h2><p>تقوم دالة <code>intword</code> بتحويل الأرقام الكبيرة جدًا إلى صيغة مختصرة باستخدام كلمات مثل 'مليون' أو 'مليار'.</p><pre><code class='language-python'>import humanize
+
+large_number = 1560000000
+small_number = 85000
+
+print(f'الرقم الكبير: {humanize.intword(large_number)}')
+print(f'الرقم الصغير: {humanize.intword(small_number)}')</code></pre><p><strong>الناتج:</strong></p><pre><code>الرقم الكبير: 1.6 مليار
+الرقم الصغير: 85.0 ألف</code></pre><h2>4. عرض التواريخ بشكل نسبي (naturalday و naturaltime)</h2><p>هذه من أقوى ميزات المكتبة. تسمح لك بعرض الفارق الزمني بين تاريخ معين والوقت الحالي بطريقة طبيعية.</p><ul><li><code>naturalday</code>: تعرض اليوم بالنسبة لليوم الحالي (مثل: اليوم، أمس، غداً).</li><li><code>naturaltime</code>: تعرض فارق الوقت بشكل دقيق (مثل: منذ 5 دقائق، بعد ساعتين).</li></ul><pre><code class='language-python'>import humanize
+from datetime import datetime, timedelta
+
+now = datetime.now()
+yesterday = now - timedelta(days=1)
+five_minutes_ago = now - timedelta(minutes=5)
+
+print(f'عرض اليوم: {humanize.naturalday(yesterday)}')
+print(f'عرض الوقت: {humanize.naturaltime(five_minutes_ago)}')</code></pre><p><strong>الناتج (سيكون مختلفًا بناءً على وقت التشغيل):</strong></p><pre><code>عرض اليوم: أمس
+عرض الوقت: منذ 5 دقائق</code></pre><h2>5. تحويل حجم الملفات (naturalsize)</h2><p>هذه الدالة مفيدة جدًا عند التعامل مع أحجام الملفات. تقوم بتحويل عدد البايتات إلى صيغة مفهومة (كيلوبايت، ميجابايت، جيجابايت).</p><pre><code class='language-python'>import humanize
+
+file_size_bytes = 14784512
+
+print(f'حجم الملف: {humanize.naturalsize(file_size_bytes)}')
+
+# يمكنك التحكم في التنسيق (مثلاً، استخدام النظام الثنائي)
+print(f'حجم الملف (ثنائي): {humanize.naturalsize(file_size_bytes, binary=True)}')</code></pre><p><strong>الناتج:</strong></p><pre><code>حجم الملف: 14.8 ميجابايت
+حجم الملف (ثنائي): 14.1 ميبيبايت</code></pre><hr><h3>الخلاصة</h3><p>مكتبة Humanize هي أداة لا غنى عنها لأي مطور بايثون يرغب في تحسين تجربة المستخدم في تطبيقاته. من خلال بضعة أسطر من الكود، يمكنك تحويل البيانات المعقدة إلى نصوص بسيطة وأنيقة تجعل تطبيقك أكثر احترافية وسهولة في الاستخدام.</p><p><strong>هل ترغب في استكشاف مكتبات بايثون أخرى مفيدة؟ <a href='https://omarbuilds.tech/#blog'>تصفح بقية المقالات</a> في المدونة.</strong></p><h2>مقالات تانية</h2><ul><li><a href="/ar/blog/ecommerce-growth/">5 طرق يمكن لتحليل البيانات أن يزيد أرباح المتاجر الإلكترونية</a></li><li><a href="/ar/blog/heart-disease-prediction/">شرح مبسط: كيف يعمل نموذج التنبؤ بأمراض القلب؟</a></li><li><a href="/ar/blog/mysql-query-mechanics/">دليل شامل لبناء استعلامات SQL في MySQL</a></li><li><a href="/ar/blog/professional-readme-prompt/">من مجرد كود إلى قصة متكاملة: دليلك لكتابة README احترافي</a></li></ul></article>
+    <div class="article-foot"><a class="back-link" href="../index.html">كل المقالات ←</a><p>عندك سؤال عن المقال أو بيانات مش بتجاوب؟ <a href="mailto:omar.work381@gmail.com">omar.work381@gmail.com</a></p></div>
+  </div>
+</main>
+<nav class="page-tabs" aria-label="صفحات التقرير"><a class="page-tab" href="../../index.html#overview" data-tab="overview">نظرة عامة</a><a class="page-tab" href="../../index.html#work" data-tab="work">الأعمال</a><a class="page-tab" href="../../index.html#services" data-tab="services">الخدمات</a><a class="page-tab" href="../../index.html#proof" data-tab="proof">الدليل</a><a class="page-tab active" href="../index.html">المدونة</a><a class="page-tab" href="../../index.html#contact" data-tab="contact">تواصل</a></nav>
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> عمر بدر</span>
+    <span>محلل بيانات ومطوّر Power BI</span>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="../../../theme.js"></script>
+</body>
+</html>
