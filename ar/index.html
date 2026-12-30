@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<title>عمر بدر — محلل بيانات ومطوّر Power BI</title>
-<meta name="description" content="عمر بدر يحوّل بيانات الأعمال المبعثرة إلى لوحات مؤشرات وقرارات واضحة. Power BI وSQL وبايثون وتعلم آلة لعملاء العمل الحر في مصر وخارجها.">
+<title>عمر بدر | تحليل البيانات، تعلّم الآلة، الأتمتة وVibe Coding</title>
+<meta name="description" content="الموقع الشخصي لعمر بدر: تحويل البيانات المبعثرة إلى لوحات Power BI، نماذج تعلّم آلة، أتمتة n8n، وأنظمة عمل حقيقية مبنية بسرعة عبر Vibe Coding.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../home.css">
 <script>(function(){try{var t=localStorage.getItem("omar-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 
 <meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
@@ -17,8 +18,8 @@
 <link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/">
 <link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="عمر بدر — محلل بيانات ومطوّر Power BI">
-<meta property="og:description" content="عمر بدر يحوّل بيانات الأعمال المبعثرة إلى لوحات مؤشرات وقرارات واضحة. Power BI وSQL وبايثون وتعلم آلة لعملاء العمل الحر في مصر وخارجها.">
+<meta property="og:title" content="عمر بدر | تحليل البيانات، تعلّم الآلة، الأتمتة وVibe Coding">
+<meta property="og:description" content="تحويل بيانات الأعمال المبعثرة إلى لوحات Power BI، نماذج تعلّم آلة، أتمتة n8n، وأنظمة عملية حقيقية.">
 <meta property="og:url" content="https://omarbuilds.tech/ar/">
 <meta property="og:site_name" content="Omar Badr">
 <meta property="og:image" content="https://omarbuilds.tech/assets/og-image.png">
@@ -27,278 +28,526 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XYLL4DCWZ6"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYLL4DCWZ6');</script>
 </head>
-<body class="report">
+<body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
-<header class="site">
-  <div class="wrap header-in">
-    <a class="brand" href="#">عمر بدر<span class="brand-sep" aria-hidden="true">·</span><span class="brand-role">محلل بيانات ومطوّر Power BI</span></a>
-    <button class="theme-toggle" type="button" aria-pressed="false">داكن</button>
-    <a class="nav-blog" href="blog/index.html">المدونة</a>
-    <a class="lang-switch" href="../index.html" hreflang="en" lang="en">English</a>
-    <a class="btn header-cta" href="#contact">ابدأ مشروعًا</a>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span><span>عمر بدر</span></a>
+
+    <nav class="nav-links" aria-label="التنقل الرئيسي">
+      <a href="#journey">المسيرة</a>
+      <a href="#work">الأعمال</a>
+      <a href="#proof">الخبرة</a>
+      <a href="#writing">المقالات</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+
+    <div class="header-controls">
+      <button class="pill-control theme-toggle" type="button" aria-pressed="false">داكن</button>
+      <a class="pill-control" href="../index.html" hreflang="en" lang="en">English</a>
+      <a class="btn-primary header-cta" href="#contact">ابدأ مشروعاً</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="فتح قائمة التنقل">☰</button>
+    </div>
   </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="قائمة الجوال">
+    <div class="mobile-nav-list">
+      <a href="#journey">المسيرة</a>
+      <a href="#work">أعمال مختارة</a>
+      <a href="#proof">الخبرة والإثبات</a>
+      <a href="#writing">المقالات</a>
+      <a href="#contact">تواصل</a>
+    </div>
+  </nav>
 </header>
 
-<main id="main" tabindex="-1" class="report-shell"><aside class="slicers" aria-label="عوامل التصفية"><p class="slicers-title">عوامل التصفية</p><p class="slicers-hint">اختر قيمة لتصفية التقرير كله. انقرها مرة ثانية لإلغائها.</p><div class="slicer-group"><h2 class="slicer-label">الخدمة</h2><div class="slicer-list"><button type="button" class="slicer-btn" data-slicer-group="service" data-slicer-value="powerbi" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>Power BI</button><button type="button" class="slicer-btn" data-slicer-group="service" data-slicer-value="analysis" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>تحليل البيانات</button><button type="button" class="slicer-btn" data-slicer-group="service" data-slicer-value="ml" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>تعلّم الآلة</button><button type="button" class="slicer-btn" data-slicer-group="service" data-slicer-value="automation" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>الأتمتة</button></div></div><div class="slicer-group"><h2 class="slicer-label">القطاع</h2><div class="slicer-list"><button type="button" class="slicer-btn" data-slicer-group="sector" data-slicer-value="retail" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>التجزئة والتجارة الإلكترونية</button><button type="button" class="slicer-btn" data-slicer-group="sector" data-slicer-value="operations" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>العمليات</button><button type="button" class="slicer-btn" data-slicer-group="sector" data-slicer-value="healthcare" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>الرعاية الصحية</button><button type="button" class="slicer-btn" data-slicer-group="sector" data-slicer-value="education" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>التعليم والمكتبات</button><button type="button" class="slicer-btn" data-slicer-group="sector" data-slicer-value="public" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>البيانات العامة</button></div></div><div class="selection-box"><p class="selection-label">التحديد الحالي</p><p class="selection-readout" id="selection-readout">لا عامل تصفية محدد — يظهر كل شيء.</p><button type="button" class="clear-all" id="clear-filters" hidden>مسح الكل</button></div><p class="sr-only" id="xf-live" aria-live="polite"></p></aside><div class="canvas">
+<main id="main" tabindex="-1">
   <!-- Hero -->
-  <div class="hero" id="overview">
-    <div class="wrap hero-in">
-      <div class="hero-grid">
-        <div class="hero-statement">
-          <h1>أحوّل الجداول المبعثرة إلى لوحات يقرأها المدير من نظرة واحدة</h1>
-          <p class="lede">ونماذج تعلّم آلة حين تنضج البيانات.</p>
-          <div class="hero-actions">
-            <a class="btn" href="#contact">حدّثني عن بياناتك</a>
-            <a class="btn ghost" href="#work">شاهد الأعمال</a>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="hero-kicker">تحليل البيانات · تعلّم الآلة · الأتمتة · Vibe Coding</p>
+        <h1>أفهم البيانات أولاً، ثم أبني <span class="accent">النماذج والأتمتة والأنظمة</span> التي يحتاجها شغلك فعلاً.</h1>
+        <p class="hero-lede">بدأت مسيرتي من قلب التشغيل الحقيقي: تحويل الجداول المبعثرة إلى لوحات Power BI واضحة، ثم التدرّج إلى نماذج تعلّم الآلة، وأتمتة المبيعات والتشغيل بـ n8n، وبناء أنظمة عمل حقيقية بسرعة عبر Vibe Coding.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#contact">حدّثني عن بياناتك أو مشروعك</a>
+          <a class="btn-secondary" href="#work">تصفّح دراسات الحالة</a>
+        </div>
+        <div class="hero-meta">
+          <span>مقيم في مصر (القاهرة، الجيزة، طنطا)</span>
+          <span>أعمل عن بُعد بالعربية والإنجليزية</span>
+          <span>عمل حر منذ 2020</span>
+        </div>
+      </div>
+
+      <aside class="hero-portrait-card" aria-label="ملخص عمر بدر">
+        <div class="portrait-frame">
+          <img src="../assets/omar.jpg" alt="صورة شخصية لعمر بدر" width="900" height="900" fetchpriority="high">
+        </div>
+        <div class="portrait-caption">
+          <div class="p-stat">
+            <span class="p-stat-val">47</span>
+            <span class="p-stat-lbl">شهادة DataCamp</span>
           </div>
-          <p class="hero-note">مصر · أعمل عن بُعد · بالعربية والإنجليزية</p>
+          <div class="p-stat">
+            <span class="p-stat-val">12</span>
+            <span class="p-stat-lbl">دراسة حالة</span>
+          </div>
+          <div class="p-stat">
+            <span class="p-stat-val">2020</span>
+            <span class="p-stat-lbl">عمل حر منذ</span>
+          </div>
         </div>
-        <div class="hero-numbers" aria-label="أرقام أساسية"><div class="hero-num"><span class="hn-value">47</span><span class="hn-label">شهادة DataCamp</span></div><div class="hero-num"><span class="hn-value">4</span><span class="hn-label">مسارات كاملة</span></div><div class="hero-num"><span class="hn-value">2020</span><span class="hn-label">عمل حر منذ</span></div></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Selected work -->
-  <section id="work">
-    <div class="wrap">
-      <div class="sec-head"><h2>أعمال مختارة</h2></div>
-      <p class="sec-intro">الصورة بألف كلمة: لوحات وسير عمل حقيقية من شغلي. اضغط أي بطاقة لترى الشرح في صفحة المشروع.</p>
-      <div class="gallery">
-        <a class="g-card" href="projects/rfm-segmentation.html" data-service="powerbi ml" data-sector="retail"><span class="g-media"><img src="../assets/rfm.jpg" alt="صفحة نظرة عامة على المبيعات من لوحة تقسيم العملاء RFM في Power BI" loading="lazy"></span><span class="g-meta"><span class="g-title">تقسيم العملاء بنموذج RFM</span><span class="g-tags">Power BI · Python · DAX</span></span></a>
-        <a class="g-card" href="projects/adidas-sales.html" data-service="powerbi analysis" data-sector="retail"><span class="g-media"><img src="../assets/adidas.jpg" alt="لوحة تحليل مبيعات أديداس في Power BI بالمؤشرات والاتجاه الشهري والمبيعات حسب الموزع والمنتج والمنطقة" loading="lazy"></span><span class="g-meta"><span class="g-title">تحليل مبيعات أديداس</span><span class="g-tags">Power BI · تحليل مبيعات</span></span></a>
-        <a class="g-card" href="projects/ai-sales-agent.html" data-service="automation" data-sector="retail operations"><span class="g-media"><img src="../assets/ai-sales-agent.jpg" alt="مخطط سير عمل وكيل المبيعات بالذكاء الاصطناعي في n8n، مرسوم من ملف سير العمل الحقيقي" loading="lazy"></span><span class="g-meta"><span class="g-title">وكيل مبيعات بالذكاء الاصطناعي — سير عمل n8n</span><span class="g-tags">n8n · وكيل ذكاء اصطناعي · Messenger</span></span></a>
-        <a class="g-card" href="projects/mawasem-sales-bot.html" data-service="automation" data-sector="operations retail"><span class="g-media"><img src="../assets/mawasem-bot.jpg" alt="لقطة شاشة حقيقية من لوحة n8n لسير عمل بوت مبيعات مواسم الخيرات" loading="lazy"></span><span class="g-meta"><span class="g-title">بوت مبيعات مواسم الخيرات — لوحة n8n</span><span class="g-tags">n8n · بوت مبيعات · مواسم الخيرات</span></span></a>
-        <a class="g-card" href="projects/auto-publisher.html" data-service="automation" data-sector="operations"><span class="g-media"><img src="../assets/auto-publisher.jpg" alt="مخطط سير عمل الناشر التلقائي في n8n، مرسوم من ملف سير العمل الحقيقي" loading="lazy"></span><span class="g-meta"><span class="g-title">الناشر التلقائي — سير عمل n8n</span><span class="g-tags">n8n · Sheets · Facebook · Instagram</span></span></a>
-        <a class="g-card" href="projects/saudi-commercial-records.html" data-service="powerbi analysis" data-sector="public"><span class="g-media"><img src="../assets/saudi.jpg" alt="لوحة تحليل السجلات التجارية السعودية في Power BI بالعربية، بالمؤشرات والاتجاه وخريطة الشجرة وجدول القطاعات" loading="lazy"></span><span class="g-meta"><span class="g-title">تحليل السجلات التجارية السعودية</span><span class="g-tags">Power BI · مؤشرات · خرائط</span></span></a>
-        <a class="g-card" href="projects/hindawi-library.html" data-service="powerbi analysis" data-sector="education"><span class="g-media"><img src="../assets/hindawi.jpg" alt="لوحة تحليل مكتبة هنداوي في Power BI بعدّادات الكتب والمؤلفين والصفحات ورسوم النشر" loading="lazy"></span><span class="g-meta"><span class="g-title">تحليل بيانات مكتبة هنداوي</span><span class="g-tags">Python · BeautifulSoup · Power BI</span></span></a>
-        <a class="g-card" href="projects/breast-cancer-prediction.html" data-service="ml" data-sector="healthcare"><span class="g-media"><img src="../assets/breast.jpg" alt="غلاف مشروع الكشف عن سرطان الثدي بتعلم الآلة" loading="lazy"></span><span class="g-meta"><span class="g-title">التنبؤ بسرطان الثدي</span><span class="g-tags">تعلم آلة · Python · SVM</span></span></a>
-        <a class="g-card" href="projects/heart-disease-prediction.html" data-service="ml" data-sector="healthcare"><span class="g-media"><img src="../assets/heart.jpg" alt="غلاف مشروع التنبؤ بأمراض القلب بتعلم الآلة" loading="lazy"></span><span class="g-meta"><span class="g-title">التنبؤ بأمراض القلب</span><span class="g-tags">تعلم آلة · Python · scikit-learn</span></span></a>
-        <a class="g-card g-card-text" href="projects/mawasem-sales-analysis.html" data-service="analysis" data-sector="operations"><span class="g-media g-text"><span class="g-big">تحليل المبيعات والفواتير لعلامة غذائية</span></span><span class="g-meta"><span class="g-title">تحليل المبيعات والفواتير لعلامة غذائية</span><span class="g-tags">مواسم الخيرات · تحليل بيانات</span></span></a>
-        <a class="g-card g-card-text" href="projects/mawasem-invoicing-system.html" data-service="analysis automation" data-sector="operations"><span class="g-media g-text"><span class="g-big">نظام فوترة بُني في قلب موجة طلب مفاجئة</span></span><span class="g-meta"><span class="g-title">نظام فوترة بُني في قلب موجة طلب مفاجئة</span><span class="g-tags">مواسم الخيرات · Python · Supabase · Telegram</span></span></a>
-        <a class="g-card g-card-text" href="projects/freelance-dashboards-models.html" data-service="powerbi analysis ml" data-sector="retail education"><span class="g-media g-text"><span class="g-big">لوحات مؤشرات ونماذج لعملاء العمل الحر</span></span><span class="g-meta"><span class="g-title">لوحات مؤشرات ونماذج لعملاء العمل الحر</span><span class="g-tags">عمل حر عبر مستقل · منذ 2020</span></span></a>
-      </div>
+      </aside>
     </div>
   </section>
 
-  <!-- Services -->
-  <section id="services" class="alt">
+  <!-- Signature Section: 4-Chapter Progression Rail -->
+  <section id="journey" class="sec arc-section">
     <div class="wrap">
-      <div class="sec-head"><h2>ما يمكنك توظيفي من أجله</h2></div>
-      <p class="sec-intro">ثلاثة عروض واضحة. لا من أداة تبحث عن مشكلة.</p>
-
-      <div class="service" data-service="powerbi" data-sector="retail operations healthcare education public">
-        <h3>لوحات مؤشرات Power BI</h3>
-        <div class="service-body">
-          <p>لوحة يفتحها فريقك كل صباح، على نموذج بيانات سليم.</p>
-          <p class="deliver"><b>تستلم:</b> نموذج بيانات نظيف · مقاييس DAX للأرقام المهمة · تقرير تفاعلي بمرشّحات</p>
-          <p class="service-actions"><a class="svc-example" href="projects/rfm-segmentation.html">شاهد مثالاً</a><a class="svc-request" href="mailto:omar.work381@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%84%D9%88%D8%AD%D8%A7%D8%AA%20%D9%85%D8%A4%D8%B4%D8%B1%D8%A7%D8%AA%20Power%20BI">اطلبها</a></p>
+      <div class="sec-header">
+        <div>
+          <p class="sec-label">المسيرة والتطوّر</p>
+          <h2 class="sec-title">أربع قدرات نمت من عادة واحدة</h2>
         </div>
+        <p class="sec-desc">كل مرحلة جاءت استجابة لمشكلة حقيقية في التشغيل: التقرير وحده لا يكفي دائماً، فأضفت التنبؤ، ثم الأتمتة، ثم البناء السريع للأنظمة.</p>
       </div>
 
-      <div class="service" data-service="analysis" data-sector="retail operations healthcare education public">
-        <h3>تحليل البيانات والتقارير</h3>
-        <div class="service-body">
-          <p>ملفات مبعثرة تدخل، وإجابات واضحة تخرج — أنظّف بياناتك وأربطها وأحللها بـSQL وبايثون.</p>
-          <p class="deliver"><b>تستلم:</b> مجموعة بيانات منظفة قابلة لإعادة الاستخدام · تحليل مكتوب يجيب عن سؤالك · تعريفات وافتراضات كل رقم</p>
-          <p class="service-actions"><a class="svc-example" href="projects/mawasem-sales-analysis.html">شاهد مثالاً</a><a class="svc-request" href="mailto:omar.work381@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A7%D9%84%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88%D8%A7%D9%84%D8%AA%D9%82%D8%A7%D8%B1%D9%8A%D8%B1">اطلبها</a></p>
-        </div>
+      <div class="arc-tabs" role="tablist" aria-label="مراحل المسيرة المهنية">
+        <button class="arc-tab is-active" type="button" role="tab" id="tab-data" aria-selected="true" aria-controls="panel-data" tabindex="0">
+          <span class="arc-num">01</span>
+          <span class="arc-name">تحليل البيانات وBI</span>
+          <span class="arc-sub">Power BI وSQL وPython</span>
+        </button>
+        <button class="arc-tab" type="button" role="tab" id="tab-ml" aria-selected="false" aria-controls="panel-ml" tabindex="-1">
+          <span class="arc-num">02</span>
+          <span class="arc-name">تعلّم الآلة</span>
+          <span class="arc-sub">التنبؤ وتقسيم العملاء</span>
+        </button>
+        <button class="arc-tab" type="button" role="tab" id="tab-auto" aria-selected="false" aria-controls="panel-auto" tabindex="-1">
+          <span class="arc-num">03</span>
+          <span class="arc-name">الأتمتة ووكلاء AI</span>
+          <span class="arc-sub">سير عمل n8n وبوتات</span>
+        </button>
+        <button class="arc-tab" type="button" role="tab" id="tab-vibe" aria-selected="false" aria-controls="panel-vibe" tabindex="-1">
+          <span class="arc-num">04</span>
+          <span class="arc-name">Vibe Coding</span>
+          <span class="arc-sub">بناء الأنظمة السريع</span>
+        </button>
       </div>
 
-      <div class="service" data-service="ml" data-sector="retail operations healthcare education public">
-        <h3>نماذج تعلم الآلة</h3>
-        <div class="service-body">
-          <p>حين يكون لديك تاريخ، أساعدك على استخدامه: من يُرجّح رحيله، وبماذا توصي، وكيف يشعر عملاؤك.</p>
-          <p class="deliver"><b>تستلم:</b> نموذج مُتحقق منه على بيانات لم يرها · قراءة صادقة لدقته وحدوده · مخرجات قابلة للتنفيذ بلغة بسيطة</p>
-          <p class="service-actions"><a class="svc-example" href="projects/breast-cancer-prediction.html">شاهد مثالاً</a><a class="svc-request" href="mailto:omar.work381@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%AE%D8%AF%D9%85%D8%A9%3A%20%D9%86%D9%85%D8%A7%D8%B0%D8%AC%20%D8%AA%D8%B9%D9%84%D9%85%20%D8%A7%D9%84%D8%A2%D9%84%D8%A9">اطلبها</a></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills -->
-  <section id="skills">
-    <div class="wrap">
-      <div class="sec-head"><h2>المهارات، مجمعة بما تثبته</h2></div>
-      <p class="sec-intro">سرد الأدوات سهل. هنا ما تتيح لي كل مجموعة أن أفعله من أجلك.</p>
-
-      <div class="skills-grid">
-        <div class="skill-group" data-service="powerbi" data-sector="retail operations healthcare education public">
-          <h3>لوحات المؤشرات وذكاء الأعمال</h3>
-          <p class="proves">تثبت أنني أضع الرقم الصحيح أمام الشخص الصحيح.</p>
-          <ul>
+      <!-- Panel 01: Data Analysis & BI -->
+      <div class="arc-panel" role="tabpanel" id="panel-data" aria-labelledby="tab-data">
+        <div class="arc-panel-copy">
+          <h3>لوحات تبدأ من القرار المطلوب، لا من شكل الرسم البياني</h3>
+          <p>أبدأ بفحص الملفات المبعثرة، وتنظيفها وربطها بـ SQL وPython، ثم بناء نموذج بيانات سليم ومقاييس DAX واضحة تجعل المدير يقرأ الصورة الكاملة من نظرة واحدة.</p>
+          <p class="arc-deliver"><strong>ما تستلمه:</strong> مجموعة بيانات نظيفة قابلة لإعادة الاستخدام، نموذج بيانات موثّق، مقاييس DAX، وتقرير Power BI تفاعلي يفتحه فريقك كل صباح.</p>
+          <ul class="stack-list">
             <li>Power BI</li>
-            <li>DAX</li>
-            <li>Power Query</li>
-            <li>Excel</li>
-            <li>تصميم لوحات المؤشرات</li>
+            <li>DAX وPower Query</li>
+            <li>SQL (PostgreSQL / MySQL)</li>
+            <li>Python (Pandas / NumPy)</li>
           </ul>
+          <a class="btn-primary" href="mailto:omar.work381@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%AA%D8%AD%D9%84%D9%8A%D9%84%20%D8%A8%D9%8A%D8%A7%D9%86%D8%A7%D8%AA%20%D9%88Power%20BI">اطلب لوحة مؤشرات أو تحليل بيانات</a>
         </div>
-        <div class="skill-group" data-service="analysis" data-sector="retail operations healthcare education public">
-          <h3>التحليل</h3>
-          <p class="proves">يثبت أنني أصل من الملفات الخام إلى إجابة يمكن الدفاع عنها.</p>
-          <ul>
-            <li>Python · Pandas · NumPy</li>
-            <li>SQL</li>
-            <li>PostgreSQL · MySQL</li>
-            <li>Plotly</li>
-            <li>تنظيف البيانات</li>
-            <li>التحليل الإحصائي</li>
-          </ul>
+        <div class="arc-panel-visual">
+          <div class="arc-shot">
+            <img src="../assets/rfm.jpg" alt="صفحة نظرة عامة على المبيعات من لوحة تقسيم العملاء RFM في Power BI" width="1280" height="720" loading="lazy">
+          </div>
+          <div class="arc-proof-bar">
+            <span>مشروع مميز: تقسيم العملاء بنموذج RFM</span>
+            <a href="projects/rfm-segmentation.html">اقرأ دراسة الحالة</a>
+          </div>
         </div>
-        <div class="skill-group" data-service="ml" data-sector="retail operations healthcare education public">
-          <h3>تعلم الآلة</h3>
-          <p class="proves">يثبت أنني أنظر إلى الأمام، لا أكتفي بتقرير الماضي.</p>
-          <ul>
+      </div>
+
+      <!-- Panel 02: Machine Learning -->
+      <div class="arc-panel" role="tabpanel" id="panel-ml" aria-labelledby="tab-ml" hidden>
+        <div class="arc-panel-copy">
+          <h3>الانتقال من وصف الماضي إلى التنبؤ بالخطوة القادمة</h3>
+          <p>حين تنضج البيانات وتصبح موثوقة، أبني نماذج تعلّم آلة للتصنيف، التنبؤ بتسرّب العملاء، وتقسيم الشرائح، مع قراءة صادقة لدقة النموذج وحدوده قبل الاعتماد عليه.</p>
+          <p class="arc-deliver"><strong>ما تستلمه:</strong> نموذج مُختبر على بيانات لم يرها، تقييم صريح للدقة والحدود، ومخرجات عملية مشروحة بلغة البزنس.</p>
+          <ul class="stack-list">
             <li>scikit-learn</li>
             <li>XGBoost</li>
-            <li>نماذج التصنيف</li>
-            <li>رحيل العملاء وتقسيمهم</li>
+            <li>التصنيف وSVM</li>
+            <li>نماذج التسرّب والتقسيم</li>
           </ul>
+          <a class="btn-primary" href="mailto:omar.work381@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D9%86%D9%85%D9%88%D8%B0%D8%AC%20%D8%AA%D8%B9%D9%84%D9%91%D9%85%20%D8%A2%D9%84%D8%A9">ناقش نموذجاً تنبؤياً</a>
         </div>
-        <div class="skill-group" data-service="analysis" data-sector="retail operations healthcare education public">
-          <h3>جمع البيانات</h3>
-          <p class="proves">يثبت أنني أجمع بيانات ليست لديك بعد.</p>
-          <ul>
-            <li>استخراج بيانات الويب</li>
-            <li>Selenium</li>
-            <li>BeautifulSoup</li>
+        <div class="arc-panel-visual">
+          <div class="arc-shot">
+            <img src="../assets/heart.jpg" alt="غلاف مشروع التنبؤ بأمراض القلب بتعلّم الآلة" width="1280" height="720" loading="lazy">
+          </div>
+          <div class="arc-proof-bar">
+            <span>مشروع مميز: التنبؤ بأمراض القلب</span>
+            <a href="projects/heart-disease-prediction.html">اقرأ دراسة الحالة</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 03: AI Automation -->
+      <div class="arc-panel" role="tabpanel" id="panel-auto" aria-labelledby="tab-auto" hidden>
+        <div class="arc-panel-copy">
+          <h3>تحويل المهام اليومية المتكررة إلى تدفّقات n8n تعمل بثبات</h3>
+          <p>تحليل التشغيل يكشف بسرعة أين يضيع وقت الفريق في الردود اليدوية وإدخال الطلبات والنشر. أصمم سير عمل n8n ووكلاء ذكاء اصطناعي مربوطين بـ Messenger وTelegram وGoogle Sheets وقنوات النشر.</p>
+          <p class="arc-deliver"><strong>ما تستلمه:</strong> سير عمل n8n موثّق، توجيه ذكي للطلبات، معالجة أخطاء واضحة، واختبار عملي على رسائل حقيقية.</p>
+          <ul class="stack-list">
+            <li>n8n</li>
+            <li>وكلاء الذكاء الاصطناعي</li>
+            <li>Messenger وTelegram</li>
+            <li>Webhooks وGoogle Sheets</li>
           </ul>
+          <a class="btn-primary" href="mailto:omar.work381@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%A3%D8%AA%D9%85%D8%AA%D8%A9%20n8n%20%D9%88%D9%88%D9%83%D9%84%D8%A7%D8%A1%20AI">أتمتة سير عمل في شركتك</a>
+        </div>
+        <div class="arc-panel-visual">
+          <div class="arc-shot">
+            <img src="../assets/ai-sales-agent.jpg" alt="مخطط سير عمل وكيل المبيعات بالذكاء الاصطناعي في n8n" width="1280" height="720" loading="lazy">
+          </div>
+          <div class="arc-proof-bar">
+            <span>مشروع مميز: وكيل مبيعات بالذكاء الاصطناعي</span>
+            <a href="projects/ai-sales-agent.html">اقرأ دراسة الحالة</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 04: Vibe Coding -->
+      <div class="arc-panel" role="tabpanel" id="panel-vibe" aria-labelledby="tab-vibe" hidden>
+        <div class="arc-panel-copy">
+          <h3>بناء وشحن أنظمة وأدوات داخلية حقيقية تحت ضغط العمل</h3>
+          <p>حين لا تناسب الأدوات الجاهزة طبيعة الشغل ويحتاج الفريق نظاماً يعمل هذا الأسبوع، أجمع بين هندسة البيانات والبرمجة بمساعدة الذكاء الاصطناعي (Vibe Coding) لبناء واختبار وإطلاق تطبيقات وأدوات داخلية بسرعة وجودة عملية.</p>
+          <p class="arc-deliver"><strong>ما تستلمه:</strong> نظام حقيقي مبني على قاعدة بيانات سليمة ومصمم على مقاس التشغيل اليومي لفريقك دون تعقيد أو شهور انتظار.</p>
+          <ul class="stack-list">
+            <li>Vibe Coding</li>
+            <li>Python وFastAPI</li>
+            <li>Supabase وPostgreSQL</li>
+            <li>تطبيقات ويب وبوتات Telegram</li>
+          </ul>
+          <a class="btn-primary" href="mailto:omar.work381@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D9%85%D8%B4%D8%B1%D9%88%D8%B9%3A%20%D8%A8%D9%86%D8%A7%D8%A1%20%D9%86%D8%B8%D8%A7%D9%85%20%D8%AF%D8%A7%D8%AE%D9%84%D9%8A%20%2F%20Vibe%20Coding">ابنِ نظاماً مخصصاً لفريقك</a>
+        </div>
+        <div class="arc-panel-visual">
+          <div class="arc-shot arc-shot-text">
+            <span class="shot-eyebrow">بُني تحت ضغط تشغيل حقيقي · أكتوبر 2025</span>
+            <p class="shot-headline">نظام فوترة بُني في قلب موجة طلب مفاجئة</p>
+            <p class="shot-note">صُمم وأُطلق لعلامة مواسم الخيرات باستخدام Python وSupabase وTelegram أثناء تدفّق الطلبات الحقيقية.</p>
+          </div>
+          <div class="arc-proof-bar">
+            <span>مشروع مميز: نظام فوترة مواسم الخيرات</span>
+            <a href="projects/mawasem-invoicing-system.html">اقرأ دراسة الحالة</a>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Experience -->
-  <section id="experience" class="alt">
+  <!-- Flagship Case Studies: Alternating Editorial Spreads -->
+  <section id="work" class="sec">
     <div class="wrap">
-      <div class="sec-head"><h2>الخبرة</h2></div>
-      <p class="sec-intro">خيطان وعادة واحدة: فهم البيانات أولًا، ثم بناء ما يحتاجه العمل فوقها.</p>
+      <div class="sec-header">
+        <div>
+          <p class="sec-label">دراسات حالة مختارة</p>
+          <h2 class="sec-title">لوحات وسير عمل وأنظمة من الواقع</h2>
+        </div>
+        <p class="sec-desc">أربعة مشاريع تمثل المسارات الأربعة. افتح أي مشروع لتقرأ السياق الحقيقي واللقطات الكاملة.</p>
+      </div>
 
-      <div class="timeline">
-        <article class="job" data-service="analysis" data-sector="operations">
-          <p class="when">2024 — حتى الآن</p>
-          <div>
-            <h3>مواسم الخيرات</h3>
-            <div class="phase">
-              <p><b>المرحلة الأولى — محلل بيانات.</b> انضممت في 2024 لفهم بيانات المبيعات والفواتير: تحليل للعملاء والجغرافيا أظهر للإدارة أين يقف العمل فعلًا.</p>
-              <p><b>المرحلة الثانية — أنظمة البيانات.</b> انتقلت من تحليل البيانات إلى بناء الأنظمة حولها، بدءًا بنظام الفوترة الذي بُني أثناء موجة طلب أكتوبر 2025.</p>
+      <div class="case-list">
+        <article class="case-spread reveal">
+          <a class="case-media" href="projects/rfm-segmentation.html">
+            <img src="../assets/rfm.jpg" alt="لوحة تقسيم العملاء RFM في Power BI" width="1280" height="720" loading="lazy">
+          </a>
+          <div class="case-body">
+            <span class="case-tag">01 · تحليل البيانات وPower BI</span>
+            <h3><a href="projects/rfm-segmentation.html">لوحة تقسيم العملاء بنموذج RFM</a></h3>
+            <p class="case-story">ربطت حسابات RFM ببايثون مع نموذج Power BI متعدد الصفحات لتمكين الإدارة من تمييز العملاء الأكثر ولاءً عن المعرضين للفقدان من نظرة سريعة.</p>
+            <p class="case-meta-line">الأدوات: Power BI · Python · DAX</p>
+            <a class="case-link" href="projects/rfm-segmentation.html">افتح دراسة الحالة كاملة</a>
+          </div>
+        </article>
+
+        <article class="case-spread is-flipped reveal">
+          <a class="case-media" href="projects/ai-sales-agent.html">
+            <img src="../assets/ai-sales-agent.jpg" alt="مخطط سير عمل وكيل المبيعات بالذكاء الاصطناعي في n8n" width="1280" height="720" loading="lazy">
+          </a>
+          <div class="case-body">
+            <span class="case-tag">02 · الأتمتة ووكلاء AI</span>
+            <h3><a href="projects/ai-sales-agent.html">وكيل مبيعات بالذكاء الاصطناعي على Messenger</a></h3>
+            <p class="case-story">تصميم سير عمل متكامل في n8n يستقبل استفسارات العملاء عن المنتجات، يراجع السياق، ويوجه العميل حتى إتمام الطلب على مدار الساعة.</p>
+            <p class="case-meta-line">الأدوات: n8n · وكيل ذكاء اصطناعي · Messenger</p>
+            <a class="case-link" href="projects/ai-sales-agent.html">افتح دراسة الحالة كاملة</a>
+          </div>
+        </article>
+
+        <article class="case-spread reveal">
+          <a class="case-media" href="projects/saudi-commercial-records.html">
+            <img src="../assets/saudi.jpg" alt="لوحة تحليل السجلات التجارية السعودية في Power BI بالعربية" width="1280" height="720" loading="lazy">
+          </a>
+          <div class="case-body">
+            <span class="case-tag">03 · البيانات العامة وPower BI بالعربية</span>
+            <h3><a href="projects/saudi-commercial-records.html">تحليل السجلات التجارية السعودية</a></h3>
+            <p class="case-story">تقرير Power BI عربي بالكامل يعرض توزيع السجلات التجارية حسب المناطق والقطاعات مع خرائط شجرية واتجاهات زمنية ومؤشرات تنفيذية سريعة القراءة.</p>
+            <p class="case-meta-line">الأدوات: Power BI · مؤشرات الأداء · خرائط</p>
+            <a class="case-link" href="projects/saudi-commercial-records.html">افتح دراسة الحالة كاملة</a>
+          </div>
+        </article>
+
+        <article class="case-spread is-flipped reveal">
+          <a class="case-media" href="projects/mawasem-sales-bot.html">
+            <img src="../assets/mawasem-bot.jpg" alt="لقطة حقيقية من لوحة n8n لبوت مبيعات مواسم الخيرات" width="1280" height="720" loading="lazy">
+          </a>
+          <div class="case-body">
+            <span class="case-tag">04 · بوت مبيعات وتشغيل فعلي</span>
+            <h3><a href="projects/mawasem-sales-bot.html">بوت مبيعات مواسم الخيرات</a></h3>
+            <p class="case-story">بُني مباشرة داخل التشغيل اليومي لعلامة غذائية لتقليل ضغط المحادثات اليدوية والحفاظ على دقة وسرعة الرد خلال فترات الذروة.</p>
+            <p class="case-meta-line">الأدوات: n8n · بوت مبيعات · تشغيل</p>
+            <a class="case-link" href="projects/mawasem-sales-bot.html">افتح دراسة الحالة كاملة</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full Work Archive (Filterable Index) -->
+  <section id="archive" class="sec">
+    <div class="wrap">
+      <div class="sec-header">
+        <div>
+          <p class="sec-label">الأرشيف الكامل</p>
+          <h2 class="sec-title">كل الـ 12 مشروعاً حسب المسار</h2>
+        </div>
+        <p class="sec-desc">صفِّ الأعمال حسب التخصص لاستعراض كل لوحة أو نموذج تعلّم آلة أو سير عمل أتمتة أو نظام داخلي.</p>
+      </div>
+
+      <div class="archive-controls">
+        <div class="filter-bar" role="group" aria-label="تصفية المشاريع حسب المسار">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">الكل (12)</button>
+          <button class="filter-btn" type="button" data-filter="data" aria-pressed="false">البيانات وBI</button>
+          <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">تعلّم الآلة</button>
+          <button class="filter-btn" type="button" data-filter="automation" aria-pressed="false">الأتمتة</button>
+          <button class="filter-btn" type="button" data-filter="vibe" aria-pressed="false">Vibe Coding والأنظمة</button>
+        </div>
+        <p class="archive-count" id="archive-count" aria-live="polite">يعرض 12 من 12 مشروع</p>
+      </div>
+
+      <div class="archive-list">
+        <a class="archive-item" href="projects/rfm-segmentation.html" data-tracks="data ml">
+          <span>
+            <span class="archive-item-title">تقسيم العملاء بنموذج RFM</span>
+            <span class="archive-item-tags">Power BI · Python · DAX</span>
+          </span>
+          <span class="archive-track-chip">بيانات وML</span>
+        </a>
+        <a class="archive-item" href="projects/adidas-sales.html" data-tracks="data">
+          <span>
+            <span class="archive-item-title">تحليل مبيعات أديداس</span>
+            <span class="archive-item-tags">Power BI · تحليل مبيعات</span>
+          </span>
+          <span class="archive-track-chip">البيانات وBI</span>
+        </a>
+        <a class="archive-item" href="projects/ai-sales-agent.html" data-tracks="automation">
+          <span>
+            <span class="archive-item-title">وكيل مبيعات بالذكاء الاصطناعي (n8n)</span>
+            <span class="archive-item-tags">n8n · وكيل ذكاء اصطناعي · Messenger</span>
+          </span>
+          <span class="archive-track-chip">الأتمتة</span>
+        </a>
+        <a class="archive-item" href="projects/mawasem-sales-bot.html" data-tracks="automation">
+          <span>
+            <span class="archive-item-title">بوت مبيعات مواسم الخيرات</span>
+            <span class="archive-item-tags">n8n · بوت مبيعات · مواسم الخيرات</span>
+          </span>
+          <span class="archive-track-chip">الأتمتة</span>
+        </a>
+        <a class="archive-item" href="projects/auto-publisher.html" data-tracks="automation">
+          <span>
+            <span class="archive-item-title">الناشر التلقائي للمحتوى</span>
+            <span class="archive-item-tags">n8n · Sheets · Facebook · Instagram</span>
+          </span>
+          <span class="archive-track-chip">الأتمتة</span>
+        </a>
+        <a class="archive-item" href="projects/mawasem-invoicing-system.html" data-tracks="vibe automation data">
+          <span>
+            <span class="archive-item-title">نظام فوترة بُني في قلب موجة طلب مفاجئة</span>
+            <span class="archive-item-tags">Python · Supabase · Telegram · مواسم الخيرات</span>
+          </span>
+          <span class="archive-track-chip">Vibe Coding</span>
+        </a>
+        <a class="archive-item" href="projects/saudi-commercial-records.html" data-tracks="data">
+          <span>
+            <span class="archive-item-title">تحليل السجلات التجارية السعودية</span>
+            <span class="archive-item-tags">Power BI · بيانات عامة · خرائط</span>
+          </span>
+          <span class="archive-track-chip">البيانات وBI</span>
+        </a>
+        <a class="archive-item" href="projects/hindawi-library.html" data-tracks="data vibe">
+          <span>
+            <span class="archive-item-title">استخراج وتحليل بيانات مكتبة هنداوي</span>
+            <span class="archive-item-tags">Python · BeautifulSoup · Power BI</span>
+          </span>
+          <span class="archive-track-chip">بيانات وأنظمة</span>
+        </a>
+        <a class="archive-item" href="projects/breast-cancer-prediction.html" data-tracks="ml">
+          <span>
+            <span class="archive-item-title">التنبؤ بسرطان الثدي</span>
+            <span class="archive-item-tags">Python · SVM · scikit-learn</span>
+          </span>
+          <span class="archive-track-chip">تعلّم الآلة</span>
+        </a>
+        <a class="archive-item" href="projects/heart-disease-prediction.html" data-tracks="ml">
+          <span>
+            <span class="archive-item-title">التنبؤ بأمراض القلب</span>
+            <span class="archive-item-tags">Python · تصنيف · scikit-learn</span>
+          </span>
+          <span class="archive-track-chip">تعلّم الآلة</span>
+        </a>
+        <a class="archive-item" href="projects/mawasem-sales-analysis.html" data-tracks="data">
+          <span>
+            <span class="archive-item-title">تحليل المبيعات والفواتير لعلامة غذائية</span>
+            <span class="archive-item-tags">مواسم الخيرات · تحليل بيانات</span>
+          </span>
+          <span class="archive-track-chip">البيانات وBI</span>
+        </a>
+        <a class="archive-item" href="projects/freelance-dashboards-models.html" data-tracks="data ml vibe">
+          <span>
+            <span class="archive-item-title">لوحات مؤشرات ونماذج لعملاء العمل الحر</span>
+            <span class="archive-item-tags">مستقل · التجارة الإلكترونية والتعليم · منذ 2020</span>
+          </span>
+          <span class="archive-track-chip">أعمال عملاء</span>
+        </a>
+      </div>
+
+      <p class="archive-empty" id="archive-empty" hidden>لا توجد مشاريع مطابقة لهذا الاختيار حالياً. اختر "الكل" لعرض جميع المشاريع.</p>
+    </div>
+  </section>
+
+  <!-- Contrast Band: Experience & Verified Proof -->
+  <section id="proof" class="sec band-dark">
+    <div class="wrap">
+      <div class="sec-header">
+        <div>
+          <p class="sec-label">الخبرة والإثبات</p>
+          <h2 class="sec-title">خبرة نابعة من التشغيل الفعلي، وموثّقة بآراء العملاء</h2>
+        </div>
+        <p class="sec-desc">خلفية في الهندسة المدنية (جامعة طنطا)، وصقل عملي عبر تشغيل المبيعات الحقيقية وتسليم مشاريع العمل الحر منذ 2020.</p>
+      </div>
+
+      <div class="proof-layout">
+        <div class="exp-list">
+          <article class="exp-card reveal">
+            <p class="exp-when">2024 حتى الآن</p>
+            <h3>مواسم الخيرات (من محلل بيانات إلى بناء أنظمة البيانات)</h3>
+            <p><strong>المرحلة الأولى، تحليل البيانات:</strong> انضممت في 2024 لقراءة بيانات المبيعات والفواتير عبر تحليل العملاء والتوزيع الجغرافي لإظهار الصورة الحقيقية للإدارة.</p>
+            <p><strong>المرحلة الثانية، الأنظمة والأتمتة:</strong> انتقلت من تحليل البيانات إلى بناء الأنظمة التي تخدمها، بدايةً من نظام الفوترة الذي بُني أثناء موجة طلب أكتوبر 2025 وبوت المبيعات على n8n.</p>
+          </article>
+
+          <article class="exp-card reveal">
+            <p class="exp-when">2020 حتى الآن</p>
+            <h3>محلل بيانات ومهندس تعلّم آلة مستقل (مستقل والعمل عن بُعد)</h3>
+            <p>تسليم لوحات Power BI، تقارير SQL وPython، أنظمة استخراج بيانات، ونماذج تعلّم آلة (تسرّب عملاء، توصية، تحليل مشاعر) لعملاء التجارة الإلكترونية والتسويق والتعليم.</p>
+          </article>
+        </div>
+
+        <div class="proof-col">
+          <div class="cert-box reveal">
+            <div class="cert-big">
+              <span class="cert-num">47</span>
+              <span class="cert-sub">شهادة مكتملة من DataCamp (43 دورة + 4 مسارات كاملة)، منها 9 دورات في Power BI.</span>
             </div>
+            <ul class="cert-tracks">
+              <li>مسار محلل البيانات بلغة Python (كامل)</li>
+              <li>مسار أساسيات البيانات بـ Python (كامل)</li>
+              <li>مسار بناء واجهات API بـ Python (كامل)</li>
+              <li>مسار أساسيات Git (كامل)</li>
+            </ul>
           </div>
-        </article>
 
-        <article class="job" data-service="powerbi analysis ml" data-sector="retail education">
-          <p class="when">2020 — حتى الآن</p>
-          <div>
-            <h3>محلل بيانات ومهندس تعلم آلة بالعمل الحر — مستقل</h3>
-            <p>عمل مع العملاء منذ 2020 في التجارة الإلكترونية والتسويق والتعليم: لوحات Power BI، وتحليل وتقارير، ونماذج تعلم آلة لرحيل العملاء والتوصية والمشاعر.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Proof -->
-  <section id="proof">
-    <div class="wrap">
-      <div class="sec-head"><h2>إثبات الحرفة</h2></div>
-      <div class="proof-grid">
-        <div>
-          <p class="big-number">47<span class="amber">.</span></p>
-          <p class="proof-label">شهادة مكتملة من DataCamp: ٤٣ دورة وأربعة مسارات كاملة.</p>
-          <p class="proof-sub">تشمل ٩ دورات في Power BI. وأحدثها: <strong dir="ltr">DAX Functions in Power BI</strong> (سبتمبر ٢٠٢٦).</p>
-        </div>
-        <div>
-          <ul class="tracks">
-            <li dir="ltr" style="text-align:right">Data Analyst in Python — track</li>
-            <li dir="ltr" style="text-align:right">Python Data Fundamentals — track</li>
-            <li dir="ltr" style="text-align:right">Building APIs in Python — track</li>
-            <li dir="ltr" style="text-align:right">Git Fundamentals — track</li>
-            <li>٩ دورات Power BI، تشمل <span dir="ltr">DAX Functions in Power BI</span></li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="testimonials">
-        <p class="t-intro"><strong>عملاء قالوا إيه</strong> — آراء حقيقية من عملاء منصة مستقل، منقولة زي ما هي.</p>
-        <div class="review-cards">
-          <figure class="review-card">
-            <span class="review-mark" aria-hidden="true">&ldquo;</span>
-            <blockquote><p>"عمر شخص محترف و سريع في العمل ومتعاون جدا انصح بالعمل معه شكراً عمر"</p></blockquote>
-            <figcaption><span class="review-avatar" aria-hidden="true">ع</span><span class="review-who"><strong>عماد</strong><small>عميل على مستقل</small></span></figcaption>
+          <figure class="review-quote reveal">
+            <blockquote>"عمر شخص محترف و سريع في العمل ومتعاون جدا انصح بالعمل معه شكراً عمر"</blockquote>
+            <figcaption>عماد، عميل موثّق على مستقل</figcaption>
           </figure>
-          <figure class="review-card">
-            <span class="review-mark" aria-hidden="true">&ldquo;</span>
-            <blockquote><p>"الاستاذ عمر شاكر ومقدر لكم التعاون معه جدا سلسل والاحترفية عالية بادارة البيانات وتحليلها"</p></blockquote>
-            <figcaption><span class="review-avatar" aria-hidden="true">ه</span><span class="review-who"><strong>هشام</strong><small>عميل على مستقل</small></span></figcaption>
+
+          <figure class="review-quote reveal">
+            <blockquote>"الاستاذ عمر شاكر ومقدر لكم التعاون معه جدا سلسل والاحترفية عالية بادارة البيانات وتحليلها"</blockquote>
+            <figcaption>هشام، عميل موثّق على مستقل</figcaption>
           </figure>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- About -->
-  <section id="about" class="alt">
+  <!-- Writing / Technical Articles -->
+  <section id="writing" class="sec">
     <div class="wrap">
-      <div class="sec-head"><h2>نبذة</h2></div>
-      <div class="about-grid">
+      <div class="sec-header">
         <div>
-          <p>أنا <strong>عمر أحمد أحمد بدر</strong>، محلل بيانات ومطوّر Power BI مقيم في مصر، وأعمل مع العملاء عن بُعد بالعربية والإنجليزية.</p>
-          <p>طريقي إلى البيانات مرّ بتشغيل حقيقي: تحليل مبيعات علامة غذائية من الداخل، ثم بناء الأنظمة التي احتاجتها بياناتها. لهذا تبدأ لوحاتي من القرار لا من الرسم البياني — <strong>فالرقم الذي لا يتحرك أحد بناءً عليه مجرد زخرفة</strong>.</p>
-          <p>تعلم الآلة هو طبقتي الثانية: حين تصبح التقارير جديرة بالثقة، تحوّل نماذج رحيل العملاء والتوصية والمشاعر التاريخَ إلى بصيرة بالمستقبل.</p>
+          <p class="sec-label">الكتابة التقنية</p>
+          <h2 class="sec-title">ملاحظات ومقالات من واقع العمل (12 مقالاً)</h2>
         </div>
-        <ul class="facts">
-          <li><span class="f-k">المقر</span><span class="f-v">مصر · القاهرة والجيزة وطنطا</span></li>
-          <li><span class="f-k">اللغات</span><span class="f-v">العربية · الإنجليزية</span></li>
-          <li><span class="f-k">التعليم</span><span class="f-v">الهندسة المدنية، جامعة طنطا</span></li>
-          <li><span class="f-k">العمل الحر منذ</span><span class="f-v">2020</span></li>
-        </ul>
+        <a class="btn-secondary" href="blog/index.html">تصفّح كل المقالات (12)</a>
       </div>
-    </div>
-  </section>
 
-  <!-- How working together goes: refresh pipeline -->
-  <section id="process" class="pipeline-section">
-    <div class="wrap">
-      <div class="sec-head"><h2>كيف يسير العمل معًا</h2></div>
-      <p class="sec-intro">مثل تحديث تقرير: خمس محطات بالترتيب، دون تخطي أي خطوة.</p>
-      <ol class="pipeline">
-        <li class="station"><span class="station-node" aria-hidden="true"></span><h3>اتصال</h3><p><b>فهم القرار.</b> نبدأ من السؤال الذي تحتاج إجابته، لا من نوع الرسم البياني.</p></li>
-        <li class="station"><span class="station-node" aria-hidden="true"></span><h3>تحويل</h3><p><b>فحص البيانات.</b> أتحقق مما لديك، وما ينقص، وما تستطيع البيانات دعمه بصدق.</p></li>
-        <li class="station"><span class="station-node" aria-hidden="true"></span><h3>نموذج</h3><p><b>البناء.</b> النموذج والمقاييس والتقرير — أو التحليل، أو النموذج — مبنيًا على بياناتك الحقيقية.</p></li>
-        <li class="station"><span class="station-node" aria-hidden="true"></span><h3>عرض</h3><p><b>المراجعة معًا.</b> نستعرضه معًا، ونضبط التعريفات، ونتأكد أنه يجيب عن السؤال الأصلي.</p></li>
-        <li class="station"><span class="station-node" aria-hidden="true"></span><h3>نشر</h3><p><b>التسليم.</b> تستلم المخرجات مع ملاحظات يستطيع فريقك صيانتها.</p></li>
-      </ol>
+      <div class="writing-list">
+        <a class="writing-row" href="blog/postgresql-window-functions-deep-dive/index.html">
+          <span class="writing-cat">SQL · Postgres</span>
+          <span class="writing-title">دليل متعمّق لدوال النوافذ (Window Functions) في PostgreSQL</span>
+          <span class="writing-read">اقرأ المقال</span>
+        </a>
+        <a class="writing-row" href="blog/data-analysis-guide/index.html">
+          <span class="writing-cat">تحليل البيانات</span>
+          <span class="writing-title">الدليل العملي لتحليل البيانات</span>
+          <span class="writing-read">اقرأ المقال</span>
+        </a>
+        <a class="writing-row" href="blog/sql-cte-guide/index.html">
+          <span class="writing-cat">SQL</span>
+          <span class="writing-title">فهم التعبيرات الجدولية المشتركة (CTEs) في SQL</span>
+          <span class="writing-read">اقرأ المقال</span>
+        </a>
+        <a class="writing-row" href="blog/professional-readme-prompt/index.html">
+          <span class="writing-cat">AI وسير العمل</span>
+          <span class="writing-title">كتابة توثيق احترافي للمشاريع بأوامر AI منظمة</span>
+          <span class="writing-read">اقرأ المقال</span>
+        </a>
+      </div>
     </div>
   </section>
 
   <!-- Contact -->
-  <section id="contact" class="contact">
-    <div class="wrap">
-      <div class="sec-head"><h2>لديك بيانات لا تجيب؟</h2></div>
-      <p class="sec-intro">أرسل لي السؤال الذي لا تستطيع الإجابة عنه من جداولك. سأرد بما تستطيع بياناتك أن تخبرك به وما لا تستطيع — قبل أي التزام.</p>
-      <a class="contact-mail" href="mailto:omar.work381@gmail.com" dir="ltr">omar.work381@gmail.com</a>
-      <div class="contact-links">
-        <a href="https://www.linkedin.com/in/omarbadrdata" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/Omar-b381" rel="noopener">GitHub</a>
-        <a href="https://www.guru.com/freelancers/omar-badr-1" rel="noopener">Guru</a>
-        <a href="https://contra.com/omar_badr_lgu9y63o" rel="noopener">Contra</a>
-        <a href="https://app.ureed.com/profile/247256" rel="noopener">Ureed</a>
+  <section id="contact" class="contact-sec">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="sec-label">ابدأ المحادثة</p>
+        <h2 class="sec-title">عندك بيانات لا تعطيك إجابة، أو شغل يدوي يستهلك وقت فريقك؟</h2>
+        <div class="contact-mail-row">
+          <a class="contact-email" href="mailto:omar.work381@gmail.com">omar.work381@gmail.com</a>
+          <button class="copy-btn" id="copy-email-btn" type="button" data-email="omar.work381@gmail.com">نسخ البريد</button>
+        </div>
+        <div class="social-links">
+          <a href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/Omar-b381" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.guru.com/freelancers/omar-badr-1" target="_blank" rel="noopener">Guru</a>
+          <a href="https://contra.com/omar_badr_lgu9y63o" target="_blank" rel="noopener">Contra</a>
+          <a href="https://app.ureed.com/profile/247256" target="_blank" rel="noopener">Ureed</a>
+        </div>
       </div>
-      <p class="platforms">موجود أيضًا على Upwork وPeoplePerHour — اطلب وسأرسل الملف المناسب لك.</p>
+
+      <div class="contact-note">
+        <strong>ماذا يحدث حين تراسلني</strong>
+        أرسل لي السؤال الذي تعجز جداولك عن الإجابة عنه أو العملية اليدوية التي تريد أتمتتها. أرد عليك بوضوح بما تستطيع بياناتك تقديمه وأقصر طريق لنتيجة عملية، قبل أي التزام. متاح أيضاً على Upwork وPeoplePerHour عند الطلب.
+      </div>
     </div>
   </section>
-</div></main><nav class="page-tabs" aria-label="صفحات التقرير"><a class="page-tab" href="#overview" data-tab="overview">نظرة عامة</a><a class="page-tab" href="#work" data-tab="work">الأعمال</a><a class="page-tab" href="#services" data-tab="services">الخدمات</a><a class="page-tab" href="#proof" data-tab="proof">الدليل</a><a class="page-tab" href="blog/index.html">المدونة</a><a class="page-tab" href="#contact" data-tab="contact">تواصل</a></nav>
+</main>
 
-<footer class="site">
-  <div class="wrap">
-    <span>© <span id="year">2026</span> عمر بدر</span>
-    <span>محلل بيانات ومطوّر Power BI · <a href="../index.html" hreflang="en" lang="en" style="color:#fff">English version</a></span>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <span>© <span id="year">2026</span> عمر بدر. مبني بـ HTML وCSS وJavaScript صافية.</span>
+    <span><a href="blog/index.html">المدونة</a> · <a href="../index.html" hreflang="en" lang="en">English version</a></span>
   </div>
 </footer>
 
-<script src="../dashboard.js"></script>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 <script src="../theme.js"></script>
+<script src="../home.js"></script>
 </body>
 </html>
