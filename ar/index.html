@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<title>عمر بدر | مكتب البيانات والذكاء الاصطناعي التفاعلي</title>
-<meta name="description" content="الموقع الشخصي التفاعلي لعمر بدر: تحليل البيانات، Power BI، تعلّم الآلة، الأتمتة وVibe Coding في شاشة واحدة مع مكتب 3D تفاعلي.">
+<title>عمر بدر | تحليل البيانات، تعلّم الآلة، الأتمتة و Vibe Coding</title>
+<meta name="description" content="الموقع التفاعلي لعمر بدر: مكتب Tiny Office تفاعلي، لوحات Power BI، تعلّم الآلة، أتمتة n8n، وبناء الأنظمة السريع بـ Vibe Coding.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../stage.css?v=3">
+<link rel="stylesheet" href="../world.css?v=5">
+<link rel="stylesheet" href="../office-command.css?v=5">
 
 <meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
 <link rel="canonical" href="https://omarbuilds.tech/ar/">
@@ -17,8 +18,8 @@
 <link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/">
 <link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="عمر بدر | مكتب البيانات والذكاء الاصطناعي التفاعلي">
-<meta property="og:description" content="تحليل البيانات، تعلّم الآلة، الأتمتة وVibe Coding في تجربة مسرحية واحدة مع مكتب 3D تفاعلي.">
+<meta property="og:title" content="عمر بدر | تحليل البيانات، تعلّم الآلة، الأتمتة و Vibe Coding">
+<meta property="og:description" content="مكتب عمر الافتراضي التفاعلي: لوحات Power BI، تعلّم الآلة، أتمتة n8n، وأنظمة Vibe Coding.">
 <meta property="og:url" content="https://omarbuilds.tech/ar/">
 <meta property="og:site_name" content="Omar Badr">
 <meta property="og:image" content="https://omarbuilds.tech/assets/tiny-office-hero.jpg">
@@ -28,123 +29,341 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYLL4DCWZ6');</script>
 </head>
 <body>
-<div class="theater" id="theater" data-view="landing">
-  <div class="ambient-dashes" aria-hidden="true">
-    <span class="dash"></span><span class="dash"></span><span class="dash"></span>
-    <span class="dash"></span><span class="dash"></span><span class="dash"></span>
-    <span class="dash"></span>
-  </div>
 
-  <!-- Landing Minimal Header -->
-  <header class="landing-head">
-    <button type="button" class="landing-brand" id="landing-about-btn">
-      <img src="../assets/omar.jpg" alt="" width="28" height="28">
-      <span>عمر بدر</span>
-    </button>
-    <div class="landing-head-right">
-      <a class="head-link" href="blog/index.html">المدونة</a>
-      <a class="head-link" href="../index.html" hreflang="en" lang="en">English</a>
-      <button type="button" class="hire-outline" data-open-hire aria-haspopup="dialog">ابدأ مشروعاً</button>
+<!-- Persistent Floating Side Navigation Dock -->
+<aside class="side-dock" aria-label="التنقل بين الأقسام">
+  <div class="dock-utils">
+    <a class="dock-util" href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+    <a class="dock-util" href="https://github.com/Omar-b381" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
+    <button type="button" class="dock-util" data-open-cmd aria-label="اسأل مساعد المكتب">⌘K</button>
+  </div>
+  <nav class="dock-nav-list">
+    <a class="dock-link is-active" href="#home" data-sec="home">الرئيسية</a>
+    <a class="dock-link" href="#work" data-sec="work">الأعمال</a>
+    <a class="dock-link" href="#ai" data-sec="ai">قد إيه AI؟</a>
+    <a class="dock-link" href="#experience" data-sec="experience">الخبرة</a>
+    <a class="dock-link" href="#contact" data-sec="contact">تواصل</a>
+    <a class="dock-link dock-link-office" href="office/index.html">المكتب 3D</a>
+  </nav>
+</aside>
+
+<!-- Tiny-Office Scroll Companion -->
+<div class="companion-pod" aria-live="polite">
+  <a class="companion-avatar" href="office/index.html" aria-label="ادخل مكتب عمر 3D">
+    <img src="../assets/tiny-office-hero.jpg" alt="مجسم مكتب عمر الصغير" width="56" height="56">
+  </a>
+  <div class="companion-bubble" id="companion-bubble">أهلاً بيك في مكتبي الصغير! انزل تحت نشوف الشغل.</div>
+</div>
+
+<!-- Floating Bottom-End Contact Pod -->
+<div class="talk-pod">
+  <img src="../assets/omar.jpg" alt="" width="34" height="34">
+  <span class="talk-pod-label">خلينا نتكلم</span>
+  <a class="talk-icon-btn" href="mailto:omar.work381@gmail.com" aria-label="راسل عمر">@</a>
+  <a class="talk-icon-btn" href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+  <button type="button" class="talk-icon-btn" data-open-cmd aria-label="اسأل مساعد المكتب">؟</button>
+</div>
+
+<!-- WORLD 1: Sunlit Tiny Office Hero -->
+<section id="home" class="world-hero">
+  <header class="top-bar">
+    <a class="top-brand" href="#home"><span class="top-brand-badge" aria-hidden="true"></span><span>عمر بدر</span></a>
+    <div class="top-bar-actions">
+      <span class="top-status"><span class="status-dot" aria-hidden="true"></span><span id="cairo-time">متاح لمشاريع · القاهرة</span></span>
+      <button type="button" class="top-pill" data-open-cmd>اسأل المساعد · ⌘K</button>
+      <a class="top-pill" href="blog/index.html">المدونة (12)</a>
+      <a class="top-pill" href="../index.html" hreflang="en" lang="en">English</a>
     </div>
   </header>
 
-  <!-- Landing Centerpiece: 3D Tiny Office Diorama -->
-  <main class="landing-stage" id="main">
-    <div class="diorama-wrap" id="diorama-wrap">
-      <img
-        class="diorama-img"
-        src="../assets/tiny-office-hero.jpg"
-        alt="مجسم ثلاثي الأبعاد لمكتب عمر للبيانات والذكاء الاصطناعي مع حروف OMAR وشاشات Power BI وسيرفر وبوت أتمتة"
-        width="1344"
-        height="756"
-        fetchpriority="high"
-      >
-
-      <div class="diorama-hotspots" aria-label="استكشف محطات المكتب">
-        <button type="button" class="hotspot hotspot-bi" data-target-slug="rfm" data-target-track="data" aria-label="استكشف لوحات Power BI">
-          <span class="hotspot-tip">Power BI · لوحات مؤشرات</span>
-        </button>
-        <button type="button" class="hotspot hotspot-ml" data-target-slug="heart" data-target-track="ml" aria-label="استكشف نماذج تعلّم الآلة">
-          <span class="hotspot-tip">معمل ML · نماذج تنبؤية</span>
-        </button>
-        <button type="button" class="hotspot hotspot-auto" data-target-slug="ai-sales-agent" data-target-track="automation" aria-label="استكشف الأتمتة وn8n">
-          <span class="hotspot-tip">أتمتة n8n · بوتات 24/7</span>
-        </button>
-        <button type="button" class="hotspot hotspot-vibe" data-target-slug="mawasem-invoicing" data-target-track="vibe" aria-label="استكشف أنظمة Vibe Coding">
-          <span class="hotspot-tip">Vibe Coding · أنظمة سريعة</span>
-        </button>
+  <div class="wrap hero-inner">
+    <div class="hero-card">
+      <p class="hero-role">تحليل البيانات · تعلّم الآلة · أتمتة n8n · Vibe Coding</p>
+      <h1 class="hero-extruded">أنا عمر بدر.</h1>
+      <p class="hero-copy">أحوّل جداول الأعمال المبعثرة إلى لوحات Power BI واضحة للقرار، أبني نماذج تعلّم آلة، أؤتمت المبيعات والتشغيل بـ n8n، وأشحن أنظمة داخلية حقيقية بسرعة عبر Vibe Coding.</p>
+      <div class="hero-metrics">
+        <div class="metric-box"><span class="metric-val">2020</span><span class="metric-lbl">عمل حر منذ</span></div>
+        <div class="metric-box"><span class="metric-val">47</span><span class="metric-lbl">شهادة DataCamp</span></div>
+        <div class="metric-box"><span class="metric-val">12</span><span class="metric-lbl">دراسة حالة</span></div>
       </div>
-
-      <div class="mobile-social-row">
-        <a class="float-badge float-badge-left" href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener" aria-label="عمر على LinkedIn">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.08V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21h-4V9z"/></svg>
-          <span>LinkedIn</span>
-        </a>
-        <a class="float-badge float-badge-right" href="https://github.com/Omar-b381" target="_blank" rel="noopener" aria-label="عمر على GitHub">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.84c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-          <span>GitHub</span>
-        </a>
+      <div class="hero-ctas">
+        <a class="btn-orange" href="#work">تصفّح الأعمال</a>
+        <a class="btn-ink-outline" href="office/index.html">ادخل المكتب 3D</a>
       </div>
-
-      <a class="enter-office-cta" href="office/index.html">
-        <span class="enter-bot-icon" aria-hidden="true">3D</span>
-        <span>ادخل المكتب</span>
-      </a>
     </div>
-    <p class="landing-subline">تحليل البيانات · تعلّم الآلة · الأتمتة · <span dir="ltr">Vibe Coding</span></p>
-  </main>
 
-  <!-- Bottom Expanding Accordion Work Dock -->
-  <nav class="work-dock-wrap" aria-label="أعمال مختارة">
-    <ul class="work-dock" id="work-dock"></ul>
-  </nav>
+    <div class="hero-diorama-box">
+      <img src="../assets/tiny-office-hero.jpg" alt="مجسم ثلاثي الأبعاد لمكتب عمر للبيانات والذكاء الاصطناعي" width="1344" height="756" fetchpriority="high">
+      <div class="hero-diorama-bar">
+        <span>استكشف مكتب عمر الافتراضي التفاعلي 3D</span>
+        <a href="office/index.html">ادخل المكتب 3D</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-  <!-- Full-Screen Color-Shifting Showcase Mode -->
-  <section class="showcase-shell" aria-label="عرض المشاريع">
-    <header class="showcase-head">
-      <div class="showcase-head-left">
-        <button type="button" class="circle-back" id="back-to-start" aria-label="العودة للبداية">&times;</button>
-        <button type="button" class="omar-pill" id="omar-pill" aria-pressed="false">
-          <img src="../assets/omar.jpg" alt="" width="30" height="30">
-          <span>عمر</span>
-        </button>
-        <div class="cat-tabs" role="group" aria-label="تصفية المشاريع">
-          <button type="button" class="cat-tab" data-track="all" aria-pressed="true">الكل</button>
-          <button type="button" class="cat-tab" data-track="data" aria-pressed="false">البيانات وBI</button>
-          <button type="button" class="cat-tab" data-track="ml" aria-pressed="false">تعلّم الآلة</button>
-          <button type="button" class="cat-tab" data-track="automation" aria-pressed="false">الأتمتة</button>
-          <button type="button" class="cat-tab" data-track="vibe" aria-pressed="false">Vibe Coding</button>
+<!-- WORLD 2: Selected Work — Tactile Physical Office Folders -->
+<section id="work" class="world-work">
+  <div class="wrap">
+    <p class="sec-eyebrow">أعمال مختارة</p>
+    <h2 class="sec-h2">افتح أي فولدر على مكتبي</h2>
+    <p class="sec-sub">أربعة مسارات، ثمانية فولدرات رئيسية، وكل الـ 12 مشروعاً جاهزة للبحث السريع عبر مساعد المكتب (⌘K). اضغط على أي فولدر لقراءة القصة كاملة.</p>
+
+    <div class="folders-grid">
+      <!-- Column 1: Power BI -->
+      <div>
+        <h3 class="folder-col-title">01 · البيانات و Power BI</h3>
+        <div class="folder-stack">
+          <a class="folder-card f-bi" href="projects/rfm-segmentation.html">
+            <span class="folder-tab" aria-hidden="true"></span>
+            <div class="folder-shell">
+              <div class="folder-sheet"><img src="../assets/rfm.jpg" alt="لوحة تقسيم العملاء RFM في Power BI" width="640" height="400" loading="lazy"></div>
+              <div class="folder-pocket">
+                <span class="folder-title">تقسيم العملاء بنموذج RFM</span>
+                <span class="folder-tags">Power BI · Python · DAX</span>
+              </div>
+            </div>
+          </a>
+          <a class="folder-card f-bi" href="projects/saudi-commercial-records.html">
+            <span class="folder-tab" aria-hidden="true"></span>
+            <div class="folder-shell">
+              <div class="folder-sheet"><img src="../assets/saudi.jpg" alt="لوحة السجلات التجارية السعودية في Power BI" width="640" height="400" loading="lazy"></div>
+              <div class="folder-pocket">
+                <span class="folder-title">السجلات التجارية السعودية</span>
+                <span class="folder-tags">Power BI · مؤشرات · خرائط</span>
+              </div>
+            </div>
+          </a>
         </div>
       </div>
 
-      <div class="showcase-head-right">
-        <a class="office-mini-pill" href="office/index.html">
-          <img src="../assets/tiny-office-hero.jpg" alt="" width="28" height="28">
-          <span>ادخل المكتب</span>
-        </a>
-        <a class="head-link" href="blog/index.html">المدونة</a>
-        <a class="head-link" href="../index.html" hreflang="en" lang="en">English</a>
-        <button type="button" class="hire-solid" data-open-hire aria-haspopup="dialog">ابدأ مشروعاً</button>
+      <!-- Column 2: Machine Learning -->
+      <div>
+        <h3 class="folder-col-title">02 · تعلّم الآلة</h3>
+        <div class="folder-stack">
+          <a class="folder-card f-ml" href="projects/heart-disease-prediction.html">
+            <span class="folder-tab" aria-hidden="true"></span>
+            <div class="folder-shell">
+              <div class="folder-sheet"><img src="../assets/heart.jpg" alt="مشروع التنبؤ بأمراض القلب" width="640" height="400" loading="lazy"></div>
+              <div class="folder-pocket">
+                <span class="folder-title">التنبؤ بأمراض القلب</span>
+                <span class="folder-tags">Python · scikit-learn</span>
+              </div>
+            </div>
+          </a>
+          <a class="folder-card f-ml" href="projects/breast-cancer-prediction.html">
+            <span class="folder-tab" aria-hidden="true"></span>
+            <div class="folder-shell">
+              <div class="folder-sheet"><img src="../assets/breast.jpg" alt="مشروع التنبؤ بسرطان الثدي" width="640" height="400" loading="lazy"></div>
+              <div class="folder-pocket">
+                <span class="folder-title">التنبؤ بسرطان الثدي</span>
+                <span class="folder-tags">Python · SVM · ML</span>
+              </div>
+            </div>
+          </a>
+        </div>
       </div>
-    </header>
 
-    <div class="showcase-stage-wrap">
-      <button type="button" class="stage-arrow stage-arrow-prev" id="stage-prev" aria-label="المشروع السابق">&#8250;</button>
-      <div class="showcase-main" id="showcase-main"></div>
-      <button type="button" class="stage-arrow stage-arrow-next" id="stage-next" aria-label="المشروع التالي">&#8249;</button>
+      <!-- Column 3: AI Automation -->
+      <div>
+        <h3 class="folder-col-title">03 · الأتمتة و AI</h3>
+        <div class="folder-stack">
+          <a class="folder-card f-auto" href="projects/ai-sales-agent.html">
+            <span class="folder-tab" aria-hidden="true"></span>
+            <div class="folder-shell">
+              <div class="folder-sheet"><img src="../assets/ai-sales-agent.jpg" alt="سير عمل وكيل المبيعات بالذكاء الاصطناعي" width="640" height="400" loading="lazy"></div>
+              <div class="folder-pocket">
+                <span class="folder-title">وكيل مبيعات بالذكاء الاصطناعي</span>
+                <span class="folder-tags">n8n · AI Agent · Messenger</span>
+              </div>
+            </div>
+          </a>
+          <a class="folder-card f-auto" href="projects/mawasem-sales-bot.html">
+            <span class="folder-tab" aria-hidden="true"></span>
+            <div class="folder-shell">
+              <div class="folder-sheet"><img src="../assets/mawasem-bot.jpg" alt="بوت مبيعات مواسم الخيرات" width="640" height="400" loading="lazy"></div>
+              <div class="folder-pocket">
+                <span class="folder-title">بوت مبيعات مواسم الخيرات</span>
+                <span class="folder-tags">n8n · تشغيل · بوت</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Column 4: Vibe Coding -->
+      <div>
+        <h3 class="folder-col-title">04 · Vibe Coding</h3>
+        <div class="folder-stack">
+          <a class="folder-card f-vibe" href="projects/mawasem-invoicing-system.html">
+            <span class="folder-tab" aria-hidden="true"></span>
+            <div class="folder-shell">
+              <div class="folder-sheet"><div class="folder-sheet-text">بُني في ذروة طلب أكتوبر 2025 · Python + Supabase + Telegram</div></div>
+              <div class="folder-pocket">
+                <span class="folder-title">نظام فوترة مواسم الخيرات</span>
+                <span class="folder-tags">Vibe Coding · Supabase</span>
+              </div>
+            </div>
+          </a>
+          <a class="folder-card f-vibe" href="projects/hindawi-library.html">
+            <span class="folder-tab" aria-hidden="true"></span>
+            <div class="folder-shell">
+              <div class="folder-sheet"><img src="../assets/hindawi.jpg" alt="تحليل مكتبة هنداوي" width="640" height="400" loading="lazy"></div>
+              <div class="folder-pocket">
+                <span class="folder-title">استخراج وتحليل مكتبة هنداوي</span>
+                <span class="folder-tags">Python · BeautifulSoup · BI</span>
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
     </div>
 
-    <div class="rail-wrap">
-      <ul class="thumb-rail" id="thumb-rail" aria-label="شريط المشاريع"></ul>
+    <!-- 4-Step Craft Strip -->
+    <div class="craft-strip">
+      <div class="craft-tabs" role="group" aria-label="خطوات بناء كل مشروع">
+        <button type="button" class="craft-tab" data-craft="audit" aria-pressed="true">01 · الفحص</button>
+        <button type="button" class="craft-tab" data-craft="model" aria-pressed="false">02 · النمذجة</button>
+        <button type="button" class="craft-tab" data-craft="automate" aria-pressed="false">03 · الأتمتة</button>
+        <button type="button" class="craft-tab" data-craft="ship" aria-pressed="false">04 · الإطلاق</button>
+      </div>
+      <p class="craft-desc" id="craft-desc">1. فحص البيانات الحقيقية أولاً: اكتشاف النواقص والملفات المبعثرة وما تستطيع بياناتك الإجابة عنه بصدق قبل رسم أي مؤشر.</p>
     </div>
-  </section>
-</div>
+  </div>
+</section>
 
-<!-- 3-Step Interactive Hire Me Modal -->
-<div class="hire-backdrop" id="hire-backdrop" hidden>
-  <div class="hire-dialog" role="dialog" aria-modal="true" aria-label="ابدأ مشروعاً" id="hire-body"></div>
-</div>
+<!-- WORLD 3: How Much AI? Interactive 10x10 Waffle Chart -->
+<section id="ai" class="world-ai">
+  <div class="wrap ai-grid">
+    <div>
+      <p class="sec-eyebrow">توزيع العمل بين عمر والذكاء الاصطناعي</p>
+      <h2 class="sec-h2">قالوا الـ AI هياخد مكاني... خليته شغّال معايا في المكتب.</h2>
+      <p class="sec-sub" style="margin-bottom:24px">قد إيه ذكاء اصطناعي في الشغل؟ حسب المهمة. اضغط على أي تبويب وشوف النسبة الحقيقية.</p>
 
-<script src="../stage.js?v=3"></script>
+      <div class="ai-tabs" role="group" aria-label="اختر المهمة لمعرفة نسبة الذكاء الاصطناعي">
+        <button type="button" class="ai-tab" data-ai="bi" aria-pressed="false">Power BI و SQL</button>
+        <button type="button" class="ai-tab" data-ai="automation" aria-pressed="false">أتمتة n8n</button>
+        <button type="button" class="ai-tab" data-ai="vibe" aria-pressed="true">Vibe Coding</button>
+        <button type="button" class="ai-tab" data-ai="thinking" aria-pressed="false">القرار والتفكير</button>
+      </div>
+
+      <p class="ai-readout-big" id="ai-readout-big">85% ذكاء اصطناعي · 15% عمر</p>
+      <p class="ai-readout-copy" id="ai-readout-copy">في الـ Vibe Coding أوصف البنية وأختبر وأراجع بسرعة حتى يخرج نظام حقيقي يتحمّل ضغط الشغل الفعلي.</p>
+
+      <div class="ai-legend">
+        <span class="legend-item"><span class="legend-swatch swatch-omar" aria-hidden="true"></span><span>عمر (التوجيه، منطق البيانات، والمراجعة)</span></span>
+        <span class="legend-item"><span class="legend-swatch swatch-ai" aria-hidden="true"></span><span>فريق الـ AI (التنفيذ والسرعة)</span></span>
+      </div>
+    </div>
+
+    <div class="waffle-card" aria-label="مخطط 10 في 10 لنسبة العمل البشري مقابل الذكاء الاصطناعي">
+      <div class="waffle-grid" id="waffle-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORLD 4: Interactive Experience Timeline, Verified Proof & Writing -->
+<section id="experience" class="world-exp">
+  <div class="wrap">
+    <p class="sec-eyebrow">الخبرة والإثبات</p>
+    <h2 class="sec-h2">من الجداول المبعثرة إلى أنظمة تعمل على أرض الواقع</h2>
+    <p class="sec-sub">اضغط على أي محطة في الخط الزمني لتشوف كيف تطوّرت المسيرة من التحليل إلى بناء الأنظمة والأتمتة.</p>
+
+    <div class="timeline-bar" role="group" aria-label="الخط الزمني للخبرة">
+      <button type="button" class="tl-node" data-tl="mostaql" aria-pressed="false">
+        <span class="tl-year">2020</span>
+        <span class="tl-title">عمل حر عبر مستقل</span>
+      </button>
+      <button type="button" class="tl-node" data-tl="mawasem1" aria-pressed="false">
+        <span class="tl-year">2024</span>
+        <span class="tl-title">تحليل مبيعات مواسم</span>
+      </button>
+      <button type="button" class="tl-node" data-tl="mawasem2" aria-pressed="false">
+        <span class="tl-year">أكتوبر 2025</span>
+        <span class="tl-title">نظام الفوترة السريع</span>
+      </button>
+      <button type="button" class="tl-node" data-tl="automation" aria-pressed="true">
+        <span class="tl-year">2025 حتى الآن</span>
+        <span class="tl-title">الأتمتة و Vibe Coding</span>
+      </button>
+    </div>
+
+    <div class="tl-detail" id="tl-detail"></div>
+
+    <div class="proof-row">
+      <div class="proof-card">
+        <p style="margin:0 0 6px;font-family:var(--font-ar-display);font-size:44px;font-weight:800;color:var(--amber);line-height:1">47</p>
+        <p style="margin:0;font-size:14.5px;color:var(--muted-light)"><strong style="color:var(--ink-light)">شهادة DataCamp مكتملة</strong> (43 دورة + 4 مسارات كاملة في Python و APIs و Git، منها 9 دورات Power BI).</p>
+      </div>
+      <figure class="proof-card" style="margin:0">
+        <blockquote>"عمر شخص محترف و سريع في العمل ومتعاون جدا انصح بالعمل معه شكراً عمر"</blockquote>
+        <figcaption>عماد · عميل موثّق على مستقل</figcaption>
+      </figure>
+      <figure class="proof-card" style="margin:0">
+        <blockquote>"الاستاذ عمر شاكر ومقدر لكم التعاون معه جدا سلسل والاحترفية عالية بادارة البيانات وتحليلها"</blockquote>
+        <figcaption>هشام · عميل موثّق على مستقل</figcaption>
+      </figure>
+    </div>
+
+    <div class="blog-strip">
+      <a class="blog-mini" href="blog/postgresql-window-functions-deep-dive/index.html">
+        <small>SQL · PostgreSQL</small>
+        <strong>دليل متعمّق لدوال النوافذ في PostgreSQL</strong>
+      </a>
+      <a class="blog-mini" href="blog/data-analysis-guide/index.html">
+        <small>تحليل البيانات</small>
+        <strong>كيف تبدأ أي مشروع تحليل بيانات باحترافية؟</strong>
+      </a>
+      <a class="blog-mini" href="blog/sql-cte-guide/index.html">
+        <small>SQL · CTEs</small>
+        <strong>فهم التعبيرات الجدولية المشتركة (CTEs) في SQL</strong>
+      </a>
+      <a class="blog-mini" href="blog/index.html">
+        <small>كل الـ 12 مقالاً</small>
+        <strong>تصفّح المدونة التقنية كاملة ←</strong>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- WORLD 5: "Your Turn" Contact Bookend -->
+<section id="contact" class="world-contact">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="sec-eyebrow" style="color:var(--teal-deep)">دورك دلوقتي</p>
+      <h2 class="hero-extruded" style="margin-bottom:14px">خلينا نبني النسخة الأولى.</h2>
+      <div class="contact-card">
+        <p style="margin:0;font-size:17px;color:var(--studio-muted)">ابعتلي السؤال اللي جداولك مش بتجاوب عليه، أو الشغل اليدوي اللي بيضيّع وقت فريقك. هرد عليك بوضوح قبل أي التزام.</p>
+        <div class="contact-btns">
+          <a class="btn-orange" href="mailto:omar.work381@gmail.com">راسل عمر بالبريد</a>
+          <a class="btn-ink-outline" href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener">LinkedIn</a>
+          <button type="button" class="btn-ink-outline" data-open-cmd>اسأل مساعد المكتب (⌘K)</button>
+        </div>
+        <div class="email-copy-row">
+          <span>omar.work381@gmail.com</span>
+          <button type="button" class="copy-pill" id="world-copy-email">نسخ</button>
+        </div>
+      </div>
+
+      <div class="hazard-badge">
+        <div class="hazard-stripe" aria-hidden="true"></div>
+        <div class="hazard-body">
+          <small>تنبيه ودّي</small>
+          <p>الـ AI بيشتغل بـ Tokens. القرارات الصح بتشتغل ببيانات نظيفة، ودي ما بتخلصش.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="office-portal-card">
+      <img src="../assets/tiny-office-hero.jpg" alt="معاينة مكتب عمر 3D" width="640" height="360" loading="lazy">
+      <h3>حابب تتمشى جوه مكتبي الـ 3D؟</h3>
+      <p>ادخل المكتب الافتراضي التفاعلي: 5 محطات حية، بوتات بتتحرك، جولة تلقائية، وقائمة أعمال سريعة.</p>
+      <a class="btn-orange" href="office/index.html" style="width:100%">ادخل المكتب 3D</a>
+    </div>
+  </div>
+</section>
+
+<script src="../world.js?v=5"></script>
+<script src="../office-command.js?v=5"></script>
 </body>
 </html>
