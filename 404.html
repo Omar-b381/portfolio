@@ -1,9 +1,54 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<title>Page not found — Omar Badr</title>
+<title>Page not found | Omar Badr</title>
+<link rel="stylesheet" href="/styles.css">
+<script>(function(){try{var t=localStorage.getItem("omar-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 <meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XYLL4DCWZ6"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYLL4DCWZ6');</script>
-<style>body{font-family:system-ui,sans-serif;background:#0A1F20;color:#E7F0EE;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center;padding:24px}h1{font-size:72px;margin:0;color:#5FB5A9}a{display:inline-block;margin:8px;padding:12px 22px;border-radius:999px;background:#E8A33D;color:#0C3B3C;font-weight:700;text-decoration:none}a.alt{background:transparent;color:#E7F0EE;border:1px solid #5FB5A9}</style>
-</head><body><main id="main" tabindex="-1"><h1>404</h1><p>This page moved when the portfolio was rebuilt.</p><p lang="ar" dir="rtl">الصفحة دي اتنقلت مع إعادة بناء الموقع.</p><a href="/">Home</a><a class="alt" href="/ar/" lang="ar">الرئيسية</a></main></body></html>
+<style>
+  .notfound-wrap{min-height:calc(100dvh - 140px);display:grid;place-items:center;padding:48px 24px}
+  .notfound-card{max-width:620px;width:100%;padding:40px 36px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
+  .notfound-code{margin:0 0 8px;font-family:var(--font-mono);font-size:14px;font-weight:700;color:var(--teal);letter-spacing:.05em}
+  .notfound-card h1{margin:0 0 12px;font-family:var(--font-display);font-size:clamp(32px,5vw,48px);line-height:1.1;color:var(--ink)}
+  .notfound-card p{margin:0 0 14px;color:var(--muted);font-size:16.5px}
+  .notfound-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .notfound-alt{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:0 18px;border-radius:var(--radius-sm);border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px}
+  .notfound-alt:hover{background:var(--ink);color:var(--on-ink)}
+</style>
+</head>
+<body>
+<header class="site">
+  <div class="wrap header-in">
+    <a class="brand" href="/">Omar Badr</a>
+    <button class="theme-toggle" type="button" aria-pressed="false">Dark</button>
+    <a class="lang-switch" href="/ar/" hreflang="ar" lang="ar">العربية</a>
+  </div>
+</header>
+<main id="main" tabindex="-1" class="notfound-wrap">
+  <div class="notfound-card">
+    <p class="notfound-code">ERROR 404</p>
+    <h1>This page moved or no longer exists.</h1>
+    <p>You can head back to the homepage, browse the 12 case studies, or read the technical blog.</p>
+    <p lang="ar" dir="rtl">الصفحة دي اتنقلت أو مش موجودة حالياً. تقدر ترجع للصفحة الرئيسية أو تتصفح المشاريع والمدونة.</p>
+    <div class="notfound-actions">
+      <a class="btn" href="/">English Home</a>
+      <a class="notfound-alt" href="/ar/" lang="ar">الرئيسية بالعربية</a>
+      <a class="notfound-alt" href="/en/blog/index.html">Blog</a>
+    </div>
+  </div>
+</main>
+<footer class="site">
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Omar Badr</span>
+    <span>Data Analysis, Machine Learning, Automation &amp; Vibe Coding</span>
+  </div>
+</footer>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="/theme.js"></script>
+</body>
+</html>
