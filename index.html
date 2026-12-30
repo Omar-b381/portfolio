@@ -4,13 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
-<title>Omar Badr | Data Analysis, Machine Learning, Automation &amp; Vibe Coding</title>
-<meta name="description" content="Personal portfolio of Omar Badr: turning raw business data into Power BI dashboards, machine learning models, n8n automations, and fast internal systems built with vibe coding.">
+<title>Omar Badr | Tiny Data &amp; AI Office</title>
+<meta name="description" content="Omar Badr's interactive portfolio: Data Analysis, Power BI, Machine Learning, AI Automation, and Vibe Coding on one screen, plus a 3D Tiny Office.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="home.css">
-<script>(function(){try{var t=localStorage.getItem("omar-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+<link rel="stylesheet" href="stage.css">
 
 <meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
 <link rel="canonical" href="https://omarbuilds.tech/">
@@ -18,536 +17,115 @@
 <link rel="alternate" hreflang="ar" href="https://omarbuilds.tech/ar/">
 <link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Omar Badr | Data Analysis, Machine Learning, Automation &amp; Vibe Coding">
-<meta property="og:description" content="Turning messy business data into Power BI dashboards, machine learning models, n8n automations, and working software systems.">
+<meta property="og:title" content="Omar Badr | Tiny Data &amp; AI Office">
+<meta property="og:description" content="Data Analysis, Machine Learning, AI Automation, and Vibe Coding on one screen, plus an interactive 3D Tiny Office.">
 <meta property="og:url" content="https://omarbuilds.tech/">
 <meta property="og:site_name" content="Omar Badr">
-<meta property="og:image" content="https://omarbuilds.tech/assets/og-image.png">
-<meta name="twitter:image" content="https://omarbuilds.tech/assets/og-image.png">
+<meta property="og:image" content="https://omarbuilds.tech/assets/tiny-office-hero.jpg">
+<meta name="twitter:image" content="https://omarbuilds.tech/assets/tiny-office-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XYLL4DCWZ6"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYLL4DCWZ6');</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"></span><span>Omar Badr</span></a>
-
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#journey">Journey</a>
-      <a href="#work">Work</a>
-      <a href="#proof">Experience</a>
-      <a href="#writing">Writing</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="header-controls">
-      <button class="pill-control theme-toggle" type="button" aria-pressed="false">Dark</button>
-      <a class="pill-control" href="ar/index.html" hreflang="ar" lang="ar">العربية</a>
-      <a class="btn-primary header-cta" href="#contact">Start a project</a>
-      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Toggle navigation menu">☰</button>
-    </div>
+<div class="theater" id="theater" data-view="landing">
+  <div class="ambient-dashes" aria-hidden="true">
+    <span class="dash"></span><span class="dash"></span><span class="dash"></span>
+    <span class="dash"></span><span class="dash"></span><span class="dash"></span>
+    <span class="dash"></span>
   </div>
 
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
-    <div class="mobile-nav-list">
-      <a href="#journey">Journey</a>
-      <a href="#work">Selected work</a>
-      <a href="#proof">Experience &amp; proof</a>
-      <a href="#writing">Writing</a>
-      <a href="#contact">Contact</a>
+  <!-- Landing Minimal Header -->
+  <header class="landing-head">
+    <button type="button" class="landing-brand" id="landing-about-btn">
+      <span class="landing-brand-dot" aria-hidden="true"></span>
+      <span>Omar Badr</span>
+    </button>
+    <div class="landing-head-right">
+      <a class="head-link" href="en/blog/index.html">Blog</a>
+      <a class="head-link" href="ar/index.html" hreflang="ar" lang="ar">عربي</a>
+      <button type="button" class="hire-outline" data-open-hire aria-haspopup="dialog">Hire me</button>
     </div>
+  </header>
+
+  <!-- Landing Centerpiece: 3D Tiny Office Diorama -->
+  <main class="landing-stage" id="main">
+    <div class="diorama-wrap">
+      <img
+        class="diorama-img"
+        src="assets/tiny-office-hero.jpg"
+        alt="3D miniature diorama of Omar's Tiny Data and AI Office with OMAR letters, Power BI monitors, server rack, and automation bot"
+        width="1344"
+        height="756"
+        fetchpriority="high"
+      >
+
+      <div class="mobile-social-row">
+        <a class="float-badge float-badge-left" href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener" aria-label="Omar on LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96zM3 9h4v12H3V9zm7 0h3.8v1.64h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.08V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.16 1.46-2.16 2.96V21h-4V9z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <a class="float-badge float-badge-right" href="https://github.com/Omar-b381" target="_blank" rel="noopener" aria-label="Omar on GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02A9.58 9.58 0 0 1 12 6.84c.85 0 1.71.11 2.51.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+
+      <a class="enter-office-cta" href="office/index.html">
+        <span class="enter-bot-icon" aria-hidden="true">3D</span>
+        <span>Enter the Office</span>
+      </a>
+    </div>
+    <p class="landing-subline">Data Analysis · Machine Learning · AI Automation · Vibe Coding</p>
+  </main>
+
+  <!-- Bottom Expanding Accordion Work Dock -->
+  <nav class="work-dock-wrap" aria-label="Selected projects">
+    <ul class="work-dock" id="work-dock"></ul>
   </nav>
-</header>
 
-<main id="main" tabindex="-1">
-  <!-- Hero -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="hero-kicker">Data Analysis · Machine Learning · Automation · Vibe Coding</p>
-        <h1>I read the data first, then build the <span class="accent">models, bots, and tools</span> the business actually needs.</h1>
-        <p class="hero-lede">My work started inside real operations: cleaning messy sales spreadsheets into Power BI dashboards, moving into predictive machine learning, automating workflows with n8n, and shipping working internal systems rapidly through vibe coding.</p>
-        <div class="hero-actions">
-          <a class="btn-primary" href="#contact">Tell me about your data or workflow</a>
-          <a class="btn-secondary" href="#work">Read the case studies</a>
-        </div>
-        <div class="hero-meta">
-          <span>Based in Egypt (Cairo, Giza, Tanta)</span>
-          <span>Working remotely in Arabic &amp; English</span>
-          <span>Freelancing since 2020</span>
-        </div>
-      </div>
-
-      <aside class="hero-portrait-card" aria-label="Omar Badr profile summary">
-        <div class="portrait-frame">
-          <img src="assets/omar.jpg" alt="Portrait of Omar Badr" width="900" height="900" fetchpriority="high">
-        </div>
-        <div class="portrait-caption">
-          <div class="p-stat">
-            <span class="p-stat-val">47</span>
-            <span class="p-stat-lbl">DataCamp certs</span>
-          </div>
-          <div class="p-stat">
-            <span class="p-stat-val">12</span>
-            <span class="p-stat-lbl">Case studies</span>
-          </div>
-          <div class="p-stat">
-            <span class="p-stat-val">2020</span>
-            <span class="p-stat-lbl">Active since</span>
-          </div>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <!-- Signature Section: 4-Chapter Progression Rail -->
-  <section id="journey" class="sec arc-section">
-    <div class="wrap">
-      <div class="sec-header">
-        <div>
-          <p class="sec-label">The Progression</p>
-          <h2 class="sec-title">Four capabilities that grew out of one habit</h2>
-        </div>
-        <p class="sec-desc">Each layer came from hitting a real bottleneck in operations: reporting was not enough on its own, so I added prediction, automation, and fast product building.</p>
-      </div>
-
-      <div class="arc-tabs" role="tablist" aria-label="Career progression stages">
-        <button class="arc-tab is-active" type="button" role="tab" id="tab-data" aria-selected="true" aria-controls="panel-data" tabindex="0">
-          <span class="arc-num">01</span>
-          <span class="arc-name">Data Analysis &amp; BI</span>
-          <span class="arc-sub">Power BI, SQL, Python</span>
+  <!-- Full-Screen Color-Shifting Showcase Mode -->
+  <section class="showcase-shell" aria-label="Project showcase">
+    <header class="showcase-head">
+      <div class="showcase-head-left">
+        <button type="button" class="circle-back" id="back-to-start" aria-label="Back to start">&times;</button>
+        <button type="button" class="omar-pill" id="omar-pill" aria-pressed="false">
+          <img src="assets/omar.jpg" alt="" width="30" height="30">
+          <span>Omar</span>
         </button>
-        <button class="arc-tab" type="button" role="tab" id="tab-ml" aria-selected="false" aria-controls="panel-ml" tabindex="-1">
-          <span class="arc-num">02</span>
-          <span class="arc-name">Machine Learning</span>
-          <span class="arc-sub">Prediction &amp; segmentation</span>
-        </button>
-        <button class="arc-tab" type="button" role="tab" id="tab-auto" aria-selected="false" aria-controls="panel-auto" tabindex="-1">
-          <span class="arc-num">03</span>
-          <span class="arc-name">AI Automation</span>
-          <span class="arc-sub">n8n workflows &amp; agents</span>
-        </button>
-        <button class="arc-tab" type="button" role="tab" id="tab-vibe" aria-selected="false" aria-controls="panel-vibe" tabindex="-1">
-          <span class="arc-num">04</span>
-          <span class="arc-name">Vibe Coding</span>
-          <span class="arc-sub">Rapid working systems</span>
-        </button>
-      </div>
-
-      <!-- Panel 01: Data Analysis & BI -->
-      <div class="arc-panel" role="tabpanel" id="panel-data" aria-labelledby="tab-data">
-        <div class="arc-panel-copy">
-          <h3>Dashboards built from the decision, not the chart type</h3>
-          <p>I start by auditing messy exports, joining tables in SQL or Python, and building clean star-schema data models with clear DAX definitions so managers read what matters in seconds.</p>
-          <p class="arc-deliver"><strong>What you get:</strong> Clean reusable dataset, validated data model, DAX measures, and an interactive Power BI report your team uses every morning.</p>
-          <ul class="stack-list">
-            <li>Power BI</li>
-            <li>DAX &amp; Power Query</li>
-            <li>SQL (PostgreSQL / MySQL)</li>
-            <li>Python (Pandas / NumPy)</li>
-          </ul>
-          <a class="btn-primary" href="mailto:omar.work381@gmail.com?subject=Project%20Inquiry%3A%20Data%20Analysis%20%26%20Power%20BI">Request a dashboard or analysis</a>
-        </div>
-        <div class="arc-panel-visual">
-          <div class="arc-shot">
-            <img src="assets/rfm.jpg" alt="Sales overview page of the RFM customer segmentation Power BI dashboard" width="1280" height="720" loading="lazy">
-          </div>
-          <div class="arc-proof-bar">
-            <span>Flagship: RFM Customer Segmentation</span>
-            <a href="projects/rfm-segmentation.html">Read case study</a>
-          </div>
+        <div class="cat-tabs" role="group" aria-label="Filter projects by track">
+          <button type="button" class="cat-tab" data-track="all" aria-pressed="true">All</button>
+          <button type="button" class="cat-tab" data-track="data" aria-pressed="false">Data &amp; BI</button>
+          <button type="button" class="cat-tab" data-track="ml" aria-pressed="false">ML</button>
+          <button type="button" class="cat-tab" data-track="automation" aria-pressed="false">Automation</button>
+          <button type="button" class="cat-tab" data-track="vibe" aria-pressed="false">Vibe Coding</button>
         </div>
       </div>
 
-      <!-- Panel 02: Machine Learning -->
-      <div class="arc-panel" role="tabpanel" id="panel-ml" aria-labelledby="tab-ml" hidden>
-        <div class="arc-panel-copy">
-          <h3>Moving from reporting the past to predicting what comes next</h3>
-          <p>Once historical data is trustworthy, I build and validate supervised and unsupervised models for churn, customer scoring, classification, and medical risk prediction, always stating accuracy and limits plainly.</p>
-          <p class="arc-deliver"><strong>What you get:</strong> A model evaluated on unseen data, honest metrics and error analysis, and actionable outputs explained in business terms.</p>
-          <ul class="stack-list">
-            <li>scikit-learn</li>
-            <li>XGBoost</li>
-            <li>Classification &amp; SVM</li>
-            <li>RFM &amp; Churn Modeling</li>
-          </ul>
-          <a class="btn-primary" href="mailto:omar.work381@gmail.com?subject=Project%20Inquiry%3A%20Machine%20Learning%20Model">Discuss a predictive model</a>
-        </div>
-        <div class="arc-panel-visual">
-          <div class="arc-shot">
-            <img src="assets/heart.jpg" alt="Heart disease prediction machine learning project cover" width="1280" height="720" loading="lazy">
-          </div>
-          <div class="arc-proof-bar">
-            <span>Flagship: Heart Disease Prediction</span>
-            <a href="projects/heart-disease-prediction.html">Read case study</a>
-          </div>
-        </div>
+      <div class="showcase-head-right">
+        <a class="office-mini-pill" href="office/index.html">
+          <img src="assets/tiny-office-hero.jpg" alt="" width="28" height="28">
+          <span>Enter the Office</span>
+        </a>
+        <a class="head-link" href="en/blog/index.html">Blog</a>
+        <a class="head-link" href="ar/index.html" hreflang="ar" lang="ar">عربي</a>
+        <button type="button" class="hire-solid" data-open-hire aria-haspopup="dialog">Hire me</button>
       </div>
+    </header>
 
-      <!-- Panel 03: AI Automation -->
-      <div class="arc-panel" role="tabpanel" id="panel-auto" aria-labelledby="tab-auto" hidden>
-        <div class="arc-panel-copy">
-          <h3>Turning repetitive daily operations into reliable n8n pipelines</h3>
-          <p>Analyzing operations quickly reveals where teams waste hours on manual replies, order intake, and publishing. I design end-to-end n8n workflows and AI agents wired to Messenger, Telegram, Sheets, and social channels.</p>
-          <p class="arc-deliver"><strong>What you get:</strong> Documented n8n workflow, structured prompts and tool routing, error handling, and testing against real customer messages.</p>
-          <ul class="stack-list">
-            <li>n8n</li>
-            <li>AI Agents</li>
-            <li>Messenger &amp; Telegram</li>
-            <li>Webhooks &amp; Google Sheets</li>
-          </ul>
-          <a class="btn-primary" href="mailto:omar.work381@gmail.com?subject=Project%20Inquiry%3A%20AI%20Automation%20%26%20n8n">Automate a workflow</a>
-        </div>
-        <div class="arc-panel-visual">
-          <div class="arc-shot">
-            <img src="assets/ai-sales-agent.jpg" alt="Diagram of the AI sales agent n8n workflow" width="1280" height="720" loading="lazy">
-          </div>
-          <div class="arc-proof-bar">
-            <span>Flagship: AI Sales Agent (n8n)</span>
-            <a href="projects/ai-sales-agent.html">Read case study</a>
-          </div>
-        </div>
-      </div>
+    <div class="showcase-main" id="showcase-main"></div>
 
-      <!-- Panel 04: Vibe Coding -->
-      <div class="arc-panel" role="tabpanel" id="panel-vibe" aria-labelledby="tab-vibe" hidden>
-        <div class="arc-panel-copy">
-          <h3>Shipping real internal apps and tools under operational pressure</h3>
-          <p>When an off-the-shelf tool does not fit and a team needs software this week, I combine data architecture with AI-assisted engineering (vibe coding) to build, verify, and ship working web apps, scrapers, and internal systems fast.</p>
-          <p class="arc-deliver"><strong>What you get:</strong> A working system grounded in a sound database schema, built around your exact daily workflow without months of bloat.</p>
-          <ul class="stack-list">
-            <li>AI-Assisted Engineering</li>
-            <li>Python &amp; FastAPI</li>
-            <li>Supabase &amp; Postgres</li>
-            <li>HTML / CSS / JS &amp; Telegram Bots</li>
-          </ul>
-          <a class="btn-primary" href="mailto:omar.work381@gmail.com?subject=Project%20Inquiry%3A%20Internal%20Tool%20%2F%20Vibe%20Coding">Build a custom tool</a>
-        </div>
-        <div class="arc-panel-visual">
-          <div class="arc-shot arc-shot-text">
-            <span class="shot-eyebrow">BUILT UNDER REAL DEMAND · OCTOBER 2025</span>
-            <p class="shot-headline">An invoicing system built in the middle of an order surge</p>
-            <p class="shot-note">Designed and shipped for Mawasem El Khairat using Python, Supabase, and Telegram while live orders were pouring in.</p>
-          </div>
-          <div class="arc-proof-bar">
-            <span>Flagship: Mawasem Invoicing System</span>
-            <a href="projects/mawasem-invoicing-system.html">Read case study</a>
-          </div>
-        </div>
-      </div>
+    <div class="rail-wrap">
+      <ul class="thumb-rail" id="thumb-rail" aria-label="Project rail"></ul>
     </div>
   </section>
+</div>
 
-  <!-- Flagship Case Studies: Alternating Editorial Spreads -->
-  <section id="work" class="sec">
-    <div class="wrap">
-      <div class="sec-header">
-        <div>
-          <p class="sec-label">Selected Case Studies</p>
-          <h2 class="sec-title">Real dashboards, workflows, and systems</h2>
-        </div>
-        <p class="sec-desc">Four representative projects across my four tracks. Open any story for the context, structure, and real screenshots.</p>
-      </div>
+<!-- 3-Step Interactive Hire Me Modal -->
+<div class="hire-backdrop" id="hire-backdrop" hidden>
+  <div class="hire-dialog" role="dialog" aria-modal="true" aria-label="Start a project" id="hire-body"></div>
+</div>
 
-      <div class="case-list">
-        <article class="case-spread reveal">
-          <a class="case-media" href="projects/rfm-segmentation.html">
-            <img src="assets/rfm.jpg" alt="RFM Customer Segmentation Power BI dashboard overview" width="1280" height="720" loading="lazy">
-          </a>
-          <div class="case-body">
-            <span class="case-tag">01 · Data Analysis &amp; Power BI</span>
-            <h3><a href="projects/rfm-segmentation.html">RFM Customer Segmentation Dashboard</a></h3>
-            <p class="case-story">Combined Python RFM scoring with a multi-page Power BI model so retail decision-makers can separate high-value loyal buyers from at-risk segments at a glance.</p>
-            <p class="case-meta-line">Stack: Power BI · Python · DAX</p>
-            <a class="case-link" href="projects/rfm-segmentation.html">Open full case study</a>
-          </div>
-        </article>
-
-        <article class="case-spread is-flipped reveal">
-          <a class="case-media" href="projects/ai-sales-agent.html">
-            <img src="assets/ai-sales-agent.jpg" alt="AI Sales Agent n8n workflow architecture diagram" width="1280" height="720" loading="lazy">
-          </a>
-          <div class="case-body">
-            <span class="case-tag">02 · AI Automation &amp; Agents</span>
-            <h3><a href="projects/ai-sales-agent.html">AI Sales Agent on Messenger (n8n)</a></h3>
-            <p class="case-story">Designed a structured n8n agent workflow that handles incoming product inquiries, checks context, and guides customers toward completing orders around the clock.</p>
-            <p class="case-meta-line">Stack: n8n · AI Agent · Messenger</p>
-            <a class="case-link" href="projects/ai-sales-agent.html">Open full case study</a>
-          </div>
-        </article>
-
-        <article class="case-spread reveal">
-          <a class="case-media" href="projects/saudi-commercial-records.html">
-            <img src="assets/saudi.jpg" alt="Saudi commercial records Power BI dashboard in Arabic" width="1280" height="720" loading="lazy">
-          </a>
-          <div class="case-body">
-            <span class="case-tag">03 · Public Data &amp; Arabic BI</span>
-            <h3><a href="projects/saudi-commercial-records.html">Saudi Commercial Records Analysis</a></h3>
-            <p class="case-story">An Arabic-first Power BI report mapping commercial registrations across regions and sectors with treemaps, trend lines, and executive KPIs built for fast scanning.</p>
-            <p class="case-meta-line">Stack: Power BI · KPI Modeling · Maps</p>
-            <a class="case-link" href="projects/saudi-commercial-records.html">Open full case study</a>
-          </div>
-        </article>
-
-        <article class="case-spread is-flipped reveal">
-          <a class="case-media" href="projects/mawasem-sales-bot.html">
-            <img src="assets/mawasem-bot.jpg" alt="Mawasem El Khairat sales bot real n8n canvas" width="1280" height="720" loading="lazy">
-          </a>
-          <div class="case-body">
-            <span class="case-tag">04 · Production Bot &amp; Operations</span>
-            <h3><a href="projects/mawasem-sales-bot.html">Mawasem El Khairat Sales Bot</a></h3>
-            <p class="case-story">Built directly inside a real food brand's daily sales operations to reduce manual chat bottlenecks and keep customer responses accurate during peak order windows.</p>
-            <p class="case-meta-line">Stack: n8n · Sales Bot · Operations</p>
-            <a class="case-link" href="projects/mawasem-sales-bot.html">Open full case study</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Full Work Archive (Filterable Index) -->
-  <section id="archive" class="sec">
-    <div class="wrap">
-      <div class="sec-header">
-        <div>
-          <p class="sec-label">Complete Index</p>
-          <h2 class="sec-title">All 12 projects by track</h2>
-        </div>
-        <p class="sec-desc">Filter by capability to inspect every dashboard, predictive model, n8n workflow, and rapid system in the portfolio.</p>
-      </div>
-
-      <div class="archive-controls">
-        <div class="filter-bar" role="group" aria-label="Filter projects by track">
-          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All (12)</button>
-          <button class="filter-btn" type="button" data-filter="data" aria-pressed="false">Data &amp; BI</button>
-          <button class="filter-btn" type="button" data-filter="ml" aria-pressed="false">Machine Learning</button>
-          <button class="filter-btn" type="button" data-filter="automation" aria-pressed="false">Automation</button>
-          <button class="filter-btn" type="button" data-filter="vibe" aria-pressed="false">Vibe Coding &amp; Systems</button>
-        </div>
-        <p class="archive-count" id="archive-count" aria-live="polite">Showing 12 of 12 projects</p>
-      </div>
-
-      <div class="archive-list">
-        <a class="archive-item" href="projects/rfm-segmentation.html" data-tracks="data ml">
-          <span>
-            <span class="archive-item-title">RFM Customer Segmentation</span>
-            <span class="archive-item-tags">Power BI · Python · DAX</span>
-          </span>
-          <span class="archive-track-chip">Data &amp; ML</span>
-        </a>
-        <a class="archive-item" href="projects/adidas-sales.html" data-tracks="data">
-          <span>
-            <span class="archive-item-title">Adidas Sales Analysis</span>
-            <span class="archive-item-tags">Power BI · Retail KPIs</span>
-          </span>
-          <span class="archive-track-chip">Data &amp; BI</span>
-        </a>
-        <a class="archive-item" href="projects/ai-sales-agent.html" data-tracks="automation">
-          <span>
-            <span class="archive-item-title">AI Sales Agent (n8n Workflow)</span>
-            <span class="archive-item-tags">n8n · AI Agent · Messenger</span>
-          </span>
-          <span class="archive-track-chip">Automation</span>
-        </a>
-        <a class="archive-item" href="projects/mawasem-sales-bot.html" data-tracks="automation">
-          <span>
-            <span class="archive-item-title">Mawasem Sales Bot (n8n Canvas)</span>
-            <span class="archive-item-tags">n8n · Sales Bot · Mawasem El Khairat</span>
-          </span>
-          <span class="archive-track-chip">Automation</span>
-        </a>
-        <a class="archive-item" href="projects/auto-publisher.html" data-tracks="automation">
-          <span>
-            <span class="archive-item-title">Auto Publisher Workflow</span>
-            <span class="archive-item-tags">n8n · Sheets · Facebook · Instagram</span>
-          </span>
-          <span class="archive-track-chip">Automation</span>
-        </a>
-        <a class="archive-item" href="projects/mawasem-invoicing-system.html" data-tracks="vibe automation data">
-          <span>
-            <span class="archive-item-title">Invoicing System Built Under Order Surge</span>
-            <span class="archive-item-tags">Python · Supabase · Telegram · Mawasem</span>
-          </span>
-          <span class="archive-track-chip">Vibe Coding</span>
-        </a>
-        <a class="archive-item" href="projects/saudi-commercial-records.html" data-tracks="data">
-          <span>
-            <span class="archive-item-title">Saudi Commercial Records Analysis</span>
-            <span class="archive-item-tags">Power BI · Public Data · Maps</span>
-          </span>
-          <span class="archive-track-chip">Data &amp; BI</span>
-        </a>
-        <a class="archive-item" href="projects/hindawi-library.html" data-tracks="data vibe">
-          <span>
-            <span class="archive-item-title">Hindawi Library Scraping &amp; Analysis</span>
-            <span class="archive-item-tags">Python · BeautifulSoup · Power BI</span>
-          </span>
-          <span class="archive-track-chip">Data &amp; Systems</span>
-        </a>
-        <a class="archive-item" href="projects/breast-cancer-prediction.html" data-tracks="ml">
-          <span>
-            <span class="archive-item-title">Breast Cancer Prediction</span>
-            <span class="archive-item-tags">Python · SVM · scikit-learn</span>
-          </span>
-          <span class="archive-track-chip">ML</span>
-        </a>
-        <a class="archive-item" href="projects/heart-disease-prediction.html" data-tracks="ml">
-          <span>
-            <span class="archive-item-title">Heart Disease Prediction</span>
-            <span class="archive-item-tags">Python · Classification · scikit-learn</span>
-          </span>
-          <span class="archive-track-chip">ML</span>
-        </a>
-        <a class="archive-item" href="projects/mawasem-sales-analysis.html" data-tracks="data">
-          <span>
-            <span class="archive-item-title">Sales &amp; Invoice Analysis for a Food Brand</span>
-            <span class="archive-item-tags">Mawasem El Khairat · Data Analysis</span>
-          </span>
-          <span class="archive-track-chip">Data &amp; BI</span>
-        </a>
-        <a class="archive-item" href="projects/freelance-dashboards-models.html" data-tracks="data ml vibe">
-          <span>
-            <span class="archive-item-title">Dashboards &amp; Models for Freelance Clients</span>
-            <span class="archive-item-tags">Mostaql · E-commerce &amp; Education · Since 2020</span>
-          </span>
-          <span class="archive-track-chip">Client Work</span>
-        </a>
-      </div>
-
-      <p class="archive-empty" id="archive-empty" hidden>No projects match this filter right now. Select "All" to view the full index.</p>
-    </div>
-  </section>
-
-  <!-- Contrast Band: Experience & Verified Proof -->
-  <section id="proof" class="sec band-dark">
-    <div class="wrap">
-      <div class="sec-header">
-        <div>
-          <p class="sec-label">Experience &amp; Proof</p>
-          <h2 class="sec-title">Grounded in real operations, backed by client reviews</h2>
-        </div>
-        <p class="sec-desc">Background in Civil Engineering (Tanta University), forged through hands-on sales operations and freelance client delivery since 2020.</p>
-      </div>
-
-      <div class="proof-layout">
-        <div class="exp-list">
-          <article class="exp-card reveal">
-            <p class="exp-when">2024 to Present</p>
-            <h3>Mawasem El Khairat (Data Analyst to Data Systems Builder)</h3>
-            <p><strong>Phase 1, Data Analysis:</strong> Joined in 2024 to make sense of sales and invoice records through customer and geographical analysis that showed management where revenue actually stood.</p>
-            <p><strong>Phase 2, Systems &amp; Automation:</strong> Moved from analyzing data to shipping the systems around it, including the invoicing app built during the October 2025 order surge and the n8n sales bot.</p>
-          </article>
-
-          <article class="exp-card reveal">
-            <p class="exp-when">2020 to Present</p>
-            <h3>Freelance Data Analyst &amp; ML Engineer (Mostaql &amp; Remote)</h3>
-            <p>Delivered Power BI dashboards, SQL/Python reporting, web scraping pipelines, and machine learning models (churn, recommendation, sentiment) for e-commerce, marketing, and education clients across MENA and beyond.</p>
-          </article>
-        </div>
-
-        <div class="proof-col">
-          <div class="cert-box reveal">
-            <div class="cert-big">
-              <span class="cert-num">47</span>
-              <span class="cert-sub">Completed DataCamp certificates (43 courses + 4 full career tracks), including 9 Power BI courses.</span>
-            </div>
-            <ul class="cert-tracks">
-              <li>Data Analyst in Python (Full Track)</li>
-              <li>Python Data Fundamentals (Full Track)</li>
-              <li>Building APIs in Python (Full Track)</li>
-              <li>Git Fundamentals (Full Track)</li>
-            </ul>
-          </div>
-
-          <figure class="review-quote reveal">
-            <blockquote lang="ar" dir="rtl">"عمر شخص محترف و سريع في العمل ومتعاون جدا انصح بالعمل معه شكراً عمر"</blockquote>
-            <figcaption>Emad, verified Mostaql client</figcaption>
-          </figure>
-
-          <figure class="review-quote reveal">
-            <blockquote lang="ar" dir="rtl">"الاستاذ عمر شاكر ومقدر لكم التعاون معه جدا سلسل والاحترفية عالية بادارة البيانات وتحليلها"</blockquote>
-            <figcaption>Hisham, verified Mostaql client</figcaption>
-          </figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Writing / Technical Articles -->
-  <section id="writing" class="sec">
-    <div class="wrap">
-      <div class="sec-header">
-        <div>
-          <p class="sec-label">Technical Writing</p>
-          <h2 class="sec-title">Notes from the work (12 bilingual articles)</h2>
-        </div>
-        <a class="btn-secondary" href="en/blog/index.html">Browse all 12 articles</a>
-      </div>
-
-      <div class="writing-list">
-        <a class="writing-row" href="en/blog/postgresql-window-functions-deep-dive/index.html">
-          <span class="writing-cat">SQL · Postgres</span>
-          <span class="writing-title">PostgreSQL Window Functions Deep Dive</span>
-          <span class="writing-read">Read article</span>
-        </a>
-        <a class="writing-row" href="en/blog/data-analysis-guide/index.html">
-          <span class="writing-cat">Data Analysis</span>
-          <span class="writing-title">Practical Guide to Data Analysis</span>
-          <span class="writing-read">Read article</span>
-        </a>
-        <a class="writing-row" href="en/blog/sql-cte-guide/index.html">
-          <span class="writing-cat">SQL</span>
-          <span class="writing-title">Understanding SQL Common Table Expressions (CTEs)</span>
-          <span class="writing-read">Read article</span>
-        </a>
-        <a class="writing-row" href="en/blog/professional-readme-prompt/index.html">
-          <span class="writing-cat">AI &amp; Workflow</span>
-          <span class="writing-title">Writing Better Documentation with Structured AI Prompts</span>
-          <span class="writing-read">Read article</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact" class="contact-sec">
-    <div class="wrap contact-grid">
-      <div>
-        <p class="sec-label">Start a Conversation</p>
-        <h2 class="sec-title">Have data that is not answering, or a workflow eating your team's time?</h2>
-        <div class="contact-mail-row">
-          <a class="contact-email" href="mailto:omar.work381@gmail.com">omar.work381@gmail.com</a>
-          <button class="copy-btn" id="copy-email-btn" type="button" data-email="omar.work381@gmail.com">Copy email</button>
-        </div>
-        <div class="social-links">
-          <a href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="https://github.com/Omar-b381" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.guru.com/freelancers/omar-badr-1" target="_blank" rel="noopener">Guru</a>
-          <a href="https://contra.com/omar_badr_lgu9y63o" target="_blank" rel="noopener">Contra</a>
-          <a href="https://app.ureed.com/profile/247256" target="_blank" rel="noopener">Ureed</a>
-        </div>
-      </div>
-
-      <div class="contact-note">
-        <strong>What happens when you write</strong>
-        Send me the question your spreadsheets cannot answer or the manual process you want automated. I will reply plainly with what your data can support and the shortest path to a working result, before any commitment. Also available on Upwork and PeoplePerHour on request.
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <div class="wrap footer-row">
-    <span>© <span id="year">2026</span> Omar Badr. Built with clean HTML, CSS, and JavaScript.</span>
-    <span><a href="en/blog/index.html">Blog</a> · <a href="ar/index.html" hreflang="ar" lang="ar">النسخة العربية</a></span>
-  </div>
-</footer>
-
-<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-<script src="theme.js"></script>
-<script src="home.js"></script>
+<script src="stage.js"></script>
 </body>
 </html>

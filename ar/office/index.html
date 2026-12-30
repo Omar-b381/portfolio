@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<title>مكتب عمر الافتراضي 3D | عمر بدر</title>
+<meta name="description" content="استكشف مكتب عمر بدر الافتراضي 3D: ركن Power BI، معمل تعلّم الآلة، أتمتة n8n، وVibe Coding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../office/office.css">
+<script>(function(){try{var t=localStorage.getItem("omar-theme");if(t!=="dark"&&t!=="light"){t="light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+</head>
+<body>
+<div id="office-shell">
+  <div id="office-canvas-wrap" aria-label="مكتب عمر الافتراضي 3D"></div>
+
+  <div class="office-loading" id="office-loading">
+    <div class="office-spinner" aria-hidden="true"></div>
+    <span>جارٍ فتح مكتب عمر 3D...</span>
+  </div>
+
+  <header class="office-topbar">
+    <div class="office-topbar-group">
+      <a class="hud-pill" href="../index.html">العودة للعرض الرئيسي →</a>
+      <span class="hud-pill hud-live" role="status" aria-live="polite">
+        <span class="hud-live-dot" aria-hidden="true"></span>
+        <span id="hud-live-text">عمر يعمل على مكتبه الآن</span>
+      </span>
+    </div>
+    <div class="office-topbar-group">
+      <button type="button" class="hud-pill theme-toggle" aria-pressed="false">داكن</button>
+      <a class="hud-pill" href="../../office/index.html" hreflang="en" lang="en">English</a>
+    </div>
+  </header>
+
+  <div class="office-pins" id="office-pins"></div>
+  <nav class="office-dock" id="office-dock" aria-label="محطات المكتب"></nav>
+
+  <aside class="office-drawer" id="office-drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <p class="drawer-eyebrow" id="drawer-eyebrow"></p>
+        <h1 class="drawer-title" id="drawer-title"></h1>
+      </div>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="إغلاق">&times;</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+</div>
+
+<script src="../../theme.js"></script>
+<script type="module" src="../../office/office-ui.js"></script>
+</body>
+</html>
