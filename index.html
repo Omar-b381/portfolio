@@ -9,7 +9,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Cairo:wght@500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="studio/studio.css">
 <script>(function(){try{var t=localStorage.getItem("omar-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
 
 <meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
@@ -34,15 +33,12 @@
 <header class="site">
   <div class="wrap header-in">
     <a class="brand" href="#">Omar Badr<span class="brand-sep" aria-hidden="true">·</span><span class="brand-role">Data Analyst &amp; Power BI Developer</span></a>
-    <button class="mode-toggle" id="mode-toggle" type="button" aria-pressed="true"><span class="mode-dot" aria-hidden="true"></span><span>Classic Report</span></button>
     <button class="theme-toggle" type="button" aria-pressed="false">داكن</button>
     <a class="nav-blog" href="en/blog/index.html">Blog</a>
     <a class="lang-switch" href="ar/index.html" hreflang="ar" lang="ar">العربية</a>
     <a class="btn header-cta" href="#contact">Start a project</a>
   </div>
 </header>
-
-<section id="studio-shell" aria-label="Omar's Tiny Data Studio 3D"></section>
 
 <main id="main" tabindex="-1" class="report-shell"><aside class="slicers" aria-label="Filters"><p class="slicers-title">Filters</p><p class="slicers-hint">Select a value to cross-filter the whole report. Click it again to clear.</p><div class="slicer-group"><h2 class="slicer-label">Service</h2><div class="slicer-list"><button type="button" class="slicer-btn" data-slicer-group="service" data-slicer-value="powerbi" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>Power BI</button><button type="button" class="slicer-btn" data-slicer-group="service" data-slicer-value="analysis" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>Data analysis</button><button type="button" class="slicer-btn" data-slicer-group="service" data-slicer-value="ml" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>Machine learning</button><button type="button" class="slicer-btn" data-slicer-group="service" data-slicer-value="automation" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>Automation</button></div></div><div class="slicer-group"><h2 class="slicer-label">Sector</h2><div class="slicer-list"><button type="button" class="slicer-btn" data-slicer-group="sector" data-slicer-value="retail" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>Retail & e-commerce</button><button type="button" class="slicer-btn" data-slicer-group="sector" data-slicer-value="operations" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>Operations</button><button type="button" class="slicer-btn" data-slicer-group="sector" data-slicer-value="healthcare" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>Healthcare</button><button type="button" class="slicer-btn" data-slicer-group="sector" data-slicer-value="education" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>Education & library</button><button type="button" class="slicer-btn" data-slicer-group="sector" data-slicer-value="public" aria-pressed="false"><span class="slicer-dot" aria-hidden="true"></span>Public data</button></div></div><div class="selection-box"><p class="selection-label">Selection</p><p class="selection-readout" id="selection-readout">No filter selected — showing everything.</p><button type="button" class="clear-all" id="clear-filters" hidden>Clear all</button></div><p class="sr-only" id="xf-live" aria-live="polite"></p></aside><div class="canvas">
   <!-- Hero -->
@@ -304,6 +300,5 @@
 <script src="dashboard.js"></script>
 <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
 <script src="theme.js"></script>
-<script type="module" src="studio/studio-ui.js"></script>
 </body>
 </html>
