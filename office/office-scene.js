@@ -146,7 +146,33 @@ export function createOfficeScene({ container, assetPrefix, onSelectStation, onP
 
   /* ---------- Circular Diorama Base & Curved Wall ---------- */
   const rimMat = mat(PALETTE.light.rim, 0.78, 0.04);
-  const floorMat = mat(PALETTE.light.floor, 0.82, 0.03);
+
+  /* Procedural warm parquet wood texture for miniature diorama floor */
+  function makeWoodTexture() {
+    const c = document.createElement("canvas");
+    c.width = 512;
+    c.height = 512;
+    const ctx = c.getContext("2d");
+    ctx.fillStyle = "#dfb98a";
+    ctx.fillRect(0, 0, 512, 512);
+    const pw = 64, ph = 16;
+    for (let y = 0; y < 512; y += ph) {
+      const offset = ((y / ph) % 2) * (pw / 2);
+      for (let x = -pw; x < 512 + pw; x += pw) {
+        const shade = ((x * 7 + y * 13) % 18) - 9;
+        ctx.fillStyle = `rgb(${220 + shade}, ${182 + shade}, ${134 + shade})`;
+        ctx.fillRect(x + offset + 1, y + 1, pw - 2, ph - 2);
+      }
+    }
+    const tex = new THREE.CanvasTexture(c);
+    tex.wrapS = THREE.RepeatWrapping;
+    tex.wrapT = THREE.RepeatWrapping;
+    tex.repeat.set(3, 3);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  const floorMat = mat(0xffffff, 0.78, 0.04, { map: makeWoodTexture() });
   const wallMat = mat(PALETTE.light.wall, 0.85, 0.02);
   const letterMat = mat(PALETTE.light.letters, 0.65, 0.04);
 
@@ -463,12 +489,22 @@ export function createOfficeScene({ container, assetPrefix, onSelectStation, onP
   cup.position.set(0.32, 1.15, -0.15);
   proofSt.add(cup);
 
-  /* Espresso Bar & Plants */
+  /* Espresso Bar & Rising Steam Particles + Plants */
   const coffee = new THREE.Group();
   coffee.position.set(4.1, 0, -0.6);
   const cBox = box(1.1, 0.86, 0.64, mat(BRAND.wood, 0.65, 0.05)); cBox.position.y = 0.43;
   const esp = box(0.42, 0.46, 0.38, mat(BRAND.metal, 0.35, 0.5)); esp.position.set(0, 1.1, 0);
   coffee.add(cBox, esp);
+
+  const steamPuffs = [];
+  const steamMat = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.35 });
+  for (let i = 0; i < 4; i++) {
+    const puff = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 8), steamMat.clone());
+    puff.position.set((i % 2 === 0 ? -0.04 : 0.04), 1.42 + i * 0.22, 0);
+    puff.userData.phase = i * 0.25;
+    coffee.add(puff);
+    steamPuffs.push(puff);
+  }
   scene.add(coffee);
 
   const p1 = makePlant(1.05); p1.position.set(-4.6, 0, -0.9);
@@ -502,7 +538,7 @@ export function createOfficeScene({ container, assetPrefix, onSelectStation, onP
     const t = isDark ? PALETTE.dark : PALETTE.light;
     scene.background = new THREE.Color(t.bg);
     rimMat.color.setHex(t.rim);
-    floorMat.color.setHex(t.floor);
+    floorMat.color.setHex(isDark ? 0x4b6360 : 0xffffff);
     backArc.material.color.setHex(t.wall);
     letterMat.color.setHex(t.letters);
     hemiLight.color.setHex(t.hemiSky);
@@ -534,7 +570,14 @@ export function createOfficeScene({ container, assetPrefix, onSelectStation, onP
   function focusStation(id) {
     activeId = id || null;
     const v = CAMERA_VIEWS[id] || CAMERA_VIEWS.overview;
-    camTween = { pos: new THREE.Vector3(...v.pos), target: new THREE.Vector3(...v.target) };
+    const pos = new THREE.Vector3(...v.pos);
+    const target = new THREE.Vector3(...v.target);
+    // Offset camera target slightly away from the slide-over drawer so the station stays centered
+    if (id && window.innerWidth > 720) {
+      const isRtl = document.documentElement.dir === "rtl";
+      target.x += isRtl ? -0.95 : 0.95;
+    }
+    camTween = { pos, target };
     updateRings();
   }
 
@@ -627,6 +670,13 @@ export function createOfficeScene({ container, assetPrefix, onSelectStation, onP
       autoBot.position.y = Math.sin(t * 2.8) * 0.04;
       autoBot.userData.parts.armL.rotation.x = -0.5 + Math.sin(t * 5.8) * 0.14;
       autoBot.userData.parts.armR.rotation.x = -0.5 - Math.sin(t * 5.8) * 0.14;
+
+      steamPuffs.forEach((p) => {
+        const cyc = (t * 0.45 + p.userData.phase) % 1;
+        p.position.y = 1.4 + cyc * 0.85;
+        p.scale.setScalar(0.7 + cyc * 0.9);
+        p.material.opacity = (1 - cyc) * 0.36;
+      });
     }
 
     controls.update();

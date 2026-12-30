@@ -91,10 +91,47 @@ import { createOfficeScene } from "./office-scene.js";
     if (resetCam && sceneApi) sceneApi.focusStation(null);
   }
 
-  Object.keys(pinEls).forEach((id) => pinEls[id].addEventListener("click", () => selectStation(id)));
-  dockBtns.forEach((b) => b.addEventListener("click", () => selectStation(b.dataset.station)));
-  dClose.addEventListener("click", () => closeDrawer(true));
-  document.getElementById("office-reset").addEventListener("click", () => closeDrawer(true));
+  const tourBtn = document.getElementById("office-tour-btn");
+  let tourTimer = null;
+  let tourIdx = 0;
+
+  function stopTour() {
+    if (tourTimer) {
+      clearInterval(tourTimer);
+      tourTimer = null;
+    }
+    if (tourBtn) {
+      tourBtn.setAttribute("aria-pressed", "false");
+      tourBtn.textContent = ui.tourStart;
+    }
+  }
+
+  function startTour() {
+    stopTour();
+    tourIdx = 0;
+    selectStation(stations[0].id);
+    if (tourBtn) {
+      tourBtn.setAttribute("aria-pressed", "true");
+      tourBtn.textContent = ui.tourStop;
+    }
+    tourTimer = setInterval(() => {
+      tourIdx = (tourIdx + 1) % stations.length;
+      selectStation(stations[tourIdx].id);
+    }, 5500);
+  }
+
+  if (tourBtn) {
+    tourBtn.addEventListener("click", () => {
+      if (tourTimer) stopTour();
+      else startTour();
+    });
+  }
+
+  Object.keys(pinEls).forEach((id) => pinEls[id].addEventListener("click", () => { stopTour(); selectStation(id); }));
+  dockBtns.forEach((b) => b.addEventListener("click", () => { stopTour(); selectStation(b.dataset.station); }));
+  dClose.addEventListener("click", () => { stopTour(); closeDrawer(true); });
+  document.getElementById("office-reset").addEventListener("click", () => { stopTour(); closeDrawer(true); });
+  canvasWrap.addEventListener("pointerdown", stopTour);
 
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeDrawer(true);

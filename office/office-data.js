@@ -13,6 +13,8 @@ export function getOfficeData(lang) {
         close: "إغلاق",
         request: "اطلب مشروعاً مشابهاً",
         openBlog: "تصفّح المدونة (12)",
+        tourStart: "جولة تلقائية",
+        tourStop: "إيقاف الجولة",
         activities: [
           "عمر يبني نظاماً جديداً بـ Vibe Coding على مكتبه",
           "بوت البيانات ينقل حزمة بيانات من معمل ML إلى شاشات Power BI",
@@ -26,6 +28,8 @@ export function getOfficeData(lang) {
         close: "Close",
         request: "Request a similar project",
         openBlog: "Read the Blog (12)",
+        tourStart: "Auto Tour",
+        tourStop: "Stop Tour",
         activities: [
           "Omar is shipping a custom tool via Vibe Coding at his desk",
           "BI Bot is carrying a data cube from the ML Lab to Power BI",
@@ -38,9 +42,9 @@ export function getOfficeData(lang) {
     {
       id: "powerbi",
       key: "1",
-      shortLabel: isAr ? "البيانات وBI" : "Data & BI",
+      shortLabel: isAr ? "البيانات و BI" : "Data & BI",
       pinLabel: isAr ? "ركن Power BI" : "Power BI Wall",
-      eyebrow: isAr ? "المحطة 01 · تحليل البيانات وBI" : "Station 01 · Data & Power BI",
+      eyebrow: isAr ? "المحطة 01 · تحليل البيانات و BI" : "Station 01 · Data & Power BI",
       title: isAr ? "لوحات مؤشرات يقرأها المدير من نظرة واحدة" : "Dashboards a manager reads at a glance",
       summary: isAr
         ? "نماذج بيانات نظيفة ومقاييس DAX وتقارير Power BI تفاعلية مبنية من واقع التشغيل."
@@ -74,7 +78,7 @@ export function getOfficeData(lang) {
       id: "automation",
       key: "3",
       shortLabel: isAr ? "الأتمتة" : "AI Automation",
-      pinLabel: isAr ? "ركن الأتمتة وn8n" : "AI & n8n Desk",
+      pinLabel: isAr ? "ركن الأتمتة (n8n)" : "AI & n8n Desk",
       eyebrow: isAr ? "المحطة 03 · الأتمتة ووكلاء AI" : "Station 03 · AI Automation",
       title: isAr ? "سير عمل n8n وبوتات تشتغل بدالك 24/7" : "n8n pipelines & AI agents running 24/7",
       summary: isAr

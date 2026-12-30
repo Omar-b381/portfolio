@@ -1,13 +1,12 @@
-/* Omar Badr — Single-Screen Theater Portfolio + Color-Shifting Showcase
-   Inspired by single-screen diorama theater choreography, crafted for Omar Badr's
-   Data Analysis, Machine Learning, AI Automation & Vibe Coding portfolio. */
+/* Omar Badr — Single-Screen Theater Portfolio + Color-Shifting Showcase (v3 Studio Polish)
+   Interactive diorama hotspots, subtle 3D tilt parallax, 12-project showcase,
+   prev/next navigation, smooth stage choreography, and 3-step Hire Me modal. */
 
 :root {
   --stage-bg: #205D58;
   --stage-ink: #FAF7F0;
-  --stage-muted: rgba(250, 247, 240, 0.78);
+  --stage-muted: rgba(250, 247, 240, 0.8);
   --stage-border: rgba(250, 247, 240, 0.24);
-  --stage-pill: rgba(11, 38, 36, 0.28);
   --accent: #E59B2D;
   --accent-warm: #D95B38;
   --on-accent: #102624;
@@ -34,7 +33,7 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
-  transition: background-color 0.45s ease, color 0.35s ease;
+  transition: background-color 0.48s cubic-bezier(0.22, 1, 0.36, 1), color 0.35s ease;
 }
 
 html[lang="ar"] body {
@@ -71,7 +70,7 @@ img {
   overflow: hidden;
 }
 
-/* Subtle animated ambient data dashes on Landing stage */
+/* Ambient data-stream dashes on Landing stage */
 .ambient-dashes {
   position: absolute;
   inset: 0;
@@ -106,14 +105,14 @@ img {
   50% { transform: translateX(26px); opacity: 0.42; }
 }
 
-/* ---------- Landing Header (Minimal Top Bar) ---------- */
+/* ---------- Landing Header ---------- */
 .landing-head {
   position: relative;
-  z-index: 10;
+  z-index: 12;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 20px 28px 0;
+  padding: 18px 28px 0;
 }
 
 .theater[data-view="showcase"] .landing-head {
@@ -125,20 +124,30 @@ img {
   align-items: center;
   gap: 10px;
   color: var(--stage-ink);
-  text-decoration: none;
   font-weight: 800;
   font-size: 16px;
-  background: none;
-  border: 0;
-  padding: 6px 2px;
+  background: rgba(10, 36, 34, 0.25);
+  border: 1px solid rgba(250, 247, 240, 0.2);
+  border-radius: 999px;
+  padding: 5px 14px 5px 6px;
   font-family: inherit;
+  transition: border-color 0.18s, background 0.18s;
 }
 
-.landing-brand-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  background: var(--accent);
+html[dir="rtl"] .landing-brand {
+  padding: 5px 6px 5px 14px;
+}
+
+.landing-brand:hover {
+  border-color: var(--accent);
+  background: rgba(10, 36, 34, 0.45);
+}
+
+.landing-brand img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .landing-head-right {
@@ -178,7 +187,7 @@ img {
   color: var(--stage-bg);
 }
 
-/* ---------- Landing Centerpiece: 3D Tiny Office Diorama ---------- */
+/* ---------- Landing Centerpiece: Interactive 3D Tiny Office Diorama ---------- */
 .landing-stage {
   position: relative;
   z-index: 5;
@@ -188,7 +197,8 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0 24px 8px;
+  padding: 0 24px 6px;
+  perspective: 1100px;
 }
 
 .theater[data-view="showcase"] .landing-stage {
@@ -197,28 +207,97 @@ img {
 
 .diorama-wrap {
   position: relative;
-  width: min(860px, 88vw);
-  max-height: calc(100dvh - 295px);
+  width: min(1120px, 96vw);
+  max-height: calc(100dvh - 210px);
   display: flex;
   align-items: center;
   justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .diorama-img {
   width: 100%;
   height: auto;
-  max-height: calc(100dvh - 295px);
+  max-height: calc(100dvh - 210px);
   object-fit: contain;
+  transform: scale(1.14);
   -webkit-mask-image: radial-gradient(ellipse 76% 84% at 50% 50%, #000 72%, transparent 100%);
   mask-image: radial-gradient(ellipse 76% 84% at 50% 50%, #000 72%, transparent 100%);
   user-select: none;
   pointer-events: none;
 }
 
+/* Interactive Hotspots pinned directly onto the 4 Diorama Zones */
+.diorama-hotspots {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+
+.hotspot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #FAF7F0;
+  background: rgba(217, 91, 56, 0.94);
+  box-shadow: 0 0 0 0 rgba(229, 155, 45, 0.65);
+  animation: hotspot-pulse 2.6s ease-out infinite;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.hotspot:hover,
+.hotspot:focus-visible {
+  transform: translate(-50%, -50%) scale(1.18);
+  background: var(--accent);
+}
+
+.hotspot-tip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(11, 38, 36, 0.94);
+  color: #FAF7F0;
+  border: 1px solid rgba(250, 247, 240, 0.25);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.hotspot:hover .hotspot-tip,
+.hotspot:focus-visible .hotspot-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@keyframes hotspot-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(229, 155, 45, 0.7); }
+  70% { box-shadow: 0 0 0 12px rgba(229, 155, 45, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(229, 155, 45, 0); }
+}
+
+/* Exact coordinates on the scaled 16:9 diorama image */
+.hotspot-bi { left: 37.5%; top: 46.5%; animation-delay: 0s; }
+.hotspot-ml { left: 55.2%; top: 43%; animation-delay: 0.6s; }
+.hotspot-auto { left: 61.5%; top: 65.5%; animation-delay: 1.2s; }
+.hotspot-vibe { left: 45%; top: 66.5%; animation-delay: 1.8s; }
+
 /* Floating social badges flanking the diorama */
 .float-badge {
   position: absolute;
-  bottom: 15%;
+  bottom: 10%;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -240,24 +319,14 @@ img {
   box-shadow: 0 18px 34px rgba(7, 26, 25, 0.36);
 }
 
-.float-badge-left {
-  left: 9%;
-}
+.float-badge-left { left: 10%; }
+.float-badge-right { right: 10%; }
+.float-badge svg { width: 18px; height: 18px; flex: none; }
 
-.float-badge-right {
-  right: 9%;
-}
-
-.float-badge svg {
-  width: 18px;
-  height: 18px;
-  flex: none;
-}
-
-/* Primary Enter-the-Office CTA resting at the front lip of the diorama */
+/* Primary Enter-the-Office CTA */
 .enter-office-cta {
   position: absolute;
-  bottom: 2%;
+  bottom: -6px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 9;
@@ -265,7 +334,7 @@ img {
   align-items: center;
   gap: 10px;
   min-height: 54px;
-  padding: 0 28px;
+  padding: 0 30px;
   border-radius: 16px;
   background: var(--accent-warm);
   color: #FFFFFF;
@@ -298,7 +367,9 @@ img {
 }
 
 .landing-subline {
-  margin: 10px 0 0;
+  position: relative;
+  z-index: 11;
+  margin: 12px 0 0;
   font-size: 14px;
   font-weight: 600;
   color: var(--stage-muted);
@@ -309,7 +380,7 @@ img {
 .work-dock-wrap {
   position: relative;
   z-index: 10;
-  padding: 0 18px 16px;
+  padding: 0 18px 14px;
 }
 
 .theater[data-view="showcase"] .work-dock-wrap {
@@ -323,13 +394,13 @@ img {
   display: flex;
   align-items: flex-end;
   gap: 10px;
-  height: 186px;
+  height: 168px;
 }
 
 .dock-card {
   position: relative;
   flex: 1 1 0;
-  height: 158px;
+  height: 144px;
   border-radius: 16px;
   overflow: hidden;
   border: 1.5px solid rgba(255, 255, 255, 0.18);
@@ -340,8 +411,8 @@ img {
 
 .dock-card[data-expanded="true"] {
   flex: 3.4 1 0;
-  height: 182px;
-  border-color: rgba(255, 255, 255, 0.55);
+  height: 166px;
+  border-color: rgba(255, 255, 255, 0.6);
   box-shadow: 0 18px 40px rgba(7, 25, 24, 0.42);
 }
 
@@ -386,7 +457,7 @@ img {
 }
 
 .dock-card[data-expanded="true"] .dock-card-text-bg {
-  color: rgba(250, 242, 228, 0.22);
+  color: rgba(250, 242, 228, 0.16);
 }
 
 html[lang="ar"] .dock-card-text-bg {
@@ -396,7 +467,7 @@ html[lang="ar"] .dock-card-text-bg {
 .dock-card-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(8, 24, 24, 0) 20%, rgba(8, 24, 24, 0.92) 100%);
+  background: linear-gradient(180deg, rgba(8, 24, 24, 0) 18%, rgba(8, 24, 24, 0.92) 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -494,7 +565,7 @@ html[lang="ar"] .dock-card-track {
   font: inherit;
   font-size: 14.5px;
   font-weight: 800;
-  transition: border-color 0.16s;
+  transition: border-color 0.16s, background 0.16s;
 }
 
 html[dir="rtl"] .omar-pill {
@@ -504,6 +575,7 @@ html[dir="rtl"] .omar-pill {
 .omar-pill:hover,
 .omar-pill[aria-pressed="true"] {
   border-color: currentColor;
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .omar-pill img {
@@ -598,7 +670,44 @@ html[dir="rtl"] .office-mini-pill {
   transform: translateY(-1px);
 }
 
-/* Showcase Main Stage */
+/* Showcase Main Stage with smooth entry animation */
+.showcase-stage-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.stage-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 12;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1.5px solid var(--stage-border);
+  background: transparent;
+  color: var(--stage-ink);
+  font-size: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.72;
+  transition: opacity 0.16s, background 0.16s, color 0.16s, border-color 0.16s;
+}
+
+.stage-arrow:hover {
+  opacity: 1;
+  background: var(--stage-ink);
+  color: var(--stage-bg);
+  border-color: var(--stage-ink);
+}
+
+.stage-arrow-prev { inset-inline-start: 16px; }
+.stage-arrow-next { inset-inline-end: 16px; }
+
 .showcase-main {
   flex: 1;
   min-height: 0;
@@ -606,16 +715,22 @@ html[dir="rtl"] .office-mini-pill {
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
   gap: 44px;
   align-items: center;
-  padding: 10px 44px 16px;
-  max-width: 1320px;
+  padding: 10px 76px 16px;
+  max-width: 1360px;
   width: 100%;
   margin-inline: auto;
+  animation: stage-in 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes stage-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .stage-copy {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 13px;
 }
 
 .stage-kicker {
@@ -637,7 +752,7 @@ html[lang="ar"] .stage-kicker {
 .stage-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(30px, 3.8vw, 50px);
+  font-size: clamp(28px, 3.6vw, 48px);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.02em;
@@ -651,10 +766,10 @@ html[lang="ar"] .stage-title {
 
 .stage-desc {
   margin: 0;
-  font-size: clamp(15.5px, 1.4vw, 18px);
+  font-size: clamp(15px, 1.35vw, 17.5px);
   line-height: 1.65;
-  opacity: 0.86;
-  max-width: 48ch;
+  opacity: 0.88;
+  max-width: 50ch;
 }
 
 .stage-tags {
@@ -683,7 +798,7 @@ html[lang="ar"] .stage-tags li {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 
 .stage-btn-primary {
@@ -760,7 +875,7 @@ html[lang="ar"] .stage-tags li {
   background: rgba(0, 0, 0, 0.08);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 14px;
 }
 
 .stage-card-visual .cv-eyebrow {
@@ -782,20 +897,22 @@ html[lang="ar"] .stage-card-visual .cv-big {
   font-weight: 800;
 }
 
+/* Rich About View with Portrait + Real Mostaql Quotes */
 .stage-about-portrait {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
+  width: 100%;
 }
 
 .about-circle {
-  width: min(340px, 34vw);
-  height: min(340px, 34vw);
+  width: min(260px, 26vw);
+  height: min(260px, 26vw);
   border-radius: 50%;
-  padding: 10px;
+  padding: 8px;
   background: rgba(255, 255, 255, 0.45);
-  box-shadow: 0 24px 52px rgba(10, 35, 30, 0.2);
+  box-shadow: 0 22px 48px rgba(10, 35, 30, 0.2);
 }
 
 .about-circle img {
@@ -808,20 +925,49 @@ html[lang="ar"] .stage-card-visual .cv-big {
 
 .about-stats-row {
   display: flex;
-  gap: 12px;
+  gap: 8px;
   flex-wrap: wrap;
   justify-content: center;
 }
 
 .about-stat-chip {
-  padding: 8px 16px;
+  padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.36);
   font-weight: 800;
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
-/* Bottom Thumbnail Rail in Showcase Mode */
+.about-quotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.about-quote {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.34);
+  font-size: 12.5px;
+  line-height: 1.55;
+}
+
+.about-quote p {
+  margin: 0 0 5px;
+  direction: rtl;
+  text-align: start;
+  font-weight: 600;
+}
+
+.about-quote footer {
+  font-size: 11.5px;
+  font-weight: 800;
+  opacity: 0.78;
+}
+
+/* Bottom Thumbnail Rail */
 .rail-wrap {
   padding: 0 24px 16px;
 }
@@ -833,7 +979,7 @@ html[lang="ar"] .stage-card-visual .cv-big {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -848,14 +994,14 @@ html[lang="ar"] .stage-card-visual .cv-big {
 
 .rail-btn {
   display: block;
-  width: 88px;
-  height: 58px;
+  width: 82px;
+  height: 54px;
   padding: 0;
   border-radius: 11px;
   overflow: hidden;
   border: 2px solid transparent;
   background: rgba(0, 0, 0, 0.2);
-  opacity: 0.62;
+  opacity: 0.6;
   transition: opacity 0.16s, transform 0.16s, border-color 0.16s;
 }
 
@@ -878,7 +1024,7 @@ html[lang="ar"] .stage-card-visual .cv-big {
   display: grid;
   place-items: center;
   padding: 6px;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   color: #fff;
   background: #332412;
@@ -891,7 +1037,7 @@ html[lang="ar"] .stage-card-visual .cv-big {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  height: 58px;
+  height: 54px;
   padding: 0 16px;
   border-radius: 11px;
   background: var(--accent-warm);
@@ -1053,87 +1199,32 @@ html[lang="ar"] .hire-dialog h2 {
 
 /* ---------- Mobile & Tablet Adaptation ---------- */
 @media (max-width: 960px) {
-  body {
-    overflow-y: auto;
-  }
-  .theater {
-    height: auto;
-    min-height: 100dvh;
-    overflow: visible;
-  }
-  .diorama-wrap {
-    width: 100%;
-    max-height: none;
-    padding-bottom: 24px;
-  }
-  .diorama-img {
-    max-height: 46dvh;
-  }
-  .float-badge {
-    position: static;
-    min-height: 38px;
-    padding: 0 12px;
-    font-size: 13px;
-  }
-  .mobile-social-row {
-    display: flex;
-    gap: 10px;
-    margin-top: 12px;
-  }
-  .enter-office-cta {
-    position: static;
-    transform: none;
-    margin-top: 14px;
-    min-height: 48px;
-    font-size: 15.5px;
-  }
-  .enter-office-cta:hover {
-    transform: translateY(-2px);
-  }
-  .work-dock {
-    height: auto;
-    overflow-x: auto;
-    padding-bottom: 6px;
-    align-items: stretch;
-  }
-  .dock-card,
-  .dock-card[data-expanded="true"] {
-    flex: 0 0 240px;
-    height: 152px;
-  }
-  .dock-card-overlay {
-    opacity: 1;
-  }
-  .showcase-main {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    padding: 12px 20px 20px;
-  }
-  .showcase-head {
-    padding: 14px 16px;
-  }
-  .cat-tabs {
-    width: 100%;
-    overflow-x: auto;
-    padding-inline-start: 0;
-  }
-  .about-circle {
-    width: 210px;
-    height: 210px;
-  }
+  body { overflow-y: auto; }
+  .theater { height: auto; min-height: 100dvh; overflow: visible; }
+  .diorama-wrap { width: 100%; max-height: none; padding-bottom: 24px; }
+  .diorama-img { max-height: 46dvh; }
+  .diorama-hotspots { display: none; }
+  .float-badge { position: static; min-height: 38px; padding: 0 12px; font-size: 13px; }
+  .mobile-social-row { display: flex; gap: 10px; margin-top: 12px; }
+  .enter-office-cta { position: static; transform: none; margin-top: 14px; min-height: 48px; font-size: 15.5px; }
+  .enter-office-cta:hover { transform: translateY(-2px); }
+  .work-dock { height: auto; overflow-x: auto; padding-bottom: 6px; align-items: stretch; }
+  .dock-card, .dock-card[data-expanded="true"] { flex: 0 0 240px; height: 152px; }
+  .dock-card-overlay { opacity: 1; }
+  .stage-arrow { display: none; }
+  .showcase-main { grid-template-columns: 1fr; gap: 24px; padding: 12px 20px 20px; }
+  .showcase-head { padding: 14px 16px; }
+  .cat-tabs { width: 100%; overflow-x: auto; padding-inline-start: 0; }
+  .about-circle { width: 190px; height: 190px; }
+  .about-quotes { grid-template-columns: 1fr; }
 }
 
 @media (min-width: 961px) {
-  .mobile-social-row {
-    display: contents;
-  }
+  .mobile-social-row { display: contents; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dash,
-  .dock-card,
-  .dock-card-btn img,
-  body {
+  .dash, .hotspot, .dock-card, .dock-card-btn img, .showcase-main, body {
     animation: none;
     transition: none;
   }

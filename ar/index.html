@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../stage.css">
+<link rel="stylesheet" href="../stage.css?v=3">
 
 <meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
 <link rel="canonical" href="https://omarbuilds.tech/ar/">
@@ -38,7 +38,7 @@
   <!-- Landing Minimal Header -->
   <header class="landing-head">
     <button type="button" class="landing-brand" id="landing-about-btn">
-      <span class="landing-brand-dot" aria-hidden="true"></span>
+      <img src="../assets/omar.jpg" alt="" width="28" height="28">
       <span>عمر بدر</span>
     </button>
     <div class="landing-head-right">
@@ -50,7 +50,7 @@
 
   <!-- Landing Centerpiece: 3D Tiny Office Diorama -->
   <main class="landing-stage" id="main">
-    <div class="diorama-wrap">
+    <div class="diorama-wrap" id="diorama-wrap">
       <img
         class="diorama-img"
         src="../assets/tiny-office-hero.jpg"
@@ -59,6 +59,21 @@
         height="756"
         fetchpriority="high"
       >
+
+      <div class="diorama-hotspots" aria-label="استكشف محطات المكتب">
+        <button type="button" class="hotspot hotspot-bi" data-target-slug="rfm" data-target-track="data" aria-label="استكشف لوحات Power BI">
+          <span class="hotspot-tip">Power BI · لوحات مؤشرات</span>
+        </button>
+        <button type="button" class="hotspot hotspot-ml" data-target-slug="heart" data-target-track="ml" aria-label="استكشف نماذج تعلّم الآلة">
+          <span class="hotspot-tip">معمل ML · نماذج تنبؤية</span>
+        </button>
+        <button type="button" class="hotspot hotspot-auto" data-target-slug="ai-sales-agent" data-target-track="automation" aria-label="استكشف الأتمتة وn8n">
+          <span class="hotspot-tip">أتمتة n8n · بوتات 24/7</span>
+        </button>
+        <button type="button" class="hotspot hotspot-vibe" data-target-slug="mawasem-invoicing" data-target-track="vibe" aria-label="استكشف أنظمة Vibe Coding">
+          <span class="hotspot-tip">Vibe Coding · أنظمة سريعة</span>
+        </button>
+      </div>
 
       <div class="mobile-social-row">
         <a class="float-badge float-badge-left" href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener" aria-label="عمر على LinkedIn">
@@ -113,7 +128,11 @@
       </div>
     </header>
 
-    <div class="showcase-main" id="showcase-main"></div>
+    <div class="showcase-stage-wrap">
+      <button type="button" class="stage-arrow stage-arrow-prev" id="stage-prev" aria-label="المشروع السابق">&#8250;</button>
+      <div class="showcase-main" id="showcase-main"></div>
+      <button type="button" class="stage-arrow stage-arrow-next" id="stage-next" aria-label="المشروع التالي">&#8249;</button>
+    </div>
 
     <div class="rail-wrap">
       <ul class="thumb-rail" id="thumb-rail" aria-label="شريط المشاريع"></ul>
@@ -126,6 +145,6 @@
   <div class="hire-dialog" role="dialog" aria-modal="true" aria-label="ابدأ مشروعاً" id="hire-body"></div>
 </div>
 
-<script src="../stage.js"></script>
+<script src="../stage.js?v=3"></script>
 </body>
 </html>

@@ -127,8 +127,18 @@ button, a[href] { cursor: pointer; }
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
   transition: border-color 0.16s, background 0.16s, color 0.16s;
 }
-.hud-pill:hover {
+.hud-pill:hover,
+.hud-pill[aria-pressed="true"] {
   border-color: var(--amber);
+}
+.hud-cta {
+  background: var(--amber-warm);
+  color: #FFFFFF;
+  border-color: var(--amber-warm);
+}
+.hud-cta:hover {
+  background: #E26743;
+  border-color: #E26743;
 }
 .hud-live {
   font-weight: 600;

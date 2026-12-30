@@ -1,17 +1,19 @@
-/* Omar Badr — Single-Screen Theater & Color-Shifting Showcase Controller */
+/* Omar Badr — Single-Screen Theater & 12-Project Color-Shifting Showcase (v3 Studio Polish) */
 
 (function () {
   "use strict";
 
   const isAr = document.documentElement.lang === "ar";
   const assetPrefix = isAr ? "../assets/" : "assets/";
-  const projectPrefix = isAr ? "projects/" : "projects/";
-  const officeUrl = isAr ? "office/index.html" : "office/index.html";
+  const projectPrefix = "projects/";
+  const officeUrl = "office/index.html";
   const blogUrl = isAr ? "blog/index.html" : "en/blog/index.html";
 
+  /* All 12 real portfolio projects */
   const ITEMS = [
     {
       slug: "rfm",
+      featured: true,
       track: "data",
       bg: "#D7E7EE",
       ink: "#0F2A33",
@@ -25,7 +27,7 @@
         tags: ["Power BI", "Python", "DAX"]
       },
       ar: {
-        trackLabel: "البيانات وBI",
+        trackLabel: "البيانات و Power BI",
         title: "تقسيم العملاء بنموذج RFM",
         desc: "تحويل بيانات عملاء متجر إلكتروني إلى نموذج Power BI من 11 شريحة بمقاييس DAX ونسخة بايثون لتمييز العملاء الأكثر ولاءً عن المعرّضين للفقدان.",
         tags: ["Power BI", "Python", "DAX"]
@@ -33,6 +35,7 @@
     },
     {
       slug: "ai-sales-agent",
+      featured: true,
       track: "automation",
       bg: "#10292B",
       ink: "#F3F8F7",
@@ -46,7 +49,7 @@
         tags: ["n8n", "AI Agent", "Messenger"]
       },
       ar: {
-        trackLabel: "الأتمتة وAI",
+        trackLabel: "الأتمتة و AI",
         title: "وكيل مبيعات بالذكاء الاصطناعي",
         desc: "سير عمل n8n متكامل على Messenger يرد على استفسارات المنتجات ويراجع السياق ويوجه العميل حتى إتمام الطلب على مدار الساعة.",
         tags: ["n8n", "وكيل AI", "Messenger"]
@@ -54,6 +57,7 @@
     },
     {
       slug: "saudi",
+      featured: true,
       track: "data",
       bg: "#113A2F",
       ink: "#F4FAF7",
@@ -67,7 +71,7 @@
         tags: ["Power BI", "KPIs", "Maps"]
       },
       ar: {
-        trackLabel: "البيانات وBI",
+        trackLabel: "البيانات و Power BI",
         title: "تحليل السجلات التجارية السعودية",
         desc: "تقرير Power BI عربي بالكامل يوضح توزيع السجلات التجارية حسب المناطق والقطاعات بخرائط شجرية واتجاهات زمنية ومؤشرات تنفيذية.",
         tags: ["Power BI", "مؤشرات", "خرائط"]
@@ -75,6 +79,7 @@
     },
     {
       slug: "mawasem-invoicing",
+      featured: true,
       track: "vibe",
       bg: "#F3E6CE",
       ink: "#26180A",
@@ -93,13 +98,14 @@
         trackLabel: "Vibe Coding",
         title: "نظام فوترة بُني في موجة طلب مفاجئة",
         eyebrow: "أُطلق تحت ضغط طلب حقيقي · أكتوبر 2025",
-        cardHeadline: "من فوضى الجداول إلى نظام فوترة فعلي بـ Python وSupabase وTelegram في أيام.",
-        desc: "صُمم وأُطلق لعلامة مواسم الخيرات في قلب موجة طلب أكتوبر باستخدام Python وSupabase وTelegram دون ضياع أي فاتورة.",
+        cardHeadline: "من فوضى الجداول إلى نظام فوترة فعلي بـ Python و Supabase و Telegram في أيام.",
+        desc: "صُمم وأُطلق لعلامة مواسم الخيرات في قلب موجة طلب أكتوبر باستخدام Python و Supabase و Telegram دون ضياع أي فاتورة.",
         tags: ["Vibe Coding", "Python", "Supabase", "Telegram"]
       }
     },
     {
       slug: "mawasem-bot",
+      featured: true,
       track: "automation",
       bg: "#1A2639",
       ink: "#F2F6FC",
@@ -113,7 +119,7 @@
         tags: ["n8n", "Sales Bot", "Operations"]
       },
       ar: {
-        trackLabel: "الأتمتة وAI",
+        trackLabel: "الأتمتة و AI",
         title: "بوت مبيعات مواسم الخيرات",
         desc: "سير عمل n8n فعلي داخل التشغيل اليومي لعلامة غذائية لتقليل ضغط المحادثات اليدوية والحفاظ على سرعة الرد في أوقات الذروة.",
         tags: ["n8n", "بوت مبيعات", "مواسم الخيرات"]
@@ -121,6 +127,7 @@
     },
     {
       slug: "adidas",
+      featured: true,
       track: "data",
       bg: "#1C1F26",
       ink: "#F7F7F8",
@@ -134,7 +141,7 @@
         tags: ["Power BI", "Retail Analytics"]
       },
       ar: {
-        trackLabel: "البيانات وBI",
+        trackLabel: "البيانات و Power BI",
         title: "تحليل مبيعات أديداس",
         desc: "لوحة أداء مبيعات تجزئة تتابع الإيرادات والربح التشغيلي والاتجاه الشهري وتوزيع المنتجات حسب الموزع والمنطقة.",
         tags: ["Power BI", "تحليل مبيعات"]
@@ -142,6 +149,7 @@
     },
     {
       slug: "heart",
+      featured: true,
       track: "ml",
       bg: "#2F1523",
       ink: "#FDF2F6",
@@ -157,12 +165,13 @@
       ar: {
         trackLabel: "تعلّم الآلة",
         title: "التنبؤ بأمراض القلب",
-        desc: "نموذج تصنيف ببايثون وscikit-learn لتحليل المؤشرات الطبية وتقييم احتمالية الخطر مع قراءة صادقة لدقة النموذج.",
+        desc: "نموذج تصنيف ببايثون و scikit-learn لتحليل المؤشرات الطبية وتقييم احتمالية الخطر مع قراءة صادقة لدقة النموذج.",
         tags: ["Python", "scikit-learn", "تصنيف"]
       }
     },
     {
       slug: "auto-publisher",
+      featured: true,
       track: "automation",
       bg: "#13343A",
       ink: "#F2FAFB",
@@ -176,7 +185,7 @@
         tags: ["n8n", "Google Sheets", "Social APIs"]
       },
       ar: {
-        trackLabel: "الأتمتة وAI",
+        trackLabel: "الأتمتة و AI",
         title: "الناشر التلقائي للمحتوى",
         desc: "سير عمل n8n يقرأ جدول المحتوى من Google Sheets وينشره تلقائياً على فيسبوك وإنستغرام دون تدخل يدوي.",
         tags: ["n8n", "Sheets", "Facebook & IG"]
@@ -184,6 +193,7 @@
     },
     {
       slug: "hindawi",
+      featured: true,
       track: "vibe",
       bg: "#EFE6D5",
       ink: "#261B10",
@@ -199,8 +209,82 @@
       ar: {
         trackLabel: "بيانات وأنظمة",
         title: "استخراج وتحليل مكتبة هنداوي",
-        desc: "جمع بيانات مكتبة هنداوي بـ Python وBeautifulSoup ثم تحويلها إلى لوحة Power BI تفاعلية للكتب والمؤلفين والصفحات.",
+        desc: "جمع بيانات مكتبة هنداوي بـ Python و BeautifulSoup ثم تحويلها إلى لوحة Power BI تفاعلية للكتب والمؤلفين والصفحات.",
         tags: ["Python", "BeautifulSoup", "Power BI"]
+      }
+    },
+    {
+      slug: "breast-cancer",
+      featured: false,
+      track: "ml",
+      bg: "#1B223C",
+      ink: "#F2F4FF",
+      border: "rgba(242,244,255,0.22)",
+      img: "breast.jpg",
+      href: projectPrefix + "breast-cancer-prediction.html",
+      en: {
+        trackLabel: "Machine Learning",
+        title: "Breast Cancer Prediction",
+        desc: "Support Vector Machine (SVM) classification pipeline trained and validated on clinical tumor features with clear precision/recall reporting.",
+        tags: ["Python", "SVM", "scikit-learn"]
+      },
+      ar: {
+        trackLabel: "تعلّم الآلة",
+        title: "التنبؤ بسرطان الثدي",
+        desc: "نموذج تصنيف باستخدام SVM مُدرّب ومُتحقق منه على الخصائص الطبية مع عرض واضح لمقاييس الدقة والاستدعاء.",
+        tags: ["Python", "SVM", "scikit-learn"]
+      }
+    },
+    {
+      slug: "mawasem-sales",
+      featured: false,
+      track: "data",
+      bg: "#E7EFEA",
+      ink: "#0F2B24",
+      border: "rgba(15,43,36,0.22)",
+      img: null,
+      href: projectPrefix + "mawasem-sales-analysis.html",
+      en: {
+        trackLabel: "Data & BI",
+        title: "Food Brand Sales & Invoice Analysis",
+        eyebrow: "MAWASEM EL KHAIRAT · 2024",
+        cardHeadline: "Customer & geographical revenue analysis built inside real operations.",
+        desc: "Joined raw invoice and customer exports to reveal top-performing regions, repeat buyers, and seasonal patterns for management.",
+        tags: ["Mawasem El Khairat", "SQL", "Python"]
+      },
+      ar: {
+        trackLabel: "البيانات و Power BI",
+        title: "تحليل المبيعات والفواتير لعلامة غذائية",
+        eyebrow: "مواسم الخيرات · 2024",
+        cardHeadline: "تحليل العملاء والتوزيع الجغرافي للإيرادات من قلب التشغيل الفعلي.",
+        desc: "تنظيف وربط سجلات الفواتير والعملاء لإظهار المناطق الأكثر مبيعاً وسلوك إعادة الشراء للإدارة.",
+        tags: ["مواسم الخيرات", "SQL", "Python"]
+      }
+    },
+    {
+      slug: "freelance-work",
+      featured: false,
+      track: "vibe",
+      bg: "#162A2C",
+      ink: "#F2F7F6",
+      border: "rgba(242,247,246,0.22)",
+      img: null,
+      href: projectPrefix + "freelance-dashboards-models.html",
+      en: {
+        trackLabel: "Client Work · Since 2020",
+        title: "Dashboards & Models for Freelance Clients",
+        eyebrow: "MOSTAQL & REMOTE · 2020 TO PRESENT",
+        cardHeadline: "E-commerce, marketing, and education deliverables built for real teams.",
+        desc: "Over five years delivering Power BI dashboards, SQL/Python reports, and ML models (churn, recommendation, sentiment) for remote clients.",
+        tags: ["Mostaql", "Power BI", "ML", "Since 2020"]
+      },
+      ar: {
+        trackLabel: "أعمال عملاء · منذ 2020",
+        title: "لوحات مؤشرات ونماذج لعملاء العمل الحر",
+        eyebrow: "مستقل والعمل عن بُعد · منذ 2020",
+        cardHeadline: "مشاريع حقيقية لعملاء التجارة الإلكترونية والتسويق والتعليم.",
+        desc: "أكثر من خمس سنوات في تسليم لوحات Power BI وتقارير SQL و Python ونماذج تعلّم آلة لعملاء عن بُعد.",
+        tags: ["مستقل", "Power BI", "ML", "منذ 2020"]
       }
     }
   ];
@@ -213,18 +297,26 @@
     en: {
       kicker: "About Omar Badr",
       title: "Data Analyst, ML Engineer, Automation & Vibe Coding Builder",
-      desc: "Based in Egypt and working remotely in Arabic and English since 2020. My journey ran through real sales operations at Mawasem El Khairat and freelance delivery on Mostaql: first reading messy spreadsheets, then predicting outcomes with ML, automating workflows in n8n, and shipping custom systems fast with vibe coding.",
-      stats: ["47 DataCamp Certs", "12 Case Studies", "12 Blog Articles", "Freelance Since 2020"],
+      desc: "Based in Egypt and working remotely in Arabic and English since 2020. My journey ran through real sales operations at Mawasem El Khairat (2024 to present) and freelance delivery on Mostaql: first reading messy spreadsheets, then predicting outcomes with ML, automating workflows in n8n, and shipping custom systems fast with vibe coding.",
+      stats: ["47 DataCamp Certs", "12 Case Studies", "12 Blog Articles", "Since 2020"],
       ctaPrimary: "Enter the 3D Office",
-      ctaSecondary: "Read the Blog (12)"
+      ctaSecondary: "Read the Blog (12)",
+      quotes: [
+        { text: "«عمر شخص محترف وسريع في العمل ومتعاون جداً أنصح بالعمل معه شكراً عمر»", who: "Emad · Mostaql client" },
+        { text: "«الأستاذ عمر شاكر ومقدر لكم التعاون معه جداً سلس والاحترافية عالية بإدارة البيانات وتحليلها»", who: "Hisham · Mostaql client" }
+      ]
     },
     ar: {
       kicker: "عن عمر بدر",
       title: "محلل بيانات، تعلّم آلة، أتمتة وبناء أنظمة عبر Vibe Coding",
-      desc: "مقيم في مصر وأعمل عن بُعد بالعربية والإنجليزية منذ 2020. بدأت مسيرتي من قلب التشغيل الحقيقي في مواسم الخيرات ومشاريع مستقل: من تحليل الجداول وبناء لوحات Power BI، إلى نماذج تعلّم الآلة، وأتمتة n8n، ثم بناء وشحن أنظمة داخلية بسرعة عبر Vibe Coding.",
-      stats: ["47 شهادة DataCamp", "12 دراسة حالة", "12 مقال تقني", "عمل حر منذ 2020"],
+      desc: "مقيم في مصر وأعمل عن بُعد بالعربية والإنجليزية منذ 2020. بدأت مسيرتي من قلب التشغيل الحقيقي في مواسم الخيرات (2024 حتى الآن) ومشاريع مستقل: من تحليل الجداول وبناء لوحات Power BI، إلى نماذج تعلّم الآلة، وأتمتة n8n، ثم بناء وشحن أنظمة داخلية بسرعة عبر Vibe Coding.",
+      stats: ["47 شهادة DataCamp", "12 دراسة حالة", "12 مقال تقني", "منذ 2020"],
       ctaPrimary: "ادخل المكتب 3D",
-      ctaSecondary: "تصفّح المدونة (12)"
+      ctaSecondary: "تصفّح المدونة (12)",
+      quotes: [
+        { text: "«عمر شخص محترف وسريع في العمل ومتعاون جداً أنصح بالعمل معه شكراً عمر»", who: "عماد · عميل على مستقل" },
+        { text: "«الأستاذ عمر شاكر ومقدر لكم التعاون معه جداً سلس والاحترافية عالية بإدارة البيانات وتحليلها»", who: "هشام · عميل على مستقل" }
+      ]
     }
   };
 
@@ -277,31 +369,58 @@
   const catTabs = Array.from(document.querySelectorAll(".cat-tab"));
   const omarPill = document.getElementById("omar-pill");
   const backBtn = document.getElementById("back-to-start");
+  const prevBtn = document.getElementById("stage-prev");
+  const nextBtn = document.getElementById("stage-next");
+  const dioramaWrap = document.getElementById("diorama-wrap");
 
+  const dockItems = ITEMS.filter((x) => x.featured);
   let activeTrack = "all";
   let currentSlug = null;
   let expandedIdx = 0;
-  let autoCycleTimer = null;
   let userHoveredDock = false;
 
-  /* ---------- Build Bottom Accordion Work Dock ---------- */
+  /* ---------- Subtle 3D Mouse Tilt Parallax on Diorama ---------- */
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (dioramaWrap && !reducedMotion) {
+    window.addEventListener("pointermove", (e) => {
+      if (theater.dataset.view !== "landing" || window.innerWidth <= 960) return;
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      dioramaWrap.style.transform = `rotateY(${(nx * 3.2).toFixed(2)}deg) rotateX(${(-ny * 2.4).toFixed(2)}deg)`;
+    });
+  }
+
+  /* ---------- Wire Interactive Diorama Hotspots ---------- */
+  document.querySelectorAll(".hotspot[data-target-slug]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const slug = btn.dataset.targetSlug;
+      const tr = btn.dataset.targetTrack || "all";
+      activeTrack = tr;
+      syncCatTabs();
+      openShowcase(slug);
+    });
+  });
+
+  /* ---------- Build Bottom Accordion Work Dock (9 featured cards) ---------- */
   function buildDock() {
-    workDock.innerHTML = ITEMS.map((item, idx) => {
-      const t = isAr ? item.ar : item.en;
-      const media = item.img
-        ? `<img src="${assetPrefix}${item.img}" alt="${t.title}" loading="lazy">`
-        : `<div class="dock-card-text-bg">${t.title}</div>`;
-      return `
-        <li class="dock-card" data-idx="${idx}" data-expanded="${idx === 0 ? "true" : "false"}">
-          <button type="button" class="dock-card-btn" data-slug="${item.slug}" aria-label="${t.title}">
-            ${media}
-            <div class="dock-card-overlay">
-              <span class="dock-card-track">${t.trackLabel}</span>
-              <span class="dock-card-title">${t.title}</span>
-            </div>
-          </button>
-        </li>`;
-    }).join("");
+    workDock.innerHTML = dockItems
+      .map((item, idx) => {
+        const t = isAr ? item.ar : item.en;
+        const media = item.img
+          ? `<img src="${assetPrefix}${item.img}" alt="${t.title}" loading="lazy">`
+          : `<div class="dock-card-text-bg">${t.title}</div>`;
+        return `
+          <li class="dock-card" data-idx="${idx}" data-expanded="${idx === 0 ? "true" : "false"}">
+            <button type="button" class="dock-card-btn" data-slug="${item.slug}" aria-label="${t.title}">
+              ${media}
+              <div class="dock-card-overlay">
+                <span class="dock-card-track">${t.trackLabel}</span>
+                <span class="dock-card-title">${t.title}</span>
+              </div>
+            </button>
+          </li>`;
+      })
+      .join("");
 
     const cards = Array.from(workDock.querySelectorAll(".dock-card"));
     function setExpanded(idx) {
@@ -319,30 +438,40 @@
         setExpanded(idx);
       });
       card.querySelector("button").addEventListener("click", () => {
-        openShowcase(ITEMS[idx].slug);
+        activeTrack = "all";
+        syncCatTabs();
+        openShowcase(dockItems[idx].slug);
       });
     });
 
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (!reducedMotion) {
-      autoCycleTimer = setInterval(() => {
+      setInterval(() => {
         if (theater.dataset.view === "landing" && !userHoveredDock) {
-          setExpanded((expandedIdx + 1) % ITEMS.length);
+          setExpanded((expandedIdx + 1) % dockItems.length);
         }
       }, 4200);
     }
   }
 
-  /* ---------- Theme Shifting ---------- */
   function applyStageTheme(bg, ink, border) {
     document.documentElement.style.setProperty("--stage-bg", bg);
     document.documentElement.style.setProperty("--stage-ink", ink);
     document.documentElement.style.setProperty("--stage-border", border || "rgba(255,255,255,0.22)");
   }
 
-  /* ---------- Build Thumbnail Rail in Showcase Mode ---------- */
+  function syncCatTabs() {
+    catTabs.forEach((b) => {
+      const pressed = currentSlug !== "about" && b.dataset.track === activeTrack;
+      b.setAttribute("aria-pressed", String(pressed));
+    });
+  }
+
+  function getFilteredItems() {
+    return activeTrack === "all" ? ITEMS : ITEMS.filter((x) => x.track === activeTrack);
+  }
+
   function renderRail() {
-    const filtered = activeTrack === "all" ? ITEMS : ITEMS.filter((x) => x.track === activeTrack);
+    const filtered = getFilteredItems();
     const gateLabel = isAr ? "ادخل المكتب 3D" : "Enter the Office";
 
     thumbRail.innerHTML =
@@ -367,7 +496,12 @@
     });
   }
 
-  /* ---------- Render Showcase Stage ---------- */
+  function retriggerStageAnimation() {
+    stageMain.style.animation = "none";
+    void stageMain.offsetWidth;
+    stageMain.style.animation = "";
+  }
+
   function openShowcase(slug) {
     theater.dataset.view = "showcase";
     currentSlug = slug;
@@ -379,6 +513,10 @@
       const a = isAr ? ABOUT.ar : ABOUT.en;
       applyStageTheme(ABOUT.bg, ABOUT.ink, ABOUT.border);
       omarPill.setAttribute("aria-pressed", "true");
+      syncCatTabs();
+      if (prevBtn) prevBtn.hidden = true;
+      if (nextBtn) nextBtn.hidden = true;
+
       stageMain.innerHTML = `
         <div class="stage-copy">
           <p class="stage-kicker">${a.kicker}</p>
@@ -397,8 +535,16 @@
             <div class="about-stats-row">
               ${a.stats.map((s) => `<span class="about-stat-chip">${s}</span>`).join("")}
             </div>
+            <div class="about-quotes">
+              ${a.quotes
+                .map(
+                  (q) => `<blockquote class="about-quote"><p>${q.text}</p><footer>${q.who}</footer></blockquote>`
+                )
+                .join("")}
+            </div>
           </div>
         </div>`;
+      retriggerStageAnimation();
       renderRail();
       return;
     }
@@ -406,6 +552,10 @@
     omarPill.setAttribute("aria-pressed", "false");
     const item = ITEMS.find((x) => x.slug === slug) || ITEMS[0];
     currentSlug = item.slug;
+    syncCatTabs();
+    if (prevBtn) prevBtn.hidden = false;
+    if (nextBtn) nextBtn.hidden = false;
+
     const t = isAr ? item.ar : item.en;
     applyStageTheme(item.bg, item.ink, item.border);
 
@@ -432,7 +582,16 @@
       </div>
       <div class="stage-visual">${visualHtml}</div>`;
 
+    retriggerStageAnimation();
     renderRail();
+  }
+
+  function stepProject(delta) {
+    const filtered = getFilteredItems();
+    const idx = filtered.findIndex((x) => x.slug === currentSlug);
+    if (idx === -1) return;
+    const next = (idx + delta + filtered.length) % filtered.length;
+    openShowcase(filtered[next].slug);
   }
 
   function backToLanding() {
@@ -445,15 +604,14 @@
     }
   }
 
-  /* ---------- Category Filters ---------- */
   catTabs.forEach((tab) => {
     tab.addEventListener("click", () => {
       activeTrack = tab.dataset.track;
-      catTabs.forEach((b) => b.setAttribute("aria-pressed", String(b === tab)));
-      const filtered = activeTrack === "all" ? ITEMS : ITEMS.filter((x) => x.track === activeTrack);
-      if (filtered.length && !filtered.some((x) => x.slug === currentSlug)) {
+      const filtered = getFilteredItems();
+      if (filtered.length && (currentSlug === "about" || !filtered.some((x) => x.slug === currentSlug))) {
         openShowcase(filtered[0].slug);
       } else {
+        syncCatTabs();
         renderRail();
       }
     });
@@ -462,6 +620,8 @@
   backBtn.addEventListener("click", backToLanding);
   omarPill.addEventListener("click", () => openShowcase("about"));
   document.getElementById("landing-about-btn").addEventListener("click", () => openShowcase("about"));
+  if (prevBtn) prevBtn.addEventListener("click", () => stepProject(-1));
+  if (nextBtn) nextBtn.addEventListener("click", () => stepProject(1));
 
   /* ---------- 3-Step Interactive Hire Me Modal ---------- */
   const hireBackdrop = document.getElementById("hire-backdrop");
@@ -534,12 +694,7 @@
     });
 
     const back = document.getElementById("hire-back");
-    if (back) {
-      back.addEventListener("click", () => {
-        hireStep = Math.max(1, hireStep - 1);
-        renderHireStep();
-      });
-    }
+    if (back) back.addEventListener("click", () => { hireStep = Math.max(1, hireStep - 1); renderHireStep(); });
     const close = document.getElementById("hire-close");
     if (close) close.addEventListener("click", closeHireModal);
 
@@ -547,9 +702,7 @@
     if (copyBtn) {
       copyBtn.addEventListener("click", () => {
         const text = HIRE_STR.summaryTemplate(hireNeed, hireWhen) + "\nEmail: omar.work381@gmail.com";
-        const done = () => {
-          copyBtn.textContent = HIRE_STR.copied;
-        };
+        const done = () => { copyBtn.textContent = HIRE_STR.copied; };
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text).then(done).catch(done);
         } else {
@@ -571,39 +724,21 @@
     hireBackdrop.hidden = true;
   }
 
-  document.querySelectorAll("[data-open-hire]").forEach((b) => {
-    b.addEventListener("click", openHireModal);
-  });
+  document.querySelectorAll("[data-open-hire]").forEach((b) => b.addEventListener("click", openHireModal));
+  hireBackdrop.addEventListener("click", (e) => { if (e.target === hireBackdrop) closeHireModal(); });
 
-  hireBackdrop.addEventListener("click", (e) => {
-    if (e.target === hireBackdrop) closeHireModal();
-  });
-
-  /* ---------- Keyboard Navigation ---------- */
   window.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-      if (!hireBackdrop.hidden) {
-        closeHireModal();
-      } else if (theater.dataset.view === "showcase") {
-        backToLanding();
-      }
+      if (!hireBackdrop.hidden) closeHireModal();
+      else if (theater.dataset.view === "showcase") backToLanding();
       return;
     }
     if (theater.dataset.view === "showcase" && hireBackdrop.hidden && currentSlug && currentSlug !== "about") {
-      const filtered = activeTrack === "all" ? ITEMS : ITEMS.filter((x) => x.track === activeTrack);
-      const idx = filtered.findIndex((x) => x.slug === currentSlug);
-      if (idx === -1) return;
-      if (e.key === "ArrowRight") {
-        const next = isAr ? (idx - 1 + filtered.length) % filtered.length : (idx + 1) % filtered.length;
-        openShowcase(filtered[next].slug);
-      } else if (e.key === "ArrowLeft") {
-        const prev = isAr ? (idx + 1) % filtered.length : (idx - 1 + filtered.length) % filtered.length;
-        openShowcase(filtered[prev].slug);
-      }
+      if (e.key === "ArrowRight") stepProject(isAr ? -1 : 1);
+      else if (e.key === "ArrowLeft") stepProject(isAr ? 1 : -1);
     }
   });
 
-  /* ---------- Init ---------- */
   buildDock();
 
   const initialHash = window.location.hash.replace("#", "");
