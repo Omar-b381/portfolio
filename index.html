@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <title>Omar Badr | Data Analysis, Machine Learning, Automation &amp; Vibe Coding</title>
-<meta name="description" content="Omar Badr's interactive Tiny Office portfolio: Power BI dashboards, machine learning models, n8n AI automation, and Vibe Coding systems.">
+<meta name="description" content="Omar Badr turns noisy business data into Power BI dashboards, validated machine learning models, n8n automations, and custom internal systems built with vibe coding.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="world.css?v=5">
-<link rel="stylesheet" href="office-command.css?v=5">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="signal.css?v=6">
 
 <meta name="google-site-verification" content="nVMsXpzU8C-msFmpnSHXuWonJN3f4Y1iqHpwV77R0yU" />
 <link rel="canonical" href="https://omarbuilds.tech/">
@@ -19,351 +18,423 @@
 <link rel="alternate" hreflang="x-default" href="https://omarbuilds.tech/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Omar Badr | Data Analysis, Machine Learning, Automation &amp; Vibe Coding">
-<meta property="og:description" content="Interactive Tiny Office portfolio: Power BI, Machine Learning, n8n Automation, and Vibe Coding.">
+<meta property="og:description" content="Turning noisy business data into clear Power BI dashboards, machine learning models, n8n automations, and custom internal tools.">
 <meta property="og:url" content="https://omarbuilds.tech/">
 <meta property="og:site_name" content="Omar Badr">
-<meta property="og:image" content="https://omarbuilds.tech/assets/tiny-office-hero.jpg">
-<meta name="twitter:image" content="https://omarbuilds.tech/assets/tiny-office-hero.jpg">
+<meta property="og:image" content="https://omarbuilds.tech/assets/og-image.png">
+<meta name="twitter:image" content="https://omarbuilds.tech/assets/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XYLL4DCWZ6"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-XYLL4DCWZ6');</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<!-- Persistent Floating Side Navigation Dock -->
-<aside class="side-dock" aria-label="Section navigation">
-  <div class="dock-utils">
-    <a class="dock-util" href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
-    <a class="dock-util" href="https://github.com/Omar-b381" target="_blank" rel="noopener" aria-label="GitHub">GH</a>
-    <button type="button" class="dock-util" data-open-cmd aria-label="Ask Office Bot">⌘K</button>
-  </div>
-  <nav class="dock-nav-list">
-    <a class="dock-link is-active" href="#home" data-sec="home">Home</a>
-    <a class="dock-link" href="#work" data-sec="work">Work</a>
-    <a class="dock-link" href="#ai" data-sec="ai">AI Ratio</a>
-    <a class="dock-link" href="#experience" data-sec="experience">Experience</a>
-    <a class="dock-link" href="#contact" data-sec="contact">Contact</a>
-    <a class="dock-link dock-link-office" href="office/index.html">3D Office</a>
-  </nav>
-</aside>
+<header class="bench-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#"><span class="brand-dot" aria-hidden="true"></span><span>Omar Badr</span></a>
 
-<!-- Tiny-Office Scroll Companion -->
-<div class="companion-pod" aria-live="polite">
-  <a class="companion-avatar" href="office/index.html" aria-label="Enter Omar's 3D Tiny Office">
-    <img src="assets/tiny-office-hero.jpg" alt="Omar's Tiny Office miniature" width="56" height="56">
-  </a>
-  <div class="companion-bubble" id="companion-bubble">Welcome to my Tiny Office. Scroll down to see the work.</div>
-</div>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="#work">Specimens</a>
+      <a href="#diagnostic">Diagnostic</a>
+      <a href="#about">Profile</a>
+      <a href="en/blog/index.html">Blog</a>
+      <a href="#contact">Contact</a>
+    </nav>
 
-<!-- Floating Bottom-End Contact Pod -->
-<div class="talk-pod">
-  <img src="assets/omar.jpg" alt="" width="34" height="34">
-  <span class="talk-pod-label">Let's talk</span>
-  <a class="talk-icon-btn" href="mailto:omar.work381@gmail.com" aria-label="Email Omar">@</a>
-  <a class="talk-icon-btn" href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
-  <button type="button" class="talk-icon-btn" data-open-cmd aria-label="Ask Omar's Office Bot">?</button>
-</div>
-
-<!-- WORLD 1: Sunlit Tiny Office Hero -->
-<section id="home" class="world-hero">
-  <header class="top-bar">
-    <a class="top-brand" href="#home"><span class="top-brand-badge" aria-hidden="true"></span><span>OMAR BADR</span></a>
-    <div class="top-bar-actions">
-      <span class="top-status"><span class="status-dot" aria-hidden="true"></span><span id="cairo-time">Available · Cairo</span></span>
-      <button type="button" class="top-pill" data-open-cmd>Ask Bot · ⌘K</button>
-      <a class="top-pill" href="en/blog/index.html">Blog (12)</a>
-      <a class="top-pill" href="ar/index.html" hreflang="ar" lang="ar">العربية</a>
-    </div>
-  </header>
-
-  <div class="wrap hero-inner">
-    <div class="hero-card">
-      <p class="hero-role">Data Analysis · Machine Learning · n8n Automation · Vibe Coding</p>
-      <h1 class="hero-extruded">I'm Omar Badr.</h1>
-      <p class="hero-copy">I turn messy business spreadsheets into decision-ready Power BI dashboards, train machine learning models, automate workflows with n8n, and ship custom internal tools fast with vibe coding.</p>
-      <div class="hero-metrics">
-        <div class="metric-box"><span class="metric-val">2020</span><span class="metric-lbl">Freelance since</span></div>
-        <div class="metric-box"><span class="metric-val">47</span><span class="metric-lbl">DataCamp certs</span></div>
-        <div class="metric-box"><span class="metric-val">12</span><span class="metric-lbl">Case studies</span></div>
-      </div>
-      <div class="hero-ctas">
-        <a class="btn-orange" href="#work">See the work</a>
-        <a class="btn-ink-outline" href="office/index.html">Enter 3D Tiny Office</a>
-      </div>
-    </div>
-
-    <div class="hero-diorama-box">
-      <img src="assets/tiny-office-hero.jpg" alt="3D miniature diorama of Omar's Tiny Data and AI Office" width="1344" height="756" fetchpriority="high">
-      <div class="hero-diorama-bar">
-        <span>Explore Omar's interactive 3D studio</span>
-        <a href="office/index.html">Enter 3D Office</a>
-      </div>
+    <div class="header-right">
+      <span class="live-cairo"><span class="live-dot" aria-hidden="true"></span><span id="cairo-clock">Cairo</span></span>
+      <a class="ghost-pill" href="ar/index.html" hreflang="ar" lang="ar">العربية</a>
+      <a class="cta-copper header-cta" href="#contact">Start a project</a>
     </div>
   </div>
-</section>
+</header>
 
-<!-- WORLD 2: Selected Work — Tactile Physical Office Folders -->
-<section id="work" class="world-work">
-  <div class="wrap">
-    <p class="sec-eyebrow">Selected Work</p>
-    <h2 class="sec-h2">Open any folder on my desk</h2>
-    <p class="sec-sub">Four disciplines, eight flagship folders, plus all 12 projects searchable anytime via Ask Bot (⌘K). Click any folder to read the full case study.</p>
-
-    <div class="folders-grid">
-      <!-- Column 1: Power BI -->
+<main id="main" tabindex="-1">
+  <!-- HERO: Live Noise-to-Signal Tuning Instrument -->
+  <section class="signal-hero">
+    <div class="wrap hero-layout">
       <div>
-        <h3 class="folder-col-title">01 · Data &amp; Power BI</h3>
-        <div class="folder-stack">
-          <a class="folder-card f-bi" href="projects/rfm-segmentation.html">
-            <span class="folder-tab" aria-hidden="true"></span>
-            <div class="folder-shell">
-              <div class="folder-sheet"><img src="assets/rfm.jpg" alt="RFM Customer Segmentation Power BI dashboard" width="640" height="400" loading="lazy"></div>
-              <div class="folder-pocket">
-                <span class="folder-title">RFM Customer Segmentation</span>
-                <span class="folder-tags">Power BI · Python · DAX</span>
-              </div>
-            </div>
-          </a>
-          <a class="folder-card f-bi" href="projects/saudi-commercial-records.html">
-            <span class="folder-tab" aria-hidden="true"></span>
-            <div class="folder-shell">
-              <div class="folder-sheet"><img src="assets/saudi.jpg" alt="Saudi Commercial Records Power BI dashboard" width="640" height="400" loading="lazy"></div>
-              <div class="folder-pocket">
-                <span class="folder-title">Saudi Commercial Records</span>
-                <span class="folder-tags">Power BI · KPIs · Maps</span>
-              </div>
-            </div>
-          </a>
+        <p class="hero-eyebrow">Data Analysis · Machine Learning · n8n Automation · Vibe Coding</p>
+        <h1 class="hero-h1">From messy noise to <em>clear decisions</em> &amp; live systems.</h1>
+        <p class="hero-thesis">I clean scattered business data into Power BI dashboards, train honest machine learning models, automate manual bottlenecks in n8n, and ship custom internal tools fast with vibe coding.</p>
+        <div class="hero-actions">
+          <a class="cta-copper" href="#work">Inspect the specimens</a>
+          <a class="cta-outline" href="#diagnostic">Run the diagnostic</a>
+        </div>
+        <div class="hero-proof-strip">
+          <div class="hp-item"><span class="hp-val">47</span><span class="hp-lbl">DataCamp certs</span></div>
+          <div class="hp-item"><span class="hp-val">12</span><span class="hp-lbl">Case studies</span></div>
+          <div class="hp-item"><span class="hp-val">12</span><span class="hp-lbl">Bilingual articles</span></div>
+          <div class="hp-item"><span class="hp-val">2020</span><span class="hp-lbl">Active since</span></div>
         </div>
       </div>
 
-      <!-- Column 2: Machine Learning -->
+      <!-- Interactive Signal Bench Instrument -->
+      <div class="instrument-panel" aria-label="Interactive Noise to Signal demonstration">
+        <div class="instrument-head">
+          <span class="instrument-id">SIGNAL BENCH · INTERACTIVE MODEL</span>
+          <span class="instrument-state-badge" id="instrument-badge">100% · LIVE SYSTEM</span>
+        </div>
+        <div class="canvas-stage">
+          <canvas id="signal-canvas" aria-hidden="true"></canvas>
+          <div class="canvas-caption">
+            <span id="canvas-caption-text"><strong>n8n &amp; Vibe Coding:</strong> autonomous bots and custom internal apps running 24/7.</span>
+          </div>
+        </div>
+        <div class="instrument-controls">
+          <div class="slider-row">
+            <span class="slider-end">NOISE</span>
+            <input type="range" id="signal-slider" min="0" max="100" value="100" aria-label="Tune from raw noise to live automated system">
+            <span class="slider-end">SIGNAL</span>
+          </div>
+          <div class="detent-row" role="group" aria-label="Signal presets">
+            <button type="button" class="detent-btn" aria-pressed="false">01 · Raw Data</button>
+            <button type="button" class="detent-btn" aria-pressed="false">02 · BI Clarity</button>
+            <button type="button" class="detent-btn" aria-pressed="false">03 · ML Model</button>
+            <button type="button" class="detent-btn" aria-pressed="true">04 · Live System</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: THE X-RAY SPECIMEN WALL (Warm Museum Linen) -->
+  <section id="work" class="linen-section">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker">Selected Specimens</p>
+          <h2 class="sec-title">Look at the result, or switch on X-Ray.</h2>
+        </div>
+        <p class="sec-desc">Every card shows the finished deliverable on the surface. Flip any card (or the whole wall) into X-Ray Blueprint mode to inspect the problem, data architecture, and outcome underneath.</p>
+      </div>
+
+      <div class="specimen-toolbar">
+        <div class="track-filters" role="group" aria-label="Filter specimens by track">
+          <button type="button" class="track-btn" data-track="all" aria-pressed="true">All (8)</button>
+          <button type="button" class="track-btn" data-track="bi" aria-pressed="false">Data &amp; BI</button>
+          <button type="button" class="track-btn" data-track="ml" aria-pressed="false">Machine Learning</button>
+          <button type="button" class="track-btn" data-track="auto" aria-pressed="false">AI Automation</button>
+          <button type="button" class="track-btn" data-track="vibe" aria-pressed="false">Vibe Coding</button>
+        </div>
+
+        <button type="button" class="xray-master" id="xray-master" aria-pressed="false">
+          <span class="xray-dot" aria-hidden="true"></span>
+          <span>X-Ray Blueprint All</span>
+        </button>
+      </div>
+
+      <div class="specimen-grid">
+        <!-- 01 RFM -->
+        <article class="specimen-card" data-tracks="bi ml">
+          <div class="specimen-top">
+            <span>SPECIMEN 01 · POWER BI &amp; PYTHON</span>
+            <button type="button" class="card-xray-btn" aria-pressed="false">X-Ray</button>
+          </div>
+          <div class="specimen-stage">
+            <div class="specimen-surface"><img src="assets/rfm.jpg" alt="RFM Customer Segmentation Power BI dashboard" width="640" height="400" loading="lazy"></div>
+            <div class="specimen-xray">
+              <div class="xray-row"><b>Problem:</b> Marketing treated loyal champions and dormant buyers identically inside raw exports.</div>
+              <div class="xray-row"><b>Architecture:</b> Star schema in Power BI + DAX Recency/Frequency/Monetary scoring + Python twin.</div>
+              <div class="xray-row"><b>Outcome:</b> 11 dynamic customer segments exposing exactly who carries revenue and who needs win-back.</div>
+            </div>
+          </div>
+          <div class="specimen-foot">
+            <h3><a href="projects/rfm-segmentation.html">RFM Customer Segmentation</a></h3>
+            <p>11 dynamic retail segments built in DAX and Python so retention campaigns focus on high-impact buyers.</p>
+            <a class="specimen-link" href="projects/rfm-segmentation.html">Read full case study</a>
+          </div>
+        </article>
+
+        <!-- 02 AI Sales Agent -->
+        <article class="specimen-card" data-tracks="auto">
+          <div class="specimen-top">
+            <span>SPECIMEN 02 · N8N &amp; AI AGENT</span>
+            <button type="button" class="card-xray-btn" aria-pressed="false">X-Ray</button>
+          </div>
+          <div class="specimen-stage">
+            <div class="specimen-surface"><img src="assets/ai-sales-agent.jpg" alt="AI Sales Agent n8n workflow diagram" width="640" height="400" loading="lazy"></div>
+            <div class="specimen-xray">
+              <div class="xray-row"><b>Problem:</b> Incoming Messenger inquiries piled up after hours, losing warm buyers before human reply.</div>
+              <div class="xray-row"><b>Architecture:</b> Multi-node n8n agent workflow with product context lookup, structured prompting, and order routing.</div>
+              <div class="xray-row"><b>Outcome:</b> Automated 24/7 product Q&amp;A and guided order capture without losing conversational accuracy.</div>
+            </div>
+          </div>
+          <div class="specimen-foot">
+            <h3><a href="projects/ai-sales-agent.html">AI Sales Agent on Messenger</a></h3>
+            <p>Production n8n AI agent workflow handling product inquiries and guiding buyers to order completion.</p>
+            <a class="specimen-link" href="projects/ai-sales-agent.html">Read full case study</a>
+          </div>
+        </article>
+
+        <!-- 03 Mawasem Invoicing (Vibe Coding) -->
+        <article class="specimen-card" data-tracks="vibe auto bi">
+          <div class="specimen-top">
+            <span>SPECIMEN 03 · VIBE CODING · OCT 2025</span>
+            <button type="button" class="card-xray-btn" aria-pressed="false">X-Ray</button>
+          </div>
+          <div class="specimen-stage">
+            <div class="specimen-surface">
+              <div class="specimen-surface-text">
+                <small>MAWASEM EL KHAIRAT · LIVE DEMAND</small>
+                <strong>An invoicing system built in the middle of an order surge.</strong>
+              </div>
+            </div>
+            <div class="specimen-xray">
+              <div class="xray-row"><b>Problem:</b> Sudden October order spike overwhelmed manual spreadsheets with duplicate and missing invoices.</div>
+              <div class="xray-row"><b>Architecture:</b> Rapidly engineered Python backend + Supabase Postgres database + Telegram operational alerts.</div>
+              <div class="xray-row"><b>Outcome:</b> Shipped in days under real demand, stabilizing daily invoicing and clean reporting records.</div>
+            </div>
+          </div>
+          <div class="specimen-foot">
+            <h3><a href="projects/mawasem-invoicing-system.html">Mawasem Invoicing System</a></h3>
+            <p>Custom operational app shipped rapidly with Python, Supabase, and Telegram during peak order volume.</p>
+            <a class="specimen-link" href="projects/mawasem-invoicing-system.html">Read full case study</a>
+          </div>
+        </article>
+
+        <!-- 04 Saudi Commercial Records -->
+        <article class="specimen-card" data-tracks="bi">
+          <div class="specimen-top">
+            <span>SPECIMEN 04 · ARABIC POWER BI</span>
+            <button type="button" class="card-xray-btn" aria-pressed="false">X-Ray</button>
+          </div>
+          <div class="specimen-stage">
+            <div class="specimen-surface"><img src="assets/saudi.jpg" alt="Saudi Commercial Records Power BI dashboard" width="640" height="400" loading="lazy"></div>
+            <div class="specimen-xray">
+              <div class="xray-row"><b>Problem:</b> Dense public registry tables made regional and sector growth impossible to scan quickly.</div>
+              <div class="xray-row"><b>Architecture:</b> Arabic RTL Power BI layout with geographic maps, sector treemaps, and YoY KPI cards.</div>
+              <div class="xray-row"><b>Outcome:</b> Executive-grade public data report readable in Arabic at a single glance.</div>
+            </div>
+          </div>
+          <div class="specimen-foot">
+            <h3><a href="projects/saudi-commercial-records.html">Saudi Commercial Records</a></h3>
+            <p>Arabic-first Power BI report mapping commercial registrations across regions and economic sectors.</p>
+            <a class="specimen-link" href="projects/saudi-commercial-records.html">Read full case study</a>
+          </div>
+        </article>
+
+        <!-- 05 Heart Disease ML -->
+        <article class="specimen-card" data-tracks="ml">
+          <div class="specimen-top">
+            <span>SPECIMEN 05 · MACHINE LEARNING</span>
+            <button type="button" class="card-xray-btn" aria-pressed="false">X-Ray</button>
+          </div>
+          <div class="specimen-stage">
+            <div class="specimen-surface"><img src="assets/heart.jpg" alt="Heart Disease Prediction machine learning cover" width="640" height="400" loading="lazy"></div>
+            <div class="specimen-xray">
+              <div class="xray-row"><b>Problem:</b> Clinical datasets carry correlated risk variables that simple threshold rules misclassify.</div>
+              <div class="xray-row"><b>Architecture:</b> Feature scaling, cross-validated scikit-learn classifiers, confusion-matrix &amp; recall audit.</div>
+              <div class="xray-row"><b>Outcome:</b> Transparent predictive pipeline documenting both accuracy and false-negative limits honestly.</div>
+            </div>
+          </div>
+          <div class="specimen-foot">
+            <h3><a href="projects/heart-disease-prediction.html">Heart Disease Prediction</a></h3>
+            <p>Supervised classification model in Python and scikit-learn validated on unseen clinical records.</p>
+            <a class="specimen-link" href="projects/heart-disease-prediction.html">Read full case study</a>
+          </div>
+        </article>
+
+        <!-- 06 Mawasem Sales Bot -->
+        <article class="specimen-card" data-tracks="auto">
+          <div class="specimen-top">
+            <span>SPECIMEN 06 · PRODUCTION N8N BOT</span>
+            <button type="button" class="card-xray-btn" aria-pressed="false">X-Ray</button>
+          </div>
+          <div class="specimen-stage">
+            <div class="specimen-surface"><img src="assets/mawasem-bot.jpg" alt="Mawasem Sales Bot real n8n canvas" width="640" height="400" loading="lazy"></div>
+            <div class="specimen-xray">
+              <div class="xray-row"><b>Problem:</b> Repetitive pricing and availability questions consumed sales staff hours every day.</div>
+              <div class="xray-row"><b>Architecture:</b> Real production n8n canvas with message routing, catalog lookups, and human handoff.</div>
+              <div class="xray-row"><b>Outcome:</b> Faster customer response times during peak food-brand campaigns.</div>
+            </div>
+          </div>
+          <div class="specimen-foot">
+            <h3><a href="projects/mawasem-sales-bot.html">Mawasem Sales Bot</a></h3>
+            <p>Live n8n sales automation canvas built directly inside a food brand's daily operations.</p>
+            <a class="specimen-link" href="projects/mawasem-sales-bot.html">Read full case study</a>
+          </div>
+        </article>
+
+        <!-- 07 Hindawi Library -->
+        <article class="specimen-card" data-tracks="vibe bi">
+          <div class="specimen-top">
+            <span>SPECIMEN 07 · SCRAPING &amp; BI</span>
+            <button type="button" class="card-xray-btn" aria-pressed="false">X-Ray</button>
+          </div>
+          <div class="specimen-stage">
+            <div class="specimen-surface"><img src="assets/hindawi.jpg" alt="Hindawi Library Power BI dashboard" width="640" height="400" loading="lazy"></div>
+            <div class="specimen-xray">
+              <div class="xray-row"><b>Problem:</b> No structured dataset existed to analyze the Arabic Hindawi open book catalog.</div>
+              <div class="xray-row"><b>Architecture:</b> Python + BeautifulSoup scraper → cleaned CSV/SQL schema → Power BI dashboard.</div>
+              <div class="xray-row"><b>Outcome:</b> Full catalog visibility across books, authors, page counts, and publication timelines.</div>
+            </div>
+          </div>
+          <div class="specimen-foot">
+            <h3><a href="projects/hindawi-library.html">Hindawi Library Scraper &amp; BI</a></h3>
+            <p>End-to-end Python scraping pipeline feeding an interactive Arabic library Power BI report.</p>
+            <a class="specimen-link" href="projects/hindawi-library.html">Read full case study</a>
+          </div>
+        </article>
+
+        <!-- 08 Adidas Sales -->
+        <article class="specimen-card" data-tracks="bi">
+          <div class="specimen-top">
+            <span>SPECIMEN 08 · RETAIL ANALYTICS</span>
+            <button type="button" class="card-xray-btn" aria-pressed="false">X-Ray</button>
+          </div>
+          <div class="specimen-stage">
+            <div class="specimen-surface"><img src="assets/adidas.jpg" alt="Adidas Sales Analysis Power BI dashboard" width="640" height="400" loading="lazy"></div>
+            <div class="specimen-xray">
+              <div class="xray-row"><b>Problem:</b> Multi-retailer sales sheets hid margin gaps across regions and sales methods.</div>
+              <div class="specimen-row xray-row"><b>Architecture:</b> Normalized Power BI model comparing revenue, operating profit, and monthly trends.</div>
+              <div class="xray-row"><b>Outcome:</b> Instant drill-down by retailer, product line, and region on one executive screen.</div>
+            </div>
+          </div>
+          <div class="specimen-foot">
+            <h3><a href="projects/adidas-sales.html">Adidas Sales Analysis</a></h3>
+            <p>Retail KPI dashboard slicing revenue, margin, and monthly sales velocity by channel and region.</p>
+            <a class="specimen-link" href="projects/adidas-sales.html">Read full case study</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: INTERACTIVE DECISION DIAGNOSTIC ENGINE -->
+  <section id="diagnostic" class="diagnostic-sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="sec-kicker">Decision Diagnostic</p>
+          <h2 class="sec-title">Pick the bottleneck slowing your team down.</h2>
+        </div>
+        <p class="sec-desc">Instead of a generic services menu, select your actual situation to see the exact architecture, stack, and proof project that solves it.</p>
+      </div>
+
+      <div class="diag-layout">
+        <div class="diag-symptoms" role="group" aria-label="Select your current bottleneck">
+          <button type="button" class="symptom-btn" data-rx="bi" aria-pressed="true">
+            <span class="symptom-num">SYMPTOM 01</span>
+            <span class="symptom-text">"Our spreadsheets take hours to update and nobody agrees on the numbers."</span>
+          </button>
+          <button type="button" class="symptom-btn" data-rx="ml" aria-pressed="false">
+            <span class="symptom-num">SYMPTOM 02</span>
+            <span class="symptom-text">"We have historical data, but we only report the past instead of predicting risk."</span>
+          </button>
+          <button type="button" class="symptom-btn" data-rx="auto" aria-pressed="false">
+            <span class="symptom-num">SYMPTOM 03</span>
+            <span class="symptom-text">"Our team wastes hours every day on repetitive Messenger replies and posting."</span>
+          </button>
+          <button type="button" class="symptom-btn" data-rx="vibe" aria-pressed="false">
+            <span class="symptom-num">SYMPTOM 04</span>
+            <span class="symptom-text">"Off-the-shelf tools do not fit our workflow and we need a working system fast."</span>
+          </button>
+        </div>
+
+        <div class="diag-prescription" id="diag-prescription" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: MONOGRAPH BIO, PROOF & WRITING -->
+  <section id="about" class="proof-sec">
+    <div class="wrap">
+      <div class="proof-grid">
+        <aside class="portrait-box">
+          <img src="assets/omar.jpg" alt="Portrait of Omar Badr" width="900" height="900" loading="lazy">
+          <div class="portrait-meta">
+            <strong>Omar Ahmed Badr</strong>
+            Egypt (Cairo, Giza, Tanta) · Remote in Arabic &amp; English · Civil Engineering, Tanta University
+          </div>
+        </aside>
+
+        <div class="bio-stack">
+          <p class="bio-lead">A number nobody acts on is decoration. My work started inside real operations, then grew into predictive models, n8n automations, and custom systems.</p>
+
+          <div class="exp-pair">
+            <article class="exp-item">
+              <small>2024 TO PRESENT</small>
+              <h3>Mawasem El Khairat</h3>
+              <p>Joined to clean sales and invoice analytics, then moved into building live operational systems including the October 2025 surge invoicing app and n8n sales bot.</p>
+            </article>
+            <article class="exp-item">
+              <small>2020 TO PRESENT · 47 DATACAMP CERTS</small>
+              <h3>Freelance (Mostaql &amp; Remote)</h3>
+              <p>Delivered Power BI dashboards, SQL/Python analysis, scraping pipelines, and ML models for e-commerce, marketing, and education clients across 4 full DataCamp tracks.</p>
+            </article>
+          </div>
+
+          <div class="quotes-pair">
+            <figure class="quote-box">
+              <p>"عمر شخص محترف و سريع في العمل ومتعاون جدا انصح بالعمل معه شكراً عمر"</p>
+              <footer>Emad · Verified Mostaql Client</footer>
+            </figure>
+            <figure class="quote-box">
+              <p>"الاستاذ عمر شاكر ومقدر لكم التعاون معه جدا سلسل والاحترفية عالية بادارة البيانات وتحليلها"</p>
+              <footer>Hisham · Verified Mostaql Client</footer>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <div class="writing-strip">
+        <div class="sec-head" style="margin-bottom:0">
+          <div>
+            <p class="sec-kicker">Technical Writing</p>
+            <h2 class="sec-title" style="font-size:clamp(26px,3vw,36px)">Selected articles (12 total in EN &amp; AR)</h2>
+          </div>
+          <a class="cta-outline" href="en/blog/index.html">Read all 12 articles</a>
+        </div>
+        <div class="writing-row-grid">
+          <a class="article-card" href="en/blog/postgresql-window-functions-deep-dive/index.html">
+            <small>SQL · PostgreSQL</small>
+            <strong>PostgreSQL Window Functions Deep Dive</strong>
+          </a>
+          <a class="article-card" href="en/blog/data-analysis-guide/index.html">
+            <small>Data Analysis</small>
+            <strong>How to Start Any Data Analysis Project</strong>
+          </a>
+          <a class="article-card" href="en/blog/sql-cte-guide/index.html">
+            <small>SQL · CTEs</small>
+            <strong>Understanding SQL Common Table Expressions</strong>
+          </a>
+          <a class="article-card" href="en/blog/professional-readme-prompt/index.html">
+            <small>AI &amp; Workflow</small>
+            <strong>From Code to Story: Writing Better READMEs</strong>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: DIRECT CONTACT -->
+  <section id="contact" class="contact-band">
+    <div class="wrap contact-inner">
       <div>
-        <h3 class="folder-col-title">02 · Machine Learning</h3>
-        <div class="folder-stack">
-          <a class="folder-card f-ml" href="projects/heart-disease-prediction.html">
-            <span class="folder-tab" aria-hidden="true"></span>
-            <div class="folder-shell">
-              <div class="folder-sheet"><img src="assets/heart.jpg" alt="Heart Disease Prediction ML project" width="640" height="400" loading="lazy"></div>
-              <div class="folder-pocket">
-                <span class="folder-title">Heart Disease Prediction</span>
-                <span class="folder-tags">Python · scikit-learn</span>
-              </div>
-            </div>
-          </a>
-          <a class="folder-card f-ml" href="projects/breast-cancer-prediction.html">
-            <span class="folder-tab" aria-hidden="true"></span>
-            <div class="folder-shell">
-              <div class="folder-sheet"><img src="assets/breast.jpg" alt="Breast Cancer Prediction ML project" width="640" height="400" loading="lazy"></div>
-              <div class="folder-pocket">
-                <span class="folder-title">Breast Cancer Prediction</span>
-                <span class="folder-tags">Python · SVM · ML</span>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Column 3: AI Automation -->
-      <div>
-        <h3 class="folder-col-title">03 · AI Automation</h3>
-        <div class="folder-stack">
-          <a class="folder-card f-auto" href="projects/ai-sales-agent.html">
-            <span class="folder-tab" aria-hidden="true"></span>
-            <div class="folder-shell">
-              <div class="folder-sheet"><img src="assets/ai-sales-agent.jpg" alt="AI Sales Agent n8n workflow" width="640" height="400" loading="lazy"></div>
-              <div class="folder-pocket">
-                <span class="folder-title">AI Sales Agent (n8n)</span>
-                <span class="folder-tags">n8n · AI Agent · Messenger</span>
-              </div>
-            </div>
-          </a>
-          <a class="folder-card f-auto" href="projects/mawasem-sales-bot.html">
-            <span class="folder-tab" aria-hidden="true"></span>
-            <div class="folder-shell">
-              <div class="folder-sheet"><img src="assets/mawasem-bot.jpg" alt="Mawasem Sales Bot n8n workflow" width="640" height="400" loading="lazy"></div>
-              <div class="folder-pocket">
-                <span class="folder-title">Mawasem Sales Bot</span>
-                <span class="folder-tags">n8n · Operations · Bot</span>
-              </div>
-            </div>
-          </a>
-        </div>
-      </div>
-
-      <!-- Column 4: Vibe Coding -->
-      <div>
-        <h3 class="folder-col-title">04 · Vibe Coding</h3>
-        <div class="folder-stack">
-          <a class="folder-card f-vibe" href="projects/mawasem-invoicing-system.html">
-            <span class="folder-tab" aria-hidden="true"></span>
-            <div class="folder-shell">
-              <div class="folder-sheet"><div class="folder-sheet-text">Built under October 2025 order surge · Python + Supabase + Telegram</div></div>
-              <div class="folder-pocket">
-                <span class="folder-title">Mawasem Invoicing System</span>
-                <span class="folder-tags">Vibe Coding · Supabase</span>
-              </div>
-            </div>
-          </a>
-          <a class="folder-card f-vibe" href="projects/hindawi-library.html">
-            <span class="folder-tab" aria-hidden="true"></span>
-            <div class="folder-shell">
-              <div class="folder-sheet"><img src="assets/hindawi.jpg" alt="Hindawi Library Power BI dashboard" width="640" height="400" loading="lazy"></div>
-              <div class="folder-pocket">
-                <span class="folder-title">Hindawi Scraper &amp; BI</span>
-                <span class="folder-tags">Python · BeautifulSoup · BI</span>
-              </div>
-            </div>
-          </a>
+        <p class="sec-kicker">Start a Conversation</p>
+        <a class="contact-mail" href="mailto:omar.work381@gmail.com">omar.work381@gmail.com</a>
+        <div class="contact-links">
+          <button type="button" class="cta-copper" id="copy-email">Copy email</button>
+          <a class="cta-outline" href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="cta-outline" href="https://github.com/Omar-b381" target="_blank" rel="noopener">GitHub</a>
+          <a class="cta-outline" href="https://www.guru.com/freelancers/omar-badr-1" target="_blank" rel="noopener">Guru</a>
+          <a class="cta-outline" href="https://contra.com/omar_badr_lgu9y63o" target="_blank" rel="noopener">Contra</a>
         </div>
       </div>
     </div>
+  </section>
+</main>
 
-    <!-- 4-Step Craft Strip -->
-    <div class="craft-strip">
-      <div class="craft-tabs" role="group" aria-label="How every project is built">
-        <button type="button" class="craft-tab" data-craft="audit" aria-pressed="true">01 · Audit</button>
-        <button type="button" class="craft-tab" data-craft="model" aria-pressed="false">02 · Model</button>
-        <button type="button" class="craft-tab" data-craft="automate" aria-pressed="false">03 · Automate</button>
-        <button type="button" class="craft-tab" data-craft="ship" aria-pressed="false">04 · Ship</button>
-      </div>
-      <p class="craft-desc" id="craft-desc">1. Audit the real data first: check missing fields, messy exports, and what your records can honestly answer before opening any chart or tool.</p>
-    </div>
+<footer class="bench-footer">
+  <div class="wrap footer-row">
+    <span>© <span id="year">2026</span> Omar Badr. Signal Bench Portfolio.</span>
+    <span><a href="en/blog/index.html">Blog</a> · <a href="ar/index.html" hreflang="ar" lang="ar">النسخة العربية</a></span>
   </div>
-</section>
+</footer>
 
-<!-- WORLD 3: How Much AI? Interactive 10x10 Waffle Chart -->
-<section id="ai" class="world-ai">
-  <div class="wrap ai-grid">
-    <div>
-      <p class="sec-eyebrow">Human + AI Split</p>
-      <h2 class="sec-h2">They said AI would take my desk. I hired it into my Tiny Office.</h2>
-      <p class="sec-sub" style="margin-bottom:24px">How much AI goes into a project? It depends on the task. Click any tab to see the real split.</p>
-
-      <div class="ai-tabs" role="group" aria-label="Select task to inspect AI split">
-        <button type="button" class="ai-tab" data-ai="bi" aria-pressed="false">Power BI &amp; SQL</button>
-        <button type="button" class="ai-tab" data-ai="automation" aria-pressed="false">n8n Automation</button>
-        <button type="button" class="ai-tab" data-ai="vibe" aria-pressed="true">Vibe Coding</button>
-        <button type="button" class="ai-tab" data-ai="thinking" aria-pressed="false">The Decision</button>
-      </div>
-
-      <p class="ai-readout-big" id="ai-readout-big">85% AI · 15% Omar</p>
-      <p class="ai-readout-copy" id="ai-readout-copy">Vibe coding lets me describe the architecture, iterate fast, and push back until the real app works cleanly under live demand.</p>
-
-      <div class="ai-legend">
-        <span class="legend-item"><span class="legend-swatch swatch-omar" aria-hidden="true"></span><span>Omar (Direction, Data Logic &amp; Review)</span></span>
-        <span class="legend-item"><span class="legend-swatch swatch-ai" aria-hidden="true"></span><span>AI Crew (Execution &amp; Speed)</span></span>
-      </div>
-    </div>
-
-    <div class="waffle-card" aria-label="10 by 10 human versus AI share waffle chart">
-      <div class="waffle-grid" id="waffle-grid"></div>
-    </div>
-  </div>
-</section>
-
-<!-- WORLD 4: Interactive Experience Timeline, Verified Proof & Writing -->
-<section id="experience" class="world-exp">
-  <div class="wrap">
-    <p class="sec-eyebrow">Experience &amp; Proof</p>
-    <h2 class="sec-h2">From spreadsheets to shipped systems</h2>
-    <p class="sec-sub">Click any chapter on the timeline to inspect how my work evolved from freelance analysis to live operational systems.</p>
-
-    <div class="timeline-bar" role="group" aria-label="Career timeline">
-      <button type="button" class="tl-node" data-tl="mostaql" aria-pressed="false">
-        <span class="tl-year">2020</span>
-        <span class="tl-title">Mostaql Freelance</span>
-      </button>
-      <button type="button" class="tl-node" data-tl="mawasem1" aria-pressed="false">
-        <span class="tl-year">2024</span>
-        <span class="tl-title">Mawasem Analytics</span>
-      </button>
-      <button type="button" class="tl-node" data-tl="mawasem2" aria-pressed="false">
-        <span class="tl-year">Oct 2025</span>
-        <span class="tl-title">Surge Invoicing App</span>
-      </button>
-      <button type="button" class="tl-node" data-tl="automation" aria-pressed="true">
-        <span class="tl-year">2025 to Now</span>
-        <span class="tl-title">AI &amp; Vibe Coding</span>
-      </button>
-    </div>
-
-    <div class="tl-detail" id="tl-detail"></div>
-
-    <div class="proof-row">
-      <div class="proof-card">
-        <p style="margin:0 0 6px;font-family:var(--font-display);font-size:44px;font-weight:700;color:var(--amber);line-height:1">47</p>
-        <p style="margin:0;font-size:14.5px;color:var(--muted-light)"><strong style="color:var(--ink-light)">DataCamp certificates</strong> (43 courses + 4 full tracks in Python, APIs &amp; Git, plus 9 Power BI courses).</p>
-      </div>
-      <figure class="proof-card" style="margin:0">
-        <blockquote>"عمر شخص محترف و سريع في العمل ومتعاون جدا انصح بالعمل معه شكراً عمر"</blockquote>
-        <figcaption>Emad · Verified Mostaql Client</figcaption>
-      </figure>
-      <figure class="proof-card" style="margin:0">
-        <blockquote>"الاستاذ عمر شاكر ومقدر لكم التعاون معه جدا سلسل والاحترفية عالية بادارة البيانات وتحليلها"</blockquote>
-        <figcaption>Hisham · Verified Mostaql Client</figcaption>
-      </figure>
-    </div>
-
-    <div class="blog-strip">
-      <a class="blog-mini" href="en/blog/postgresql-window-functions-deep-dive/index.html">
-        <small>SQL · PostgreSQL</small>
-        <strong>PostgreSQL Window Functions Deep Dive</strong>
-      </a>
-      <a class="blog-mini" href="en/blog/data-analysis-guide/index.html">
-        <small>Data Analysis</small>
-        <strong>How to Start Any Data Analysis Project</strong>
-      </a>
-      <a class="blog-mini" href="en/blog/sql-cte-guide/index.html">
-        <small>SQL · CTEs</small>
-        <strong>Guide to Common Table Expressions in SQL</strong>
-      </a>
-      <a class="blog-mini" href="en/blog/index.html">
-        <small>All 12 Bilingual Articles</small>
-        <strong>Browse the Full Technical Blog →</strong>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- WORLD 5: "Your Turn" Contact Bookend -->
-<section id="contact" class="world-contact">
-  <div class="wrap contact-grid">
-    <div>
-      <p class="sec-eyebrow" style="color:var(--teal-deep)">Your Turn</p>
-      <h2 class="hero-extruded" style="margin-bottom:14px">Let's build version one.</h2>
-      <div class="contact-card">
-        <p style="margin:0;font-size:17px;color:var(--studio-muted)">Tell me the question your spreadsheets cannot answer, or the manual workflow eating your team's week. I will reply plainly before any commitment.</p>
-        <div class="contact-btns">
-          <a class="btn-orange" href="mailto:omar.work381@gmail.com">Email Omar</a>
-          <a class="btn-ink-outline" href="https://www.linkedin.com/in/omarbadrdata" target="_blank" rel="noopener">LinkedIn</a>
-          <button type="button" class="btn-ink-outline" data-open-cmd>Ask Office Bot (⌘K)</button>
-        </div>
-        <div class="email-copy-row">
-          <span>omar.work381@gmail.com</span>
-          <button type="button" class="copy-pill" id="world-copy-email">Copy</button>
-        </div>
-      </div>
-
-      <div class="hazard-badge">
-        <div class="hazard-stripe" aria-hidden="true"></div>
-        <div class="hazard-body">
-          <small>Friendly warning</small>
-          <p>AI runs on tokens. Good business decisions run on clean data, and that never runs out.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="office-portal-card">
-      <img src="assets/tiny-office-hero.jpg" alt="Omar's 3D Tiny Office preview" width="640" height="360" loading="lazy">
-      <h3>Want to walk around my 3D Office?</h3>
-      <p>Step inside the interactive 3D Tiny Office with 5 stations, live bots, Auto Tour, and Quick List.</p>
-      <a class="btn-orange" href="office/index.html" style="width:100%">Enter 3D Tiny Office</a>
-    </div>
-  </div>
-</section>
-
-<script src="world.js?v=5"></script>
-<script src="office-command.js?v=5"></script>
+<script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+<script src="signal.js?v=6"></script>
 </body>
 </html>
